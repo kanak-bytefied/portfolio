@@ -7,10 +7,38 @@ import { getLenis, isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Full 1→100 count on every load. Keep in sync with HERO_ENTRANCE_DELAY below. */
+const COUNT_DURATION = 1.5;
+/** Hero entrance starts just as the count finishes and the panels slide away. */
+export const HERO_ENTRANCE_DELAY = 1.9;
+
 /** Home intro: loader counter overlay + hero title/knot entrance + assorted section reveals. */
 export function Loader() {
+  // Bumped to replay the count when the page is restored from the browser's
+  // back/forward cache (bfcache), where JS state — including the loader's
+  // `gone` flag — is frozen instead of remounted, so effects alone would
+  // never re-run. Remounting via `key` gives each replay fresh state
+  // (count starts at 1, panels untransformed) instead of resetting state
+  // from inside an effect.
+  const [runId, setRunId] = useState(0);
+
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted || isCalm()) return;
+      setRunId((id) => id + 1);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
+
+  // No sessionStorage/"seen" shortcut: every reload, SPA return and
+  // bfcache restore mounts a fresh loader and replays the full 1→100 count.
+  return <LoaderInner key={runId} />;
+}
+
+function LoaderInner() {
   const root = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(1);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
@@ -23,26 +51,26 @@ export function Loader() {
     // between mount and completion, and starting a stale instance leaves
     // the live one stopped forever (wheel scrolling dead after returning home).
     getLenis()?.stop();
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("seen") === "1";
-      sessionStorage.setItem("seen", "1");
-    } catch { /* ignore */ }
-    const obj = { v: seen ? 30 : 0 };
+    // Fresh mount (or StrictMode's effect re-run): panels must start in
+    // place, whatever a previous effect run left behind.
+    const el = root.current;
+    if (el) gsap.set([el.querySelector("#l1"), el.querySelector("#l2")], { yPercent: 0 });
+    let exit: gsap.core.Timeline | undefined;
+    const obj = { v: 1 };
     const tween = gsap.to(obj, {
-      v: 100, duration: seen ? 0.5 : 1.5, ease: "power2.inOut",
-      onUpdate: () => setCount(Math.round(obj.v)),
+      v: 100, duration: COUNT_DURATION, ease: "power2.inOut",
+      onUpdate: () => setCount(Math.min(100, Math.max(1, Math.round(obj.v)))),
       onComplete: () => {
         const el = root.current;
         if (!el) return;
         const l1 = el.querySelector("#l1");
         const l2 = el.querySelector("#l2");
-        gsap.timeline({ onComplete: () => { setGone(true); getLenis()?.start(); } })
+        exit = gsap.timeline({ onComplete: () => { setGone(true); getLenis()?.start(); } })
           .to(l1, { yPercent: -100, duration: 0.8, ease: "expo.inOut" })
           .to(l2, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=.65");
       },
     });
-    return () => { tween.kill(); getLenis()?.start(); };
+    return () => { tween.kill(); exit?.kill(); getLenis()?.start(); };
   }, []);
 
   // Restart scroll when the loader dismisses. The GSAP timeline callback
@@ -78,9 +106,9 @@ export function HomeFx() {
       const from = (t: string, v: gsap.TweenVars) =>
         gsap.from(t, { ...v, scrollTrigger: { trigger: t === ".pop" ? ".pop" : t, start: "top 85%" } });
 
-      // hero entrance (after loader)
-      const seen = (() => { try { return sessionStorage.getItem("seen") === "1"; } catch { return false; } })();
-      const delay = seen ? 0.5 : 1.9;
+      // hero entrance (after loader) — the loader always runs the full
+      // count, so the delay is the same on every load.
+      const delay = HERO_ENTRANCE_DELAY;
       gsap.set("#htitle .c", { yPercent: 115 });
       gsap.to("#htitle .c", { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "expo.out", delay });
       gsap.from("#knot", { scale: 0.3, rotate: -120, opacity: 0, duration: 1.6, ease: "expo.out", delay });
