@@ -37,16 +37,25 @@ export function Wall() {
     };
     raf = requestAnimationFrame(loop);
     const ctx = gsap.context(() => {
-      gsap.from("#wall > div", { y: (i) => (i % 2 ? -500 : 500), opacity: 0, duration: 1.6, stagger: 0.08, ease: "expo.out" });
-      gsap.to("#wall", {
-        rotateX: 0, rotateZ: 0, scale: 1.05, ease: "none",
-        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
-      });
-      gsap.to("#htitle", {
-        scale: 0.75, opacity: 0, y: 120, ease: "none",
-        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom 25%", scrub: true },
-      });
-    }, root.closest("section") || root);
+      const wallEl = root.querySelector("#wall");
+      const htitleEl = root.querySelector("#htitle");
+      const heroEl = root.querySelector("#hero");
+      if (wallEl) {
+        gsap.from(wallEl.querySelectorAll("div"), { y: (i) => (i % 2 ? -500 : 500), opacity: 0, duration: 1.6, stagger: 0.08, ease: "expo.out" });
+      }
+      if (wallEl && heroEl) {
+        gsap.to(wallEl, {
+          rotateX: 0, rotateZ: 0, scale: 1.05, ease: "none",
+          scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom top", scrub: 1 },
+        });
+      }
+      if (htitleEl && heroEl) {
+        gsap.to(htitleEl, {
+          scale: 0.75, opacity: 0, y: 120, ease: "none",
+          scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom 25%", scrub: true },
+        });
+      }
+    }, root);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();

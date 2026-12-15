@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: c ? `SUMAN — ${c.name} case study` : "SUMAN — Case study" };
 }
 
-export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getCase(slug);
   if (!c) notFound();
@@ -50,7 +51,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         <div className="wrap">
           <div id="cover" className="rounded-[2rem] overflow-hidden shadow-2xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={shot(c.slug)} alt={`${c.name} screen`} className="w-full" />
           </div>
         </div>
@@ -155,7 +155,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <p className="text-ink/60">Next case study</p>
                 <p className="font-display font-extrabold text-6xl md:text-9xl tracking-tight transition-[letter-spacing] duration-500 group-hover:tracking-wide">{next.name}</p>
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={shot(next.slug)} alt="" aria-hidden="true" className="w-full md:w-1/3 rounded-2xl shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-700" loading="lazy" />
             </div>
           </Link>
@@ -166,5 +165,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
       </main>
     </PageMotion>
+  );
+}
+
+export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-white/50">Loading…</div>}>
+      <CaseStudyContent params={params} />
+    </Suspense>
   );
 }

@@ -53,11 +53,15 @@ export function Journey() {
   useEffect(() => {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo("#line", { scaleY: 0 }, {
-        scaleY: 1, ease: "none",
-        scrollTrigger: { trigger: "#road", start: "top 60%", end: "bottom 60%", scrub: true },
-      });
-      gsap.utils.toArray<HTMLElement>(".stop").forEach((s, i) => {
+      const roadEl = ref.current?.querySelector("#road");
+      const lineEl = ref.current?.querySelector("#line");
+      if (roadEl && lineEl) {
+        gsap.fromTo(lineEl, { scaleY: 0 }, {
+          scaleY: 1, ease: "none",
+          scrollTrigger: { trigger: roadEl, start: "top 60%", end: "bottom 60%", scrub: true },
+        });
+      }
+      gsap.utils.toArray<HTMLElement>(ref.current?.querySelectorAll(".stop") || []).forEach((s, i) => {
         const card = s.querySelector(".card");
         const dot = s.querySelector(".dot");
         if (card)
@@ -241,10 +245,14 @@ export function ValueCards() {
   useEffect(() => {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
-      gsap.from(".val", {
-        y: 120, rotate: (i) => (i - 1.5) * 5, opacity: 0, duration: 1, ease: "back.out(1.4)", stagger: 0.1,
-        scrollTrigger: { trigger: "#vals", start: "top 85%" },
-      });
+      const valsEl = ref.current?.querySelector<HTMLDivElement>("#vals");
+      const valEls = ref.current?.querySelectorAll<HTMLElement>(".val");
+      if (valsEl && valEls && valEls.length) {
+        gsap.from(Array.from(valEls), {
+          y: 120, rotate: (i) => (i - 1.5) * 5, opacity: 0, duration: 1, ease: "back.out(1.4)", stagger: 0.1,
+          scrollTrigger: { trigger: valsEl, start: "top 85%" },
+        });
+      }
     }, ref);
     return () => ctx.revert();
   }, []);
