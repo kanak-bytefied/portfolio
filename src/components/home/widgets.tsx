@@ -113,7 +113,6 @@ export function Marquees() {
 /* ---------------- Lanyard photo card ---------------- */
 export function Lanyard() {
   const ref = useRef<HTMLDivElement>(null);
-  const [photo, setPhoto] = useState<string | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -160,24 +159,18 @@ export function Lanyard() {
         <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN</div>
         <div className="w-14 h-4 rounded bg-ink" />
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
-          <label className="block relative aspect-[4/5] rounded-2xl overflow-hidden bg-violet cursor-pointer">
-            <svg id="ph" viewBox="0 0 200 250" className="w-full h-full" aria-hidden="true">
-              <circle cx="100" cy="100" r="46" fill="#C7FF00" />
-              <path d="M20 250c6-62 40-88 80-88s74 26 80 88z" fill="#C7FF00" />
-            </svg>
-            {photo && <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} role="img" aria-label="Suman" />}
-            {!photo && <span className="absolute bottom-3 inset-x-3 rounded-full bg-ink text-center text-xs py-2">Add your photo</span>}
-            <input
-              type="file" accept="image/*" className="sr-only"
-              aria-label="Add your photo"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) setPhoto(URL.createObjectURL(f));
-              }}
+          <div className="block relative aspect-[4/5] rounded-2xl overflow-hidden">
+            <img
+              src="/images/suman.webp"
+              alt="Suman"
+              className="w-full h-full object-cover"
             />
-          </label>
+          </div>
           <div className="flex justify-between items-end mt-4 px-1">
-            <div><div className="font-display font-extrabold text-2xl">Suman</div><div className="text-white/60 text-sm">AI and full stack developer</div></div>
+            <div>
+              <div className="font-display font-extrabold text-2xl">Suman</div>
+              <div className="text-white/60 text-sm">AI and full stack developer</div>
+            </div>
             <div className="text-lime text-3xl">✳</div>
           </div>
         </div>
