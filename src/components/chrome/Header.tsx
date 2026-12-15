@@ -57,16 +57,16 @@ export default function Header() {
             <Link href="/" className="font-display font-extrabold text-xl tracking-tight" aria-label="SUMAN home">
               SUMAN<span className="text-lime">✳</span>
             </Link>
-            <ul className="hidden md:flex gap-8 text-[15px]">
+            <ul className="hidden md:flex items-center gap-8 text-[15px]">
               {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className={isActive(l.href) ? "text-lime" : ""} aria-current={isActive(l.href) ? "page" : undefined}>
+                <li key={l.href} className="flex items-center">
+                  <Link href={l.href} className={`flex items-center ${isActive(l.href) ? "text-lime" : ""}`} aria-current={isActive(l.href) ? "page" : undefined}>
                     <span className="roll"><span>{l.label}</span><span>{l.label}</span></span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <Magnetic>
                 <Link href="/#contact" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-5 py-2.5 text-sm">
                   Let&apos;s talk
