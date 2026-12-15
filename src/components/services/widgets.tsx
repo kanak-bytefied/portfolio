@@ -180,9 +180,11 @@ export function Estimator() {
         <ul id="summary" className="mt-6 space-y-2">
           {summary.map((s) => <li key={s}>✳ {s}</li>)}
         </ul>
-        <a id="send" href={mailto} className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4">
-          Email me this plan
-        </a>
+        <Magnetic className="w-full">
+          <a id="send" href={mailto} className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4">
+            Email me this plan
+          </a>
+        </Magnetic>
         <p className="mt-4 text-sm text-white/50">A guide only. The fixed quote comes after our first call.</p>
       </div>
     </div>
