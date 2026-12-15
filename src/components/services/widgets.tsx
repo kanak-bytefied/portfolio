@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { EXTRAS, FAQ, FLOW_SIM, SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
@@ -116,6 +116,72 @@ export function FlowSim() {
         {step < 0 ? "Ready. Nothing has run yet." : step >= FLOW_SIM.length - 1 ? "Done. Your team heard about it in under a minute." : FLOW_SIM[step][2]}
       </p>
       <p className="mt-3 text-sm text-white/40">A simulation for illustration. No data is sent anywhere.</p>
+    </div>
+  );
+}
+
+/* ---------------- pricing / engagement model cards ---------------- */
+/** Tilt + spotlight hover card. The GSAP entrance (.pop, in ServicesHeroFx)
+ *  owns the OUTER wrapper's transform; tilt/spotlight live on the inner card
+ *  so the two never fight over the same element. Direct DOM style writes
+ *  (no React state) keep pointermove at full frame rate. */
+export function ModelCard({ name, sub, points, cls }: { name: string; sub: string; points: string[]; cls: string }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
+  // the lime card is light — its spotlight is a soft ink wash, the dark cards get white glow
+  const darkSpot = cls.includes("bg-lime");
+
+  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el || isCalm() || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.transition = "transform .12s ease-out";
+    el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 10).toFixed(2)}deg) translateY(-6px) scale(1.02)`;
+    const spot = spotRef.current;
+    if (spot) {
+      spot.style.background = `radial-gradient(260px circle at ${Math.round(e.clientX - r.left)}px ${Math.round(e.clientY - r.top)}px, ${darkSpot ? "rgba(13,19,33,.12)" : "rgba(255,255,255,.16)"}, transparent 65%)`;
+    }
+  };
+  const onLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)";
+    el.style.transform = "";
+  };
+
+  return (
+    <div className="pop h-full">
+      <div
+        ref={cardRef}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        className={`group relative flex h-full flex-col rounded-[2rem] p-8 shadow-xl shadow-black/20 transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 will-change-transform ${cls}`}
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        <div
+          ref={spotRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[2rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
+        <h3 className="relative font-display font-extrabold text-4xl" style={{ transform: "translateZ(24px)" }}>{name}</h3>
+        <p className="relative mt-2 opacity-70" style={{ transform: "translateZ(18px)" }}>{sub}</p>
+        <ul className="relative mt-8 flex-1 space-y-3" style={{ transform: "translateZ(14px)" }}>
+          {points.map((p) => <li key={p}>✓ {p}</li>)}
+        </ul>
+        <div className="relative mt-10" style={{ transform: "translateZ(20px)" }}>
+          <Magnetic className="w-full">
+            <a
+              href={`mailto:${SITE.email}?subject=${encodeURIComponent(name)}`}
+              className="mag group/cta block rounded-full border border-current py-3 text-center font-semibold"
+            >
+              Ask about this{" "}
+              <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1">→</span>
+            </a>
+          </Magnetic>
+        </div>
+      </div>
     </div>
   );
 }

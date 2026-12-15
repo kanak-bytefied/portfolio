@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
-import { MarqueeStrip, ServiceIndex, FlowSim, Estimator, FaqList } from "@/components/services/widgets";
+import { MarqueeStrip, ServiceIndex, FlowSim, Estimator, FaqList, ModelCard } from "@/components/services/widgets";
 import { MODELS, SERVICES } from "@/data/services";
 import { art, SITE } from "@/data/site";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
@@ -123,13 +123,7 @@ export default function ServicesPage() {
             <h2 className="h2 split reveal max-w-3xl"><Words text="Three ways to work together" /></h2>
             <div className="mt-12 grid md:grid-cols-3 gap-5" id="models">
               {MODELS.map((m) => (
-                <div key={m.name} className={`pop rounded-[2rem] p-8 ${m.cls}`}>
-                  <h3 className="font-display font-extrabold text-3xl">{m.name}</h3>
-                  <p className="mt-1 opacity-70">{m.sub}</p>
-                  <ul className="mt-6 space-y-3">
-                    {m.points.map((p) => <li key={p} className="flex gap-2"><span>✳</span>{p}</li>)}
-                  </ul>
-                </div>
+                <ModelCard key={m.name} name={m.name} sub={m.sub} points={m.points} cls={m.cls} />
               ))}
             </div>
           </div>
