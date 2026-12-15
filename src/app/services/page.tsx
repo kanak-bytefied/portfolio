@@ -5,12 +5,14 @@ import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { MarqueeStrip, ServiceIndex, FlowSim, Estimator, FaqList } from "@/components/services/widgets";
 import { MODELS, SERVICES } from "@/data/services";
 import { art, SITE } from "@/data/site";
+import { ServicesHeroFx } from "@/components/home/LoaderFx";
 
 export const metadata: Metadata = { title: "SUMAN — Services" };
 
 export default function ServicesPage() {
   return (
-    <PageMotion intro>
+    <PageMotion>
+      <ServicesHeroFx />
       <main id="top">
         <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16">
           <div className="absolute -left-40 top-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
@@ -34,24 +36,20 @@ export default function ServicesPage() {
               <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />
               <Image id="core" src={art("gyro")} alt="" aria-hidden="true" width={520} height={520} priority className="absolute inset-[22%] w-[56%]" />
               <div id="moons">
-                {SERVICES.map((s, i) => {
-                  const angle = (i / SERVICES.length) * Math.PI * 2 - Math.PI / 2;
-                  const r = i % 2 ? 34 : 50;
-                  return (
-                    <a
-                      key={s.id}
-                      href={`#${s.id}`}
-                      className={`absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-lime text-ink" : "bg-paper text-ink"}`}
-                      style={{
-                        left: `calc(50% + ${Math.cos(angle) * r}%)`,
-                        top: `calc(50% + ${Math.sin(angle) * r}%)`,
-                        transform: "translate(-50%,-50%)",
-                      }}
-                    >
-                      {s.short}
-                    </a>
-                  );
-                })}
+                {SERVICES.map((s, i) => (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    className={`moon absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-lime text-ink" : "bg-paper text-ink"}`}
+                    style={{
+                      left: "50%",
+                      top: "50%",
+                      transform: "translate(-50%,-50%)",
+                    }}
+                  >
+                    {s.short}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

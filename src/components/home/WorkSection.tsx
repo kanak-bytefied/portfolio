@@ -115,7 +115,10 @@ export default function WorkSection() {
       mm.add("(min-width:768px)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".scard");
         cards.slice(0, -1).forEach((c, i) => {
-          gsap.to(c, {
+          // fromTo: filter must start at brightness(1). A plain to() tweens
+          // brightness from 0 (computed filter is "none", no arg to parse),
+          // so the card renders near-black early in the scrub, then brightens.
+          gsap.fromTo(c, { filter: "brightness(1)" }, {
             scale: 0.9 + i * 0.02, filter: "brightness(.75)", transformOrigin: "center top", ease: "none",
             scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 25%", scrub: true },
           });

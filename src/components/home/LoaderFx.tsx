@@ -202,3 +202,163 @@ export function CtaKnotFx() {
   }, []);
   return null;
 }
+
+/** Services page hero entrance + continuous orbit + scroll-linked core rotation. */
+export function ServicesHeroFx() {
+  useEffect(() => {
+    if (isCalm()) return;
+    const scope = document.getElementById("top");
+    if (!scope) return;
+    const ctx = gsap.context(() => {
+      // --- entrance timeline (mirrors reference) ---
+      // The loader runs on home only; services page has no loader, so we start
+      // after a short delay to let the page paint.
+      const delay = 0.15;
+      gsap.set("#htitle .c", { yPercent: 115 });
+      gsap.set("#core", { scale: 0, rotate: -180 });
+      gsap.set(".orbit", { scale: 0.4, autoAlpha: 0 });
+      gsap.set(".moon", { autoAlpha: 0 });
+      gsap.set(".hfade", { y: 30, autoAlpha: 0 });
+
+      gsap.timeline({ delay })
+        .to("#curtain", { y: "-100%", duration: 0.8, ease: "expo.inOut" })
+        .from("#htitle .c", { yPercent: 115, duration: 1.1, stagger: 0.08, ease: "expo.out" }, "-=.3")
+        .from("#core", { scale: 0, rotate: -180, duration: 1.4, ease: "expo.out" }, "<")
+        .from(".orbit", { scale: 0.4, autoAlpha: 0, duration: 1.2, stagger: 0.1, ease: "expo.out" }, "<")
+        .from(".moon", { autoAlpha: 0, duration: 0.6, stagger: 0.08 }, "<.2")
+        .from(".hfade", { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "<");
+
+      // --- continuous orbit of moon chips (gsap.ticker) ---
+      // Mirrors reference: orbit radius alternates, speed eases toward 1 when not hovered.
+      let spin = 0;
+      let speed = 1;
+      let hover = false;
+      const moonsEl = document.getElementById("moons");
+      const systemEl = document.getElementById("system");
+      if (moonsEl && systemEl) {
+        moonsEl.addEventListener("pointerenter", () => { hover = true; });
+        moonsEl.addEventListener("pointerleave", () => { hover = false; });
+      }
+      const ticker = (t: number, dt: number) => {
+        speed += ((hover ? 0 : 1) - speed) * 0.08;
+        const lenis = getLenis();
+        const vel = lenis ? (lenis as { velocity?: number }).velocity ?? 0 : 0;
+        spin += dt * 0.00018 * speed * (1 + Math.abs(vel) * 0.15);
+        const R = systemEl?.offsetWidth || 520;
+        const moons = moonsEl?.querySelectorAll(".moon");
+        moons?.forEach((m: Element, i: number) => {
+          const a = spin + (i / 6) * Math.PI * 2;
+          const r = R * (i % 2 ? 0.34 : 0.45);
+          (m as HTMLElement).style.transform = `translate(-50%,-50%) translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px)`;
+        });
+        // floating art elements (data-float)
+        document.querySelectorAll<HTMLElement>("[data-float]").forEach((e, i) => {
+          e.style.translate = `0 ${Math.sin(t * 1.2 + i * 2) * 12}px`;
+        });
+      };
+      gsap.ticker.add(ticker);
+
+      // --- core rotation on scroll (scrub) ---
+      gsap.to("#core", {
+        rotate: 240, ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+      });
+
+      // --- marquee skew on scroll velocity (mirrors reference) ---
+      // The MarqueeStrip component handles its own ticker, but we also need
+      // the sticky index highlight which is done via ScrollTrigger below.
+
+      // --- sticky index highlight (ScrollTrigger) ---
+      ScrollTrigger.create({
+        trigger: "#list",
+        start: "top 45%",
+        end: "bottom 45%",
+        onUpdate: () => {
+          const blocks = document.querySelectorAll<HTMLElement>(".block-s");
+          const links = document.querySelectorAll<HTMLElement>(".ix");
+          blocks.forEach((b, i) => {
+            // fallback: check if block is near center viewport
+            const rect = b.getBoundingClientRect();
+            const vh = window.innerHeight;
+            if (rect.top < vh * 0.55 && rect.bottom > vh * 0.45) {
+              links.forEach((l, j) => {
+                l.classList.toggle("bg-ink", j === i);
+                l.classList.toggle("text-lime", j === i);
+              });
+            }
+          });
+        },
+      });
+
+      // Also create individual ScrollTriggers for each block-s for scrub animations
+      document.querySelectorAll<HTMLElement>(".block-s").forEach((b, i) => {
+        gsap.from(b, {
+          y: 120, rotate: 3, scale: 0.94, ease: "none",
+          scrollTrigger: { id: `block-${i}`, trigger: b, start: "top bottom", end: "top 60%", scrub: 1 },
+        });
+        gsap.from(b.querySelectorAll(".gi"), {
+          x: -30, autoAlpha: 0, stagger: 0.08, duration: 0.7, ease: "power3.out",
+          scrollTrigger: { trigger: b.querySelector("ul"), start: "top 80%" },
+        });
+        gsap.from(b.querySelectorAll(".mk"), {
+          x: 60, autoAlpha: 0, stagger: 0.14, duration: 0.8, ease: "back.out(1.6)",
+          scrollTrigger: { trigger: b.querySelector("ul"), start: "top 80%" },
+        });
+      });
+
+      // Node/wire animations for flow demo
+      gsap.from(".node", {
+        opacity: 0, stagger: 0.12, duration: 0.5, clearProps: "opacity",
+        scrollTrigger: { trigger: "#flow", start: "top 80%" },
+      });
+
+      // Pop cards for models
+      gsap.from(".pop", {
+        y: 140, rotate: (i: number) => [-8, 3, 9][i] ?? 0, autoAlpha: 0,
+        stagger: 0.12, duration: 1.1, ease: "back.out(1.4)",
+        scrollTrigger: { trigger: "#models", start: "top 82%" },
+      });
+
+      // Float elements
+      document.querySelectorAll<HTMLElement>("[data-float]").forEach((e) => {
+        const f = parseFloat(e.dataset.float || "0");
+        gsap.to(e, {
+          y: -120 * f, rotate: 60 * f, ease: "none",
+          scrollTrigger: { trigger: e.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
+        });
+      });
+
+      // Giant footer text
+      gsap.from("#giant span", {
+        yPercent: 100, stagger: 0.08, duration: 1, ease: "expo.out",
+        scrollTrigger: { trigger: "#giant", start: "top 98%" },
+      });
+
+      // Progress bar & nav hide on scroll
+      let lastY = 0;
+      const onScroll = () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const bar = document.getElementById("bar");
+        if (bar) bar.style.transform = `scaleX(${y / max})`;
+        const nav = document.getElementById("nav");
+        if (nav) nav.style.transform = y > lastY && y > 300 ? "translateY(-120%)" : "";
+        lastY = y;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      const onLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", onLoad);
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+      return () => {
+        gsap.ticker.remove(ticker);
+        window.removeEventListener("load", onLoad);
+        window.removeEventListener("scroll", onScroll);
+        ctx.revert();
+      };
+    }, scope);
+    return () => ctx.revert();
+  }, []);
+  return null;
+}
