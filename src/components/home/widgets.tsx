@@ -133,7 +133,15 @@ export function Lanyard() {
     io.observe(el);
     const tick = () => {
       if (vis && !down) {
-        v += -a * 0.012; v *= 0.975; a += v;
+        // Spring physics: stiffness 0.15, damping 0.85 for smooth return
+        const stiffness = 0.15;
+        const damping = 0.85;
+        v += -a * stiffness;
+        v *= damping;
+        a += v;
+        if (Math.abs(a) < 0.01 && Math.abs(v) < 0.01) {
+          a = 0; v = 0;
+        }
         el.style.transform = `rotate(${a}deg)`;
       }
       raf = requestAnimationFrame(tick);
@@ -159,7 +167,7 @@ export function Lanyard() {
         <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN</div>
         <div className="w-14 h-4 rounded bg-ink" />
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
-          <div className="block relative aspect-[4/5] rounded-2xl overflow-hidden">
+          <div className="block relative aspect-[4/5] rounded-2xl overflow-hidden pointer-events-none bg-violet">
             <img
               src="/images/suman.webp"
               alt="Suman"

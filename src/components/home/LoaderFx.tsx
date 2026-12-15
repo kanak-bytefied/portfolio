@@ -38,7 +38,12 @@ export function Loader() {
 
 function LoaderInner() {
   const root = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(1);
+  // null until the tween's first tick: the server-rendered / pre-hydration
+  // phase is a plain loading screen with no number, so users never see a
+  // frozen "1" sitting there while JS/CSS are still loading (slowest in
+  // dev, where chunks compile on demand). Counting starts exactly once,
+  // when hydration runs the effect, and the number appears at 1.
+  const [count, setCount] = useState<number | null>(null);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
@@ -83,16 +88,38 @@ function LoaderInner() {
 
   if (gone) return null;
   return (
-    <div id="loader" ref={root} className="fixed inset-0 z-[100]">
-      <div className="absolute inset-0 bg-violet" id="l2" />
-      <div className="absolute inset-0 bg-ink flex flex-col justify-between p-6 md:p-10" id="l1">
-        <div className="font-display font-extrabold text-2xl">SUMAN</div>
-        <div className="flex items-end justify-between gap-4">
-          <div className="text-white/60 max-w-[12rem]">Loading the good stuff</div>
-          <div className="font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
+    <>
+      {/* Critical loader CSS, inline in the HTML stream before the loader
+          markup: the bundled stylesheet can arrive after first paint
+          (notably in dev), which otherwise flashes the loader as an
+          unstyled strip in normal flow. Inline styles apply as soon as
+          the parser reaches them. Hex values mirror the @theme colors in
+          globals.css (ink/violet/lime); the Tailwind classes below take
+          over once the stylesheet loads. The count box reserves its
+          height (.8em) so the number appearing at counting-start does
+          not shift the layout. */}
+      <style>{`
+        #loader{position:fixed;inset:0;z-index:100}
+        #loader #l1,#loader #l2{position:absolute;inset:0}
+        #loader #l2{background:#7e3af2}
+        #loader #l1{background:#0d1321;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+        #loader .loader-brand{font-size:24px;font-weight:800}
+        #loader .loader-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+        #loader .loader-msg{color:rgba(255,255,255,.6);max-width:12rem}
+        #loader .loader-count{font-size:28vw;line-height:.8;height:.8em;color:#c7ff00;font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
+        @media (min-width:768px){#loader #l1{padding:40px}#loader .loader-count{font-size:18vw}}
+      `}</style>
+      <div id="loader" ref={root} className="fixed inset-0 z-[100]">
+        <div className="absolute inset-0 bg-violet" id="l2" />
+        <div className="absolute inset-0 bg-ink flex flex-col justify-between p-6 md:p-10" id="l1">
+          <div className="loader-brand font-display font-extrabold text-2xl">SUMAN</div>
+          <div className="loader-bottom flex items-end justify-between gap-4">
+            <div className="loader-msg text-white/60 max-w-[12rem]">Loading the good stuff</div>
+            <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count ?? ""}</div>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
