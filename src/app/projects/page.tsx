@@ -32,16 +32,38 @@ export default function ProjectsPage() {
 
         <ProjectsBody />
 
-        <section id="contact" className="relative py-28 md:py-44 overflow-hidden">
+        <section id="contact" className="relative py-28 md:py-40 overflow-hidden">
           <FloatArt src={art("spring")} float={1} className="absolute -right-10 md:right-[6%] top-10 w-40 md:w-80" />
           <div className="wrap relative">
-            <h2 className="split reveal font-display font-extrabold uppercase text-[15vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em]">
-              <Words text="Yours could be number 13" />
+            <p className="font-semibold uppercase tracking-[0.2em] text-sm text-lime">From browsing to building</p>
+            <h2 className="split reveal font-display font-extrabold uppercase text-[12vw] md:text-[7.5vw] xl:text-[7rem] leading-[.9] tracking-[-.04em] mt-4">
+              <span className="block"><Words text="Bring me the idea." /></span>
+              <span className="block text-lime"><Words text="Leave with a plan." /></span>
             </h2>
-            <p className="mt-8 text-xl text-white/70 max-w-lg">Tell me what you want built. You get a plan and a quote within two working days.</p>
-            <Magnetic>
-              <a href={`mailto:${SITE.email}`} className="mag inline-block mt-10 rounded-full bg-lime text-ink font-semibold px-10 py-6 text-lg">Start a project</a>
-            </Magnetic>
+            <p className="mt-8 text-xl text-white/70 max-w-2xl">You don&apos;t need exact specs or a technical brief. Tell me what&apos;s eating your time — or what you want to launch — and I&apos;ll map the build, fix the scope and quote it in writing before any code starts.</p>
+            <ol className="mt-12 grid gap-4 md:grid-cols-3 list-none">
+              <li className="rounded-3xl bg-panel p-7">
+                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
+                <h3 className="font-display font-bold text-2xl mt-4">Share the outcome</h3>
+                <p className="mt-3 text-white/70">A few lines on the problem and the result you want. Plain language is enough — I&apos;ll ask the technical questions.</p>
+              </li>
+              <li className="rounded-3xl bg-panel p-7">
+                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
+                <h3 className="font-display font-bold text-2xl mt-4">Get scope + fixed quote</h3>
+                <p className="mt-3 text-white/70">Within two working days you get the plan, timeline and price in writing. No code — and no commitment — until you approve it.</p>
+              </li>
+              <li className="rounded-3xl bg-panel p-7">
+                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
+                <h3 className="font-display font-bold text-2xl mt-4">Build, tested in the open</h3>
+                <p className="mt-3 text-white/70">Short cycles with a live preview link and a written update every working day, plus 30 days of fixes after launch.</p>
+              </li>
+            </ol>
+            <div className="mt-12 flex flex-wrap items-center gap-5">
+              <Magnetic>
+                <a href={`mailto:${SITE.email}`} className="mag inline-block rounded-full bg-lime text-ink font-semibold px-10 py-6 text-lg">Start a project</a>
+              </Magnetic>
+              <p className="text-white/60">Replies within two working days. Fixed quote before any code starts.</p>
+            </div>
           </div>
         </section>
       </main>
