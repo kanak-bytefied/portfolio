@@ -186,19 +186,19 @@ export function Lanyard() {
   return (
     <div className="relative flex flex-col items-center">
       <div ref={ref} className="origin-top flex flex-col items-center cursor-grab select-none touch-none" style={{ transform: "rotate(6deg)" }}>
-        <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN</div>
+        <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN PATWARY</div>
         <div className="w-14 h-4 rounded bg-ink" />
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
           <div className="block relative aspect-[4/5] rounded-2xl overflow-hidden pointer-events-none bg-violet">
             <img
               src="/images/suman.webp"
-              alt="Suman"
+              alt="Suman Patwary"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="flex justify-between items-end mt-4 px-1">
             <div>
-              <div className="font-display font-extrabold text-2xl">Suman</div>
+              <div className="font-display font-extrabold text-2xl">Suman Patwary</div>
               <div className="text-white/60 text-sm">AI and full stack developer</div>
             </div>
             <div className="text-lime text-3xl">✳</div>
