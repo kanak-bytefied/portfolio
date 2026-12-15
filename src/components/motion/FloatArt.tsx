@@ -23,14 +23,14 @@ export default function FloatArt({
         scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
       });
     });
-    let raf = 0;
+    // Reference uses gsap.ticker (time in SECONDS). Using a raw rAF timestamp
+    // (milliseconds) here made sin(t*1.2) advance ~20rad/frame -> random jumping.
     const tick = (t: number) => {
       el.style.translate = `0 ${Math.sin(t * 1.2 + float * 2) * 12}px`;
-      raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    gsap.ticker.add(tick);
     return () => {
-      cancelAnimationFrame(raf);
+      gsap.ticker.remove(tick);
       ctx.revert();
     };
   }, [float]);

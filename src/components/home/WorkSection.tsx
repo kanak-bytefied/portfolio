@@ -121,11 +121,14 @@ export default function WorkSection() {
           });
         });
       });
-      gsap.utils.toArray<HTMLElement>(".view .mk").forEach((el) => {
-        gsap.from(el, {
-          y: 30, opacity: 0, duration: 0.7, ease: "back.out(1.6)",
-          scrollTrigger: { trigger: el.closest(".view") as HTMLElement, start: "top 92%", once: true },
-        });
+      // Match reference: one staggered tween per .view (not one trigger per mock part)
+      gsap.utils.toArray<HTMLElement>(".view").forEach((v) => {
+        const mks = v.querySelectorAll(".mk");
+        if (mks.length)
+          gsap.from(mks, {
+            y: 30, autoAlpha: 0, stagger: 0.12, duration: 0.7, ease: "back.out(1.6)",
+            scrollTrigger: { trigger: v, start: "top 80%" },
+          });
       });
       gsap.utils.toArray<HTMLElement>(".view .par").forEach((el) => {
         gsap.fromTo(el, { y: 60, rotate: -30 }, {
@@ -134,7 +137,15 @@ export default function WorkSection() {
         });
       });
     }, scope);
-    return () => ctx.revert();
+    // Reference refreshes ScrollTrigger on window load + fonts ready; without this
+    // the .par scrub positions are measured before card art/layout settle and snap.
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
   }, []);
 
   const item = openIdx === null ? null : HOME_WORK[openIdx];
@@ -175,7 +186,7 @@ export default function WorkSection() {
               style={{ background: "rgba(127,127,127,.18)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={art(i % 2 ? "cube" : "blob")} alt="" aria-hidden="true" className="par absolute -right-8 -top-8 w-40 opacity-90" />
+              <img src={art(i % 2 ? "cube" : "blob")} alt="" aria-hidden="true" width={420} height={420} className="par absolute -right-8 -top-8 w-40 opacity-90" />
               <span className="relative w-full flex justify-center pointer-events-none"><Mock kind={w.mockKind} /></span>
             </button>
           </article>
