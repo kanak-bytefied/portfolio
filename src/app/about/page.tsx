@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import PageMotion, { Words } from "@/components/motion/anim";
+import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
+import { Portrait, Journey, Toolbox, ValueCards } from "@/components/about/widgets";
+import { art, SITE } from "@/data/site";
+
+export const metadata: Metadata = { title: "SUMAN — About" };
+
+export default function AboutPage() {
+  return (
+    <PageMotion intro>
+      <main id="top">
+        <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16">
+          <div className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
+          <FloatArt src={art("molecule")} float={1.3} className="absolute right-[36%] top-[14%] w-24 md:w-44" />
+          <div className="wrap relative w-full grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
+            <div>
+              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[20vw] md:text-[13vw] lg:text-[10rem]" id="htitle">
+                <span className="block"><Words text="Hi, I'm" /></span>
+                <span className="block text-lime"><Words text="Suman" /></span>
+              </h1>
+              <p className="hfade mt-8 text-xl md:text-2xl text-white/80 max-w-xl">
+                I build websites, products and automations for people who would rather run their business than fight their software.
+              </p>
+              <div className="hfade mt-8 flex flex-wrap gap-3">
+                <Magnetic><a href="#journey" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-8 py-4">Read my journey</a></Magnetic>
+                <Magnetic><a href={`mailto:${SITE.email}`} className="mag inline-block rounded-full border border-white/25 px-8 py-4">Say hello</a></Magnetic>
+              </div>
+            </div>
+            <Portrait />
+          </div>
+        </section>
+
+        <section className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36 overflow-hidden">
+          <div className="wrap">
+            <p className="pov split font-display font-bold text-3xl md:text-6xl leading-[1.1] tracking-tight max-w-5xl mx-auto text-center">
+              <Words text="I started by making pages look good. Then clients kept asking why they still had to do everything by hand. So I learned to build the part behind the page, and then the part that runs it for you." />
+            </p>
+            <dl className="mt-20 grid grid-cols-2 md:grid-cols-4 border-y border-ink/15">
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 mt-1">Projects shipped</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="5">5</span></dd><dt className="text-ink/60 mt-1">Years building</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="35">35</span>+</dd><dt className="text-ink/60 mt-1">Happy clients</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="6">6</span></dd><dt className="text-ink/60 mt-1">Services offered</dt></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="journey" className="py-24 md:py-36 overflow-hidden">
+          <div className="wrap">
+            <h2 className="h2 split reveal text-center"><Words text="The road so far" /></h2>
+            <Journey />
+          </div>
+        </section>
+
+        <section className="paper bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+          <div className="wrap">
+            <h2 className="h2 split reveal"><Words text="My toolbox" /></h2>
+            <p className="mt-4 text-lg text-ink/70">Grab a tool and throw it.</p>
+            <Toolbox />
+          </div>
+        </section>
+
+        <section className="py-24 md:py-36 relative overflow-hidden">
+          <FloatArt src={art("twist")} float={1} className="absolute right-[3%] top-8 w-24 md:w-52" />
+          <div className="wrap relative">
+            <h2 className="h2 split reveal"><Words text="How I like to work" /></h2>
+            <p className="mt-4 text-white/60 text-lg">Hover or tap a card to flip it.</p>
+            <ValueCards />
+          </div>
+        </section>
+
+        <section id="contact" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36 overflow-hidden text-center relative">
+          <FloatArt src={art("molecule")} float={-1.2} className="absolute left-[5%] bottom-10 w-24 md:w-48" />
+          <FloatArt src={art("plus")} float={1.4} className="absolute right-[6%] top-12 w-20 md:w-36" />
+          <div className="wrap relative">
+            <h2 className="split reveal font-display font-extrabold uppercase text-[13vw] md:text-[8vw] xl:text-[8rem] leading-[.9] tracking-[-.04em]">
+              <Words text="Let's build something" />
+            </h2>
+            <Magnetic>
+              <a href={`mailto:${SITE.email}`} className="mag inline-block mt-10 rounded-full bg-ink text-white font-semibold px-10 py-6 text-lg">
+                Start a conversation
+              </a>
+            </Magnetic>
+          </div>
+        </section>
+      </main>
+    </PageMotion>
+  );
+}

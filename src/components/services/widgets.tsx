@@ -1,0 +1,214 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { EXTRAS, FAQ, FLOW_SIM, SERVICES } from "@/data/services";
+import { SITE } from "@/data/site";
+import { isCalm } from "@/lib/scroll";
+import { Magnetic } from "@/components/motion/FloatArt";
+import { Words } from "@/components/motion/anim";
+
+/* ---------------- single marquee strip ---------------- */
+export function MarqueeStrip() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isCalm()) return;
+    let x = 0, raf = 0, lastY = window.scrollY, vel = 0;
+    const loop = () => {
+      const el = ref.current;
+      if (el) {
+        const w = el.scrollWidth / 4 || 1;
+        vel = vel * 0.9 + (window.scrollY - lastY) * 0.1;
+        lastY = window.scrollY;
+        x = (x + (1 + Math.abs(vel) * 0.25)) % w;
+        el.style.transform = `translateX(${x > 0 ? x - w : x}px) skewX(${Math.max(-12, Math.min(12, vel * -0.4))}deg)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const words = [...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name)];
+  return (
+    <div className="-rotate-2 bg-lime text-ink py-3 -mx-6 overflow-hidden">
+      <div className="marq font-display font-extrabold text-3xl md:text-5xl" ref={ref}>
+        {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- sticky service index with scrollspy ---------------- */
+export function ServiceIndex() {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const secs = SERVICES.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(SERVICES.findIndex((s) => s.id === e.target.id));
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    secs.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav aria-label="Service list" className="hidden lg:block">
+      <ul className="sticky top-28 space-y-1">
+        {SERVICES.map((s, i) => (
+          <li key={s.id}>
+            <a
+              href={`#${s.id}`}
+              className={`block rounded-full px-4 py-2 text-sm transition-colors ${i === active ? "bg-ink text-lime" : ""}`}
+            >
+              {s.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/* ---------------- workflow simulation ---------------- */
+export function FlowSim() {
+  const [step, setStep] = useState(-1);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const run = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setStep(-1);
+    FLOW_SIM.forEach((_, i) => {
+      timers.current.push(setTimeout(() => setStep(i), 350 + i * 650));
+    });
+  };
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="h2 split reveal max-w-3xl"><Words text="Watch an automation run" /></h2>
+        <Magnetic>
+          <button id="run" onClick={run} className="mag rounded-full bg-lime text-ink font-semibold px-8 py-4">
+            {step >= 0 ? "Run again" : "Run the workflow"}
+          </button>
+        </Magnetic>
+      </div>
+      <p className="mt-6 text-white/60 text-lg max-w-xl">
+        A new enquiry arrives on your website. Press run and follow it until your team hears about it.
+      </p>
+      <div id="flow" className="mt-12 flex flex-col lg:flex-row lg:items-stretch">
+        {FLOW_SIM.map(([n, sub], i) => (
+          <div key={n} className="contents">
+            {i > 0 && (
+              <div className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`} aria-hidden="true"><i /></div>
+            )}
+            <div className={`node rounded-2xl border border-white/20 px-5 py-5 lg:w-36 shrink-0 ${step >= i ? "on" : ""}`}>
+              <div className="font-display font-bold text-lg leading-tight">{n}</div>
+              <div className="sub text-sm text-white/50 mt-2">{sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p id="log" className="mt-8 rounded-2xl bg-panel px-6 py-5 text-lg" role="status">
+        {step < 0 ? "Ready. Nothing has run yet." : step >= FLOW_SIM.length - 1 ? "Done. Your team heard about it in under a minute." : FLOW_SIM[step][2]}
+      </p>
+      <p className="mt-3 text-sm text-white/40">A simulation for illustration. No data is sent anywhere.</p>
+    </div>
+  );
+}
+
+/* ---------------- estimator ---------------- */
+export function Estimator() {
+  const [picked, setPicked] = useState<string[]>([SERVICES[0].id]);
+  const [extras, setExtras] = useState<string[]>([]);
+  const base = SERVICES.filter((s) => picked.includes(s.id)).reduce((a, s) => a + s.weeks, 0);
+  const extraWeeks = EXTRAS.filter(([n]) => extras.includes(n)).reduce((a, [, w]) => a + w, 0);
+  const weeks = base + extraWeeks;
+  const toggle = (list: string[], set: (v: string[]) => void, v: string) =>
+    set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+  const summary = [
+    ...SERVICES.filter((s) => picked.includes(s.id)).map((s) => s.name),
+    ...extras,
+  ];
+  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent("Project plan")}&body=${encodeURIComponent(
+    `Hi Suman,\n\nI'd like to plan a project:\n${summary.map((s) => `- ${s}`).join("\n")}\nRough timeline: ${weeks} weeks.\n`,
+  )}`;
+
+  return (
+    <div className="wrap grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-start">
+      <div>
+        <h2 className="h2 split reveal"><Words text="Plan your project" /></h2>
+        <h3 className="mt-10 font-display font-bold text-2xl">What do you need?</h3>
+        <div id="opts" className="mt-4 flex flex-wrap gap-3">
+          {SERVICES.map((s) => (
+            <button
+              key={s.id}
+              className="opt rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
+              aria-pressed={picked.includes(s.id)}
+              onClick={() => toggle(picked, setPicked, s.id)}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+        <h3 className="mt-10 font-display font-bold text-2xl">Anything extra?</h3>
+        <div id="extras" className="mt-4 flex flex-wrap gap-3">
+          {EXTRAS.map(([n]) => (
+            <button
+              key={n}
+              className="opt rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
+              aria-pressed={extras.includes(n)}
+              onClick={() => toggle(extras, setExtras, n)}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="rounded-[2rem] bg-ink text-white p-8 lg:sticky lg:top-28">
+        <div className="text-white/60">Rough timeline</div>
+        <div id="weeks" className="font-display font-extrabold text-6xl md:text-7xl text-lime mt-2 tabular-nums" aria-live="polite">
+          {weeks} <span className="text-3xl">{weeks === 1 ? "week" : "weeks"}</span>
+        </div>
+        <div className="mt-4 h-2 rounded bg-white/10">
+          <div id="meter" className="h-full rounded bg-violet transition-all duration-700" style={{ width: `${Math.min(100, (weeks / 16) * 100)}%` }} />
+        </div>
+        <ul id="summary" className="mt-6 space-y-2">
+          {summary.map((s) => <li key={s}>✳ {s}</li>)}
+        </ul>
+        <a id="send" href={mailto} className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4">
+          Email me this plan
+        </a>
+        <p className="mt-4 text-sm text-white/50">A guide only. The fixed quote comes after our first call.</p>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- FAQ accordion ---------------- */
+export function FaqList() {
+  const [open, setOpen] = useState(0);
+  return (
+    <div id="faqs" className="border-t border-ink/15">
+      {FAQ.map(([q, a], i) => (
+        <div key={q} className="border-b border-ink/15">
+          <button
+            className="w-full flex items-center justify-between gap-4 text-left py-6"
+            aria-expanded={open === i}
+            onClick={() => setOpen(open === i ? -1 : i)}
+          >
+            <span className="font-display font-bold text-xl md:text-2xl">{q}</span>
+            <span className="text-3xl transition-transform" style={{ transform: open === i ? "rotate(45deg)" : "" }}>+</span>
+          </button>
+          <div className="svc" style={open === i ? { gridTemplateRows: "1fr" } : undefined}>
+            <div><p className="pb-6 text-ink/70 text-lg">{a}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

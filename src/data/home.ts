@@ -1,0 +1,34 @@
+export const MARQUEE_WORDS = ["AI automation", "Full stack", "SaaS", "Websites", "Chatbots", "Integrations"];
+
+export const EXPERIENCE = [
+  { when: "2025 to now", title: "AI automation and SaaS developer", text: "Agents, workflow pipelines and subscription products for founders." },
+  { when: "2023 to 2025", title: "Full stack developer", text: "Next.js, Node and database work for business dashboards and stores." },
+  { when: "2022 to 2023", title: "Freelance web developer", text: "Landing pages, business sites and WordPress builds." },
+];
+
+export const CHART_YEARS = [2022, 2023, 2024, 2025, 2026];
+/** [AI, SaaS, Web] per year */
+export const CHART_DATA: number[][] = [[0, 0, 6], [0, 1, 9], [2, 2, 10], [6, 4, 7], [9, 6, 5]];
+
+export const COMPARISON: Array<[string, string, string, string]> = [
+  ["Daily progress updates", "Every day", "When asked", "Weekly call"],
+  ["AI and web from one person", "Yes", "Rarely", "Separate teams"],
+  ["Who you talk to", "The builder", "The builder", "Account manager"],
+  ["Fixed quote before start", "Yes", "Sometimes", "Yes, with markup"],
+  ["Docs and handover", "Included", "Often skipped", "Extra cost"],
+  ["Free fixes after launch", "30 days", "Varies", "Paid retainer"],
+];
+
+export const PROCESS_STEPS: Array<[string, string, string]> = [
+  ["Discover", "Day 1 to 3", "A call, your current workflow and the one number that should improve."],
+  ["Plan and design", "Week 1", "Scope, fixed quote, user flows and a clickable design you approve."],
+  ["Build", "Week 2 onward", "Short cycles with a live preview link, so you test while I build."],
+  ["Automate and test", "Before launch", "Connect the tools, break things on purpose, check speed and security."],
+  ["Launch and support", "30 days", "Deploy, hand over docs and fix whatever real users find."],
+];
+
+export const REVIEWS: Array<[string, string]> = [
+  ['"He turned three hours of daily admin into a button. My team thought it was a trick."', "Sample client, agency owner"],
+  ['"We saw a working version in week one. No surprises at the end, not even on the invoice."', "Sample client, SaaS founder"],
+  ['"The site is fast, sharp and we can edit it ourselves. That was all we wanted, and we got more."', "Sample client, shop owner"],
+];

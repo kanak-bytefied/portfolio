@@ -1,69 +1,190 @@
+import Link from "next/link";
 import Image from "next/image";
+import PageMotion, { Words } from "@/components/motion/anim";
+import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
+import { HeroCanvas, Lanyard, ChartBlock, ServiceAccordion, Marquees } from "@/components/home/widgets";
+import WorkSection from "@/components/home/WorkSection";
+import { ProcessPin, ReviewsDeck } from "@/components/home/ProcessReviews";
+import { Loader, HomeFx } from "@/components/home/LoaderFx";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { COMPARISON, EXPERIENCE } from "@/data/home";
+import { art, SITE } from "@/data/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <PageMotion>
+      <Loader />
+      <HomeFx />
+      <main id="top">
+        {/* HERO */}
+        <section id="hero" className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden">
+          <HeroCanvas />
+          <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
+          <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-[820px] opacity-40 md:opacity-90">
+            <Image id="knot" src={art("knot")} alt="" aria-hidden="true" width={800} height={800} priority className="w-full" />
+          </div>
+          <FloatArt src={art("blob")} float={1.4} className="absolute left-[44%] top-[16%] w-20 md:w-32" />
+          <FloatArt src={art("cube")} float={-1} className="absolute right-[5%] bottom-[30%] w-20 md:w-36 hidden md:block" />
+          <div className="wrap relative w-full pb-8 pt-32">
+            <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
+                <span className="relative w-2 h-2 rounded-full bg-lime" />
+              </span>
+              Open for new projects
+            </p>
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[12.6vw] md:text-[10.4vw] xl:text-[9.6rem]" id="htitle">
+              <span className="block"><Words text="I build" /></span>
+              <span className="block text-lime"><Words text="software that" /></span>
+              <span className="block"><Words text="works alone" /></span>
+            </h1>
+            <div className="hfade mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
+              <p className="text-lg md:text-xl text-white/70 max-w-xl">
+                I&apos;m Suman, a developer for AI automation, full stack web apps and SaaS. You bring the busywork or the idea, I ship the system.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Magnetic><a href="#work" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4">See selected work</a></Magnetic>
+                <Magnetic><a href="#contact" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Start a project</a></Magnetic>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Marquees />
+
+        {/* ABOUT */}
+        <section id="about" className="paper overflow-hidden bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36">
+          <div className="wrap">
+            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
+              <Lanyard />
+              <div>
+                <h2 className="h2 split reveal"><Words text="A developer who thinks like your operations team" /></h2>
+                <p className="mt-8 text-lg md:text-xl text-ink/70 max-w-2xl">
+                  I design, code and deploy the whole thing: the website people see, the product behind the login and the automations that run at 3 a.m. One person who owns it from first call to launch day.
+                </p>
+                <dl className="mt-12 grid grid-cols-3 border-y border-ink/15 divide-x divide-ink/15">
+                  <div className="py-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 text-sm mt-1">Projects shipped</dt></div>
+                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="5">5</span></dd><dt className="text-ink/60 text-sm mt-1">Years building</dt></div>
+                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="35">35</span>+</dd><dt className="text-ink/60 text-sm mt-1">Happy clients</dt></div>
+                </dl>
+                <ol className="mt-4" id="exp">
+                  {EXPERIENCE.map((e) => (
+                    <li key={e.title} className="exp grid sm:grid-cols-[9rem_1fr] gap-1 py-5 border-b border-ink/10 last:border-b-0">
+                      <span className="text-violet font-semibold">{e.when}</span>
+                      <span><b className="block">{e.title}</b><span className="text-ink/60">{e.text}</span></span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <ChartBlock />
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="py-24 md:py-36">
+          <div className="wrap">
+            <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
+              <h2 className="h2 split reveal"><Words text="What people hire me for right now" /></h2>
+              <p className="text-white/60">The most requested freelance work in AI, SaaS and web. Open a row to see what you get.</p>
+            </div>
+            <ServiceAccordion />
+          </div>
+        </section>
+
+        {/* POINT OF VIEW */}
+        <section className="relative py-32 md:py-52">
+          <FloatArt src={art("cube")} float={1.6} className="absolute left-[3%] top-10 w-24 md:w-40" />
+          <FloatArt src={art("blob")} float={-1.6} className="absolute right-[5%] bottom-10 w-24 md:w-44" />
+          <div className="wrap relative">
+            <p className="pov split font-display font-bold text-[2rem] leading-[1.12] md:text-6xl md:leading-[1.08] tracking-tight max-w-5xl mx-auto text-center">
+              <Words text="A website that only looks good is a poster. Yours should answer leads, move data and take payments while you sleep. I care about the pixels because people judge you in seconds, and about the system because that is where the money is." />
+            </p>
+          </div>
+        </section>
+
+        {/* WORK */}
+        <section id="work" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36">
+          <div className="wrap">
+            <h2 className="h2 split reveal mb-4"><Words text="Selected work, with the story behind it" /></h2>
+            <p className="text-ink/60 text-lg mb-14 max-w-xl">Four builds. Each card stacks as you scroll. Open one to read the problem, the build and the result.</p>
+            <WorkSection />
+            <Magnetic>
+              <Link href="/projects" className="mag inline-block mt-6 rounded-full bg-ink text-white font-semibold px-8 py-4">View all projects</Link>
+            </Magnetic>
+          </div>
+        </section>
+
+        {/* WHY */}
+        <section id="why" className="py-24 md:py-36">
+          <div className="wrap">
+            <h2 className="h2 split reveal max-w-4xl"><Words text="Why clients switch to me" /></h2>
+            <div className="mt-12 grid md:grid-cols-3 gap-4">
+              <div className="pop rounded-3xl bg-panel p-7">
+                <p className="text-white/45 line-through">&ldquo;My developer disappeared.&rdquo;</p>
+                <p className="mt-4 text-xl font-semibold">You get a written update every working day, even when the news is small.</p>
+              </div>
+              <div className="pop rounded-3xl bg-violet p-7">
+                <p className="text-white/60 line-through">&ldquo;It broke after launch.&rdquo;</p>
+                <p className="mt-4 text-xl font-semibold">30 days of free fixes, plus docs so anyone can maintain it.</p>
+              </div>
+              <div className="pop rounded-3xl bg-lime text-ink p-7">
+                <p className="text-ink/50 line-through">&ldquo;The price kept growing.&rdquo;</p>
+                <p className="mt-4 text-xl font-semibold">Fixed scope and fixed quote before I write a line of code.</p>
+              </div>
+            </div>
+            <div className="mt-16 overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left" id="cmp">
+                <caption className="sr-only">Suman compared with a typical freelancer and an agency</caption>
+                <thead>
+                  <tr className="text-white/50">
+                    <th className="py-4 font-medium">What you get</th>
+                    <th className="rounded-t-3xl bg-lime text-ink px-6 font-display text-2xl">SUMAN</th>
+                    <th className="px-6 font-medium">Typical freelancer</th>
+                    <th className="px-6 font-medium">Agency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON.map((r, i) => (
+                    <tr key={r[0]} className="border-b border-white/10">
+                      <th className="py-5 pr-4 font-medium">{r[0]}</th>
+                      <td className={`bg-lime text-ink font-semibold px-6 ${i === COMPARISON.length - 1 ? "rounded-b-3xl" : ""}`}>
+                        <span className="tick inline-block">✓ {r[1]}</span>
+                      </td>
+                      <td className="px-6 text-white/55">{r[2]}</td>
+                      <td className="px-6 text-white/55">{r[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <ProcessPin />
+
+        {/* REVIEWS */}
+        <section id="reviews" className="py-24 md:py-40 overflow-hidden">
+          <ReviewsDeck />
+        </section>
+
+        {/* CTA */}
+        <section id="contact" className="paper relative bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-40 overflow-hidden">
+          <Image id="ctaknot" src={art("knot")} alt="" aria-hidden="true" width={560} height={560} className="absolute -right-40 -bottom-40 w-[560px] max-w-[90vw]" />
+          <div className="wrap relative">
+            <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em]">
+              <span className="block"><Words text="Got an idea? Let's ship it." /></span>
+            </h2>
+            <p className="mt-8 text-xl max-w-lg">Tell me what eats your time or what you want to sell. You get a plan and a quote within two working days.</p>
+            <div className="mt-10 flex flex-wrap gap-4 items-center">
+              <Magnetic>
+                <a href={`mailto:${SITE.email}`} className="mag inline-block rounded-full bg-ink text-white font-semibold px-10 py-6 text-lg">Start a project</a>
+              </Magnetic>
+              <Magnetic><CopyEmailButton /></Magnetic>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+    </PageMotion>
   );
 }

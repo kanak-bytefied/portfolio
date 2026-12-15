@@ -1,0 +1,298 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
+import { SERVICES } from "@/data/services";
+import { isCalm, isFine } from "@/lib/scroll";
+
+/* ---------------- Hero particle canvas ---------------- */
+export function HeroCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c || isCalm()) return;
+    const x = c.getContext("2d");
+    if (!x) return;
+    let W = 0, H = 0, raf = 0, mx = -999, my = -999, vis = true;
+    type P = { x: number; y: number; vx: number; vy: number };
+    let pts: P[] = [];
+    const size = () => {
+      W = c.width = c.offsetWidth; H = c.height = c.offsetHeight;
+      pts = Array.from({ length: Math.min(90, Math.max(10, W / 16 | 0)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      }));
+    };
+    size();
+    const hero = c.parentElement;
+    const onMove = (e: PointerEvent) => {
+      const r = c.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+    };
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
+    io.observe(c);
+    window.addEventListener("resize", size);
+    hero?.addEventListener("pointermove", onMove as EventListener);
+    const frame = () => {
+      if (vis) {
+        x.clearRect(0, 0, W, H);
+        pts.forEach((p, i) => {
+          p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+          x.fillStyle = "rgba(245,246,248,.35)";
+          x.fillRect(p.x, p.y, 2, 2);
+          const d = Math.hypot(p.x - mx, p.y - my);
+          if (d < 170) {
+            x.strokeStyle = `rgba(199,255,0,${1 - d / 170})`;
+            x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mx, my); x.stroke();
+          }
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j], e = Math.hypot(p.x - q.x, p.y - q.y);
+            if (e < 110) {
+              x.strokeStyle = `rgba(126,58,242,${(1 - e / 110) * 0.5})`;
+              x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
+            }
+          }
+        });
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", size);
+      hero?.removeEventListener("pointermove", onMove as EventListener);
+      io.disconnect();
+    };
+  }, []);
+  return <canvas id="field" ref={ref} className="absolute inset-0 w-full h-full" aria-hidden="true" />;
+}
+
+/* ---------------- Double marquee (scroll-velocity reactive) ---------------- */
+export function Marquees() {
+  const a = useRef<HTMLDivElement>(null);
+  const b = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isCalm()) return;
+    let x1 = 0, x2 = 0, raf = 0, lastY = window.scrollY, vel = 0;
+    const loop = () => {
+      const y = window.scrollY;
+      vel = vel * 0.9 + (y - lastY) * 0.1;
+      lastY = y;
+      [[a, 1, vel], [b, -1, vel]].forEach(([r, dir]) => {
+        const el = (r as React.RefObject<HTMLDivElement>).current;
+        if (!el) return;
+        const w = el.scrollWidth / 4 || 1;
+        let cur = dir === 1 ? x1 : x2;
+        cur = (cur + (dir as number) * (1 + Math.abs(vel) * 0.25)) % w;
+        if (dir === 1) x1 = cur; else x2 = cur;
+        el.style.transform = `translateX(${cur > 0 ? cur - w : cur}px) skewX(${Math.max(-12, Math.min(12, vel * -0.4))}deg)`;
+      });
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const words = [...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS];
+  return (
+    <div className="relative py-10 overflow-hidden" aria-hidden="true">
+      <div className="-rotate-2 bg-lime text-ink py-3 -mx-6">
+        <div className="marq font-display font-extrabold text-3xl md:text-5xl" ref={a}>
+          {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+        </div>
+      </div>
+      <div className="rotate-1 bg-violet py-3 -mx-6 -mt-3">
+        <div className="marq font-display font-bold text-xl md:text-3xl" ref={b}>
+          {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Lanyard photo card ---------------- */
+export function Lanyard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || isCalm()) return;
+    let a = 6, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
+    const downFn = (e: PointerEvent) => {
+      if ((e.target as HTMLElement).closest("label")) return;
+      down = true; x0 = e.clientX; a0 = a; v = 0;
+      el.setPointerCapture(e.pointerId);
+    };
+    const moveFn = (e: PointerEvent) => {
+      if (!down) return;
+      a = Math.max(-35, Math.min(35, a0 - (e.clientX - x0) / 6));
+      el.style.transform = `rotate(${a}deg)`;
+    };
+    const upFn = () => { down = false; };
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
+    io.observe(el);
+    const tick = () => {
+      if (vis && !down) {
+        v += -a * 0.012; v *= 0.975; a += v;
+        el.style.transform = `rotate(${a}deg)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    el.addEventListener("pointerdown", downFn);
+    el.addEventListener("pointermove", moveFn);
+    el.addEventListener("pointerup", upFn);
+    el.addEventListener("pointercancel", upFn);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      el.removeEventListener("pointerdown", downFn);
+      el.removeEventListener("pointermove", moveFn);
+      el.removeEventListener("pointerup", upFn);
+      el.removeEventListener("pointercancel", upFn);
+    };
+  }, []);
+
+  return (
+    <div className="relative flex flex-col items-center">
+      <div ref={ref} className="origin-top flex flex-col items-center cursor-grab select-none touch-none" style={{ transform: "rotate(6deg)" }}>
+        <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN</div>
+        <div className="w-14 h-4 rounded bg-ink" />
+        <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
+          <label className="block relative aspect-[4/5] rounded-2xl overflow-hidden bg-violet cursor-pointer">
+            <svg id="ph" viewBox="0 0 200 250" className="w-full h-full" aria-hidden="true">
+              <circle cx="100" cy="100" r="46" fill="#C7FF00" />
+              <path d="M20 250c6-62 40-88 80-88s74 26 80 88z" fill="#C7FF00" />
+            </svg>
+            {photo && <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} role="img" aria-label="Suman" />}
+            {!photo && <span className="absolute bottom-3 inset-x-3 rounded-full bg-ink text-center text-xs py-2">Add your photo</span>}
+            <input
+              type="file" accept="image/*" className="sr-only"
+              aria-label="Add your photo"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) setPhoto(URL.createObjectURL(f));
+              }}
+            />
+          </label>
+          <div className="flex justify-between items-end mt-4 px-1">
+            <div><div className="font-display font-extrabold text-2xl">Suman</div><div className="text-white/60 text-sm">AI and full stack developer</div></div>
+            <div className="text-lime text-3xl">✳</div>
+          </div>
+        </div>
+      </div>
+      <p className="mt-6 text-sm text-ink/50">Drag the card and let go</p>
+    </div>
+  );
+}
+
+/* ---------------- Projects-per-year chart ---------------- */
+export function ChartBlock() {
+  const [kind, setKind] = useState("all");
+  const [pick, setPick] = useState(4);
+  const names = ["AI", "SaaS", "Web"];
+  const val = (i: number) => (kind === "all" ? CHART_DATA[i].reduce((a, b) => a + b, 0) : CHART_DATA[i][+kind]);
+  const max = Math.max(...CHART_YEARS.map((_, i) => val(i)), 1);
+  const readout = `${CHART_YEARS[pick]}: ${val(pick)} ${kind === "all" ? "projects" : `${names[+kind]} projects`} completed. ${
+    kind === "all" ? CHART_DATA[pick].map((n, k) => `${n} ${names[k]}`).join(", ") + "." : ""
+  }`;
+  return (
+    <div className="mt-20 rounded-[2rem] bg-ink text-white p-6 md:p-10">
+      <div className="flex flex-wrap justify-between gap-4 items-end">
+        <h3 className="font-display font-bold text-3xl md:text-4xl">Projects completed every year</h3>
+        <div className="flex rounded-full border border-white/15 p-1 text-sm" role="group" aria-label="Project type">
+          {[["all", "All"], ["0", "AI"], ["1", "SaaS"], ["2", "Web"]].map(([k, label]) => (
+            <button
+              key={k} data-k={k} aria-pressed={kind === k}
+              onClick={() => setKind(k)}
+              className="rounded-full px-4 py-1.5"
+              style={kind === k ? { background: "#C7FF00", color: "#0D1321" } : undefined}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-4 text-white/60 min-h-[3rem]" aria-live="polite">{readout}</p>
+      <div id="chart" className="mt-4 flex items-end gap-2 md:gap-6 h-72 border-b border-white/15">
+        {CHART_YEARS.map((y, i) => {
+          const v = val(i);
+          return (
+            <button
+              key={y} className="relative flex-1 h-full flex items-end" data-i={i}
+              aria-label={`${y}: ${v} projects`} aria-pressed={i === pick}
+              onClick={() => setPick(i)}
+              onMouseEnter={() => setPick(i)}
+              onFocus={() => setPick(i)}
+            >
+              <span
+                className="bar relative block w-full rounded-t-xl md:rounded-t-2xl"
+                style={{ height: `${(v / max) * 86}%`, background: i === pick ? "#C7FF00" : "#7E3AF2", transition: "height .7s cubic-bezier(.7,0,.2,1),background .3s" }}
+              >
+                <b className="absolute -top-8 inset-x-0 font-display text-xl md:text-2xl">{v}</b>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex gap-2 md:gap-6 mt-3 text-sm text-white/50">
+        {CHART_YEARS.map((y) => <span key={y} className="flex-1 text-center">{y}</span>)}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Services accordion ---------------- */
+export function ServiceAccordion() {
+  const [openIdx, setOpenIdx] = useState(0);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const open = (i: number) => setOpenIdx(i);
+  const hoverOpen = (i: number) => {
+    if (!isFine() || isCalm()) return;
+    timers.current.push(setTimeout(() => setOpenIdx(i), 140));
+  };
+
+  return (
+    <div id="svcList" className="border-t border-white/15">
+      {SERVICES.map((s, i) => (
+        <div
+          key={s.id}
+          className={`row relative border-b border-white/15 ${i === openIdx ? "open" : ""}`}
+          onMouseEnter={() => hoverOpen(i)}
+        >
+          <div className="fill" />
+          <div className="body relative px-2 md:px-6">
+            <button
+              className="w-full flex items-center justify-between gap-4 text-left py-7 md:py-9"
+              aria-expanded={i === openIdx}
+              onClick={() => open(i)}
+            >
+              <span className="font-display font-extrabold text-3xl md:text-6xl tracking-tight">{s.name}</span>
+              <span className="plus text-4xl">+</span>
+            </button>
+            <div className="svc">
+              <div>
+                <div className="pb-8 flex flex-wrap justify-between gap-5">
+                  <div className="max-w-xl">
+                    <p className="text-lg">{s.blurb}</p>
+                    <Link className="inline-block mt-4 font-semibold underline underline-offset-4" href={`/services#${s.id}`}>
+                      See full service
+                    </Link>
+                  </div>
+                  <div className="flex flex-wrap gap-2 items-start self-start">
+                    {s.tags.map((t) => (
+                      <span key={t} className="rounded-full border border-current px-4 py-1.5 text-sm">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
