@@ -18,8 +18,11 @@ export function Loader() {
       const raf = requestAnimationFrame(() => setGone(true));
       return () => cancelAnimationFrame(raf);
     }
-    const lenis = getLenis();
-    lenis?.stop();
+    // Always resolve the CURRENT lenis at call time (never capture it):
+    // across StrictMode remounts and SPA returns the singleton can change
+    // between mount and completion, and starting a stale instance leaves
+    // the live one stopped forever (wheel scrolling dead after returning home).
+    getLenis()?.stop();
     let seen = false;
     try {
       seen = sessionStorage.getItem("seen") === "1";
@@ -34,13 +37,21 @@ export function Loader() {
         if (!el) return;
         const l1 = el.querySelector("#l1");
         const l2 = el.querySelector("#l2");
-        gsap.timeline({ onComplete: () => { setGone(true); lenis?.start(); } })
+        gsap.timeline({ onComplete: () => { setGone(true); getLenis()?.start(); } })
           .to(l1, { yPercent: -100, duration: 0.8, ease: "expo.inOut" })
           .to(l2, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=.65");
       },
     });
-    return () => { tween.kill(); lenis?.start(); };
+    return () => { tween.kill(); getLenis()?.start(); };
   }, []);
+
+  // Restart scroll when the loader dismisses. The GSAP timeline callback
+  // alone proved unreliable on SPA returns in dev (the callback fired
+  // setGone but Lenis stayed stopped), so also drive start() from React
+  // state, which is guaranteed to run when `gone` flips.
+  useEffect(() => {
+    if (gone) getLenis()?.start();
+  }, [gone]);
 
   if (gone) return null;
   return (

@@ -2,26 +2,57 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
+  // Giant-letters entrance. The reference uses a ScrollTrigger tween
+  // (start "top 98%"), but in this app the trigger's measured start goes
+  // stale in dev: it was recorded before the process pin-spacer grew the
+  // document, so the letters animated ~1000px too early, off-screen.
+  // Triggering from the live rect on scroll is measure-accurate at all
+  // times and re-arms on every route (the Footer persists across SPA
+  // navigations, unlike the reference's per-page reloads).
   useEffect(() => {
     if (isCalm() || !ref.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from("#giant span", {
-        yPercent: 100, stagger: 0.08, duration: 1, ease: "expo.out",
-        scrollTrigger: { trigger: "#giant", start: "top 98%" },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
+    const spans = ref.current.querySelectorAll<HTMLElement>("#giant span");
+    if (!spans.length) return;
+
+    let played = false;
+    let raf = 0;
+    gsap.set(spans, { yPercent: 100 });
+
+    const check = () => {
+      raf = 0;
+      if (played) return;
+      const giant = ref.current?.querySelector("#giant");
+      if (!giant) return;
+      const top = giant.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.98) {
+        played = true;
+        gsap.to(spans, {
+          yPercent: 0, stagger: 0.08, duration: 1, ease: "expo.out", overwrite: true,
+        });
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    raf = requestAnimationFrame(check);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      gsap.killTweensOf(spans);
+      gsap.set(spans, { clearProps: "transform" });
+    };
+  }, [pathname]);
 
   return (
     <footer ref={ref} className="pt-20 pb-8 overflow-hidden">
