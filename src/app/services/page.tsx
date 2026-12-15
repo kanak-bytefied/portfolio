@@ -15,7 +15,7 @@ export default function ServicesPage() {
     <PageMotion>
       <ServicesHeroFx />
       <main id="top">
-        <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative min-h-svh flex items-center overflow-hidden pt-28 pb-16">
           {/* Dot/particle canvas, same as home hero: drifts behind content,
               lime lines reach to the cursor, violet lines link neighbors. */}
           <HeroCanvas />
@@ -35,8 +35,8 @@ export default function ServicesPage() {
                 <Magnetic><a href="#estimate" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Plan my project</a></Magnetic>
               </div>
             </div>
-            <div id="system" className="relative aspect-square w-full max-w-[520px] mx-auto">
-              <div className="orbit w-[100%] h-[100%]" aria-hidden="true" />
+            <div id="system" className="relative aspect-square w-full max-w-130 mx-auto">
+              <div className="orbit w-full h-full" aria-hidden="true" />
               <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />
               <Image id="core" src={art("gyro")} alt="" aria-hidden="true" width={520} height={520} priority className="absolute inset-[22%] w-[56%]" />
               <div id="moons">
@@ -63,14 +63,14 @@ export default function ServicesPage() {
           <MarqueeStrip />
         </div>
 
-        <section id="list" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32">
+        <section id="list" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32">
           <div className="wrap">
             <h2 className="h2 split reveal max-w-4xl"><Words text="Pick the problem, I bring the build" /></h2>
             <div className="mt-14 grid lg:grid-cols-[16rem_1fr] gap-10">
               <ServiceIndex />
               <div id="blocks" className="space-y-6 md:space-y-10 min-w-0">
                 {SERVICES.map((s) => (
-                  <article key={s.id} id={s.id} className="block-s scroll-mt-24 rounded-[2rem] overflow-hidden shadow-2xl shadow-black/10" style={{ background: s.color, color: s.fg }}>
+                  <article key={s.id} id={s.id} className="block-s scroll-mt-24 rounded-4xl overflow-hidden shadow-2xl shadow-black/10" style={{ background: s.color, color: s.fg }}>
                     <div className="p-7 md:p-12">
                       <h3 className="font-display font-extrabold text-4xl md:text-6xl tracking-tight">{s.name}</h3>
                       <p className="mt-4 text-xl max-w-xl opacity-80">{s.headline}</p>
@@ -84,8 +84,8 @@ export default function ServicesPage() {
                         </ul>
                         <div className="rounded-2xl p-5 space-y-2" style={{ background: "rgba(127,127,127,.18)" }}>
                           {s.visual.map((v, i) => (
-                            <div key={v} className="mk rounded-xl bg-white text-[#0D1321] px-4 py-3 flex items-center gap-3 shadow-lg" style={{ marginLeft: i * 12 }}>
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#7E3AF2]" />{v}
+                            <div key={v} className="mk rounded-xl bg-white text-ink px-4 py-3 flex items-center gap-3 shadow-lg" style={{ marginLeft: i * 12 }}>
+                              <span className="w-2.5 h-2.5 rounded-full bg-violet" />{v}
                             </div>
                           ))}
                         </div>
@@ -114,7 +114,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section id="estimate" className="paper bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+        <section id="estimate" className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
           <Estimator />
         </section>
 
@@ -129,7 +129,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section id="faq" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32">
+        <section id="faq" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32">
           <div className="wrap grid lg:grid-cols-[.8fr_1.2fr] gap-12">
             <h2 className="h2 split reveal"><Words text="Before you ask" /></h2>
             <FaqList />

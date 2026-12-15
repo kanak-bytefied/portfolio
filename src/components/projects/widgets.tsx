@@ -69,7 +69,7 @@ export function Wall() {
   });
 
   return (
-    <div className="absolute inset-0 [perspective:1100px]" aria-hidden="true">
+    <div className="absolute inset-0 perspective-[1100px]" aria-hidden="true">
       <div id="wall" ref={ref} className="absolute inset-[-15%] grid grid-cols-3 md:grid-cols-4 gap-3 md:gap-5">
         {columns.map(({ c, doubled }) => (
           <div key={c} className={c === 3 ? "hidden md:block" : ""}>
@@ -103,16 +103,16 @@ export function Spotlight({ onOpen }: { onOpen: (i: number) => void }) {
   }, []);
   const p = CASES[0];
   return (
-    <div id="spotpin" className="min-h-[100svh] flex flex-col items-center justify-center py-20 px-4">
+    <div id="spotpin" className="min-h-svh flex flex-col items-center justify-center py-20 px-4">
       <h2 className="h2 split reveal text-center mb-8"><Words text="In the spotlight" /></h2>
       <button
         id="spotimg" ref={ref} type="button"
-        className="view relative w-full max-w-[1200px] aspect-[10/7] md:aspect-[16/9] rounded-[2rem] overflow-hidden text-left"
+        className="view relative w-full max-w-300 aspect-10/7 md:aspect-video rounded-4xl overflow-hidden text-left"
         data-cur="Open" onClick={() => onOpen(0)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={shot(p.slug)} alt={`${p.name} support inbox screen`} className="w-full h-full object-cover object-top" />
-        <span className="absolute inset-x-0 bottom-0 p-5 md:p-10 bg-gradient-to-t from-ink via-ink/80 to-transparent flex flex-wrap items-end justify-between gap-3 text-white">
+        <span className="absolute inset-x-0 bottom-0 p-5 md:p-10 bg-linear-to-t from-ink via-ink/80 to-transparent flex flex-wrap items-end justify-between gap-3 text-white">
           <span>
             <span className="block font-display font-extrabold text-4xl md:text-7xl">{p.name}</span>
             <span className="text-white/70">{p.summary}</span>
@@ -198,7 +198,7 @@ export function ProjectsExplorer({ openIdx, setOpenIdx }: { openIdx: number | nu
             return (
               <article key={p.slug} className={`item ${span}`}>
                 <button
-                  className="view tile relative block w-full h-64 md:h-[26rem] rounded-[1.75rem] overflow-hidden bg-ink"
+                  className="view tile relative block w-full h-64 md:h-104 rounded-[1.75rem] overflow-hidden bg-ink"
                   data-i={i} data-cur="Open" aria-label={`Open ${p.name}`}
                   onClick={() => setOpenIdx(i)}
                   onPointerMove={(e) => {
@@ -212,7 +212,7 @@ export function ProjectsExplorer({ openIdx, setOpenIdx }: { openIdx: number | nu
                   onPointerLeave={(e) => { e.currentTarget.style.transform = ""; }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={shot(p.slug)} alt={`${p.name}: ${p.type}`} className="shot w-full h-full object-cover object-left-top" loading="lazy" />
+                  <img src={shot(p.slug)} alt={`${p.name}: ${p.type}`} className="shot w-full h-full object-cover object-top-left" loading="lazy" />
                   <span className="glare" />
                   <span className="absolute left-4 bottom-4 rounded-full bg-lime text-ink text-sm font-semibold px-4 py-1.5">
                     {p.resultNumber} {p.resultLabel}
@@ -267,7 +267,7 @@ export function ProjectsBody() {
       <section id="spot" className="relative">
         <Spotlight onOpen={setOpenIdx} />
       </section>
-      <section id="all" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+      <section id="all" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
         <div className="wrap">
           <h2 className="h2 split reveal">All projects</h2>
           <ProjectsExplorer openIdx={openIdx} setOpenIdx={setOpenIdx} />

@@ -43,13 +43,13 @@ export default function Header() {
   return (
     <>
       <div
-        className="fixed top-0 left-0 h-[3px] w-full bg-lime origin-left z-[80]"
+        className="fixed top-0 left-0 h-0.75 w-full bg-lime origin-left z-80"
         style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
       <header
         id="nav"
-        className="fixed top-3 inset-x-0 z-[60] transition-transform duration-500"
+        className="fixed top-3 inset-x-0 z-60 transition-transform duration-500"
         style={{ transform: hidden && !open ? "translateY(-120%)" : "" }}
       >
         <div className="wrap">
@@ -86,7 +86,7 @@ export default function Header() {
       </header>
       <div
         id="menu"
-        className={`fixed inset-0 z-[55] bg-violet ${open ? "flex" : "hidden"} flex-col justify-center px-8 gap-3 font-display font-extrabold text-5xl`}
+        className={`fixed inset-0 z-55 bg-violet ${open ? "flex" : "hidden"} flex-col justify-center px-8 gap-3 font-display font-extrabold text-5xl`}
       >
         {NAV_LINKS.map((l) => (
           <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>

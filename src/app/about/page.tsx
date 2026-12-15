@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <PageMotion intro>
       <main id="top">
-        <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative min-h-svh flex items-center overflow-hidden pt-28 pb-16">
           <div className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <FloatArt src={art("molecule")} float={1.3} className="absolute right-[36%] top-[14%] w-24 md:w-44" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
@@ -31,7 +31,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36 overflow-hidden">
+        <section className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36 overflow-hidden">
           <div className="wrap">
             <p className="pov split font-display font-bold text-3xl md:text-6xl leading-[1.1] tracking-tight max-w-5xl mx-auto text-center">
               <Words text="I started by making pages look good. Then clients kept asking why they still had to do everything by hand. So I learned to build the part behind the page, and then the part that runs it for you." />
@@ -52,7 +52,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="paper bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+        <section className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
           <div className="wrap">
             <h2 className="h2 split reveal"><Words text="My toolbox" /></h2>
             <p className="mt-4 text-lg text-ink/70">Grab a tool and throw it.</p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="contact" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36 overflow-hidden text-center relative">
+        <section id="contact" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36 overflow-hidden text-center relative">
           <FloatArt src={art("molecule")} float={-1.2} className="absolute left-[5%] bottom-10 w-24 md:w-48" />
           <FloatArt src={art("plus")} float={1.4} className="absolute right-[6%] top-12 w-20 md:w-36" />
           <div className="wrap relative">

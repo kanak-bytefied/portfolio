@@ -109,12 +109,12 @@ function LoaderInner() {
         #loader .loader-count{font-size:28vw;line-height:.8;height:.8em;color:#c7ff00;font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
         @media (min-width:768px){#loader #l1{padding:40px}#loader .loader-count{font-size:18vw}}
       `}</style>
-      <div id="loader" ref={root} className="fixed inset-0 z-[100]">
+      <div id="loader" ref={root} className="fixed inset-0 z-100">
         <div className="absolute inset-0 bg-violet" id="l2" />
         <div className="absolute inset-0 bg-ink flex flex-col justify-between p-6 md:p-10" id="l1">
           <div className="loader-brand font-display font-extrabold text-2xl">SUMAN</div>
           <div className="loader-bottom flex items-end justify-between gap-4">
-            <div className="loader-msg text-white/60 max-w-[12rem]">Loading the good stuff</div>
+            <div className="loader-msg text-white/60 max-w-48">Loading the good stuff</div>
             <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count ?? ""}</div>
           </div>
         </div>

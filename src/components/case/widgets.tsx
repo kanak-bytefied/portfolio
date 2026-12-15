@@ -43,7 +43,7 @@ export function CaseList() {
             key={c.slug}
             href={`/case-study/${c.slug}`}
             data-c={c.category} data-cur="Read"
-            className="cs view group grid md:grid-cols-[5rem_1fr_1fr] gap-6 md:gap-10 items-center rounded-[2rem] bg-paper text-ink p-6 md:p-10"
+            className="cs view group grid md:grid-cols-[5rem_1fr_1fr] gap-6 md:gap-10 items-center rounded-4xl bg-paper text-ink p-6 md:p-10"
           >
             <span className="font-display font-extrabold text-4xl opacity-40">{String(CASES.indexOf(c) + 1).padStart(2, "0")}</span>
             <span>
@@ -124,7 +124,7 @@ export function BeforeAfter({ slug, name }: { slug: string; name: string }) {
   return (
     <div
       id="ba" ref={ref}
-      className="relative mt-10 rounded-[2rem] overflow-hidden aspect-[10/7] shadow-2xl"
+      className="relative mt-10 rounded-4xl overflow-hidden aspect-10/7 shadow-2xl"
       style={{ ["--p" as string]: `${p}%` }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

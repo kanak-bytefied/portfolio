@@ -24,7 +24,7 @@ export function Portrait() {
   return (
     <div className="hfade relative mx-auto w-full max-w-sm">
       <div className="absolute inset-0 rounded-t-full bg-lime translate-x-4 translate-y-4" aria-hidden="true" />
-      <label id="portrait" ref={ref} className="relative block aspect-[3/4] rounded-t-full overflow-hidden bg-violet cursor-pointer">
+      <label id="portrait" ref={ref} className="relative block aspect-3/4 rounded-t-full overflow-hidden bg-violet cursor-pointer">
         <svg viewBox="0 0 300 400" className="w-full h-full" aria-hidden="true">
           <circle cx="150" cy="165" r="70" fill="#0D1321" />
           <path d="M25 400c10-100 62-145 125-145s115 45 125 145z" fill="#0D1321" />
@@ -222,7 +222,7 @@ export function Toolbox() {
   const cls = ["bg-lime text-ink", "bg-violet text-white", "bg-paper text-ink"];
   if (calmMode) {
     return (
-      <div id="box" className="relative mt-8 rounded-[2rem] bg-ink overflow-hidden flex flex-wrap gap-3 p-6 content-start">
+      <div id="box" className="relative mt-8 rounded-4xl bg-ink overflow-hidden flex flex-wrap gap-3 p-6 content-start">
         {TOOLBOX.map((t, i) => (
           <span key={t} className={`rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}>{t}</span>
         ))}
@@ -230,7 +230,7 @@ export function Toolbox() {
     );
   }
   return (
-    <div id="box" ref={boxRef} className="relative mt-8 h-[26rem] rounded-[2rem] bg-ink overflow-hidden">
+    <div id="box" ref={boxRef} className="relative mt-8 h-104 rounded-4xl bg-ink overflow-hidden">
       {TOOLBOX.map((t, i) => (
         <span key={t} className={`skill rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}>{t}</span>
       ))}
@@ -266,10 +266,10 @@ export function ValueCards() {
           onClick={() => setPressed((p) => p.map((v, k) => (k === i ? !v : v)))}
         >
           <span className="h-full">
-            <span className="rounded-[2rem] bg-panel p-7 flex items-end">
+            <span className="rounded-4xl bg-panel p-7 flex items-end">
               <span className="font-display font-extrabold text-4xl">{front}</span>
             </span>
-            <span className="back rounded-[2rem] bg-violet p-7 flex items-center text-xl font-semibold">{back}</span>
+            <span className="back rounded-4xl bg-violet p-7 flex items-center text-xl font-semibold">{back}</span>
           </span>
         </button>
       ))}

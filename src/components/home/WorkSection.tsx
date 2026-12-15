@@ -49,7 +49,7 @@ export function CaseModal({
   }, [item, onClose, onNavigate]);
 
   return (
-    <div id="modal" className={`fixed inset-0 z-[75] bg-paper text-ink overflow-y-auto ${item ? "on" : ""}`} role="dialog" aria-modal="true" aria-labelledby="mtitle" data-lenis-prevent>
+    <div id="modal" className={`fixed inset-0 z-75 bg-paper text-ink overflow-y-auto ${item ? "on" : ""}`} role="dialog" aria-modal="true" aria-labelledby="mtitle" data-lenis-prevent>
       <div className="wrap py-8">
         <div className="flex flex-wrap gap-3 justify-between">
           <button ref={closeRef} onClick={onClose} className="rounded-full bg-ink text-white px-6 py-3">Close</button>
@@ -66,9 +66,9 @@ export function CaseModal({
             <p className="text-xl text-violet mt-3">{item.type}{item.year ? `, ${item.year}` : ""}</p>
             {variant === "shot" ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/work/${item.slug}.webp`} alt={`${item.name} screen`} className="w-full rounded-[2rem] mt-10 shadow-2xl" />
+              <img src={`/work/${item.slug}.webp`} alt={`${item.name} screen`} className="w-full rounded-4xl mt-10 shadow-2xl" />
             ) : (
-              <div className="mt-10 rounded-[2rem] p-8 md:p-16 flex justify-center" style={{ background: item.color, color: item.fg }}>
+              <div className="mt-10 rounded-4xl p-8 md:p-16 flex justify-center" style={{ background: item.color, color: item.fg }}>
                 <Mock kind={item.mockKind} />
               </div>
             )}
@@ -159,7 +159,7 @@ export default function WorkSection() {
         {HOME_WORK.map((w, i) => (
           <article
             key={w.slug}
-            className="scard md:sticky mb-6 md:mb-10 rounded-[2rem] overflow-hidden grid md:grid-cols-2 md:h-[30rem] shadow-2xl shadow-black/20"
+            className="scard md:sticky mb-6 md:mb-10 rounded-4xl overflow-hidden grid md:grid-cols-2 md:h-120 shadow-2xl shadow-black/20"
             style={{ background: w.color, color: w.fg, top: `${96 + i * 18}px` }}
           >
             <div className="p-7 md:p-12 flex flex-col justify-between gap-8">
@@ -185,7 +185,7 @@ export default function WorkSection() {
               aria-label={`Open ${w.name} case study`}
               data-cur="Open"
               onClick={() => open(i)}
-              className="view relative flex items-center justify-center p-8 overflow-hidden min-h-[20rem] text-left w-full"
+              className="view relative flex items-center justify-center p-8 overflow-hidden min-h-80 text-left w-full"
               style={{ background: "rgba(127,127,127,.18)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

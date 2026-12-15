@@ -49,7 +49,7 @@ export default function Curtain() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="fixed inset-0 z-[101] bg-violet pointer-events-none flex items-center justify-center font-display font-extrabold text-6xl"
+      className="fixed inset-0 z-101 bg-violet pointer-events-none flex items-center justify-center font-display font-extrabold text-6xl"
       style={{ transform: "translateY(100%)" }}
     >
       SUMAN<span className="text-lime">✳</span>

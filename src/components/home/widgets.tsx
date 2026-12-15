@@ -189,7 +189,7 @@ export function Lanyard() {
         <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN PATWARY</div>
         <div className="w-14 h-4 rounded bg-ink" />
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
-          <div className="block relative aspect-[4/5] rounded-2xl overflow-hidden pointer-events-none bg-violet">
+          <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-violet">
             <img
               src="/images/suman.webp"
               alt="Suman Patwary"
@@ -221,7 +221,7 @@ export function ChartBlock() {
     kind === "all" ? CHART_DATA[pick].map((n, k) => `${n} ${names[k]}`).join(", ") + "." : ""
   }`;
   return (
-    <div className="mt-20 rounded-[2rem] bg-ink text-white p-6 md:p-10">
+    <div className="mt-20 rounded-4xl bg-ink text-white p-6 md:p-10">
       <div className="flex flex-wrap justify-between gap-4 items-end">
         <h3 className="font-display font-bold text-3xl md:text-4xl">Projects completed every year</h3>
         <div className="flex rounded-full border border-white/15 p-1 text-sm" role="group" aria-label="Project type">
@@ -237,7 +237,7 @@ export function ChartBlock() {
           ))}
         </div>
       </div>
-      <p className="mt-4 text-white/60 min-h-[3rem]" aria-live="polite">{readout}</p>
+      <p className="mt-4 text-white/60 min-h-12" aria-live="polite">{readout}</p>
       <div id="chart" className="mt-4 flex items-end gap-2 md:gap-6 h-72 border-b border-white/15">
         {CHART_YEARS.map((y, i) => {
           const v = val(i);

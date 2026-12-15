@@ -50,7 +50,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
         </section>
 
         <div className="wrap">
-          <div id="cover" className="rounded-[2rem] overflow-hidden shadow-2xl">
+          <div id="cover" className="rounded-4xl overflow-hidden shadow-2xl">
             <img src={shot(c.slug)} alt={`${c.name} screen`} className="w-full" />
           </div>
         </div>
@@ -64,7 +64,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
           </div>
         </section>
 
-        <section id="before" className="chap paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-32">
+        <section id="before" className="chap paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32">
           <div className="wrap">
             <h2 className="h2 split reveal"><Words text="Before and after" /></h2>
             <p className="mt-4 text-lg text-ink/60">Drag across the picture to compare the old way with the new screen.</p>
@@ -91,13 +91,13 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
           </div>
         </section>
 
-        <section id="build" className="chap bg-violet rounded-[2rem] md:rounded-[3rem] py-24 md:py-32 overflow-hidden relative">
+        <section id="build" className="chap bg-violet rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden relative">
           <FloatArt src={art(c.buildArt)} float={-1} className="absolute right-[4%] top-10 w-24 md:w-48" />
           <div className="wrap relative">
             <h2 className="h2 split reveal"><Words text="What I built" /></h2>
             <div id="feats" className="mt-12 grid sm:grid-cols-2 gap-4">
               {c.features.map((f, i) => (
-                <div key={f} className={`ft rounded-[2rem] ${i % 2 === 0 ? "bg-ink" : "bg-paper text-ink"} p-8 min-h-[10rem] flex items-end`}>
+                <div key={f} className={`ft rounded-4xl ${i % 2 === 0 ? "bg-ink" : "bg-paper text-ink"} p-8 min-h-40 flex items-end`}>
                   <h3 className="font-display font-bold text-2xl md:text-3xl">{f}</h3>
                 </div>
               ))}
@@ -119,7 +119,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
             <h2 className="h2 split reveal"><Words text="The result" /></h2>
             <div id="mets" className="mt-12 grid md:grid-cols-3 gap-4">
               {c.metrics.map((m) => (
-                <div key={m.label} className="met rounded-[2rem] bg-panel p-7">
+                <div key={m.label} className="met rounded-4xl bg-panel p-7">
                   <h3 className="font-semibold text-lg">{m.label}</h3>
                   <p className="font-display font-extrabold text-6xl text-lime mt-3">
                     <span data-count={m.value}>{m.value}</span>
@@ -148,7 +148,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
           </div>
         </section>
 
-        <section className="paper bg-lime text-ink rounded-[2rem] md:rounded-[3rem] overflow-hidden">
+        <section className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] overflow-hidden">
           <Link href={`/case-study/${next.slug}`} data-cur="Next" className="view group block py-20 md:py-28">
             <div className="wrap flex flex-wrap items-center justify-between gap-8">
               <div>

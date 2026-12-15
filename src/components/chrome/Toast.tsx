@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div
         role="status"
-        className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-[85] rounded-full bg-paper text-ink px-6 py-3 text-sm font-semibold shadow-2xl whitespace-nowrap transition-all duration-500 ${
+        className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-85 rounded-full bg-paper text-ink px-6 py-3 text-sm font-semibold shadow-2xl whitespace-nowrap transition-all duration-500 ${
           on ? "translate-y-0 opacity-100" : "translate-y-32 opacity-0"
         }`}
       >

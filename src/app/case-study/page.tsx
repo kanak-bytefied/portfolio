@@ -26,7 +26,7 @@ export default function CaseStudyIndexPage() {
                 <a href="#list" className="mag inline-block mt-8 rounded-full bg-lime text-ink font-semibold px-8 py-4">Read the case studies</a>
               </Magnetic>
             </div>
-            <div className="relative aspect-square w-full max-w-[460px] mx-auto">
+            <div className="relative aspect-square w-full max-w-115 mx-auto">
               <FloatArt src={art("discs")} float={0.8} className="absolute inset-0 w-full" />
               <FloatArt src={art("plus")} float={-1.4} className="absolute -left-4 top-6 w-24" />
               <FloatArt src={art("bumpy")} float={1.6} className="absolute right-0 bottom-4 w-28" />

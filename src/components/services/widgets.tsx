@@ -157,13 +157,13 @@ export function ModelCard({ name, sub, points, cls }: { name: string; sub: strin
         ref={cardRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className={`group relative flex h-full flex-col rounded-[2rem] p-8 shadow-xl shadow-black/20 transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 will-change-transform ${cls}`}
+        className={`group relative flex h-full flex-col rounded-4xl p-8 shadow-xl shadow-black/20 transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 will-change-transform ${cls}`}
         style={{ transformStyle: "preserve-3d" }}
       >
         <div
           ref={spotRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[2rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 rounded-4xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
         <h3 className="relative font-display font-extrabold text-4xl" style={{ transform: "translateZ(24px)" }}>{name}</h3>
         <p className="relative mt-2 opacity-70" style={{ transform: "translateZ(18px)" }}>{sub}</p>
@@ -235,7 +235,7 @@ export function Estimator() {
           ))}
         </div>
       </div>
-      <div className="rounded-[2rem] bg-ink text-white p-8 lg:sticky lg:top-28">
+      <div className="rounded-4xl bg-ink text-white p-8 lg:sticky lg:top-28">
         <div className="text-white/60">Rough timeline</div>
         <div id="weeks" className="font-display font-extrabold text-6xl md:text-7xl text-lime mt-2 tabular-nums" aria-live="polite">
           {weeks} <span className="text-3xl">{weeks === 1 ? "week" : "weeks"}</span>

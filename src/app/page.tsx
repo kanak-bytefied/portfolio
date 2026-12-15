@@ -17,10 +17,10 @@ export default function Home() {
       <HomeFx />
       <main id="top">
         {/* HERO */}
-        <section id="hero" className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
           <HeroCanvas />
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
-          <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-[820px] opacity-40 md:opacity-90">
+          <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-205 opacity-40 md:opacity-90">
             <Image id="knot" src={art("knot")} alt="" aria-hidden="true" width={800} height={800} priority className="w-full" />
           </div>
           <FloatArt src={art("blob")} float={1.4} className="absolute left-[44%] top-[16%] w-20 md:w-32" />
@@ -53,7 +53,7 @@ export default function Home() {
         <Marquees />
 
         {/* ABOUT */}
-        <section id="about" className="paper overflow-hidden bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36">
+        <section id="about" className="paper overflow-hidden bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36">
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
               <Lanyard />
@@ -104,7 +104,7 @@ export default function Home() {
         </section>
 
         {/* WORK */}
-        <section id="work" className="paper bg-paper text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-36">
+        <section id="work" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36">
           <div className="wrap">
             <h2 className="h2 split reveal mb-4"><Words text="Selected work, with the story behind it" /></h2>
             <p className="text-ink/60 text-lg mb-14 max-w-xl">Four builds. Each card stacks as you scroll. Open one to read the problem, the build and the result.</p>
@@ -134,7 +134,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-16 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left" id="cmp">
+              <table className="w-full min-w-160 text-left" id="cmp">
                 <caption className="sr-only">Suman compared with a typical freelancer and an agency</caption>
                 <thead>
                   <tr className="text-white/50">
@@ -172,8 +172,8 @@ export default function Home() {
         <CtaKnotFx />
 
         {/* CTA */}
-        <section id="contact" className="paper relative bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-40 overflow-hidden">
-          <Image id="ctaknot" src={art("knot")} alt="" aria-hidden="true" width={560} height={560} className="absolute -right-40 -bottom-40 w-[560px] max-w-[90vw]" />
+        <section id="contact" className="paper relative bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-40 overflow-hidden">
+          <Image id="ctaknot" src={art("knot")} alt="" aria-hidden="true" width={560} height={560} className="absolute -right-40 -bottom-40 w-140 max-w-[90vw]" />
           <div className="wrap relative">
             <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em]">
               <span className="block"><Words text="Got an idea? Let's ship it." /></span>
