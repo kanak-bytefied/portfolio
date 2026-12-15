@@ -118,6 +118,8 @@ export function Lanyard() {
     const el = ref.current;
     if (!el || isCalm()) return;
     let a = 6, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
+    let hoverRot = 0, targetHoverRot = 0;
+
     const downFn = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("label")) return;
       down = true; x0 = e.clientX; a0 = a; v = 0;
@@ -129,11 +131,28 @@ export function Lanyard() {
       el.style.transform = `rotate(${a}deg)`;
     };
     const upFn = () => { down = false; };
+
+    // Subtle hover rotation (Z-axis only, like drag but subtle)
+    const hoverFn = (e: MouseEvent) => {
+      if (down) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const dx = e.clientX - cx;
+      const halfW = rect.width / 2;
+      if (Math.abs(dx) < halfW * 1.2) {
+        targetHoverRot = Math.max(-4, Math.min(4, (dx / halfW) * 4));
+      } else {
+        targetHoverRot = 0;
+      }
+    };
+
     const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
     io.observe(el);
+    window.addEventListener("mousemove", hoverFn);
+
     const tick = () => {
       if (vis && !down) {
-        // Spring physics: stiffness 0.15, damping 0.85 for smooth return
+        // Spring physics for drag rotation
         const stiffness = 0.15;
         const damping = 0.85;
         v += -a * stiffness;
@@ -142,7 +161,9 @@ export function Lanyard() {
         if (Math.abs(a) < 0.01 && Math.abs(v) < 0.01) {
           a = 0; v = 0;
         }
-        el.style.transform = `rotate(${a}deg)`;
+        // Smooth hover rotation interpolation
+        hoverRot += (targetHoverRot - hoverRot) * 0.12;
+        el.style.transform = `rotate(${a + hoverRot}deg)`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -154,6 +175,7 @@ export function Lanyard() {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      window.removeEventListener("mousemove", hoverFn);
       el.removeEventListener("pointerdown", downFn);
       el.removeEventListener("pointermove", moveFn);
       el.removeEventListener("pointerup", upFn);

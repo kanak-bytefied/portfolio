@@ -53,7 +53,7 @@ export default function Header() {
         style={{ transform: hidden && !open ? "translateY(-120%)" : "" }}
       >
         <div className="wrap">
-          <nav className="flex items-center justify-between rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-2">
+          <nav className="flex items-center justify-between rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-3">
             <Link href="/" className="font-display font-extrabold text-xl tracking-tight" aria-label="SUMAN home">
               SUMAN<span className="text-lime">✳</span>
             </Link>
