@@ -284,6 +284,19 @@ export function ServicesHeroFx() {
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
       });
 
+      // --- hero heading line drift on scroll (same as HomeFx) ---
+      // Lines 1 & 3 drift left, line 2 drifts right, scrubbed through the
+      // hero. Targets the line containers, so it composes with the entrance
+      // tween on the inner .c word spans above.
+      gsap.to("#htitle > span:nth-child(odd)", {
+        xPercent: -8, ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+      });
+      gsap.to("#htitle > span:nth-child(2)", {
+        xPercent: 8, ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+      });
+
       // --- service blocks (list section) ---
       document.querySelectorAll<HTMLElement>(".block-s").forEach((b) => {
         gsap.from(b, {

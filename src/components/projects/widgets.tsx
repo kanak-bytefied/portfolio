@@ -276,3 +276,58 @@ export function ProjectsBody() {
     </>
   );
 }
+
+/* ---------------- closing section: next-steps cards ---------------- */
+const NEXT_STEPS = [
+  { title: "Share the outcome", text: "A few lines on the problem and the result you want. Plain language is enough — I'll ask the technical questions." },
+  { title: "Get scope + fixed quote", text: "Within two working days you get the plan, timeline and price in writing. No code — and no commitment — until you approve it." },
+  { title: "Build, tested in the open", text: "Short cycles with a live preview link and a written update every working day, plus 30 days of fixes after launch." },
+];
+
+/** Entrance (GSAP on the outer li) + tilt/spotlight hover (inner card),
+ *  following the project tiles above and ModelCard on the services page.
+ *  The two transforms live on different elements so they never fight. */
+export function NextSteps() {
+  const ref = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (isCalm() || !root) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".step-pop", {
+        y: 60, opacity: 0, rotate: (i: number) => [-3, 2, -2][i] ?? 0,
+        stagger: 0.12, duration: 0.9, ease: "back.out(1.4)",
+        scrollTrigger: { trigger: root, start: "top 85%" },
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <ol ref={ref} className="mt-12 grid gap-4 md:grid-cols-3 list-none">
+      {NEXT_STEPS.map((s) => (
+        <li key={s.title} className="step-pop h-full">
+          <div
+            className="tile group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-panel p-7 shadow-xl shadow-black/20 hover:border-lime/60 hover:shadow-2xl hover:shadow-black/40"
+            style={{ transition: "transform .25s ease-out, border-color .3s ease, box-shadow .3s ease" }}
+            onPointerMove={(e) => {
+              if (!isFine() || isCalm()) return;
+              const r = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+              e.currentTarget.style.transform = `perspective(900px) rotateX(${((0.5 - y) * 7).toFixed(2)}deg) rotateY(${((x - 0.5) * 7).toFixed(2)}deg) translateY(-6px) scale(1.02)`;
+              e.currentTarget.style.setProperty("--x", `${x * 100}%`);
+              e.currentTarget.style.setProperty("--y", `${y * 100}%`);
+            }}
+            onPointerLeave={(e) => { e.currentTarget.style.transform = ""; }}
+          >
+            <span className="glare" />
+            <span aria-hidden="true" className="relative inline-block" style={{ transform: "translateZ(24px)" }}>
+              <span className="inline-block font-display text-2xl text-lime transition-transform duration-500 group-hover:rotate-180">✳</span>
+            </span>
+            <h3 className="relative font-display font-bold text-2xl mt-4" style={{ transform: "translateZ(20px)" }}>{s.title}</h3>
+            <p className="relative mt-3 text-white/70" style={{ transform: "translateZ(12px)" }}>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}

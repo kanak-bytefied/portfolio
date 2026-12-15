@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
-import { Wall, ProjectsBody } from "@/components/projects/widgets";
+import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
 import { art, SITE } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Projects" };
@@ -41,23 +41,7 @@ export default function ProjectsPage() {
               <span className="block text-lime"><Words text="Leave with a plan." /></span>
             </h2>
             <p className="mt-8 text-xl text-white/70 max-w-2xl">You don&apos;t need exact specs or a technical brief. Tell me what&apos;s eating your time — or what you want to launch — and I&apos;ll map the build, fix the scope and quote it in writing before any code starts.</p>
-            <ol className="mt-12 grid gap-4 md:grid-cols-3 list-none">
-              <li className="rounded-3xl bg-panel p-7">
-                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
-                <h3 className="font-display font-bold text-2xl mt-4">Share the outcome</h3>
-                <p className="mt-3 text-white/70">A few lines on the problem and the result you want. Plain language is enough — I&apos;ll ask the technical questions.</p>
-              </li>
-              <li className="rounded-3xl bg-panel p-7">
-                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
-                <h3 className="font-display font-bold text-2xl mt-4">Get scope + fixed quote</h3>
-                <p className="mt-3 text-white/70">Within two working days you get the plan, timeline and price in writing. No code — and no commitment — until you approve it.</p>
-              </li>
-              <li className="rounded-3xl bg-panel p-7">
-                <span aria-hidden="true" className="font-display text-2xl text-lime">✳</span>
-                <h3 className="font-display font-bold text-2xl mt-4">Build, tested in the open</h3>
-                <p className="mt-3 text-white/70">Short cycles with a live preview link and a written update every working day, plus 30 days of fixes after launch.</p>
-              </li>
-            </ol>
+            <NextSteps />
             <div className="mt-12 flex flex-wrap items-center gap-5">
               <Magnetic>
                 <a href={`mailto:${SITE.email}`} className="mag inline-block rounded-full bg-lime text-ink font-semibold px-10 py-6 text-lg">Start a project</a>
