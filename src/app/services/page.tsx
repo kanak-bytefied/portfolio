@@ -6,6 +6,7 @@ import { MarqueeStrip, ServiceIndex, FlowSim, Estimator, FaqList } from "@/compo
 import { MODELS, SERVICES } from "@/data/services";
 import { art, SITE } from "@/data/site";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
+import { HeroCanvas } from "@/components/home/widgets";
 
 export const metadata: Metadata = { title: "SUMAN — Services" };
 
@@ -15,6 +16,9 @@ export default function ServicesPage() {
       <ServicesHeroFx />
       <main id="top">
         <section id="hero" className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16">
+          {/* Dot/particle canvas, same as home hero: drifts behind content,
+              lime lines reach to the cursor, violet lines link neighbors. */}
+          <HeroCanvas />
           <div className="absolute -left-40 top-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-center">
             <div>

@@ -21,7 +21,12 @@ export default function ProjectsPage() {
               <span className="block text-lime"><Words text="ships" /></span>
             </h1>
             <p className="hfade mt-6 text-lg md:text-xl text-white/80 max-w-xl mx-auto">Twelve builds across AI automation, SaaS, web apps and websites.</p>
-            <a href="#all" className="hfade mag inline-block mt-8 rounded-full bg-lime text-ink font-semibold px-8 py-4">Browse all twelve</a>
+            <Magnetic className="hfade mt-8">
+              <a href="#all" className="mag group inline-flex items-center gap-2.5 rounded-full bg-lime text-ink font-semibold px-8 py-4 shadow-xl shadow-black/25">
+                Browse all projects
+                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+              </a>
+            </Magnetic>
           </div>
         </section>
 
