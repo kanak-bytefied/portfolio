@@ -99,13 +99,36 @@ export function HomeFx() {
       gsap.utils.toArray<HTMLElement>(".tick").forEach((el) => {
         gsap.from(el, { scale: 0, duration: 0.6, ease: "back.out(3)", scrollTrigger: { trigger: "#cmp", start: "top 82%" } });
       });
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+  return null;
+}
+
+/**
+ * Contact knot scrub animation. Must mount AFTER ProcessPin in the tree:
+ * the reference creates the pinned process (and its pin-spacer, which shifts
+ * #contact down the page) before creating this tween, so the trigger's
+ * start/end positions are measured against the final layout. Creating it
+ * earlier made the animation finish before the knot scrolled into view.
+ */
+export function CtaKnotFx() {
+  useEffect(() => {
+    if (isCalm()) return;
+    const ctx = gsap.context(() => {
       gsap.from("#ctaknot", {
         rotate: -180, scale: 0.4, ease: "none",
         scrollTrigger: { trigger: "#contact", start: "top bottom", end: "bottom bottom", scrub: 1 },
       });
-    }, scope);
+    });
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
+    ScrollTrigger.refresh();
     return () => {
       window.removeEventListener("load", onLoad);
       ctx.revert();

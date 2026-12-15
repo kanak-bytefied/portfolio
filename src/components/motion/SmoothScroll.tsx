@@ -34,9 +34,27 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       else window.scrollTo({ top: 0, behavior: "smooth" });
     };
     document.addEventListener("click", onClick);
-    const t = setTimeout(() => ScrollTrigger.refresh(), 300);
+    // ScrollTrigger.refresh() can grow the document (e.g. the pinned process
+    // section's pin-spacer is sized at refresh time). Lenis caches its scroll
+    // limit at creation, so without resize() the page stops scrolling ~one
+    // pin-distance short of the bottom. Always resize right after refreshing.
+    const refreshAll = () => {
+      ScrollTrigger.refresh();
+      lenis.resize();
+    };
+    // ScrollTrigger.refresh() can be deferred (soft refresh), so also resize
+    // Lenis whenever a refresh actually completes — this is what sizes the
+    // pin-spacer and grows the document. Without it Lenis keeps the stale
+    // pre-pin-spacer limit and wheel scrolling stalls before the footer.
+    const onStRefresh = () => lenis.resize();
+    ScrollTrigger.addEventListener("refresh", onStRefresh);
+    const t = setTimeout(refreshAll, 300);
+    window.addEventListener("load", refreshAll);
+    document.fonts?.ready.then(() => refreshAll());
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener("load", refreshAll);
+      ScrollTrigger.removeEventListener("refresh", onStRefresh);
       clearTimeout(t);
       gsap.ticker.remove(raf);
       lenis.destroy();
@@ -61,6 +79,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         window.scrollTo(0, 0);
       }
       ScrollTrigger.refresh();
+      lenis?.resize();
     }, 60);
     return () => clearTimeout(t);
   }, [pathname]);

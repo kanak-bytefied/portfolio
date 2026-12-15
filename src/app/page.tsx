@@ -5,7 +5,7 @@ import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { HeroCanvas, Lanyard, ChartBlock, ServiceAccordion, Marquees } from "@/components/home/widgets";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsDeck } from "@/components/home/ProcessReviews";
-import { Loader, HomeFx } from "@/components/home/LoaderFx";
+import { Loader, HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { COMPARISON, EXPERIENCE } from "@/data/home";
 import { art, SITE } from "@/data/site";
@@ -167,6 +167,9 @@ export default function Home() {
         <section id="reviews" className="py-24 md:py-40 overflow-hidden">
           <ReviewsDeck />
         </section>
+
+        {/* Knot tween must be created after ProcessPin's pin-spacer (see CtaKnotFx) */}
+        <CtaKnotFx />
 
         {/* CTA */}
         <section id="contact" className="paper relative bg-lime text-ink rounded-[2rem] md:rounded-[3rem] py-24 md:py-40 overflow-hidden">
