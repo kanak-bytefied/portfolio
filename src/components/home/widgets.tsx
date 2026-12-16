@@ -49,12 +49,50 @@ export function Marquees() {
 }
 
 /* ---------------- Lanyard photo card ---------------- */
+/* Fabric strap geometry (viewBox 120x112, ribbon 34 wide around x=60).
+   The centerline has a built-in gentle bow so it never reads as a flat
+   straight bar, and `bend` shifts the mid control points so the strap
+   lags/bows as the card swings instead of rotating rigidly with it. */
+function strapPaths(bend: number) {
+  const b = Math.max(-22, Math.min(22, bend));
+  const c1x = 51 + b * 0.3;
+  const c2x = 56 + b;
+  const ex = 64 + b * 0.55;
+  const line = (ox: number) => `M ${60 + ox} 0 C ${c1x + ox} 34, ${c2x + ox} 72, ${ex + ox} 110`;
+  const body = [
+    `M 43 0 C ${c1x - 17} 34, ${c2x - 17} 72, ${ex - 17} 110`,
+    `L ${ex + 17} 110 C ${c2x + 17} 72, ${c1x + 17} 34, 77 0 Z`,
+  ].join(" ");
+  return {
+    body,
+    foldDark: line(-7),
+    foldLight: line(8),
+    stitchL: line(-13),
+    twist: `M ${ex - 17} 84 L ${ex + 17} 96 L ${ex + 17} 104 L ${ex - 17} 92 Z`,
+    stitchR: line(13),
+    text: line(0),
+  };
+}
 export function Lanyard() {
   const ref = useRef<HTMLDivElement>(null);
+  const strapRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || isCalm()) return;
+    const strap = strapRef.current;
+    const parts = strap
+      ? {
+          body: strap.querySelector('[data-part="body"]'),
+          shadow: strap.querySelector('[data-part="shadow"]'),
+          foldDark: strap.querySelector('[data-part="foldDark"]'),
+          foldLight: strap.querySelector('[data-part="foldLight"]'),
+          twist: strap.querySelector('[data-part="twist"]'),
+          stitchL: strap.querySelector('[data-part="stitchL"]'),
+          stitchR: strap.querySelector('[data-part="stitchR"]'),
+          textPath: strap.querySelector('[data-part="textPath"]'),
+        }
+      : null;
     let a = 9, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
     let targetA = a, hoverRot = 0, targetHoverRot = 0;
     let lastT = performance.now();
@@ -123,6 +161,19 @@ export function Lanyard() {
         // Barely-there idle sway so the card always hangs alive.
         const idleSway = Math.sin(now * 0.0007) * 0.8;
         el.style.transform = `rotate(${a + hoverRot + idleSway}deg)`;
+        // Fabric lag: strap bows away from the swing direction/velocity,
+        // like a real ribbon trailing behind the card.
+        if (parts?.body) {
+          const p = strapPaths(-v * 0.12 - a * 0.35);
+          parts.body.setAttribute("d", p.body);
+          parts.shadow?.setAttribute("d", p.body);
+          parts.foldDark?.setAttribute("d", p.foldDark);
+          parts.foldLight?.setAttribute("d", p.foldLight);
+          parts.twist?.setAttribute("d", p.twist);
+          parts.stitchL?.setAttribute("d", p.stitchL);
+          parts.stitchR?.setAttribute("d", p.stitchR);
+          parts.textPath?.setAttribute("d", p.text);
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -142,11 +193,39 @@ export function Lanyard() {
     };
   }, []);
 
+  const strap0 = strapPaths(-3);
   return (
     <div className="relative flex flex-col items-center">
       <div ref={ref} className="origin-top flex flex-col items-center cursor-grab active:cursor-grabbing select-none touch-none will-change-transform" style={{ transform: "rotate(9deg)" }}>
-        <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN PATWARY</div>
-        <div className="w-14 h-4 rounded bg-ink" />
+        <svg ref={strapRef} viewBox="0 0 120 112" className="w-30 h-28 overflow-visible" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#5b21d6" />
+              <stop offset="30%" stopColor="#7e3af2" />
+              <stop offset="52%" stopColor="#a06bff" />
+              <stop offset="74%" stopColor="#7e3af2" />
+              <stop offset="100%" stopColor="#5520b8" />
+            </linearGradient>
+            <filter id="strapSoft" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.5" />
+            </filter>
+            <path id="strapTextPath" data-part="textPath" d={strap0.text} fill="none" />
+          </defs>
+          <path data-part="shadow" d={strap0.body} transform="translate(4 6)" fill="#0d1321" opacity="0.16" filter="url(#strapSoft)" />
+          <path data-part="body" d={strap0.body} fill="url(#strapShade)" />
+          <path data-part="foldDark" d={strap0.foldDark} fill="none" stroke="#2a0a5e" strokeOpacity="0.22" strokeWidth="7" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="foldLight" d={strap0.foldLight} fill="none" stroke="#d9c6ff" strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="twist" d={strap0.twist} fill="#2a0a5e" opacity="0.14" filter="url(#strapSoft)" />
+          <path data-part="stitchL" d={strap0.stitchL} fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="5 4" />
+          <path data-part="stitchR" d={strap0.stitchR} fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="5 4" />
+          <text className="fill-white text-[10px] font-bold tracking-[0.18em]">
+            <textPath href="#strapTextPath" startOffset="50%" textAnchor="middle">SUMAN PATWARY</textPath>
+          </text>
+        </svg>
+        <div className="relative -mt-2 flex h-5 w-16 items-center justify-center rounded-md shadow-md shadow-ink/30" style={{ background: "linear-gradient(180deg,#e8eaef 0%,#b9bec9 38%,#8f96a5 62%,#cdd2dc 100%)" }}>
+          <span className="h-1.5 w-8 rounded-full bg-ink/55" />
+          <span aria-hidden="true" className="absolute -top-3.5 left-1/2 h-6 w-4 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm" />
+        </div>
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
           <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-violet">
             <img

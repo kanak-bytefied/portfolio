@@ -38,11 +38,11 @@ export function Loader() {
 
 function LoaderInner() {
   const root = useRef<HTMLDivElement>(null);
-  // null until the tween's first tick: the server-rendered / pre-hydration
-  // phase is a plain loading screen with no number, so users never see a
-  // frozen "1" sitting there while JS/CSS are still loading (slowest in
-  // dev, where chunks compile on demand). Counting starts exactly once,
-  // when hydration runs the effect, and the number appears at 1.
+  // null until the effect starts counting: the server-rendered /
+  // pre-hydration phase is a distinct loading screen (brand +
+  // progress bar, no number slot), so the sequence reads
+  // loading -> counting -> page, and users never see a frozen "1"
+  // or a half-empty counting layout while JS/CSS still load.
   const [count, setCount] = useState<number | null>(null);
   const [gone, setGone] = useState(false);
 
@@ -60,6 +60,10 @@ function LoaderInner() {
     // place, whatever a previous effect run left behind.
     const el = root.current;
     if (el) gsap.set([el.querySelector("#l1"), el.querySelector("#l2")], { yPercent: 0 });
+    // Switch to the counting layout right away (number starts at 1)
+    // instead of waiting for the tween's first tick, which can lag
+    // behind hydration work and make the count appear mid-flight.
+    const rafCount = requestAnimationFrame(() => setCount(1));
     let exit: gsap.core.Timeline | undefined;
     const obj = { v: 1 };
     const tween = gsap.to(obj, {
@@ -75,7 +79,7 @@ function LoaderInner() {
           .to(l2, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=.65");
       },
     });
-    return () => { tween.kill(); exit?.kill(); getLenis()?.start(); };
+    return () => { cancelAnimationFrame(rafCount); tween.kill(); exit?.kill(); getLenis()?.start(); };
   }, []);
 
   // Restart scroll when the loader dismisses. The GSAP timeline callback
@@ -106,17 +110,33 @@ function LoaderInner() {
         #loader .loader-brand{font-size:24px;font-weight:800}
         #loader .loader-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
         #loader .loader-msg{color:rgba(255,255,255,.6);max-width:12rem}
-        #loader .loader-count{font-size:28vw;line-height:.8;height:.8em;color:#c7ff00;font-variant-numeric:tabular-nums;font-weight:800;text-align:right}
+        #loader .loader-count{font-size:28vw;line-height:.8;height:.8em;color:#c7ff00;font-variant-numeric:tabular-nums;font-weight:800;text-align:right;animation:loader-count-in .35s ease-out both}
+        #loader .loader-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+        #loader .loader-big{font-size:44px;font-weight:800;color:#c7ff00;letter-spacing:-.02em;line-height:1}
+        #loader .loader-bar{width:180px;height:4px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
+        #loader .loader-bar i{display:block;height:100%;width:40%;border-radius:999px;background:#c7ff00;animation:loader-slide 1.1s ease-in-out infinite}
+        @keyframes loader-slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+        @keyframes loader-count-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
         @media (min-width:768px){#loader #l1{padding:40px}#loader .loader-count{font-size:18vw}}
       `}</style>
       <div id="loader" ref={root} className="fixed inset-0 z-100">
         <div className="absolute inset-0 bg-violet" id="l2" />
         <div className="absolute inset-0 bg-ink flex flex-col justify-between p-6 md:p-10" id="l1">
-          <div className="loader-brand font-display font-extrabold text-2xl">SUMAN</div>
-          <div className="loader-bottom flex items-end justify-between gap-4">
-            <div className="loader-msg text-white/60 max-w-48">Loading the good stuff</div>
-            <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count ?? ""}</div>
-          </div>
+          {count === null ? (
+            <div className="loader-loading">
+              <div className="loader-big font-display">SUMAN</div>
+              <div className="loader-bar" aria-hidden="true"><i /></div>
+              <div className="loader-msg">Loading the good stuff</div>
+            </div>
+          ) : (
+            <>
+              <div className="loader-brand font-display font-extrabold text-2xl">SUMAN</div>
+              <div className="loader-bottom flex items-end justify-between gap-4">
+                <div className="loader-msg text-white/60 max-w-48">Loading the good stuff</div>
+                <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </>
