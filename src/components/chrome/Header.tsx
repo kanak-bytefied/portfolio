@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { SERVICES } from "@/data/services";
@@ -87,8 +88,8 @@ export default function Header() {
       >
         <div className="wrap relative">
           <nav className="flex items-center justify-between rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-3">
-            <Link href="/" className="font-display font-extrabold text-xl tracking-tight" aria-label="SUMAN home">
-              SUMAN<span className="text-lime">✳</span>
+            <Link href="/" className="flex shrink-0 items-center" aria-label="SUMAN home">
+              <Image src="/images/logo.png" alt="SUMAN — Creative Developer" width={1888} height={539} priority className="h-9 w-auto md:h-10" />
             </Link>
             <ul className="hidden md:flex items-center gap-8 text-[15px]">
               {NAV_LINKS.map((l) => (
