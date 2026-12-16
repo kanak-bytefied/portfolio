@@ -188,7 +188,7 @@ export function ReviewsGrid() {
               </div>
               <blockquote className="relative font-display font-bold text-xl md:text-2xl leading-snug flex-1">{quote}</blockquote>
               <figcaption className="relative opacity-70 text-sm">{author}</figcaption>
-              <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] w-10 bg-current opacity-25 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:w-full group-hover:opacity-60" />
+              <span aria-hidden="true" className="absolute bottom-0 left-0 h-0.75 w-10 bg-current opacity-25 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:w-full group-hover:opacity-60" />
             </figure>
           ))}
         </div>

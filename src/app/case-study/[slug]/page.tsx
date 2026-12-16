@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageMotion, { Words } from "@/components/motion/anim";
+import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import FloatArt from "@/components/motion/FloatArt";
 import { BeforeAfter, CaseFx, ChapterNav } from "@/components/case/widgets";
 import { CASES, getCase } from "@/data/cases";
@@ -29,6 +30,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
   return (
     <PageMotion>
       <CaseFx />
+      <HeroTitleDriftFx />
       <ChapterNav />
       <main id="top">
         <section id="hero" className="relative overflow-hidden pt-36 pb-16">

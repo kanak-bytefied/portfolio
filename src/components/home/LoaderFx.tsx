@@ -299,6 +299,41 @@ export function RouteHeroFx() {
   return null;
 }
 
+/** Hero heading scroll drift: each block line (or word, for the single-line
+ *  case-study detail heading) slides in the opposite direction of its
+ *  neighbour as the page scrolls, mirroring the home hero's
+ *  `#htitle > span:nth-child(odd) xPercent -8 / (2) +8` scrub.
+ *  Handles block-span headings and word-split `#htitle .w` spans. */
+export function HeroTitleDriftFx() {
+  useEffect(() => {
+    if (isCalm()) return;
+    const scope = document.getElementById("top");
+    if (!scope) return;
+    const ctx = gsap.context(() => {
+      const lines = scope.querySelectorAll<HTMLElement>("#htitle > span");
+      const wordEls = scope.querySelectorAll<HTMLElement>("#htitle .w");
+      const targets: Array<{ el: HTMLElement; odd: boolean }> = [];
+      if (lines.length) {
+        lines.forEach((el, i) => targets.push({ el, odd: i % 2 === 0 }));
+      } else {
+        wordEls.forEach((el, i) => targets.push({ el, odd: i % 2 === 0 }));
+      }
+      if (!targets.length) return;
+      const scrub = { trigger: "#hero", start: "top top", end: "bottom top", scrub: true };
+      targets.forEach(({ el, odd }) =>
+        gsap.to(el, { xPercent: odd ? -8 : 8, ease: "none", scrollTrigger: scrub })
+      );
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+  return null;
+}
+
 /** Services page hero entrance + continuous moon orbit + scroll-linked core rotation.
  *  Mirrors reference/suman-services.html. Cleanup lives ONLY in the effect
  *  return below: returning a cleanup from inside gsap.context() that calls

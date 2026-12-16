@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Portrait, Journey, Toolbox, ValueCards } from "@/components/about/widgets";
+import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — About" };
@@ -9,6 +10,7 @@ export const metadata: Metadata = { title: "SUMAN — About" };
 export default function AboutPage() {
   return (
     <PageMotion intro>
+      <HeroTitleDriftFx />
       <main id="top">
         <section id="hero" className="relative min-h-svh flex items-center overflow-hidden pt-28 pb-16">
           <div className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
