@@ -19,7 +19,7 @@ export default function ServicesPage() {
           {/* Orbit system sits behind the heading like the home hero knot:
               the full-width type runs over its left edge instead of being
               boxed into a grid column (which made the heading wrap/break). */}
-          <div id="systemWrap" className="absolute right-[-18%] top-[14%] w-[88vw] md:right-[2%] md:top-[8%] md:w-[44vw] max-w-170 opacity-40 md:opacity-90">
+          <div id="systemWrap" className="absolute right-[-18%] top-[16%] w-[88vw] md:right-[2%] md:top-[13%] md:w-[44vw] max-w-170 opacity-40 md:opacity-90">
             <div id="system" className="relative aspect-square w-full">
               <div className="orbit w-full h-full" aria-hidden="true" />
               <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />
