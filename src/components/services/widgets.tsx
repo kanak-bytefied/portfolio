@@ -108,32 +108,11 @@ export function ServiceIndex() {
 export function FlowSim() {
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const manualPaused = useRef(false);
 
   const done = step >= FLOW_SIM.length - 1;
 
-  // Auto-play when the section scrolls into view; pause off-screen.
-  // Reduced-motion users get no autoplay (explicit button presses
-  // still run — a click is consent), and a manual pause is respected
-  // when scrolling back into view.
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const e = entries[0];
-        if (e.isIntersecting) {
-          if (!isCalm() && !manualPaused.current) setPlaying(true);
-        } else {
-          setPlaying(false);
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // Manual start only: the simulation runs when the user presses
+  // play (and loops while playing), never on scroll into view.
 
   // Advance one step at a time; after a pause at the end, loop back.
   useEffect(() => {
@@ -146,12 +125,8 @@ export function FlowSim() {
     return () => clearTimeout(t);
   }, [playing, step, done]);
 
-  const toggle = () => {
-    manualPaused.current = playing;
-    setPlaying(!playing);
-  };
+  const toggle = () => setPlaying((p) => !p);
   const replay = () => {
-    manualPaused.current = false;
     setStep(-1);
     setPlaying(true);
   };
@@ -164,20 +139,20 @@ export function FlowSim() {
         : FLOW_SIM[step][2];
 
   return (
-    <div ref={rootRef}>
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="h2 split reveal max-w-3xl"><Words text="Watch an automation run" /></h2>
         <div className="flex flex-wrap gap-3">
-          <button type="button" id="run" onClick={toggle} aria-pressed={playing} className="rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95">
+          <button type="button" id="run" onClick={toggle} aria-pressed={playing} className="cursor-pointer rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95">
             {playing ? "❚❚ Pause" : step < 0 ? "▶ Run the workflow" : done ? "▶ Run again" : "▶ Resume"}
           </button>
-          <button type="button" onClick={replay} className="rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95">
+          <button type="button" onClick={replay} className="cursor-pointer rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95">
             ↻ Replay
           </button>
         </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
-        A new enquiry arrives on your website. Watch it travel — step by step — until your team hears about it. It plays on its own when you scroll here.
+        A new enquiry arrives on your website. Press play and watch it travel — step by step — until your team hears about it.
       </p>
       <div className="mt-12 rounded-[2rem] border border-white/10 bg-panel/60 p-6 md:p-8">
         <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
