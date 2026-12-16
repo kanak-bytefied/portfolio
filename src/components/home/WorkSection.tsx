@@ -156,11 +156,14 @@ export default function WorkSection() {
   return (
     <div ref={scope}>
       <div id="stack">
+        {/* All cards share one sticky top so each card fully covers the
+            previous ones. Staggered tops (96/114/132/150) left an 18px
+            peek strip of cards 1-3 visible above card 4. */}
         {HOME_WORK.map((w, i) => (
           <article
             key={w.slug}
             className="scard md:sticky mb-6 md:mb-10 rounded-4xl overflow-hidden grid md:grid-cols-2 md:h-120 shadow-2xl shadow-black/20"
-            style={{ background: w.color, color: w.fg, top: `${96 + i * 18}px` }}
+            style={{ background: w.color, color: w.fg, top: "96px" }}
           >
             <div className="p-7 md:p-12 flex flex-col justify-between gap-8">
               <div>
