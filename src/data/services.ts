@@ -13,6 +13,16 @@ export const SERVICES: Service[] = [
   { id: "integration", name: "API and CRM integration", short: "Integration", blurb: "Connect the tools you already pay for so nobody copies data by hand.", headline: "Make the tools you already pay for talk to each other.", deliverables: ["Two-way data sync", "Webhooks and scheduled jobs", "Clean-up of duplicate records", "Documentation for your team"], tags: ["HubSpot", "Zapier", "Webhooks", "REST"], weeks: 1, color: "#0D1321", fg: "#fff", visual: ["Website", "Webhook", "CRM", "Slack"] },
 ];
 
+// Service id -> representative project screenshot slug in /work (home cards + nav mega-menu)
+export const SERVICE_SHOT: Record<string, string> = {
+  automation: "flowdesk",
+  saas: "ledgerly",
+  fullstack: "fleetmap",
+  websites: "caferoute",
+  chatbot: "docmind",
+  integration: "leadpilot",
+};
+
 export const EXTRAS: Array<[string, number]> = [
   ["Payments", 1], ["User accounts", 1], ["Admin dashboard", 2], ["AI feature", 2], ["Custom design", 1],
 ];

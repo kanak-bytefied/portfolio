@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROCESS_STEPS, REVIEWS } from "@/data/home";
@@ -8,6 +8,10 @@ import { isCalm } from "@/lib/scroll";
 import { Magnetic } from "@/components/motion/FloatArt";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Layout effect on the client, plain effect during SSR (avoids the
+// useLayoutEffect server warning; page-change tweens run pre-paint).
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /* ---------------- Pinned horizontal process (desktop) ---------------- */
 export function ProcessPin() {
@@ -79,23 +83,23 @@ export function ReviewsGrid() {
   const current = REVIEWS.slice(page * perPage, (page + 1) * perPage);
 
   const gridRef = useRef<HTMLDivElement>(null);
+  const dirRef = useRef(1);
+  const prevPageRef = useRef(0);
 
   const colors = ["bg-paper text-ink", "bg-violet text-white", "bg-lime text-ink", "bg-panel text-white"];
 
-  const next = () => setPage((p) => (p + 1) % totalPages);
-  const prev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+  const next = () => { dirRef.current = 1; setPage((p) => (p + 1) % totalPages); };
+  const prev = () => { dirRef.current = -1; setPage((p) => (p - 1 + totalPages) % totalPages); };
 
   // First reveal when the grid scrolls into view
   useEffect(() => {
     if (isCalm() || !gridRef.current) return;
     const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>("figure"));
     if (!cards.length) return;
-    // Transform-only settle (no opacity fade): cards are always fully
-    // visible, they just unfurl from a y-offset + extra tilt into their
-    // resting ±1deg. Long expo.out tail = smooth deceleration, no bounce.
+    // Clean rise-in (no opacity fade, no rotation): cards are always fully
+    // visible; they just travel up 44px and settle with a long expo tail.
     const tween = gsap.from(cards, {
-      y: 72, rotate: (i: number) => (i % 2 ? 3.5 : -3.5),
-      duration: 1.05, ease: "expo.out", stagger: 0.12,
+      y: 44, duration: 1, ease: "expo.out", stagger: 0.09,
       clearProps: "transform",
       scrollTrigger: { trigger: gridRef.current, start: "top 82%", once: true },
     });
@@ -109,8 +113,22 @@ export function ReviewsGrid() {
     };
   }, []);
 
-  // No page-change animation on purpose: cards swap instantly on
-  // next/prev/dot clicks instead of hiding and reappearing.
+  // Smooth directional slide on page change: new cards enter from the
+  // side they are heading toward (next → from right, prev → from left).
+  // Runs in a layout effect so the fromTo start values apply before the
+  // browser paints the swapped cards — no flash of final position, and
+  // no empty-grid moment (cards are already moving in as they appear).
+  useIsoLayoutEffect(() => {
+    if (page === prevPageRef.current) return;
+    prevPageRef.current = page;
+    if (isCalm() || !gridRef.current) return;
+    const cards = gridRef.current.querySelectorAll<HTMLElement>("figure");
+    if (!cards.length) return;
+    gsap.fromTo(cards, { x: dirRef.current * 44, y: 14, autoAlpha: 0 }, {
+      x: 0, y: 0, autoAlpha: 1, duration: 0.6, ease: "expo.out", stagger: 0.07,
+      clearProps: "transform,opacity,visibility", overwrite: true,
+    });
+  }, [page]);
 
   // Hover is pure CSS (below): all properties share one 500ms expo-out
   // transition, so lift/tilt/scale/shadow move together smoothly with no
@@ -166,7 +184,7 @@ export function ReviewsGrid() {
             {Array.from({ length: totalPages }).map((_, i) => (
               <button
                 key={i}
-                onClick={() => setPage(i)}
+                onClick={() => { dirRef.current = i > page ? 1 : -1; setPage(i); }}
                 aria-label={`Show reviews page ${i + 1}`}
                 aria-current={i === page}
                 className={`h-2.5 rounded-full transition-all duration-300 ${i === page ? "w-8 bg-lime" : "w-2.5 bg-white/25 hover:bg-white/50"}`}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
-import { SERVICES } from "@/data/services";
+import { SERVICES, SERVICE_SHOT } from "@/data/services";
 import { isCalm } from "@/lib/scroll";
 
 /* ---------------- Hero particle canvas ---------------- */
@@ -267,15 +267,7 @@ export function ChartBlock() {
 }
 
 /* ---------------- Services cards (image-led) ---------------- */
-// Each service is represented by a real project screen from /work.
-const WORK_IMG: Record<string, string> = {
-  automation: "flowdesk",
-  saas: "ledgerly",
-  fullstack: "fleetmap",
-  websites: "caferoute",
-  chatbot: "docmind",
-  integration: "leadpilot",
-};
+// Each service is represented by a real project screen (SERVICE_SHOT in data/services).
 
 export function ServiceCards() {
   return (
@@ -289,7 +281,7 @@ export function ServiceCards() {
         >
           <div className="relative h-48 overflow-hidden" style={{ background: s.color }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/work/${WORK_IMG[s.id] ?? "flowdesk"}.webp`} alt={`${s.name} example screen`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" />
+            <img src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`} alt={`${s.name} example screen`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" />
             <span aria-hidden="true" className="absolute inset-0 opacity-25 mix-blend-multiply" style={{ background: s.color }} />
             <span className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: s.color, color: s.fg }}>
               {s.short}
