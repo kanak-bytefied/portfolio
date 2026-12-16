@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
-import { RouteHeroFx, HeroTitleDriftFx } from "@/components/home/LoaderFx";
+import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Projects" };
@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: "SUMAN — Projects" };
 export default function ProjectsPage() {
   return (
     <PageMotion>
-      <RouteHeroFx />
       <HeroTitleDriftFx />
       <main id="top">
         <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16 text-center">

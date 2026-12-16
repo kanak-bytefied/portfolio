@@ -32,10 +32,10 @@ export default function ServicesPage() {
                   <a
                     key={s.id}
                     href={`#${s.id}`}
-                    className={`moon absolute opacity-0 whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-lime text-ink" : "bg-paper text-ink"}`}
+                    className={`moon absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-lime text-ink" : "bg-paper text-ink"}`}
                     style={{
-                      left: "50%",
-                      top: "50%",
+                      left: `${50 + Math.cos((i / 6) * Math.PI * 2) * 40}%`,
+                      top: `${50 + Math.sin((i / 6) * Math.PI * 2) * 40}%`,
                       transform: "translate(-50%,-50%)",
                     }}
                   >

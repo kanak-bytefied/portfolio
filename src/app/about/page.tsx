@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Portrait, Journey, Toolbox, Principles } from "@/components/about/widgets";
-import { RouteHeroFx } from "@/components/home/LoaderFx";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
 
@@ -12,7 +11,6 @@ export default function AboutPage() {
   return (
     <PageMotion>
       <HeroTitleDriftFx />
-      <RouteHeroFx />
       <main id="top">
         <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16">
           <div className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />

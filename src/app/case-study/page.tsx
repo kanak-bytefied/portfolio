@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { CaseList } from "@/components/case/widgets";
-import { RouteHeroFx, HeroTitleDriftFx } from "@/components/home/LoaderFx";
+import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Case studies" };
@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: "SUMAN — Case studies" };
 export default function CaseStudyIndexPage() {
   return (
     <PageMotion>
-      <RouteHeroFx />
       <HeroTitleDriftFx />
       <main id="top">
         <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16">

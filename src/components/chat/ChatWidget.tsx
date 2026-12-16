@@ -232,8 +232,10 @@ export default function ChatWidget() {
 
   const fabLabel = open ? "Close chat" : "Chat with Suman AI";
 
+  // On phones the dock owns the bottom edge, so the launcher floats just above
+  // it (dock is ~70px tall + 12px inset + a little breathing room).
   return (
-    <div className="pointer-events-none fixed right-4 bottom-4 z-[85] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className="pointer-events-none fixed right-4 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-[85] flex flex-col items-end gap-3 sm:right-6 md:bottom-6">
       {/* Teaser invite */}
       {teaser && !open && (
         <div className="chat-msg pointer-events-auto flex items-center gap-2 rounded-2xl rounded-br-md border border-white/10 bg-ink px-4 py-2.5 shadow-2xl shadow-black/40">
@@ -258,7 +260,7 @@ export default function ChatWidget() {
         aria-label={`Chat with Suman AI — ${SITE.name}`}
         aria-hidden={!open}
         inert={!open}
-        className={`flex h-[min(560px,calc(100svh-7.5rem))] w-[min(384px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink shadow-2xl shadow-black/50 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+        className={`flex h-[min(560px,calc(100svh-14rem))] w-[min(384px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink shadow-2xl shadow-black/50 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:h-[min(560px,calc(100svh-7.5rem))] ${
           open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-4 scale-95 opacity-0"
         }`}
       >

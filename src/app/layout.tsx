@@ -3,9 +3,9 @@ import { Anton, Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Header from "@/components/chrome/Header";
+import MobileDock from "@/components/chrome/MobileDock";
 import Footer from "@/components/chrome/Footer";
 import Cursor from "@/components/chrome/Cursor";
-import { Loader } from "@/components/home/LoaderFx";
 import { ToastProvider } from "@/components/chrome/Toast";
 import ChatWidget from "@/components/chat/ChatWidget";
 
@@ -40,10 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SmoothScroll>
             <div className="grain" aria-hidden="true" />
             <Cursor />
-            <Loader />
             <Header />
+            <MobileDock />
             {children}
             <Footer />
+            {/* Keeps the footer's last line scrollable above the mobile dock. */}
+            <div className="h-[calc(5.5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
             <ChatWidget />
           </SmoothScroll>
         </ToastProvider>

@@ -8,7 +8,6 @@ import { CASES, CASE_CATEGORIES, type Category } from "@/data/cases";
 import { shot, shotBefore } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { Words } from "@/components/motion/anim";
-import { LOADING_DURATION } from "@/components/home/LoaderFx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -155,12 +154,6 @@ export function CaseFx() {
     const scope = document.getElementById("top");
     if (!scope) return;
     const ctx = gsap.context(() => {
-      gsap.set("#htitle .c", { yPercent: 115 });
-      // Delays synced to the global loader exit (LOADING_DURATION + panel
-      // lift, same as ServicesHeroFx/RouteHeroFx) so the hero animates in
-      // as the panels lift instead of finishing hidden behind them.
-      gsap.to("#htitle .c", { yPercent: 0, duration: 0.7, stagger: 0.045, ease: "expo.out", delay: LOADING_DURATION + 0.6 });
-      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.55, stagger: 0.08, delay: LOADING_DURATION + 0.7, clearProps: "all" });
       gsap.from("#cover", {
         scale: 0.82, y: 80, rotateX: 28, transformPerspective: 1200, ease: "none",
         scrollTrigger: { trigger: "#cover", start: "top bottom", end: "top 25%", scrub: 1 },

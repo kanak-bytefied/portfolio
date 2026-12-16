@@ -56,16 +56,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (open) stopScroll();
-    else startScroll();
-  }, [open]);
-
-  useEffect(() => {
-    if (open) stopScroll();
-    else startScroll();
-  }, [open]);
-
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);

@@ -64,7 +64,7 @@ export default function MobileDock() {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[10px] font-semibold leading-none transition-colors ${
+                className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-semibold leading-none whitespace-nowrap transition-colors sm:text-[10px] ${
                   active ? "text-lime" : "text-white/55 hover:text-white"
                 }`}
               >
