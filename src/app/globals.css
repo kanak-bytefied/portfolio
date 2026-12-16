@@ -51,6 +51,15 @@ body {
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
+/* Outlined counting stats (home about section): hollow stroke numerals.
+   @supports guard keeps solid ink text on engines without stroke support. */
+@supports (-webkit-text-stroke: 1px black) {
+  .stat-number {
+    font-family: var(--font-anton), var(--font-display), sans-serif;
+    color: transparent;
+    -webkit-text-stroke: clamp(1.2px, 0.22vw, 2.5px) var(--color-ink);
+  }
+}
 .split .w {
   display: inline-block;
   overflow: hidden;

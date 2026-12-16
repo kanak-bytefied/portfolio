@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Anton, Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Header from "@/components/chrome/Header";
@@ -21,6 +21,12 @@ const sans = Instrument_Sans({
   weight: ["400", "500", "600"],
 });
 
+const anton = Anton({
+  subsets: ["latin"],
+  variable: "--font-anton",
+  weight: ["400"],
+});
+
 export const metadata: Metadata = {
   title: "SUMAN — AI automation, full stack and SaaS developer",
   description: "AI automation, full stack web apps and SaaS development for founders and growing teams.",
@@ -28,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${anton.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ToastProvider>
           <SmoothScroll>

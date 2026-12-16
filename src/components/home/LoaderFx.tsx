@@ -329,7 +329,7 @@ export function ServicesHeroFx() {
       });
 
       // --- workflow demo nodes + pricing/model cards ---
-      gsap.from(".node", {
+      gsap.from(".fnode", {
         opacity: 0, stagger: 0.12, duration: 0.5, clearProps: "opacity",
         scrollTrigger: { trigger: "#flow", start: "top 80%" },
       });

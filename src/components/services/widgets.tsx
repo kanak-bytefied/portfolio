@@ -165,7 +165,7 @@ export function FlowSim() {
                 )}
                 <div
                   aria-current={i === step ? "step" : undefined}
-                  className={`relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  className={`fnode relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
                     state === "done"
                       ? "border-violet/70 bg-violet/25 text-white"
                       : "border-white/15 bg-white/[0.03] text-white/60"
@@ -300,7 +300,7 @@ export function Estimator() {
           {SERVICES.map((s) => (
             <button
               key={s.id}
-              className="opt rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
+              className="opt cursor-pointer rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
               aria-pressed={picked.includes(s.id)}
               onClick={() => toggle(picked, setPicked, s.id)}
             >
@@ -313,7 +313,7 @@ export function Estimator() {
           {EXTRAS.map(([n]) => (
             <button
               key={n}
-              className="opt rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
+              className="opt cursor-pointer rounded-full border-2 border-ink px-5 py-2.5 font-semibold"
               aria-pressed={extras.includes(n)}
               onClick={() => toggle(extras, setExtras, n)}
             >
