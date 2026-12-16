@@ -107,47 +107,136 @@ export function ServiceIndex() {
 /* ---------------- workflow simulation ---------------- */
 export function FlowSim() {
   const [step, setStep] = useState(-1);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const [playing, setPlaying] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const userToggled = useRef(false);
 
-  const run = () => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
+  const done = step >= FLOW_SIM.length - 1;
+
+  // Auto-play when the section scrolls into view; pause off-screen.
+  // Once the user takes manual control, the observer stops driving it.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[0];
+        if (isCalm()) {
+          if (e.isIntersecting) setStep(FLOW_SIM.length - 1);
+          return;
+        }
+        if (e.isIntersecting) {
+          if (!userToggled.current) setPlaying(true);
+        } else {
+          setPlaying(false);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Advance one step at a time; after a pause at the end, loop back.
+  useEffect(() => {
+    if (!playing) return;
+    const delay = step < 0 ? 500 : done ? 2800 : 1000;
+    const t = setTimeout(() => {
+      if (done) setStep(-1);
+      else setStep((s) => s + 1);
+    }, delay);
+    return () => clearTimeout(t);
+  }, [playing, step, done]);
+
+  const toggle = () => {
+    userToggled.current = true;
+    if (isCalm()) { setStep(FLOW_SIM.length - 1); return; }
+    setPlaying((p) => !p);
+  };
+  const replay = () => {
+    userToggled.current = true;
+    if (isCalm()) { setStep(FLOW_SIM.length - 1); return; }
     setStep(-1);
-    FLOW_SIM.forEach((_, i) => {
-      timers.current.push(setTimeout(() => setStep(i), 350 + i * 650));
-    });
+    setPlaying(true);
   };
 
+  const logText =
+    step < 0
+      ? "Ready. A new enquiry is about to arrive."
+      : done
+        ? "Done. Your team heard about it in under a minute."
+        : FLOW_SIM[step][2];
+
   return (
-    <div>
+    <div ref={rootRef}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="h2 split reveal max-w-3xl"><Words text="Watch an automation run" /></h2>
-        <Magnetic>
-          <button id="run" onClick={run} className="mag rounded-full bg-lime text-ink font-semibold px-8 py-4">
-            {step >= 0 ? "Run again" : "Run the workflow"}
-          </button>
-        </Magnetic>
+        <div className="flex flex-wrap gap-3">
+          <Magnetic>
+            <button id="run" onClick={toggle} aria-pressed={playing} className="mag rounded-full bg-lime text-ink font-semibold px-8 py-4">
+              {playing ? "❚❚ Pause" : step < 0 ? "▶ Run the workflow" : done ? "▶ Run again" : "▶ Resume"}
+            </button>
+          </Magnetic>
+          <Magnetic>
+            <button onClick={replay} className="mag rounded-full border border-white/25 px-8 py-4 font-semibold">
+              ↻ Replay
+            </button>
+          </Magnetic>
+        </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
-        A new enquiry arrives on your website. Press run and follow it until your team hears about it.
+        A new enquiry arrives on your website. Watch it travel — step by step — until your team hears about it. It plays on its own when you scroll here.
       </p>
-      <div id="flow" className="mt-12 flex flex-col lg:flex-row lg:items-stretch">
-        {FLOW_SIM.map(([n, sub], i) => (
-          <div key={n} className="contents">
-            {i > 0 && (
-              <div className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`} aria-hidden="true"><i /></div>
-            )}
-            <div className={`node rounded-2xl border border-white/20 px-5 py-5 lg:w-36 shrink-0 ${step >= i ? "on" : ""}`}>
-              <div className="font-display font-bold text-lg leading-tight">{n}</div>
-              <div className="sub text-sm text-white/50 mt-2">{sub}</div>
-            </div>
+      <div className="mt-12 rounded-[2rem] border border-white/10 bg-panel/60 p-6 md:p-8">
+        <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
+          {FLOW_SIM.map(([n, sub], i) => {
+            const state = i < step ? "done" : i === step ? "active" : "todo";
+            return (
+              <div key={n} className="contents">
+                {i > 0 && (
+                  <div className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`} aria-hidden="true"><i /></div>
+                )}
+                <div
+                  aria-current={state === "active" ? "step" : undefined}
+                  className={`relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+                    state === "active"
+                      ? "-translate-y-1.5 scale-[1.04] border-lime bg-lime text-ink shadow-[0_18px_40px_-12px_rgba(199,255,0,0.55)]"
+                      : state === "done"
+                        ? "border-violet/70 bg-violet/25 text-white"
+                        : "border-white/15 bg-white/[0.03] text-white/60"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-1.5 -top-3 flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-extrabold transition-colors duration-500 ${
+                      state === "active" ? "bg-ink text-lime" : state === "done" ? "bg-violet text-white" : "bg-white/15 text-white/60"
+                    }`}
+                  >
+                    {state === "done" ? "✓" : i + 1}
+                  </span>
+                  <div className="font-display font-bold text-lg leading-tight">{n}</div>
+                  <div className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-500 ${state === "active" ? "bg-ink/15 text-ink" : state === "done" ? "bg-white/10 text-white/80" : "bg-white/5 text-white/45"}`}>
+                    {sub}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div id="log" role="status" className="mt-8 rounded-2xl bg-black/25 px-6 py-5">
+          <div className="flex items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/45">
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-lime" : "bg-white/25"}`} />
+              {playing ? (done ? "Restarting" : "Automation running") : done ? "Complete" : step < 0 ? "Ready" : "Paused"}
+            </span>
+            <span className="text-xs tabular-nums text-white/40">{Math.max(step + 1, 0)} / {FLOW_SIM.length}</span>
           </div>
-        ))}
+          <p key={step} className="flowlog mt-2 text-lg">{logText}</p>
+          <div className="mt-4 h-1.5 rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-lime transition-all duration-700 ease-out" style={{ width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%` }} />
+          </div>
+        </div>
       </div>
-      <p id="log" className="mt-8 rounded-2xl bg-panel px-6 py-5 text-lg" role="status">
-        {step < 0 ? "Ready. Nothing has run yet." : step >= FLOW_SIM.length - 1 ? "Done. Your team heard about it in under a minute." : FLOW_SIM[step][2]}
-      </p>
       <p className="mt-3 text-sm text-white/40">A simulation for illustration. No data is sent anywhere.</p>
     </div>
   );
@@ -298,15 +387,24 @@ export function FaqList() {
       {FAQ.map(([q, a], i) => (
         <div key={q} className="border-b border-ink/15">
           <button
+            id={`faq-btn-${i}`}
+            aria-controls={`faq-panel-${i}`}
             className="w-full flex items-center justify-between gap-4 text-left py-6"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? -1 : i)}
           >
             <span className="font-display font-bold text-xl md:text-2xl">{q}</span>
-            <span className="text-3xl transition-transform" style={{ transform: open === i ? "rotate(45deg)" : "" }}>+</span>
+            <span className="text-3xl transition-transform duration-300" style={{ transform: open === i ? "rotate(45deg)" : "" }}>+</span>
           </button>
-          <div className="svc" style={open === i ? { gridTemplateRows: "1fr" } : undefined}>
-            <div><p className="pb-6 text-ink/70 text-lg">{a}</p></div>
+          <div
+            id={`faq-panel-${i}`}
+            role="region"
+            aria-labelledby={`faq-btn-${i}`}
+            aria-hidden={open !== i}
+            className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+            style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
+          >
+            <div className="min-h-0 overflow-hidden"><p className="pb-6 text-ink/70 text-lg">{a}</p></div>
           </div>
         </div>
       ))}

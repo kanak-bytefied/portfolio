@@ -88,7 +88,7 @@ const IconReset = (
  *  with margin, so it is scaled up (1.85x) to crop-fill the round frame. */
 function RobotAvatar({ className = "" }: { className?: string }) {
   return (
-    <span className={`relative shrink-0 overflow-hidden rounded-full ${className}`} aria-hidden="true">
+    <span className={`relative block shrink-0 overflow-hidden rounded-full ${className}`} aria-hidden="true">
       <Image src="/images/chatbot.webp" alt="" fill priority sizes="56px" className="scale-[1.85] object-cover" />
     </span>
   );

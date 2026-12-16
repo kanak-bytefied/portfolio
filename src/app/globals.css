@@ -224,6 +224,16 @@ button:hover .roll span {
 .wire.on i {
   transform: scale(1);
 }
+@keyframes flowlog-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.flowlog {
+  animation: flowlog-in .45s cubic-bezier(.22,1,.36,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowlog { animation: none; }
+}
 .opt[aria-pressed="true"] {
   background: #0d1321;
   color: #c7ff00;
