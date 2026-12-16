@@ -55,18 +55,51 @@ export function ServiceIndex() {
   }, []);
   return (
     <nav aria-label="Service list" className="hidden lg:block">
-      <ul className="sticky top-28 space-y-1">
-        {SERVICES.map((s, i) => (
-          <li key={s.id}>
-            <a
-              href={`#${s.id}`}
-              className={`block rounded-full px-4 py-2 text-sm transition-colors ${i === active ? "bg-ink text-lime" : ""}`}
-            >
-              {s.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="sticky top-28">
+        <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/45">
+          <span aria-hidden="true" className="text-violet">✳</span> Index
+        </p>
+        <ul>
+          {SERVICES.map((s, i) => (
+            <li key={s.id} className="border-b border-ink/10 first:border-t">
+              <a
+                href={`#${s.id}`}
+                aria-current={i === active || undefined}
+                className={`group relative flex items-center gap-3.5 py-4 pl-4 pr-1 transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  i === active ? "translate-x-2" : "hover:translate-x-2"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-3 left-0 top-3 w-[3px] origin-top rounded-full bg-lime transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                    i === active ? "scale-y-100" : "scale-y-0"
+                  }`}
+                />
+                <span className={`font-display text-xs font-extrabold tabular-nums transition-colors duration-300 ${i === active ? "text-violet" : "text-ink/35 group-hover:text-violet"}`}>
+                  0{i + 1}
+                </span>
+                <span
+                  className={`flex-1 font-display text-lg font-extrabold leading-[1.15] tracking-tight transition-colors duration-300 ${
+                    i === active ? "text-violet" : "text-ink group-hover:text-violet"
+                  }`}
+                >
+                  {s.name}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`shrink-0 text-violet transition-all duration-300 ${
+                    i === active ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                  }`}
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h16m-6-6 6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

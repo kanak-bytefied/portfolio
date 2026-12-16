@@ -62,7 +62,7 @@ export default function ServicesPage() {
         <section id="list" className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32">
           <div className="wrap">
             <h2 className="h2 split reveal max-w-4xl"><Words text="Pick the problem, I bring the build" /></h2>
-            <div className="mt-14 grid lg:grid-cols-[16rem_1fr] gap-10">
+            <div className="mt-14 grid lg:grid-cols-[17rem_1fr] gap-8 lg:gap-10">
               <ServiceIndex />
               <div id="blocks" className="space-y-6 md:space-y-10 min-w-0">
                 {SERVICES.map((s) => (

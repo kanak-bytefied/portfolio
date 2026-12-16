@@ -7,6 +7,7 @@ import Footer from "@/components/chrome/Footer";
 import Cursor from "@/components/chrome/Cursor";
 import Curtain from "@/components/chrome/Curtain";
 import { ToastProvider } from "@/components/chrome/Toast";
+import ChatWidget from "@/components/chat/ChatWidget";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             {children}
             <Footer />
+            <ChatWidget />
           </SmoothScroll>
         </ToastProvider>
       </body>
