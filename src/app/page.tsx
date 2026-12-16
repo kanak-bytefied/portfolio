@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
-import { Lanyard, ChartBlock, ServiceAccordion, Marquees } from "@/components/home/widgets";
+import { Lanyard, ChartBlock, ServiceCards, Marquees } from "@/components/home/widgets";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { Loader, HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
@@ -90,9 +90,9 @@ export default function Home() {
           <div className="wrap">
             <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
               <h2 className="h2 split reveal"><Words text="My Services" /></h2>
-              <p className="text-white/60">The most requested freelance work in AI, SaaS and web. Open a row to see what you get.</p>
+              <p className="text-white/60">Six ways I can help — pick a card to see the full details.</p>
             </div>
-            <ServiceAccordion />
+            <ServiceCards />
           </div>
         </section>
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
 import { SERVICES } from "@/data/services";
-import { isCalm, isFine } from "@/lib/scroll";
+import { isCalm } from "@/lib/scroll";
 
 /* ---------------- Hero particle canvas ---------------- */
 export function HeroCanvas() {
@@ -266,55 +266,54 @@ export function ChartBlock() {
   );
 }
 
-/* ---------------- Services accordion ---------------- */
-export function ServiceAccordion() {
-  const [openIdx, setOpenIdx] = useState(0);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+/* ---------------- Services cards (image-led) ---------------- */
+// Each service is represented by a real project screen from /work.
+const WORK_IMG: Record<string, string> = {
+  automation: "flowdesk",
+  saas: "ledgerly",
+  fullstack: "fleetmap",
+  websites: "caferoute",
+  chatbot: "docmind",
+  integration: "leadpilot",
+};
 
-  const open = (i: number) => setOpenIdx(i);
-  const hoverOpen = (i: number) => {
-    if (!isFine() || isCalm()) return;
-    timers.current.push(setTimeout(() => setOpenIdx(i), 140));
-  };
-
+export function ServiceCards() {
   return (
-    <div id="svcList" className="border-t border-white/15">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s, i) => (
-        <div
+        <Link
           key={s.id}
-          className={`row relative border-b border-white/15 ${i === openIdx ? "open" : ""}`}
-          onMouseEnter={() => hoverOpen(i)}
+          href={`/services#${s.id}`}
+          aria-label={`${s.name} — see full service`}
+          className="pop group relative block overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel shadow-xl shadow-black/25 transition-[translate,rotate,scale,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/50 focus-visible:ring-2 focus-visible:ring-lime"
         >
-          <div className="fill" />
-          <div className="body relative px-2 md:px-6">
-            <button
-              className="w-full flex items-center justify-between gap-4 text-left py-7 md:py-9"
-              aria-expanded={i === openIdx}
-              onClick={() => open(i)}
-            >
-              <span className="font-display font-extrabold text-3xl md:text-6xl tracking-tight">{s.name}</span>
-              <span className="plus text-4xl">+</span>
-            </button>
-            <div className="svc">
-              <div>
-                <div className="pb-8 flex flex-wrap justify-between gap-5">
-                  <div className="max-w-xl">
-                    <p className="text-lg">{s.blurb}</p>
-                    <Link className="inline-block mt-4 font-semibold underline underline-offset-4" href={`/services#${s.id}`}>
-                      See full service
-                    </Link>
-                  </div>
-                  <div className="flex flex-wrap gap-2 items-start self-start">
-                    {s.tags.map((t) => (
-                      <span key={t} className="rounded-full border border-current px-4 py-1.5 text-sm">{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+          <div className="relative h-48 overflow-hidden" style={{ background: s.color }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/work/${WORK_IMG[s.id] ?? "flowdesk"}.webp`} alt={`${s.name} example screen`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" />
+            <span aria-hidden="true" className="absolute inset-0 opacity-25 mix-blend-multiply" style={{ background: s.color }} />
+            <span className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: s.color, color: s.fg }}>
+              {s.short}
+            </span>
+            <span className="absolute bottom-3 right-4 rounded-full bg-ink/70 px-2.5 py-0.5 font-display text-sm font-bold text-white backdrop-blur-sm">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="p-6 md:p-7">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight">{s.name}</h3>
+            <p className="mt-2 text-white/65">{s.blurb}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {s.tags.map((t) => (
+                <span key={t} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">{t}</span>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center justify-between">
+              <span className="text-sm text-white/55">{s.weeks}-week build</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-lime transition-transform duration-300 group-hover:translate-x-1">
+                See details <span aria-hidden="true">→</span>
+              </span>
             </div>
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );

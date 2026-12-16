@@ -90,9 +90,13 @@ export function ReviewsGrid() {
     if (isCalm() || !gridRef.current) return;
     const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>("figure"));
     if (!cards.length) return;
+    // Transform-only settle (no opacity fade): cards are always fully
+    // visible, they just unfurl from a y-offset + extra tilt into their
+    // resting ±1deg. Long expo.out tail = smooth deceleration, no bounce.
     const tween = gsap.from(cards, {
-      y: 56, scale: 0.96, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.1,
-      clearProps: "transform,opacity,visibility",
+      y: 72, rotate: (i: number) => (i % 2 ? 3.5 : -3.5),
+      duration: 1.05, ease: "expo.out", stagger: 0.12,
+      clearProps: "transform",
       scrollTrigger: { trigger: gridRef.current, start: "top 82%", once: true },
     });
     const onLoad = () => ScrollTrigger.refresh();
