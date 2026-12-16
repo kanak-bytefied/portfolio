@@ -6,6 +6,7 @@ import Header from "@/components/chrome/Header";
 import Footer from "@/components/chrome/Footer";
 import Cursor from "@/components/chrome/Cursor";
 import Curtain from "@/components/chrome/Curtain";
+import { Loader } from "@/components/home/LoaderFx";
 import { ToastProvider } from "@/components/chrome/Toast";
 import ChatWidget from "@/components/chat/ChatWidget";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="grain" aria-hidden="true" />
             <Cursor />
             <Curtain />
+            <Loader />
             <Header />
             {children}
             <Footer />

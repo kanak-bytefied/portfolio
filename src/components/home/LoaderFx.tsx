@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getLenis, isCalm } from "@/lib/scroll";
@@ -9,11 +11,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Full 1→100 count on every load. Keep in sync with HERO_ENTRANCE_DELAY below. */
 const COUNT_DURATION = 1.5;
+/** Non-home routes show only the loading phase (brand + bar, no count) for this long, then the same panel exit. */
+export const LOADING_DURATION = 0.9;
 /** Hero entrance starts just as the count finishes and the panels slide away. */
 export const HERO_ENTRANCE_DELAY = 1.9;
 
-/** Home intro: loader counter overlay + hero title/knot entrance + assorted section reveals. */
+/** Global route loader (mounted in the root layout): every route starts
+ *  behind this overlay. Home plays the full 1→100 count; every other route
+ *  shows just the loading phase, then the identical panel exit. Keyed by
+ *  pathname so each navigation remounts it fresh. */
 export function Loader() {
+  const pathname = usePathname();
   // Bumped to replay the count when the page is restored from the browser's
   // back/forward cache (bfcache), where JS state — including the loader's
   // `gone` flag — is frozen instead of remounted, so effects alone would
@@ -33,10 +41,10 @@ export function Loader() {
 
   // No sessionStorage/"seen" shortcut: every reload, SPA return and
   // bfcache restore mounts a fresh loader and replays the full 1→100 count.
-  return <LoaderInner key={runId} />;
+  return <LoaderInner key={`${pathname}-${runId}`} isHome={pathname === "/"} />;
 }
 
-function LoaderInner() {
+function LoaderInner({ isHome }: { isHome: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   // null until the effect starts counting: the server-rendered /
   // pre-hydration phase is a distinct loading screen (brand +
@@ -56,31 +64,44 @@ function LoaderInner() {
     // between mount and completion, and starting a stale instance leaves
     // the live one stopped forever (wheel scrolling dead after returning home).
     getLenis()?.stop();
-    // Fresh mount (or StrictMode's effect re-run): panels must start in
-    // place, whatever a previous effect run left behind.
+    // Panels must start in place, whatever a previous effect run left behind.
     const el = root.current;
     if (el) gsap.set([el.querySelector("#l1"), el.querySelector("#l2")], { yPercent: 0 });
-    // Switch to the counting layout right away (number starts at 1)
-    // instead of waiting for the tween's first tick, which can lag
-    // behind hydration work and make the count appear mid-flight.
-    const rafCount = requestAnimationFrame(() => setCount(1));
     let exit: gsap.core.Timeline | undefined;
-    const obj = { v: 1 };
-    const tween = gsap.to(obj, {
-      v: 100, duration: COUNT_DURATION, ease: "power2.inOut",
-      onUpdate: () => setCount(Math.min(100, Math.max(1, Math.round(obj.v)))),
-      onComplete: () => {
-        const el = root.current;
-        if (!el) return;
-        const l1 = el.querySelector("#l1");
-        const l2 = el.querySelector("#l2");
-        exit = gsap.timeline({ onComplete: () => { setGone(true); getLenis()?.start(); } })
-          .to(l1, { yPercent: -100, duration: 0.8, ease: "expo.inOut" })
-          .to(l2, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=.65");
-      },
-    });
-    return () => { cancelAnimationFrame(rafCount); tween.kill(); exit?.kill(); getLenis()?.start(); };
-  }, []);
+    const playExit = () => {
+      const el = root.current;
+      if (!el) return;
+      const l1 = el.querySelector("#l1");
+      const l2 = el.querySelector("#l2");
+      exit = gsap.timeline({ onComplete: () => { setGone(true); getLenis()?.start(); } })
+        .to(l1, { yPercent: -100, duration: 0.8, ease: "expo.inOut" })
+        .to(l2, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "-=.65");
+    };
+    let tween: gsap.core.Tween | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let rafCount: number | null = null;
+    if (isHome) {
+      // Switch to the counting layout right away (number starts at 1)
+      // instead of waiting for the tween's first tick, which can lag
+      // behind hydration work and make the count appear mid-flight.
+      rafCount = requestAnimationFrame(() => setCount(1));
+      const obj = { v: 1 };
+      tween = gsap.to(obj, {
+        v: 100, duration: COUNT_DURATION, ease: "power2.inOut",
+        onUpdate: () => setCount(Math.min(100, Math.max(1, Math.round(obj.v)))),
+        onComplete: playExit,
+      });
+    } else {
+      // Non-home: stay on the loading phase (count stays null, so only the
+      // brand + progress bar render), then play the identical panel exit.
+      timer = setTimeout(playExit, LOADING_DURATION * 1000);
+    }
+    return () => {
+      if (rafCount !== null) cancelAnimationFrame(rafCount);
+      if (timer) clearTimeout(timer);
+      tween?.kill(); exit?.kill(); getLenis()?.start();
+    };
+  }, [isHome]);
 
   // Restart scroll when the loader dismisses. The GSAP timeline callback
   // alone proved unreliable on SPA returns in dev (the callback fired
@@ -107,32 +128,31 @@ function LoaderInner() {
         #loader #l1,#loader #l2{position:absolute;inset:0}
         #loader #l2{background:#7e3af2}
         #loader #l1{background:#0d1321;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
-        #loader .loader-brand{font-size:24px;font-weight:800}
-        #loader .loader-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+        #loader .loader-logo-sm{height:38px;width:auto}
+        #loader .loader-logo-lg{height:64px;width:auto}
+        #loader .loader-bottom{display:flex;align-items:flex-end;justify-content:flex-end;gap:16px}
         #loader .loader-msg{color:rgba(255,255,255,.6);max-width:12rem}
         #loader .loader-count{font-size:28vw;line-height:.8;height:.8em;color:#c7ff00;font-variant-numeric:tabular-nums;font-weight:800;text-align:right;animation:loader-count-in .35s ease-out both}
         #loader .loader-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
-        #loader .loader-big{font-size:44px;font-weight:800;color:#c7ff00;letter-spacing:-.02em;line-height:1}
         #loader .loader-bar{width:180px;height:4px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden}
         #loader .loader-bar i{display:block;height:100%;width:40%;border-radius:999px;background:#c7ff00;animation:loader-slide 1.1s ease-in-out infinite}
         @keyframes loader-slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
         @keyframes loader-count-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-        @media (min-width:768px){#loader #l1{padding:40px}#loader .loader-count{font-size:18vw}}
+        @media (min-width:768px){#loader #l1{padding:40px}#loader .loader-count{font-size:18vw}#loader .loader-logo-sm{height:44px}#loader .loader-logo-lg{height:80px}}
       `}</style>
       <div id="loader" ref={root} className="fixed inset-0 z-100">
         <div className="absolute inset-0 bg-violet" id="l2" />
         <div className="absolute inset-0 bg-ink flex flex-col justify-between p-6 md:p-10" id="l1">
           {count === null ? (
             <div className="loader-loading">
-              <div className="loader-big font-display">SUMAN</div>
+              <Image src="/images/logo.png" alt="SUMAN — Creative Developer" width={1888} height={539} priority className="loader-logo-lg" />
               <div className="loader-bar" aria-hidden="true"><i /></div>
               <div className="loader-msg">Loading the good stuff</div>
             </div>
           ) : (
             <>
-              <div className="loader-brand font-display font-extrabold text-2xl">SUMAN</div>
-              <div className="loader-bottom flex items-end justify-between gap-4">
-                <div className="loader-msg text-white/60 max-w-48">Loading the good stuff</div>
+              <Image src="/images/logo.png" alt="" aria-hidden="true" width={1888} height={539} className="loader-logo-sm" />
+              <div className="loader-bottom flex items-end justify-end gap-4">
                 <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
               </div>
             </>

@@ -5,7 +5,7 @@ import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Lanyard, ChartBlock, ServiceCards, Marquees } from "@/components/home/widgets";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
-import { Loader, HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
+import { HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { COMPARISON, EXPERIENCE } from "@/data/home";
 import { art, SITE } from "@/data/site";
@@ -13,7 +13,6 @@ import { art, SITE } from "@/data/site";
 export default function Home() {
   return (
     <PageMotion>
-      <Loader />
       <HomeFx />
       <main id="top">
         {/* HERO */}

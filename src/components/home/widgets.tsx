@@ -49,28 +49,47 @@ export function Marquees() {
 }
 
 /* ---------------- Lanyard photo card ---------------- */
-/* Fabric strap geometry (viewBox 120x112, ribbon 34 wide around x=60).
-   The centerline has a built-in gentle bow so it never reads as a flat
-   straight bar, and `bend` shifts the mid control points so the strap
-   lags/bows as the card swings instead of rotating rigidly with it. */
+/* Double-strand fabric loop geometry (viewBox 140x120, each strand 22 wide).
+   Two strands hang from the top (as off-frame around the neck), bow gently
+   outward mid-way, then converge into the clip. `bend` shifts the mid
+   control points so both strands lag/bow as the card swings instead of
+   rotating rigidly with it; the right strand trails slightly more, so the
+   loop subtly opens/closes while swinging like real fabric. */
 function strapPaths(bend: number) {
   const b = Math.max(-22, Math.min(22, bend));
-  const c1x = 51 + b * 0.3;
-  const c2x = 56 + b;
-  const ex = 64 + b * 0.55;
-  const line = (ox: number) => `M ${60 + ox} 0 C ${c1x + ox} 34, ${c2x + ox} 72, ${ex + ox} 110`;
-  const body = [
-    `M 43 0 C ${c1x - 17} 34, ${c2x - 17} 72, ${ex - 17} 110`,
-    `L ${ex + 17} 110 C ${c2x + 17} 72, ${c1x + 17} 34, 77 0 Z`,
-  ].join(" ");
+  const strand = (topX: number, c1x: number, c2x: number, endX: number) => {
+    const line = (ox: number) => `M ${topX + ox} 0 C ${c1x + ox} 38, ${c2x + ox} 78, ${endX + ox} 114`;
+    const body = [
+      `M ${topX - 11} 0 C ${c1x - 11} 38, ${c2x - 11} 78, ${endX - 11} 114`,
+      `L ${endX + 11} 114 C ${c2x + 11} 78, ${c1x + 11} 38, ${topX + 11} 0 Z`,
+    ].join(" ");
+    return {
+      body,
+      foldDark: line(-4),
+      foldLight: line(5),
+      stitchA: line(-7.5),
+      stitchB: line(7.5),
+      twist: `M ${endX - 11} 92 L ${endX + 11} 102 L ${endX + 11} 110 L ${endX - 11} 100 Z`,
+      text: line(0),
+    };
+  };
+  const left = strand(45, 37 + b * 0.25, 43 + b * 0.85, 58 + b * 0.35);
+  const right = strand(95, 103 + b * 0.3, 97 + b, 82 + b * 0.4);
   return {
-    body,
-    foldDark: line(-7),
-    foldLight: line(8),
-    stitchL: line(-13),
-    twist: `M ${ex - 17} 84 L ${ex + 17} 96 L ${ex + 17} 104 L ${ex - 17} 92 Z`,
-    stitchR: line(13),
-    text: line(0),
+    bodyL: left.body,
+    bodyR: right.body,
+    foldDarkL: left.foldDark,
+    foldDarkR: right.foldDark,
+    foldLightL: left.foldLight,
+    foldLightR: right.foldLight,
+    stitchLL: left.stitchA,
+    stitchLR: left.stitchB,
+    stitchRL: right.stitchA,
+    stitchRR: right.stitchB,
+    twistL: left.twist,
+    twistR: right.twist,
+    textL: left.text,
+    textR: right.text,
   };
 }
 export function Lanyard() {
@@ -81,18 +100,10 @@ export function Lanyard() {
     const el = ref.current;
     if (!el || isCalm()) return;
     const strap = strapRef.current;
-    const parts = strap
-      ? {
-          body: strap.querySelector('[data-part="body"]'),
-          shadow: strap.querySelector('[data-part="shadow"]'),
-          foldDark: strap.querySelector('[data-part="foldDark"]'),
-          foldLight: strap.querySelector('[data-part="foldLight"]'),
-          twist: strap.querySelector('[data-part="twist"]'),
-          stitchL: strap.querySelector('[data-part="stitchL"]'),
-          stitchR: strap.querySelector('[data-part="stitchR"]'),
-          textPath: strap.querySelector('[data-part="textPath"]'),
-        }
-      : null;
+    const parts = new Map<string, Element>();
+    strap?.querySelectorAll("[data-part]").forEach((node) => {
+      parts.set(node.getAttribute("data-part") ?? "", node);
+    });
     let a = 9, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
     let targetA = a, hoverRot = 0, targetHoverRot = 0;
     let lastT = performance.now();
@@ -161,18 +172,27 @@ export function Lanyard() {
         // Barely-there idle sway so the card always hangs alive.
         const idleSway = Math.sin(now * 0.0007) * 0.8;
         el.style.transform = `rotate(${a + hoverRot + idleSway}deg)`;
-        // Fabric lag: strap bows away from the swing direction/velocity,
-        // like a real ribbon trailing behind the card.
-        if (parts?.body) {
+        // Fabric lag: both strands bow away from the swing direction/
+        // velocity, trailing behind the card like a real ribbon loop.
+        if (parts.size) {
           const p = strapPaths(-v * 0.12 - a * 0.35);
-          parts.body.setAttribute("d", p.body);
-          parts.shadow?.setAttribute("d", p.body);
-          parts.foldDark?.setAttribute("d", p.foldDark);
-          parts.foldLight?.setAttribute("d", p.foldLight);
-          parts.twist?.setAttribute("d", p.twist);
-          parts.stitchL?.setAttribute("d", p.stitchL);
-          parts.stitchR?.setAttribute("d", p.stitchR);
-          parts.textPath?.setAttribute("d", p.text);
+          const set = (key: string, d: string) => parts.get(key)?.setAttribute("d", d);
+          set("bodyL", p.bodyL);
+          set("bodyR", p.bodyR);
+          set("shadowL", p.bodyL);
+          set("shadowR", p.bodyR);
+          set("foldDarkL", p.foldDarkL);
+          set("foldDarkR", p.foldDarkR);
+          set("foldLightL", p.foldLightL);
+          set("foldLightR", p.foldLightR);
+          set("twistL", p.twistL);
+          set("twistR", p.twistR);
+          set("stitchLL", p.stitchLL);
+          set("stitchLR", p.stitchLR);
+          set("stitchRL", p.stitchRL);
+          set("stitchRR", p.stitchRR);
+          set("textPathL", p.textL);
+          set("textPathR", p.textR);
         }
       }
       raf = requestAnimationFrame(tick);
@@ -197,34 +217,45 @@ export function Lanyard() {
   return (
     <div className="relative flex flex-col items-center">
       <div ref={ref} className="origin-top flex flex-col items-center cursor-grab active:cursor-grabbing select-none touch-none will-change-transform" style={{ transform: "rotate(9deg)" }}>
-        <svg ref={strapRef} viewBox="0 0 120 112" className="w-30 h-28 overflow-visible" aria-hidden="true" focusable="false">
+        <svg ref={strapRef} viewBox="0 0 140 120" className="w-35 h-30 overflow-visible" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#5b21d6" />
-              <stop offset="30%" stopColor="#7e3af2" />
-              <stop offset="52%" stopColor="#a06bff" />
-              <stop offset="74%" stopColor="#7e3af2" />
-              <stop offset="100%" stopColor="#5520b8" />
+              <stop offset="0%" stopColor="#6528d8" />
+              <stop offset="28%" stopColor="#7e3af2" />
+              <stop offset="48%" stopColor="#8f57ff" />
+              <stop offset="72%" stopColor="#7e3af2" />
+              <stop offset="100%" stopColor="#5f23c4" />
             </linearGradient>
             <filter id="strapSoft" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="2.5" />
+              <feGaussianBlur stdDeviation="2.2" />
             </filter>
-            <path id="strapTextPath" data-part="textPath" d={strap0.text} fill="none" />
+            <path id="strapTextPathL" data-part="textPathL" d={strap0.textL} fill="none" />
+            <path id="strapTextPathR" data-part="textPathR" d={strap0.textR} fill="none" />
           </defs>
-          <path data-part="shadow" d={strap0.body} transform="translate(4 6)" fill="#0d1321" opacity="0.16" filter="url(#strapSoft)" />
-          <path data-part="body" d={strap0.body} fill="url(#strapShade)" />
-          <path data-part="foldDark" d={strap0.foldDark} fill="none" stroke="#2a0a5e" strokeOpacity="0.22" strokeWidth="7" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="foldLight" d={strap0.foldLight} fill="none" stroke="#d9c6ff" strokeOpacity="0.35" strokeWidth="5" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="twist" d={strap0.twist} fill="#2a0a5e" opacity="0.14" filter="url(#strapSoft)" />
-          <path data-part="stitchL" d={strap0.stitchL} fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="5 4" />
-          <path data-part="stitchR" d={strap0.stitchR} fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="5 4" />
-          <text className="fill-white text-[10px] font-bold tracking-[0.18em]">
-            <textPath href="#strapTextPath" startOffset="50%" textAnchor="middle">SUMAN PATWARY</textPath>
+          <path data-part="shadowL" d={strap0.bodyL} transform="translate(3 5)" fill="#0d1321" opacity="0.14" filter="url(#strapSoft)" />
+          <path data-part="shadowR" d={strap0.bodyR} transform="translate(3 5)" fill="#0d1321" opacity="0.14" filter="url(#strapSoft)" />
+          <path data-part="bodyL" d={strap0.bodyL} fill="url(#strapShade)" />
+          <path data-part="bodyR" d={strap0.bodyR} fill="url(#strapShade)" />
+          <path data-part="foldDarkL" d={strap0.foldDarkL} fill="none" stroke="#2a0a5e" strokeOpacity="0.16" strokeWidth="6" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="foldDarkR" d={strap0.foldDarkR} fill="none" stroke="#2a0a5e" strokeOpacity="0.16" strokeWidth="6" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="foldLightL" d={strap0.foldLightL} fill="none" stroke="#d9c6ff" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="foldLightR" d={strap0.foldLightR} fill="none" stroke="#d9c6ff" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" filter="url(#strapSoft)" />
+          <path data-part="twistL" d={strap0.twistL} fill="#2a0a5e" opacity="0.12" filter="url(#strapSoft)" />
+          <path data-part="twistR" d={strap0.twistR} fill="#2a0a5e" opacity="0.12" filter="url(#strapSoft)" />
+          <path data-part="stitchLL" d={strap0.stitchLL} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
+          <path data-part="stitchLR" d={strap0.stitchLR} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
+          <path data-part="stitchRL" d={strap0.stitchRL} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
+          <path data-part="stitchRR" d={strap0.stitchRR} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
+          <text className="fill-white text-[9px] font-bold tracking-[0.22em]">
+            <textPath href="#strapTextPathL" startOffset="50%" textAnchor="middle">SUMAN</textPath>
+          </text>
+          <text className="fill-white text-[9px] font-bold tracking-[0.22em]">
+            <textPath href="#strapTextPathR" startOffset="50%" textAnchor="middle">PATWARY</textPath>
           </text>
         </svg>
         <div className="relative -mt-2 flex h-5 w-16 items-center justify-center rounded-md shadow-md shadow-ink/30" style={{ background: "linear-gradient(180deg,#e8eaef 0%,#b9bec9 38%,#8f96a5 62%,#cdd2dc 100%)" }}>
           <span className="h-1.5 w-8 rounded-full bg-ink/55" />
-          <span aria-hidden="true" className="absolute -top-3.5 left-1/2 h-6 w-4 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm" />
+          <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-6 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm" />
         </div>
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
           <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-violet">
