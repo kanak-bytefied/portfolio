@@ -9,15 +9,15 @@ import { getLenis, isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Full 1→100 count on every load. Keep in sync with HERO_ENTRANCE_DELAY below. */
+/** Full 0→100 count on every load. Keep in sync with HERO_ENTRANCE_DELAY below. */
 const COUNT_DURATION = 1.5;
 /** Non-home routes show only the loading phase (brand + bar, no count) for this long, then the same panel exit. */
 export const LOADING_DURATION = 0.9;
 /** Hero entrance starts just as the count finishes and the panels slide away. */
-export const HERO_ENTRANCE_DELAY = 1.9;
+export const HERO_ENTRANCE_DELAY = 1.7;
 
 /** Global route loader (mounted in the root layout): every route starts
- *  behind this overlay. Home plays the full 1→100 count; every other route
+ *  behind this overlay. Home plays the full 0→100 count; every other route
  *  shows just the loading phase, then the identical panel exit. Keyed by
  *  pathname so each navigation remounts it fresh. */
 export function Loader() {
@@ -26,7 +26,7 @@ export function Loader() {
   // back/forward cache (bfcache), where JS state — including the loader's
   // `gone` flag — is frozen instead of remounted, so effects alone would
   // never re-run. Remounting via `key` gives each replay fresh state
-  // (count starts at 1, panels untransformed) instead of resetting state
+  // (count starts at 0, panels untransformed) instead of resetting state
   // from inside an effect.
   const [runId, setRunId] = useState(0);
 
@@ -40,16 +40,17 @@ export function Loader() {
   }, []);
 
   // No sessionStorage/"seen" shortcut: every reload, SPA return and
-  // bfcache restore mounts a fresh loader and replays the full 1→100 count.
+  // bfcache restore mounts a fresh loader and replays the full 0→100 count.
   return <LoaderInner key={`${pathname}-${runId}`} isHome={pathname === "/"} />;
 }
 
 function LoaderInner({ isHome }: { isHome: boolean }) {
   const root = useRef<HTMLDivElement>(null);
+  const countRef = useRef<HTMLDivElement>(null);
   // null until the effect starts counting: the server-rendered /
   // pre-hydration phase is a distinct loading screen (brand +
   // progress bar, no number slot), so the sequence reads
-  // loading -> counting -> page, and users never see a frozen "1"
+  // loading -> counting -> page, and users never see a frozen "0"
   // or a half-empty counting layout while JS/CSS still load.
   const [count, setCount] = useState<number | null>(null);
   const [gone, setGone] = useState(false);
@@ -81,14 +82,22 @@ function LoaderInner({ isHome }: { isHome: boolean }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let rafCount: number | null = null;
     if (isHome) {
-      // Switch to the counting layout right away (number starts at 1)
+      // Switch to the counting layout right away (number starts at 0)
       // instead of waiting for the tween's first tick, which can lag
       // behind hydration work and make the count appear mid-flight.
-      rafCount = requestAnimationFrame(() => setCount(1));
-      const obj = { v: 1 };
+      // Linear ease + direct DOM text updates: constant speed 0→100
+      // with no easing slowdown anywhere (98→100 included), no
+      // per-frame React re-render hitch, and no breakpoint between
+      // numbers — just one continuous fast count.
+      rafCount = requestAnimationFrame(() => setCount(0));
+      const obj = { v: 0 };
       tween = gsap.to(obj, {
-        v: 100, duration: COUNT_DURATION, ease: "power2.inOut",
-        onUpdate: () => setCount(Math.min(100, Math.max(1, Math.round(obj.v)))),
+        v: 100, duration: COUNT_DURATION, ease: "none",
+        onUpdate: () => {
+          if (countRef.current) {
+            countRef.current.textContent = String(Math.min(100, Math.max(0, Math.round(obj.v))));
+          }
+        },
         onComplete: playExit,
       });
     } else {
@@ -153,7 +162,7 @@ function LoaderInner({ isHome }: { isHome: boolean }) {
             <>
               <Image src="/images/logo.png" alt="" aria-hidden="true" width={1888} height={539} className="loader-logo-sm self-start" />
               <div className="loader-bottom flex items-end justify-end gap-4">
-                <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
+                <div ref={countRef} className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
               </div>
             </>
           )}
@@ -181,9 +190,9 @@ export function HomeFx() {
       // count, so the delay is the same on every load.
       const delay = HERO_ENTRANCE_DELAY;
       gsap.set("#htitle .c", { yPercent: 115 });
-      gsap.to("#htitle .c", { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "expo.out", delay });
+      gsap.to("#htitle .c", { yPercent: 0, duration: 0.7, stagger: 0.045, ease: "expo.out", delay });
       gsap.from("#knot", {
-        scale: 0.3, rotate: -120, opacity: 0, duration: 1.6, ease: "expo.out", delay,
+        scale: 0.3, rotate: -120, opacity: 0, duration: 1.05, ease: "expo.out", delay,
         onComplete: () => {
           // Create the scroll scrub only now: created up front it recorded
           // the entrance's start values (scale 0.3 / rotate -120) as ITS
@@ -196,7 +205,7 @@ export function HomeFx() {
           });
         },
       });
-      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, delay: delay + 0.2, clearProps: "all" });
+      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.55, stagger: 0.05, delay: delay + 0.08, clearProps: "all" });
       gsap.to("#htitle > span:nth-child(odd)", {
         xPercent: -8, ease: "none",
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
@@ -265,8 +274,8 @@ export function CtaKnotFx() {
  *  effect remounts for the whole subtree (hero, cursor, magnetic, marquee).
  *  Entrance uses set()+to() (the HomeFx pattern): set()+from() records the
  *  already-hidden values as the tween END, making the animation a no-op
- *  that leaves elements invisible. The page-transition curtain is owned by
- *  Curtain.tsx, header progress/hide by Header.tsx, the footer #giant
+ *  that leaves elements invisible. The global route loader is owned by
+ *  Loader above, header progress/hide by Header.tsx, the footer #giant
  *  reveal by Footer.tsx, and the sticky-index scrollspy by ServiceIndex —
  *  none of those are duplicated here. */
 export function ServicesHeroFx() {
