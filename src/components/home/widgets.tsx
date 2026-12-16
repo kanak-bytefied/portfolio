@@ -6,68 +6,6 @@ import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
 import { SERVICES, SERVICE_SHOT } from "@/data/services";
 import { isCalm } from "@/lib/scroll";
 
-/* ---------------- Hero particle canvas ---------------- */
-export function HeroCanvas() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const c = ref.current;
-    if (!c || isCalm()) return;
-    const x = c.getContext("2d");
-    if (!x) return;
-    let W = 0, H = 0, raf = 0, mx = -999, my = -999, vis = true;
-    type P = { x: number; y: number; vx: number; vy: number };
-    let pts: P[] = [];
-    const size = () => {
-      W = c.width = c.offsetWidth; H = c.height = c.offsetHeight;
-      pts = Array.from({ length: Math.min(90, Math.max(10, W / 16 | 0)) }, () => ({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-      }));
-    };
-    size();
-    const hero = c.parentElement;
-    const onMove = (e: PointerEvent) => {
-      const r = c.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top;
-    };
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
-    io.observe(c);
-    window.addEventListener("resize", size);
-    hero?.addEventListener("pointermove", onMove as EventListener);
-    const frame = () => {
-      if (vis) {
-        x.clearRect(0, 0, W, H);
-        pts.forEach((p, i) => {
-          p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
-          x.fillStyle = "rgba(245,246,248,.35)";
-          x.fillRect(p.x, p.y, 2, 2);
-          const d = Math.hypot(p.x - mx, p.y - my);
-          if (d < 170) {
-            x.strokeStyle = `rgba(199,255,0,${1 - d / 170})`;
-            x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mx, my); x.stroke();
-          }
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j], e = Math.hypot(p.x - q.x, p.y - q.y);
-            if (e < 110) {
-              x.strokeStyle = `rgba(126,58,242,${(1 - e / 110) * 0.5})`;
-              x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
-            }
-          }
-        });
-      }
-      raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", size);
-      hero?.removeEventListener("pointermove", onMove as EventListener);
-      io.disconnect();
-    };
-  }, []);
-  return <canvas id="field" ref={ref} className="absolute inset-0 w-full h-full" aria-hidden="true" />;
-}
-
 /* ---------------- Double marquee (scroll-velocity reactive) ---------------- */
 export function Marquees() {
   const a = useRef<HTMLDivElement>(null);
