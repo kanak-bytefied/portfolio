@@ -13,7 +13,7 @@ export default function CaseStudyIndexPage() {
       <RouteHeroFx />
       <HeroTitleDriftFx />
       <main id="top">
-        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16">
           <div className="absolute -right-40 top-0 w-[55vw] h-[55vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-center">
             <div>

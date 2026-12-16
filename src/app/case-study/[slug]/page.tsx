@@ -33,12 +33,14 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
       <HeroTitleDriftFx />
       <ChapterNav />
       <main id="top">
-        <section id="hero" className="relative overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative overflow-hidden hero-top pb-16">
           <div className="absolute -top-40 left-1/3 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <FloatArt src={art(c.heroArt)} float={1.2} className="absolute right-[2%] top-24 w-28 md:w-64" />
           <div className="wrap relative">
             <Link href="/case-study" className="hfade inline-block rounded-full border border-white/20 px-5 py-2 text-sm">All case studies</Link>
-            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] mt-8" id="htitle">
+            {/* mt-5 (not mt-8): the hero-top plus the 38px back-link pill puts
+                this heading at 170px — the same y as the home heading. */}
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] mt-5" id="htitle">
               <Words text={c.name} />
             </h1>
             <p className="hfade mt-4 text-2xl md:text-4xl font-display font-bold text-lime max-w-3xl">{c.headline}</p>

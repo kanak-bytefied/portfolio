@@ -14,7 +14,7 @@ export default function ServicesPage() {
     <PageMotion>
       <ServicesHeroFx />
       <main id="top">
-        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16">
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           {/* Orbit system sits behind the heading like the home hero knot:
               the full-width type runs over its left edge instead of being

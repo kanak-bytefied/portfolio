@@ -16,7 +16,7 @@ export default function Home() {
       <HomeFx />
       <main id="top">
         {/* HERO */}
-        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16">
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-205 opacity-40 md:opacity-90">
             <Image id="knot" src={art("knot")} alt="" aria-hidden="true" width={800} height={800} priority className="w-full" />
