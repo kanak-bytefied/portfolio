@@ -148,7 +148,7 @@ export function ReviewsGrid() {
           {current.map(([quote, author], i) => (
             <figure
               key={`${i}-${page}`}
-              className={`group relative overflow-hidden rounded-4xl border border-white/10 p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 transition-[translate,rotate,scale,box-shadow,filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-2.5 hover:rotate-0 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/40 hover:border-white/40 hover:brightness-105 will-change-transform ${i % 2 ? "rotate-1" : "-rotate-1"} ${colors[i % colors.length]}`}
+              className={`group relative overflow-hidden rounded-4xl border border-white/10 p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 transition-[translate,rotate,scale,box-shadow,filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:rotate-0 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/40 hover:border-white/40 hover:brightness-105 will-change-transform ${i % 2 ? "rotate-1" : "-rotate-1"} ${colors[i % colors.length]}`}
             >
               <span aria-hidden="true" className="absolute -top-3 right-5 font-display text-8xl leading-none opacity-15 select-none transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:opacity-30 group-hover:-rotate-6">&ldquo;</span>
               <div className="relative flex gap-1 text-xl" role="img" aria-label="5 out of 5">

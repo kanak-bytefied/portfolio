@@ -117,20 +117,28 @@ export function Lanyard() {
   useEffect(() => {
     const el = ref.current;
     if (!el || isCalm()) return;
-    let a = 6, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
-    let hoverRot = 0, targetHoverRot = 0;
+    let a = 9, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
+    let targetA = a, hoverRot = 0, targetHoverRot = 0;
+    let lastT = performance.now();
 
     const downFn = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("label")) return;
-      down = true; x0 = e.clientX; a0 = a; v = 0;
+      down = true; x0 = e.clientX; a0 = a; targetA = a; v = 0;
       el.setPointerCapture(e.pointerId);
     };
     const moveFn = (e: PointerEvent) => {
       if (!down) return;
-      a = Math.max(-35, Math.min(35, a0 - (e.clientX - x0) / 6));
-      el.style.transform = `rotate(${a}deg)`;
+      // Raw target from the pointer; the tick smooths `a` toward it,
+      // so the card trails the pointer instead of snapping 1:1 to it.
+      targetA = Math.max(-40, Math.min(40, a0 - (e.clientX - x0) / 6));
     };
-    const upFn = () => { down = false; };
+    const upFn = () => {
+      if (!down) return;
+      down = false;
+      // Carry the drag's release velocity into the swing, boosted a
+      // touch, so letting go flings the card into a bigger hang.
+      v = Math.max(-110, Math.min(110, v)) * 1.3;
+    };
 
     // Subtle hover rotation (Z-axis only, like drag but subtle)
     const hoverFn = (e: MouseEvent) => {
@@ -150,20 +158,33 @@ export function Lanyard() {
     io.observe(el);
     window.addEventListener("mousemove", hoverFn);
 
-    const tick = () => {
-      if (vis && !down) {
-        // Spring physics for drag rotation
-        const stiffness = 0.15;
-        const damping = 0.85;
-        v += -a * stiffness;
-        v *= damping;
-        a += v;
-        if (Math.abs(a) < 0.01 && Math.abs(v) < 0.01) {
-          a = 0; v = 0;
+    const tick = (now: number) => {
+      // dt-based physics: same motion at 60Hz and 144Hz alike.
+      const dt = Math.min((now - lastT) / 1000, 1 / 30);
+      lastT = now;
+      if (vis) {
+        if (down) {
+          // Exponential follow + smoothed velocity tracking for the fling.
+          const prevA = a;
+          a += (targetA - a) * (1 - Math.exp(-dt * 20));
+          if (dt > 0) v = v * 0.65 + ((a - prevA) / dt) * 0.35;
+        } else {
+          // Damped pendulum: ~1.2s period, light damping, so a release
+          // swings overshoot -> undershoot several times before settling.
+          const omega2 = 28;
+          const damping = 1.15;
+          const h = dt / 2;
+          for (let i = 0; i < 2; i++) {
+            v += (-omega2 * a - damping * v) * h;
+            a += v * h;
+          }
+          if (Math.abs(a) < 0.02 && Math.abs(v) < 0.05) { a = 0; v = 0; }
         }
-        // Smooth hover rotation interpolation
-        hoverRot += (targetHoverRot - hoverRot) * 0.12;
-        el.style.transform = `rotate(${a + hoverRot}deg)`;
+        // Smooth hover interpolation (frame-rate independent)
+        hoverRot += (targetHoverRot - hoverRot) * (1 - Math.exp(-dt * 8));
+        // Barely-there idle sway so the card always hangs alive.
+        const idleSway = Math.sin(now * 0.0007) * 0.8;
+        el.style.transform = `rotate(${a + hoverRot + idleSway}deg)`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -185,7 +206,7 @@ export function Lanyard() {
 
   return (
     <div className="relative flex flex-col items-center">
-      <div ref={ref} className="origin-top flex flex-col items-center cursor-grab select-none touch-none" style={{ transform: "rotate(6deg)" }}>
+      <div ref={ref} className="origin-top flex flex-col items-center cursor-grab active:cursor-grabbing select-none touch-none will-change-transform" style={{ transform: "rotate(9deg)" }}>
         <div className="w-10 h-24 bg-violet text-white text-[10px] flex items-center justify-center [writing-mode:vertical-rl] font-bold">SUMAN PATWARY</div>
         <div className="w-14 h-4 rounded bg-ink" />
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
