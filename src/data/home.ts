@@ -31,6 +31,13 @@ export const REVIEWS: Array<[string, string]> = [
   ['"He turned three hours of daily admin into a button. My team thought it was a trick."', "Sample client, agency owner"],
   ['"We saw a working version in week one. No surprises at the end, not even on the invoice."', "Sample client, SaaS founder"],
   ['"The site is fast, sharp and we can edit it ourselves. That was all we wanted, and we got more."', "Sample client, shop owner"],
+  ['"Support replies used to take a day. Now the agent drafts them in a minute and my team just approves."', "Sample client, support lead"],
+  ['"Bookings stopped depending on phone calls. Clients pick a slot, we just show up ready."', "Sample client, clinic owner"],
+  ['"Invoices that took an afternoon now file themselves. The review queue is the only manual step left."', "Sample client, operations manager"],
+  ['"Orders come in from the website while we sleep. The kitchen screen ended the lost-ticket chaos."', "Sample client, restaurant owner"],
+  ['"Live delivery updates killed the ‘where is my order?’ calls. Customers track it themselves now."', "Sample client, delivery manager"],
+  ['"One person owned design, build and launch. Our dashboard went from spreadsheet mess to one calm screen."', "Sample client, finance lead"],
+  ['"Staff find answers in seconds, with sources. Nobody digs through shared folders anymore."', "Sample client, HR manager"],
+  ['"Enquiries get scored and followed up within a minute. We stopped losing weekend leads."', "Sample client, sales director"],
+  ['"The store pages load instantly on phones. Checkout went from complaint topic to non-issue."', "Sample client, e-commerce owner"],
 ];
-
-export const TOTAL_REVIEWS = 512;

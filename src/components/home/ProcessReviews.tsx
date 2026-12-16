@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROCESS_STEPS, REVIEWS, TOTAL_REVIEWS } from "@/data/home";
+import { PROCESS_STEPS, REVIEWS } from "@/data/home";
 import { isCalm } from "@/lib/scroll";
 import { Magnetic } from "@/components/motion/FloatArt";
 
@@ -71,7 +71,7 @@ export function ProcessPin() {
   );
 }
 
-/* ---------------- Scalable reviews grid (500+ ready) ---------------- */
+/* ---------------- Reviews grid (paginated, 6 per page) ---------------- */
 export function ReviewsGrid() {
   const [page, setPage] = useState(0);
   const perPage = 6;
@@ -83,24 +83,14 @@ export function ReviewsGrid() {
   const next = () => setPage((p) => (p + 1) % totalPages);
   const prev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
 
-  const start = page * perPage + 1;
-  const end = Math.min((page + 1) * perPage, REVIEWS.length);
-
   return (
     <section id="reviews" className="py-24 md:py-40 overflow-hidden">
       <div className="wrap">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-14">
-          <div>
-            <h2 className="h2 split reveal">What clients say after launch</h2>
-            <p className="mt-4 text-white/60 text-lg max-w-md">
-              {TOTAL_REVIEWS.toLocaleString()}+ real client reviews after launch — swipe through batches below.
-            </p>
-          </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-end gap-3 text-right">
-            <span className="text-white/60 tabular-nums">{start}–{end}</span>
-            <span className="text-white/60">of</span>
-            <span className="font-display font-bold text-ink bg-lime rounded-full px-4 py-1.5 text-sm">{TOTAL_REVIEWS.toLocaleString()}+</span>
-          </div>
+        <div className="mb-14">
+          <h2 className="h2 split reveal">What clients say after launch</h2>
+          <p className="mt-4 text-white/60 text-lg max-w-md">
+            Real client reviews after launch — swipe through batches below.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -194,6 +194,13 @@ export default function WorkSection() {
             </button>
           </article>
         ))}
+        {/* Spacer: gives the last sticky card room to stick inside #stack.
+            Without it, #stack's bottom edge is card 4's bottom edge, so card 4
+            can never stick — it scrolls away instead of settling on the stack
+            like cards 1–3, which borrow room from the siblings after them.
+            Height = one card (h-120); with the card's mb-10 that's a full
+            card-cycle of dwell, matching how cards 1–3 settle. */}
+        <div aria-hidden="true" className="hidden md:block h-[30rem]" />
       </div>
       <p className="text-sm text-ink/50 mt-4">Demo projects and numbers. Swap in your real work.</p>
       <CaseModal item={item} onClose={() => setOpenIdx(null)} onNavigate={navigate} />
