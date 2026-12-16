@@ -345,29 +345,6 @@ button:hover .roll span {
   outline: 3px solid #c7ff00;
   outline-offset: 4px;
 }
-.flip {
-  perspective: 1200px;
-}
-.flip > span {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
-}
-.flip > span > span {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-}
-.flip .back {
-  transform: rotateY(180deg);
-}
-.flip[aria-pressed="true"] > span {
-  transform: rotateY(180deg);
-}
-@media (hover: hover) {
-  .flip:hover > span {
-    transform: rotateY(180deg);
-  }
-}
 .skill {
   position: absolute;
   left: 0;

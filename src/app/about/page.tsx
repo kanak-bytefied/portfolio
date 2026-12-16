@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
-import { Portrait, Journey, Toolbox, ValueCards } from "@/components/about/widgets";
+import { Portrait, Journey, Toolbox, Principles } from "@/components/about/widgets";
 import { RouteHeroFx } from "@/components/home/LoaderFx";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
@@ -70,11 +70,27 @@ export default function AboutPage() {
         </section>
 
         <section className="py-24 md:py-36 relative overflow-hidden">
-          <FloatArt src={art("twist")} float={1} className="absolute right-[3%] top-8 w-24 md:w-52" />
+          <div className="absolute -left-24 top-1/4 h-64 w-64 rounded-full bg-violet/25 blur-[120px]" aria-hidden="true" />
+          <FloatArt src={art("twist")} float={1} className="absolute right-[3%] bottom-8 w-20 md:w-32 opacity-80" />
           <div className="wrap relative">
-            <h2 className="h2 split reveal"><Words text="How I like to work" /></h2>
-            <p className="mt-4 text-white/60 text-lg">Hover or tap a card to flip it.</p>
-            <ValueCards />
+            <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-20">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.32em] text-white/40">
+                  <span className="h-px w-8 bg-lime/60" aria-hidden="true" />
+                  Working style
+                </p>
+                <h2 className="h2 split reveal mt-5"><Words text="How I like to work" /></h2>
+                <p className="mt-6 max-w-sm text-lg text-white/60">
+                  Four rules I keep on every project — what you can expect from me long before launch day.
+                </p>
+                <Magnetic>
+                  <a href={`mailto:${SITE.email}`} className="mag mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-7 py-4 font-semibold text-ink">
+                    Work with me <span aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
+              </div>
+              <Principles />
+            </div>
           </div>
         </section>
 

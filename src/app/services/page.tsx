@@ -14,24 +14,13 @@ export default function ServicesPage() {
     <PageMotion>
       <ServicesHeroFx />
       <main id="top">
-        <section id="hero" className="relative min-h-svh flex items-center overflow-hidden pt-28 pb-16">
-          <div className="absolute -left-40 top-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
-          <div className="wrap relative w-full grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-center">
-            <div>
-              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
-                <span className="block"><Words text="Services" /></span>
-                <span className="block text-lime"><Words text="that earn" /></span>
-                <span className="block"><Words text="their keep" /></span>
-              </h1>
-              <p className="hfade mt-8 text-lg md:text-xl text-white/70 max-w-xl">
-                Six things I do for founders and teams: automate the busywork, build the product and put it on a site people trust.
-              </p>
-              <div className="hfade mt-8 flex flex-wrap gap-3">
-                <Magnetic><a href="#list" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4">Explore services</a></Magnetic>
-                <Magnetic><a href="#estimate" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Plan my project</a></Magnetic>
-              </div>
-            </div>
-            <div id="system" className="relative aspect-square w-full max-w-130 mx-auto">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
+          <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
+          {/* Orbit system sits behind the heading like the home hero knot:
+              the full-width type runs over its left edge instead of being
+              boxed into a grid column (which made the heading wrap/break). */}
+          <div id="systemWrap" className="absolute right-[-18%] top-[14%] w-[88vw] md:right-[2%] md:top-[8%] md:w-[44vw] max-w-170 opacity-40 md:opacity-90">
+            <div id="system" className="relative aspect-square w-full">
               <div className="orbit w-full h-full" aria-hidden="true" />
               <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />
               <Image id="core" src={art("gyro")} alt="" aria-hidden="true" width={520} height={520} priority className="absolute inset-[22%] w-[56%]" />
@@ -50,6 +39,22 @@ export default function ServicesPage() {
                     {s.short}
                   </a>
                 ))}
+              </div>
+            </div>
+          </div>
+          <div className="wrap relative w-full pb-8 pt-32">
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
+              <span className="block whitespace-nowrap"><Words text="Services" /></span>
+              <span className="block whitespace-nowrap text-lime"><Words text="that earn" /></span>
+              <span className="block whitespace-nowrap"><Words text="their keep" /></span>
+            </h1>
+            <div className="hfade mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
+              <p className="text-lg md:text-xl text-white/70 max-w-xl">
+                Six things I do for founders and teams: automate the busywork, build the product and put it on a site people trust.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Magnetic><a href="#list" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4">Explore services</a></Magnetic>
+                <Magnetic><a href="#estimate" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Plan my project</a></Magnetic>
               </div>
             </div>
           </div>

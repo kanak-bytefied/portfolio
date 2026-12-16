@@ -288,41 +288,76 @@ export function Toolbox() {
   );
 }
 
-/* ---------------- flip value cards ---------------- */
-export function ValueCards() {
-  const [pressed, setPressed] = useState<boolean[]>(VALUES.map(() => false));
+/* ---------------- working principles ---------------- */
+export function Principles() {
+  const [open, setOpen] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
-      const valsEl = ref.current?.querySelector<HTMLDivElement>("#vals");
-      const valEls = ref.current?.querySelectorAll<HTMLElement>(".val");
-      if (valsEl && valEls && valEls.length) {
-        gsap.from(Array.from(valEls), {
-          y: 120, rotate: (i) => (i - 1.5) * 5, opacity: 0, duration: 1, ease: "back.out(1.4)", stagger: 0.1,
-          scrollTrigger: { trigger: valsEl, start: "top 85%" },
+      const rows = ref.current?.querySelectorAll<HTMLElement>(".val");
+      if (rows?.length)
+        gsap.from(Array.from(rows), {
+          y: 28, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.09,
+          scrollTrigger: { trigger: ref.current, start: "top 80%" },
         });
-      }
     }, ref);
     return () => ctx.revert();
   }, []);
   return (
-    <div id="vals" ref={ref} className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {VALUES.map(([front, back], i) => (
-        <button
-          key={front}
-          className="flip val text-left h-72"
-          aria-pressed={pressed[i]}
-          onClick={() => setPressed((p) => p.map((v, k) => (k === i ? !v : v)))}
-        >
-          <span className="h-full">
-            <span className="rounded-4xl bg-panel p-7 flex items-end">
-              <span className="font-display font-extrabold text-4xl">{front}</span>
-            </span>
-            <span className="back rounded-4xl bg-violet p-7 flex items-center text-xl font-semibold">{back}</span>
-          </span>
-        </button>
-      ))}
+    <div ref={ref}>
+      <div className="flex items-center justify-between border-b border-white/10 pb-4 text-[10px] font-semibold uppercase tracking-[.3em] text-white/35">
+        <span>The rules</span>
+        <span>{String(VALUES.length).padStart(2, "0")} principles</span>
+      </div>
+      {VALUES.map((v, i) => {
+        const active = open === i;
+        return (
+          <div key={v.title} className="val group border-b border-white/10">
+            <h3>
+              <button
+                type="button"
+                className="flex w-full items-center gap-4 py-6 text-left md:gap-6 md:py-7"
+                aria-expanded={active}
+                aria-controls={`principle-${i}`}
+                onClick={() => setOpen(active ? -1 : i)}
+              >
+                <span className={`font-display text-xs font-bold tabular-nums tracking-[.2em] transition-colors ${active ? "text-lime" : "text-white/25 group-hover:text-lime/70"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1">
+                  <span className="block text-[10px] uppercase tracking-[.3em] text-white/30">{v.kicker}</span>
+                  <span className={`mt-1 block font-display text-2xl font-bold transition-colors md:text-3xl ${active ? "text-lime" : "text-white group-hover:text-lime/80"}`}>
+                    {v.title}
+                  </span>
+                </span>
+                <span
+                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${active ? "border-lime bg-lime" : "border-white/20 group-hover:border-lime/60"}`}
+                  aria-hidden="true"
+                >
+                  <span className={`absolute h-px w-3.5 transition-colors ${active ? "bg-ink" : "bg-white/70 group-hover:bg-lime"}`} />
+                  <span className={`absolute h-3.5 w-px transition-all duration-300 ${active ? "rotate-90 bg-ink opacity-0" : "bg-white/70 group-hover:bg-lime"}`} />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`principle-${i}`}
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+            >
+              <div className="overflow-hidden">
+                <div className="max-w-md pb-7 pl-7 md:pl-11">
+                  <p className="text-white/70">{v.text}</p>
+                  <p className="mt-2 text-sm text-white/45">{v.note}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <p className="mt-8 flex items-center gap-3 text-sm text-white/40">
+        <span className="h-px w-8 bg-lime/60" aria-hidden="true" />
+        No surprises. No lock-in. That&apos;s the deal.
+      </p>
     </div>
   );
 }

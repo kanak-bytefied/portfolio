@@ -11,9 +11,29 @@ export const TOOLBOX = [
   "n8n", "Make", "Stripe", "Supabase", "RAG", "Docker", "WordPress", "REST APIs", "HubSpot", "TypeScript",
 ];
 
-export const VALUES: Array<[string, string]> = [
-  ["Say it early", "Bad news on day two is useful. On launch day it is expensive."],
-  ["Own the outcome", "The job is done when your number moves, not when the code is merged."],
-  ["Keep it simple", "The plain solution your team can maintain beats the clever one."],
-  ["Leave you free", "Your accounts, your code, your docs. No lock in."],
+export const VALUES = [
+  {
+    kicker: "Communication",
+    title: "Say it early",
+    text: "Bad news on day two is useful. On launch day it is expensive.",
+    note: "A written update every week, and a ping the moment something slips.",
+  },
+  {
+    kicker: "Ownership",
+    title: "Own the outcome",
+    text: "The job is done when your number moves, not when the code is merged.",
+    note: "I track the metric we agreed on, not my task list.",
+  },
+  {
+    kicker: "Craft",
+    title: "Keep it simple",
+    text: "The plain solution your team can maintain beats the clever one.",
+    note: "If your team can't run it without me, I built the wrong thing.",
+  },
+  {
+    kicker: "Trust",
+    title: "Leave you free",
+    text: "Your accounts, your code, your docs. No lock in.",
+    note: "No proprietary hosting, no hostage dashboards, no call-us buttons.",
+  },
 ];
