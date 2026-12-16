@@ -16,14 +16,14 @@ export default function Home() {
       <HomeFx />
       <main id="top">
         {/* HERO */}
-        <section id="hero" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16">
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-205 opacity-40 md:opacity-90">
             <Image id="knot" src={art("knot")} alt="" aria-hidden="true" width={800} height={800} priority className="w-full" />
           </div>
           <FloatArt src={art("blob")} float={1.4} className="absolute left-[44%] top-[16%] w-20 md:w-32" />
           <FloatArt src={art("cube")} float={-1} className="absolute right-[5%] bottom-[30%] w-20 md:w-36 hidden md:block" />
-          <div className="wrap relative w-full pb-8 pt-32">
+          <div className="wrap relative w-full">
             <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
               <span className="relative flex w-2 h-2">
                 <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
@@ -40,11 +40,11 @@ export default function Home() {
               <span className="block whitespace-nowrap text-lime"><Words text="software that" /></span>
               <span className="block whitespace-nowrap"><Words text="works alone" /></span>
             </h1>
-            <div className="hfade mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
+            <div className="hfade mt-8">
               <p className="text-lg md:text-xl text-white/70 max-w-xl">
                 I&apos;m Suman, a developer for AI automation, full stack web apps and SaaS. You bring the busywork or the idea, I ship the system.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Magnetic><a href="#work" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4">See selected work</a></Magnetic>
                 <Magnetic><a href="#contact" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Start a project</a></Magnetic>
               </div>

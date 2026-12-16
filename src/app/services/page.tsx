@@ -14,7 +14,7 @@ export default function ServicesPage() {
     <PageMotion>
       <ServicesHeroFx />
       <main id="top">
-        <section id="hero" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16">
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           {/* Orbit system sits behind the heading like the home hero knot:
               the full-width type runs over its left edge instead of being
@@ -42,17 +42,17 @@ export default function ServicesPage() {
               </div>
             </div>
           </div>
-          <div className="wrap relative w-full pb-8 pt-32">
+          <div className="wrap relative w-full">
             <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
               <span className="block whitespace-nowrap"><Words text="Services" /></span>
               <span className="block whitespace-nowrap text-lime"><Words text="that earn" /></span>
               <span className="block whitespace-nowrap"><Words text="their keep" /></span>
             </h1>
-            <div className="hfade mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
+            <div className="hfade mt-8">
               <p className="text-lg md:text-xl text-white/70 max-w-xl">
                 Six things I do for founders and teams: automate the busywork, build the product and put it on a site people trust.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Magnetic><a href="#list" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4">Explore services</a></Magnetic>
                 <Magnetic><a href="#estimate" className="mag inline-block rounded-full border border-white/25 px-7 py-4">Plan my project</a></Magnetic>
               </div>

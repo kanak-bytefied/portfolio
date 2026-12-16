@@ -13,7 +13,7 @@ export default function ProjectsPage() {
       <RouteHeroFx />
       <HeroTitleDriftFx />
       <main id="top">
-        <section id="hero" className="relative h-svh min-h-160 overflow-hidden flex items-center justify-center text-center">
+        <section id="hero" className="relative min-h-svh flex flex-col justify-start overflow-hidden pt-28 pb-16 text-center">
           <Wall />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,19,33,.94)_0%,rgba(13,19,33,.72)_45%,rgba(13,19,33,.35)_100%)]" aria-hidden="true" />
           <FloatArt src={art("spring")} float={1.2} className="absolute left-[3%] top-[16%] w-24 md:w-44" />

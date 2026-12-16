@@ -33,7 +33,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
       <HeroTitleDriftFx />
       <ChapterNav />
       <main id="top">
-        <section id="hero" className="relative overflow-hidden pt-36 pb-16">
+        <section id="hero" className="relative overflow-hidden pt-28 pb-16">
           <div className="absolute -top-40 left-1/3 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <FloatArt src={art(c.heroArt)} float={1.2} className="absolute right-[2%] top-24 w-28 md:w-64" />
           <div className="wrap relative">
