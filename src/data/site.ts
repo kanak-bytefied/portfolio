@@ -1,6 +1,6 @@
 export const SITE = {
   name: "SUMAN",
-  email: "hello@example.com",
+  email: "Suman@bytefied.com",
   github: "https://github.com",
   linkedin: "https://linkedin.com",
   tagline: "AI automation, full stack and SaaS development for founders and growing teams.",

@@ -37,9 +37,9 @@ export default function AboutPage() {
               <Words text="I started by making pages look good. Then clients kept asking why they still had to do everything by hand. So I learned to build the part behind the page, and then the part that runs it for you." />
             </p>
             <dl className="mt-20 grid grid-cols-2 md:grid-cols-4 border-y border-ink/15">
-              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 mt-1">Projects shipped</dt></div>
-              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="5">5</span></dd><dt className="text-ink/60 mt-1">Years building</dt></div>
-              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="35">35</span>+</dd><dt className="text-ink/60 mt-1">Happy clients</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="780">780</span>+</dd><dt className="text-ink/60 mt-1">Projects shipped</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="6">6</span>+</dd><dt className="text-ink/60 mt-1">Years building</dt></div>
+              <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 mt-1">Happy clients</dt></div>
               <div className="py-8 px-2"><dd className="font-display font-extrabold text-5xl md:text-7xl"><span data-count="6">6</span></dd><dt className="text-ink/60 mt-1">Services offered</dt></div>
             </dl>
           </div>

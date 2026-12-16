@@ -32,3 +32,5 @@ export const REVIEWS: Array<[string, string]> = [
   ['"We saw a working version in week one. No surprises at the end, not even on the invoice."', "Sample client, SaaS founder"],
   ['"The site is fast, sharp and we can edit it ourselves. That was all we wanted, and we got more."', "Sample client, shop owner"],
 ];
+
+export const TOTAL_REVIEWS = 512;

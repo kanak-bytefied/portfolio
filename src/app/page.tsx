@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
-import { HeroCanvas, Lanyard, ChartBlock, ServiceAccordion, Marquees } from "@/components/home/widgets";
+import { Lanyard, ChartBlock, ServiceAccordion, Marquees } from "@/components/home/widgets";
 import WorkSection from "@/components/home/WorkSection";
-import { ProcessPin, ReviewsDeck } from "@/components/home/ProcessReviews";
+import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { Loader, HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { COMPARISON, EXPERIENCE } from "@/data/home";
@@ -18,7 +18,6 @@ export default function Home() {
       <main id="top">
         {/* HERO */}
         <section id="hero" className="relative min-h-svh flex flex-col justify-end overflow-hidden">
-          <HeroCanvas />
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div id="knotWrap" className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-205 opacity-40 md:opacity-90">
             <Image id="knot" src={art("knot")} alt="" aria-hidden="true" width={800} height={800} priority className="w-full" />
@@ -33,10 +32,14 @@ export default function Home() {
               </span>
               Open for new projects
             </p>
-            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[12.6vw] md:text-[10.4vw] xl:text-[9.6rem]" id="htitle">
-              <span className="block"><Words text="I build" /></span>
-              <span className="block text-lime"><Words text="software that" /></span>
-              <span className="block"><Words text="works alone" /></span>
+            {/* Sizes fitted so the longest line ("software that", 7.93em wide
+                measured) stays within .wrap at every breakpoint; nowrap on
+                each line additionally prevents mid-phrase wraps (e.g. during
+                font swap) from splitting the heading into 4+ visual lines. */}
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
+              <span className="block whitespace-nowrap"><Words text="I build" /></span>
+              <span className="block whitespace-nowrap text-lime"><Words text="software that" /></span>
+              <span className="block whitespace-nowrap"><Words text="works alone" /></span>
             </h1>
             <div className="hfade mt-8 grid md:grid-cols-[1fr_auto] gap-6 items-end">
               <p className="text-lg md:text-xl text-white/70 max-w-xl">
@@ -59,13 +62,14 @@ export default function Home() {
               <Lanyard />
               <div>
                 <h2 className="h2 split reveal"><Words text="A developer who thinks like your operations team" /></h2>
-                <p className="mt-8 text-lg md:text-xl text-ink/70 max-w-2xl">
+                <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
                   I design, code and deploy the whole thing: the website people see, the product behind the login and the automations that run at 3 a.m. One person who owns it from first call to launch day.
                 </p>
-                <dl className="mt-12 grid grid-cols-3 border-y border-ink/15 divide-x divide-ink/15">
-                  <div className="py-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 text-sm mt-1">Projects shipped</dt></div>
-                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="5">5</span></dd><dt className="text-ink/60 text-sm mt-1">Years building</dt></div>
-                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="35">35</span>+</dd><dt className="text-ink/60 text-sm mt-1">Happy clients</dt></div>
+                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15">
+                  <div className="py-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="780">780</span>+</dd><dt className="text-ink/60 text-sm mt-1">Projects shipped</dt></div>
+                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="6">6</span>+</dd><dt className="text-ink/60 text-sm mt-1">Years building</dt></div>
+                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 text-sm mt-1">Happy clients</dt></div>
+                  <div className="py-6 pl-4 md:pl-6"><dd className="font-display font-extrabold text-4xl md:text-6xl"><span data-count="87">87</span>%</dd><dt className="text-ink/60 text-sm mt-1">Repeat clients</dt></div>
                 </dl>
                 <ol className="mt-4" id="exp">
                   {EXPERIENCE.map((e) => (
@@ -164,9 +168,7 @@ export default function Home() {
         <ProcessPin />
 
         {/* REVIEWS */}
-        <section id="reviews" className="py-24 md:py-40 overflow-hidden">
-          <ReviewsDeck />
-        </section>
+        <ReviewsGrid />
 
         {/* Knot tween must be created after ProcessPin's pin-spacer (see CtaKnotFx) */}
         <CtaKnotFx />

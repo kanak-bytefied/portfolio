@@ -129,6 +129,10 @@ export function HomeFx() {
     if (isCalm()) return;
     const scope = document.getElementById("top");
     if (!scope) return;
+    // Scrub tween created in the entrance onComplete (below); held here so
+    // cleanup can kill it + its ScrollTrigger (it is created after the
+    // context callback returns, so ctx.revert() may not own it).
+    let knotScrub: gsap.core.Tween | undefined;
     const ctx = gsap.context(() => {
       const from = (t: string, v: gsap.TweenVars) =>
         gsap.from(t, { ...v, scrollTrigger: { trigger: t === ".pop" ? ".pop" : t, start: "top 85%" } });
@@ -138,13 +142,21 @@ export function HomeFx() {
       const delay = HERO_ENTRANCE_DELAY;
       gsap.set("#htitle .c", { yPercent: 115 });
       gsap.to("#htitle .c", { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "expo.out", delay });
-      gsap.from("#knot", { scale: 0.3, rotate: -120, opacity: 0, duration: 1.6, ease: "expo.out", delay });
-      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, delay: delay + 0.2, clearProps: "all" });
-
-      gsap.to("#knot", {
-        rotate: 160, scale: 1.25, ease: "none",
-        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+      gsap.from("#knot", {
+        scale: 0.3, rotate: -120, opacity: 0, duration: 1.6, ease: "expo.out", delay,
+        onComplete: () => {
+          // Create the scroll scrub only now: created up front it recorded
+          // the entrance's start values (scale 0.3 / rotate -120) as ITS
+          // start, so the first scroll snapped the knot tiny before it
+          // regrew. Starting from the settled scale 1 / rotate 0, scroll
+          // now shrinks (and rotates) it gradually through the hero.
+          knotScrub = gsap.to("#knot", {
+            rotate: 160, scale: 0.6, ease: "none",
+            scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 1 },
+          });
+        },
       });
+      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, delay: delay + 0.2, clearProps: "all" });
       gsap.to("#htitle > span:nth-child(odd)", {
         xPercent: -8, ease: "none",
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
@@ -170,6 +182,8 @@ export function HomeFx() {
     window.addEventListener("load", onLoad);
     return () => {
       window.removeEventListener("load", onLoad);
+      knotScrub?.scrollTrigger?.kill();
+      knotScrub?.kill();
       ctx.revert();
     };
   }, []);

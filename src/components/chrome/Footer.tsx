@@ -67,6 +67,7 @@ export default function Footer() {
           <ul className="space-y-2">
             <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="tel:01785396746">01785396746</a></li>
             <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           </ul>
         </div>

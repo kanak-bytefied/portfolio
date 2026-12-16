@@ -76,6 +76,10 @@ body {
   pointer-events: none;
   z-index: 90;
   display: none;
+  /* Lime cursor disappears on lime/white sections; difference blending
+     inverts it against any backdrop (black on lime, blue-violet on white,
+     lime on dark) so it stays visible everywhere. */
+  mix-blend-mode: difference;
 }
 #cur {
   width: 40px;
