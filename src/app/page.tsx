@@ -89,7 +89,7 @@ export default function Home() {
         <section id="services" className="py-24 md:py-36">
           <div className="wrap">
             <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
-              <h2 className="h2 split reveal"><Words text="What people hire me for right now" /></h2>
+              <h2 className="h2 split reveal"><Words text="My Services" /></h2>
               <p className="text-white/60">The most requested freelance work in AI, SaaS and web. Open a row to see what you get.</p>
             </div>
             <ServiceAccordion />
@@ -102,7 +102,7 @@ export default function Home() {
           <FloatArt src={art("blob")} float={-1.6} className="absolute right-[5%] bottom-10 w-24 md:w-44" />
           <div className="wrap relative">
             <p className="pov split font-display font-bold text-[2rem] leading-[1.12] md:text-6xl md:leading-[1.08] tracking-tight max-w-5xl mx-auto text-center">
-              <Words text="A website that only looks good is a poster. Yours should answer leads, move data and take payments while you sleep. I care about the pixels because people judge you in seconds, and about the system because that is where the money is." />
+              <Words text="Looks aren't enough. Your website should bring you customers — even while you sleep." />
             </p>
           </div>
         </section>
