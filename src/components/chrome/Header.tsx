@@ -1,12 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE, shot } from "@/data/site";
-import { SERVICES, SERVICE_SHOT } from "@/data/services";
+import { NAV_LINKS, SITE } from "@/data/site";
+import { SERVICES } from "@/data/services";
 import { Magnetic } from "../motion/FloatArt";
 import { startScroll, stopScroll } from "@/lib/scroll";
+
+const SERVICE_ICONS: Record<string, ReactNode> = {
+  automation: (<><path d="M12 8V4" /><path d="M8 4h8" /><rect x="4" y="8" width="16" height="12" rx="2" /><path d="M9 14h.01M15 14h.01" /></>),
+  saas: (<><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></>),
+  fullstack: (<><path d="m8 8-4 4 4 4" /><path d="m16 8 4 4-4 4" /><path d="M13.5 6l-3 12" /></>),
+  websites: (<><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z" /></>),
+  chatbot: (<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z" />),
+  integration: (<><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></>),
+};
+
+const ArrowRight = ({ className = "h-[17px] w-[17px]" }: { className?: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6" />
+  </svg>
+);
 
 export default function Header() {
   const pathname = usePathname();
@@ -14,6 +29,7 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [progress, setProgress] = useState(0);
   const [svcOpen, setSvcOpen] = useState(false);
+  const [activeSvc, setActiveSvc] = useState(0);
   const svcTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openSvc = () => {
@@ -22,8 +38,9 @@ export default function Header() {
   };
   const closeSvc = () => {
     if (svcTimer.current) clearTimeout(svcTimer.current);
-    svcTimer.current = setTimeout(() => setSvcOpen(false), 150);
+    svcTimer.current = setTimeout(() => { setSvcOpen(false); setActiveSvc(0); }, 150);
   };
+  const activeService = SERVICES[activeSvc] ?? SERVICES[0];
 
   useEffect(() => () => { if (svcTimer.current) clearTimeout(svcTimer.current); }, []);
 
@@ -50,6 +67,7 @@ export default function Header() {
     setPrevPathname(pathname);
     setOpen(false);
     setSvcOpen(false);
+    setActiveSvc(0);
   }
 
   const isActive = (href: string) =>
@@ -81,10 +99,10 @@ export default function Header() {
                   onMouseLeave={l.href === "/services" ? closeSvc : undefined}
                   onFocus={l.href === "/services" ? openSvc : undefined}
                   onBlur={(e) => {
-                    if (l.href === "/services" && !e.currentTarget.contains(e.relatedTarget as Node | null)) setSvcOpen(false);
+                    if (l.href === "/services" && !e.currentTarget.contains(e.relatedTarget as Node | null)) { setSvcOpen(false); setActiveSvc(0); }
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === "Escape" && l.href === "/services") setSvcOpen(false);
+                    if (e.key === "Escape" && l.href === "/services") { setSvcOpen(false); setActiveSvc(0); }
                   }}
                 >
                   <Link
@@ -106,40 +124,84 @@ export default function Header() {
                       className={`absolute inset-x-0 top-full hidden transition-all duration-200 md:block ${svcOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0 pointer-events-none"}`}
                     >
                       <div className="pt-3">
-                        <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-panel/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
-                          <div className="grid grid-cols-2 gap-1 lg:grid-cols-3">
-                            {SERVICES.map((s, i) => (
+                        <div className="max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain overflow-x-hidden rounded-2xl border border-ink/10 bg-white text-ink shadow-[0_24px_60px_rgba(3,2,11,0.24)]">
+                          <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
+                            <div className="min-w-0 p-7">
+                              <p className="mb-4 text-xs font-medium leading-[1.5] text-[#6e7585]">My Services</p>
+                              <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
+                                {SERVICES.map((s, i) => (
+                                  <li key={s.id} className="min-w-0">
+                                    <Link
+                                      href={`/services#${s.id}`}
+                                      tabIndex={svcOpen ? 0 : -1}
+                                      aria-current={activeSvc === i || undefined}
+                                      onClick={() => setSvcOpen(false)}
+                                      onMouseEnter={() => setActiveSvc(i)}
+                                      onFocus={() => setActiveSvc(i)}
+                                      className={`group flex min-h-[88px] items-start gap-3.5 rounded-[10px] px-3 py-4 text-ink transition-colors duration-150 hover:bg-[#f5f8ff] focus-visible:bg-[#f5f8ff] ${activeSvc === i ? "bg-[#f5f8ff]" : ""}`}
+                                    >
+                                      <span className="flex w-7 shrink-0 items-center justify-center pt-px" style={{ color: s.id === "websites" || s.id === "fullstack" ? "#7e3af2" : s.color }}>
+                                        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[23px] w-[23px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                          {SERVICE_ICONS[s.id]}
+                                        </svg>
+                                      </span>
+                                      <span className="flex min-w-0 flex-1 flex-col gap-[7px]">
+                                        <span className="text-base font-medium leading-[1.4] tracking-[-0.015em]">{s.name}</span>
+                                        <span className="line-clamp-2 text-xs font-normal leading-[1.6] text-[#5d626f]">{s.blurb}</span>
+                                      </span>
+                                      <span aria-hidden="true" className="mt-1 shrink-0 text-violet opacity-0 transition-all duration-200 [transform:translateX(-4px)] group-hover:opacity-100 group-hover:[transform:none] group-focus-visible:opacity-100 group-focus-visible:[transform:none]">
+                                        <ArrowRight />
+                                      </span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div className="mt-5 border-t border-ink/10 pt-4">
+                                <Link
+                                  href="/services"
+                                  tabIndex={svcOpen ? 0 : -1}
+                                  onClick={() => setSvcOpen(false)}
+                                  className="group inline-flex min-h-[44px] items-center gap-[18px] text-sm font-semibold text-violet hover:underline"
+                                >
+                                  View all services
+                                  <span aria-hidden="true" className="inline-flex transition-transform duration-300 group-hover:translate-x-1"><ArrowRight className="h-[18px] w-[18px]" /></span>
+                                </Link>
+                              </div>
+                            </div>
+                            <aside
+                              className="hidden min-h-[370px] flex-col justify-between gap-8 p-8 text-white lg:flex"
+                              style={{ background: `radial-gradient(ellipse at 100% 100%, ${activeService.id === "fullstack" || activeService.id === "websites" ? "#7e3af280" : `${activeService.color}70`}, transparent 75%), #131c53` }}
+                            >
+                              <div key={activeService.id} className="svc-aside-reveal">
+                                <span className="mb-7 block text-[#c1c8ff]">
+                                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+                                    {SERVICE_ICONS[activeService.id]}
+                                  </svg>
+                                </span>
+                                <p className="mb-3 text-[11px] leading-[1.5] text-[#c1c8ff]">How we can help</p>
+                                <h3 className="m-0 font-display text-[26px] font-normal leading-[1.25] tracking-[-0.025em]">{activeService.name}</h3>
+                                <span className="mt-4 block text-sm leading-[1.7] text-[#dde1ff]">{activeService.headline}</span>
+                                <span className="mt-3 block text-xs font-semibold uppercase tracking-wide text-lime">{activeService.weeks}-week build</span>
+                                <Link
+                                  href={`/services#${activeService.id}`}
+                                  tabIndex={svcOpen ? 0 : -1}
+                                  onClick={() => setSvcOpen(false)}
+                                  className="group mt-5 inline-flex min-h-[48px] items-center gap-4 text-sm font-semibold text-white hover:text-[#c1c8ff]"
+                                >
+                                  See Details
+                                  <span aria-hidden="true" className="inline-flex transition-transform duration-300 group-hover:translate-x-1"><ArrowRight className="h-[19px] w-[19px]" /></span>
+                                </Link>
+                              </div>
                               <Link
-                                key={s.id}
-                                href={`/services#${s.id}`}
+                                href="/#contact"
                                 tabIndex={svcOpen ? 0 : -1}
                                 onClick={() => setSvcOpen(false)}
-                                style={{ transitionDelay: svcOpen ? `${i * 35}ms` : "0ms" }}
-                                className={`group flex items-center gap-3 rounded-2xl p-3 transition-[opacity,transform,background-color] duration-200 hover:bg-white/5 ${svcOpen ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+                                className="group flex min-h-[48px] items-center justify-between gap-3 border-t border-white/15 py-3 text-xs leading-[1.5] text-[#dde1ff] hover:text-white"
                               >
-                                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl" style={{ background: s.color }}>
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={shot(SERVICE_SHOT[s.id] ?? "flowdesk")} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-110" />
-                                  <span aria-hidden="true" className="absolute inset-0 opacity-20 mix-blend-multiply" style={{ background: s.color }} />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block font-display text-[15px] font-bold leading-tight">{s.name}</span>
-                                  <span className="mt-0.5 block line-clamp-2 text-[13px] leading-snug text-white/55">{s.blurb}</span>
-                                  <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-lime/80">{s.weeks}-week build</span>
-                                </span>
+                                Discuss your project
+                                <span aria-hidden="true" className="inline-flex transition-transform duration-300 group-hover:translate-x-1"><ArrowRight /></span>
                               </Link>
-                            ))}
-                          </div>
-                          <div className="mt-2 flex items-center justify-between gap-4 border-t border-white/10 px-3 pb-1 pt-3">
-                            <p className="text-sm text-white/55">AI, SaaS and web — built end to end, launched and supported.</p>
-                            <Link
-                              href="/services"
-                              tabIndex={svcOpen ? 0 : -1}
-                              onClick={() => setSvcOpen(false)}
-                              className="shrink-0 text-sm font-semibold text-lime hover:underline"
-                            >
-                              View all services →
-                            </Link>
+                            </aside>
                           </div>
                         </div>
                       </div>

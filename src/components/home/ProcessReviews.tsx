@@ -91,27 +91,8 @@ export function ReviewsGrid() {
   const next = () => { dirRef.current = 1; setPage((p) => (p + 1) % totalPages); };
   const prev = () => { dirRef.current = -1; setPage((p) => (p - 1 + totalPages) % totalPages); };
 
-  // First reveal when the grid scrolls into view
-  useEffect(() => {
-    if (isCalm() || !gridRef.current) return;
-    const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>("figure"));
-    if (!cards.length) return;
-    // Clean rise-in (no opacity fade, no rotation): cards are always fully
-    // visible; they just travel up 44px and settle with a long expo tail.
-    const tween = gsap.from(cards, {
-      y: 44, duration: 1, ease: "expo.out", stagger: 0.09,
-      clearProps: "transform",
-      scrollTrigger: { trigger: gridRef.current, start: "top 82%", once: true },
-    });
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return () => {
-      window.removeEventListener("load", onLoad);
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
+  // No entrance animation by design: cards render in their final position
+  // (no rise/fade), so nothing moves up when the section scrolls into view.
 
   // Smooth directional slide on page change: new cards enter from the
   // side they are heading toward (next → from right, prev → from left).
@@ -124,15 +105,15 @@ export function ReviewsGrid() {
     if (isCalm() || !gridRef.current) return;
     const cards = gridRef.current.querySelectorAll<HTMLElement>("figure");
     if (!cards.length) return;
-    gsap.fromTo(cards, { x: dirRef.current * 44, y: 14, autoAlpha: 0 }, {
-      x: 0, y: 0, autoAlpha: 1, duration: 0.6, ease: "expo.out", stagger: 0.07,
+    gsap.fromTo(cards, { x: dirRef.current * 44, autoAlpha: 0 }, {
+      x: 0, autoAlpha: 1, duration: 0.6, ease: "expo.out", stagger: 0.07,
       clearProps: "transform,opacity,visibility", overwrite: true,
     });
   }, [page]);
 
-  // Hover is pure CSS (below): all properties share one 500ms expo-out
-  // transition, so lift/tilt/scale/shadow move together smoothly with no
-  // JS-driven transform fighting the transition timing.
+  // Hover is pure CSS (below) and never moves the card vertically or
+  // scales/rotates it: only shadow, border, and brightness respond, all
+  // sharing one 500ms expo-out transition.
 
   return (
     <section id="reviews" className="py-24 md:py-40 overflow-hidden">
@@ -148,7 +129,7 @@ export function ReviewsGrid() {
           {current.map(([quote, author], i) => (
             <figure
               key={`${i}-${page}`}
-              className={`group relative overflow-hidden rounded-4xl border border-white/10 p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 transition-[translate,rotate,scale,box-shadow,filter] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:rotate-0 hover:scale-[1.03] hover:shadow-2xl hover:shadow-black/40 hover:border-white/40 hover:brightness-105 will-change-transform ${i % 2 ? "rotate-1" : "-rotate-1"} ${colors[i % colors.length]}`}
+              className={`group relative overflow-hidden rounded-4xl border border-white/10 p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 transition-[box-shadow,filter,border-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:shadow-2xl hover:shadow-black/40 hover:border-white/40 hover:brightness-105 ${i % 2 ? "rotate-1" : "-rotate-1"} ${colors[i % colors.length]}`}
             >
               <span aria-hidden="true" className="absolute -top-3 right-5 font-display text-8xl leading-none opacity-15 select-none transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:opacity-30 group-hover:-rotate-6">&ldquo;</span>
               <div className="relative flex gap-1 text-xl" role="img" aria-label="5 out of 5">
@@ -156,8 +137,7 @@ export function ReviewsGrid() {
                   <span
                     key={si}
                     aria-hidden="true"
-                    className="inline-block transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1"
-                    style={{ transitionDelay: `${si * 45}ms` }}
+                    className="inline-block"
                   >
                     ★
                   </span>
