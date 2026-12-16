@@ -128,7 +128,7 @@ function LoaderInner({ isHome }: { isHome: boolean }) {
         #loader #l1,#loader #l2{position:absolute;inset:0}
         #loader #l2{background:#7e3af2}
         #loader #l1{background:#0d1321;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
-        #loader .loader-logo-sm{height:38px;width:auto}
+        #loader .loader-logo-sm{height:38px;width:auto;align-self:flex-start}
         #loader .loader-logo-lg{height:64px;width:auto}
         #loader .loader-bottom{display:flex;align-items:flex-end;justify-content:flex-end;gap:16px}
         #loader .loader-msg{color:rgba(255,255,255,.6);max-width:12rem}
@@ -151,7 +151,7 @@ function LoaderInner({ isHome }: { isHome: boolean }) {
             </div>
           ) : (
             <>
-              <Image src="/images/logo.png" alt="" aria-hidden="true" width={1888} height={539} className="loader-logo-sm" />
+              <Image src="/images/logo.png" alt="" aria-hidden="true" width={1888} height={539} className="loader-logo-sm self-start" />
               <div className="loader-bottom flex items-end justify-end gap-4">
                 <div className="loader-count font-display font-extrabold text-[28vw] md:text-[18vw] leading-[.8] text-lime tabular-nums">{count}</div>
               </div>
@@ -295,14 +295,17 @@ export function ServicesHeroFx() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh()).catch(() => undefined);
 
     const ctx = gsap.context(() => {
-      // --- entrance (after first paint; no loader/curtain on direct load) ---
+      // --- entrance (synced to the global loader exit below; elements are
+      // set hidden immediately so nothing flashes before the panels lift) ---
       gsap.set("#htitle .c", { yPercent: 115 });
       gsap.set("#core", { scale: 0, rotate: -180 });
       gsap.set(".orbit", { scale: 0.4, autoAlpha: 0 });
       gsap.set(".moon", { autoAlpha: 0 });
       gsap.set(".hfade", { y: 30, autoAlpha: 0 });
 
-      gsap.timeline({ delay: 0.15 })
+      // Delay synced to the global loader's non-home exit: the loading
+      // phase (LOADING_DURATION) then the panel slide-up reveal the hero.
+      gsap.timeline({ delay: 1.5 })
         .to("#htitle .c", { yPercent: 0, duration: 1.1, stagger: 0.08, ease: "expo.out" })
         .to("#core", { scale: 1, rotate: 0, duration: 1.4, ease: "expo.out" }, "<")
         .to(".orbit", { scale: 1, autoAlpha: 1, duration: 1.2, stagger: 0.1, ease: "expo.out" }, "<")
