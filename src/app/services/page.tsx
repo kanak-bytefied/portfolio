@@ -18,8 +18,11 @@ export default function ServicesPage() {
           <div className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           {/* Orbit system sits behind the heading like the home hero knot:
               the full-width type runs over its left edge instead of being
-              boxed into a grid column (which made the heading wrap/break). */}
-          <div id="systemWrap" className="absolute right-[-18%] top-[16%] w-[88vw] md:right-[2%] md:top-[13%] md:w-[44vw] max-w-170 opacity-40 md:opacity-90">
+              boxed into a grid column (which made the heading wrap/break).
+              Sized with svh as well as vw: the square (and the chips that
+              orbit outside it) can never run past the viewport bottom, even
+              on short laptop windows. */}
+          <div id="systemWrap" className="absolute right-[-18%] top-[12svh] w-[min(88vw,72svh)] md:right-[2%] md:top-[12svh] md:w-[min(44vw,80svh)] max-w-170 opacity-40 md:opacity-90">
             <div id="system" className="relative aspect-square w-full">
               <div className="orbit w-full h-full" aria-hidden="true" />
               <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />

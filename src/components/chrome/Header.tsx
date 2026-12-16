@@ -4,10 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE } from "@/data/site";
+import { NAV_LINKS } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { Magnetic } from "../motion/FloatArt";
-import { startScroll, stopScroll } from "@/lib/scroll";
 
 const SERVICE_ICONS: Record<string, ReactNode> = {
   automation: (<><path d="M12 8V4" /><path d="M8 4h8" /><rect x="4" y="8" width="16" height="12" rx="2" /><path d="M9 14h.01M15 14h.01" /></>),
@@ -26,7 +25,6 @@ const ArrowRight = ({ className = "h-[17px] w-[17px]" }: { className?: string })
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [progress, setProgress] = useState(0);
   const [svcOpen, setSvcOpen] = useState(false);
@@ -63,10 +61,14 @@ export default function Header() {
     else startScroll();
   }, [open]);
 
+  useEffect(() => {
+    if (open) stopScroll();
+    else startScroll();
+  }, [open]);
+
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    setOpen(false);
     setSvcOpen(false);
     setActiveSvc(0);
   }
@@ -84,7 +86,7 @@ export default function Header() {
       <header
         id="nav"
         className="fixed top-3 inset-x-0 z-60 transition-transform duration-500"
-        style={{ transform: hidden && !open && !svcOpen ? "translateY(-120%)" : "" }}
+        style={{ transform: hidden && !svcOpen ? "translateY(-120%)" : "" }}
       >
         <div className="wrap relative">
           <nav className="flex items-center justify-between rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-3">
@@ -217,29 +219,10 @@ export default function Header() {
                   Let&apos;s talk
                 </Link>
               </Magnetic>
-              <button
-                className="md:hidden rounded-full border border-white/20 px-4 text-sm"
-                aria-expanded={open}
-                aria-controls="menu"
-                onClick={() => setOpen((v) => !v)}
-              >
-                {open ? "Close" : "Menu"}
-              </button>
             </div>
           </nav>
         </div>
       </header>
-      <div
-        id="menu"
-        className={`fixed inset-0 z-55 bg-violet ${open ? "flex" : "hidden"} flex-col justify-center px-8 gap-3 font-display font-extrabold text-5xl`}
-      >
-        {NAV_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
-        ))}
-        <a href={`mailto:${SITE.email}`} className="text-2xl font-sans font-semibold mt-6 underline underline-offset-4">
-          {SITE.email}
-        </a>
-      </div>
     </>
   );
 }
