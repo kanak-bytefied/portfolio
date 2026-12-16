@@ -175,7 +175,6 @@ function LoaderInner({ isHome }: { isHome: boolean }) {
 /** Section reveals specific to the home page + hero entrance (runs over #top main). */
 export function HomeFx() {
   useEffect(() => {
-    if (isCalm()) return;
     const scope = document.getElementById("top");
     if (!scope) return;
     // Scrub tween created in the entrance onComplete (below); held here so
