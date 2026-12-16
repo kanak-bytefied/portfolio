@@ -109,24 +109,22 @@ export function FlowSim() {
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const userToggled = useRef(false);
+  const manualPaused = useRef(false);
 
   const done = step >= FLOW_SIM.length - 1;
 
   // Auto-play when the section scrolls into view; pause off-screen.
-  // Once the user takes manual control, the observer stops driving it.
+  // Reduced-motion users get no autoplay (explicit button presses
+  // still run — a click is consent), and a manual pause is respected
+  // when scrolling back into view.
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         const e = entries[0];
-        if (isCalm()) {
-          if (e.isIntersecting) setStep(FLOW_SIM.length - 1);
-          return;
-        }
         if (e.isIntersecting) {
-          if (!userToggled.current) setPlaying(true);
+          if (!isCalm() && !manualPaused.current) setPlaying(true);
         } else {
           setPlaying(false);
         }
@@ -149,13 +147,11 @@ export function FlowSim() {
   }, [playing, step, done]);
 
   const toggle = () => {
-    userToggled.current = true;
-    if (isCalm()) { setStep(FLOW_SIM.length - 1); return; }
-    setPlaying((p) => !p);
+    manualPaused.current = playing;
+    setPlaying(!playing);
   };
   const replay = () => {
-    userToggled.current = true;
-    if (isCalm()) { setStep(FLOW_SIM.length - 1); return; }
+    manualPaused.current = false;
     setStep(-1);
     setPlaying(true);
   };
@@ -172,16 +168,12 @@ export function FlowSim() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="h2 split reveal max-w-3xl"><Words text="Watch an automation run" /></h2>
         <div className="flex flex-wrap gap-3">
-          <Magnetic>
-            <button id="run" onClick={toggle} aria-pressed={playing} className="mag rounded-full bg-lime text-ink font-semibold px-8 py-4">
-              {playing ? "❚❚ Pause" : step < 0 ? "▶ Run the workflow" : done ? "▶ Run again" : "▶ Resume"}
-            </button>
-          </Magnetic>
-          <Magnetic>
-            <button onClick={replay} className="mag rounded-full border border-white/25 px-8 py-4 font-semibold">
-              ↻ Replay
-            </button>
-          </Magnetic>
+          <button type="button" id="run" onClick={toggle} aria-pressed={playing} className="rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95">
+            {playing ? "❚❚ Pause" : step < 0 ? "▶ Run the workflow" : done ? "▶ Run again" : "▶ Resume"}
+          </button>
+          <button type="button" onClick={replay} className="rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95">
+            ↻ Replay
+          </button>
         </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
@@ -389,7 +381,7 @@ export function FaqList() {
           <button
             id={`faq-btn-${i}`}
             aria-controls={`faq-panel-${i}`}
-            className="w-full flex items-center justify-between gap-4 text-left py-6"
+            className="w-full flex cursor-pointer items-center justify-between gap-4 text-left py-6"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? -1 : i)}
           >

@@ -201,4 +201,8 @@ export function getBotReply(raw: string): BotReply {
 }
 
 export const WELCOME_MESSAGE =
+  "Hey! I'm Suman AI Assistant — Ask me about services, pricing, timelines, or tap a topic below.";
+
+/** Pre-rename welcome text; stored histories are migrated on load. */
+export const OLD_WELCOME_MESSAGE =
   "Hey! I'm Suman AI ✳ Ask me about services, pricing, timelines — or tap a topic below.";

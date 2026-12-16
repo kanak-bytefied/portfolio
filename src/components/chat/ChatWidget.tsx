@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { getBotReply, WELCOME_MESSAGE } from "@/lib/chatBrain";
+import { getBotReply, WELCOME_MESSAGE, OLD_WELCOME_MESSAGE } from "@/lib/chatBrain";
 import { SITE } from "@/data/site";
 
 /**
@@ -116,7 +116,10 @@ export default function ChatWidget() {
         const valid = Array.isArray(parsed)
           ? parsed.filter((m) => m && (m.role === "user" || m.role === "bot") && typeof m.text === "string")
           : [];
-        setMessages(valid.length ? valid.slice(-40) : [WELCOME]);
+        const migrated = valid.map((m) =>
+          m.text === OLD_WELCOME_MESSAGE ? { ...m, text: WELCOME_MESSAGE } : m,
+        );
+        setMessages(migrated.length ? migrated.slice(-40) : [WELCOME]);
         setSeen(localStorage.getItem(SEEN_KEY) === "1");
       } catch {
         setMessages([WELCOME]);
@@ -230,10 +233,10 @@ export default function ChatWidget() {
   const fabLabel = open ? "Close chat" : "Chat with Suman AI";
 
   return (
-    <div className="fixed right-4 bottom-4 z-[85] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className="pointer-events-none fixed right-4 bottom-4 z-[85] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {/* Teaser invite */}
       {teaser && !open && (
-        <div className="chat-msg flex items-center gap-2 rounded-2xl rounded-br-md border border-white/10 bg-ink px-4 py-2.5 shadow-2xl shadow-black/40">
+        <div className="chat-msg pointer-events-auto flex items-center gap-2 rounded-2xl rounded-br-md border border-white/10 bg-ink px-4 py-2.5 shadow-2xl shadow-black/40">
           <button type="button" onClick={openChat} className="cursor-pointer text-left text-sm text-paper">
             Chat with <span className="font-display font-bold text-lime">Suman AI</span> ✳
             <span className="mt-0.5 block text-xs text-white/50">Ask about services or pricing</span>
@@ -373,7 +376,7 @@ export default function ChatWidget() {
         onClick={() => (open ? setOpen(false) : openChat())}
         aria-expanded={open}
         aria-label={fabLabel}
-        className="relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-lime text-ink shadow-2xl shadow-lime/25 transition hover:scale-105 active:scale-95"
+        className="pointer-events-auto relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-lime text-ink shadow-2xl shadow-lime/25 transition hover:scale-105 active:scale-95"
       >
         {!seen && !open && <span className="chat-ping absolute inset-0 rounded-full bg-lime/40" aria-hidden="true" />}
         {!seen && !open && (
