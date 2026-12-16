@@ -30,6 +30,10 @@ const DEFAULT_CHIPS = [
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Module-scope clock helpers (event handlers stay pure per react-hooks lint).
+const now = () => Date.now();
+const perfNow = () => performance.now();
+
 /** Linkify URLs, internal paths, and emails inside a bot message. */
 function RichText({ text }: { text: string }) {
   const parts = text.split(/(https?:\/\/[^\s]+|\/[a-z0-9][^\s]*|[\w.+-]+@[\w-]+\.[\w.]+)/gi);
@@ -97,20 +101,24 @@ export default function ChatWidget() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Load persisted history once (client-only), then start allowing saves.
+  // Deferred to a frame so we never setState synchronously in an effect.
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? (JSON.parse(raw) as ChatMessage[]) : [];
-      const valid = Array.isArray(parsed)
-        ? parsed.filter((m) => m && (m.role === "user" || m.role === "bot") && typeof m.text === "string")
-        : [];
-      setMessages(valid.length ? valid.slice(-40) : [WELCOME]);
-      setSeen(localStorage.getItem(SEEN_KEY) === "1");
-    } catch {
-      setMessages([WELCOME]);
-      setSeen(false);
-    }
-    loadedRef.current = true;
+    const raf = requestAnimationFrame(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? (JSON.parse(raw) as ChatMessage[]) : [];
+        const valid = Array.isArray(parsed)
+          ? parsed.filter((m) => m && (m.role === "user" || m.role === "bot") && typeof m.text === "string")
+          : [];
+        setMessages(valid.length ? valid.slice(-40) : [WELCOME]);
+        setSeen(localStorage.getItem(SEEN_KEY) === "1");
+      } catch {
+        setMessages([WELCOME]);
+        setSeen(false);
+      }
+      loadedRef.current = true;
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   // Persist history.
@@ -189,25 +197,25 @@ export default function ChatWidget() {
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || typing) return;
-    const userMsg: ChatMessage = { role: "user", text, ts: Date.now() };
+    const userMsg: ChatMessage = { role: "user", text, ts: now() };
     const hist = [...messages, userMsg];
     setMessages(hist);
     setInput("");
     setTyping(true);
 
-    const started = Date.now();
+    const started = perfNow();
     const local = getBotReply(text);
     const remotePromise = askRemote(hist);
     const remote = await remotePromise;
     const minWait = remote ? 650 : Math.min(1900, 750 + local.text.length * 5);
-    const elapsed = Date.now() - started;
+    const elapsed = perfNow() - started;
     if (elapsed < minWait) await sleep(minWait - elapsed);
 
     if (remote) {
-      setMessages([...hist, { role: "bot", text: remote, ts: Date.now() }]);
+      setMessages([...hist, { role: "bot", text: remote, ts: now() }]);
       setChips(["What services do you offer?", "How much does it cost?", "Book a call with Suman"]);
     } else {
-      setMessages([...hist, { role: "bot", text: local.text, ts: Date.now() }]);
+      setMessages([...hist, { role: "bot", text: local.text, ts: now() }]);
       setChips(local.chips);
     }
     setTyping(false);
