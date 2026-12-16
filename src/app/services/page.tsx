@@ -18,7 +18,7 @@ export default function ServicesPage() {
           <div className="absolute -left-40 top-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-center">
             <div>
-              <h1 className="split font-display font-extrabold uppercase leading-[.88] tracking-[-.045em] text-[13vw] md:text-[9vw] lg:text-[6.4rem]" id="htitle">
+              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
                 <span className="block"><Words text="Services" /></span>
                 <span className="block text-lime"><Words text="that earn" /></span>
                 <span className="block"><Words text="their keep" /></span>

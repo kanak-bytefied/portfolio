@@ -17,7 +17,7 @@ export default function CaseStudyIndexPage() {
           <div className="absolute -right-40 top-0 w-[55vw] h-[55vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-center">
             <div>
-              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[17vw] md:text-[11vw] lg:text-[8rem]" id="htitle">
+              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
                 <span className="block"><Words text="The story" /></span>
                 <span className="block text-lime"><Words text="behind" /></span>
                 <span className="block"><Words text="the build" /></span>

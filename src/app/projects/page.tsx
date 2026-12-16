@@ -19,7 +19,7 @@ export default function ProjectsPage() {
           <FloatArt src={art("spring")} float={1.2} className="absolute left-[3%] top-[16%] w-24 md:w-44" />
           <FloatArt src={art("ring")} float={-1.2} className="absolute right-[4%] bottom-[12%] w-24 md:w-40" />
           <div className="wrap relative">
-            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[17vw] md:text-[12vw] xl:text-[11rem]" id="htitle">
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
               <span className="block"><Words text="Work that" /></span>
               <span className="block text-lime"><Words text="ships" /></span>
             </h1>

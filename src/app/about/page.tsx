@@ -19,7 +19,7 @@ export default function AboutPage() {
           <FloatArt src={art("molecule")} float={1.3} className="absolute right-[36%] top-[14%] w-24 md:w-44" />
           <div className="wrap relative w-full grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-center">
             <div>
-              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[20vw] md:text-[13vw] lg:text-[10rem]" id="htitle">
+              <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]" id="htitle">
                 <span className="block"><Words text="Hi, I'm" /></span>
                 <span className="block text-lime"><Words text="Suman" /></span>
               </h1>

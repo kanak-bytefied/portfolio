@@ -38,7 +38,7 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
           <FloatArt src={art(c.heroArt)} float={1.2} className="absolute right-[2%] top-24 w-28 md:w-64" />
           <div className="wrap relative">
             <Link href="/case-study" className="hfade inline-block rounded-full border border-white/20 px-5 py-2 text-sm">All case studies</Link>
-            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[15vw] md:text-[11vw] xl:text-[10rem] mt-8" id="htitle">
+            <h1 className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] mt-8" id="htitle">
               <Words text={c.name} />
             </h1>
             <p className="hfade mt-4 text-2xl md:text-4xl font-display font-bold text-lime max-w-3xl">{c.headline}</p>
