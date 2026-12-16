@@ -1,9 +1,9 @@
 export const MARQUEE_WORDS = ["AI automation", "Full stack", "SaaS", "Websites", "Chatbots", "Integrations"];
 
 export const EXPERIENCE = [
-  { when: "2025 to now", title: "AI automation and SaaS developer", text: "Agents, workflow pipelines and subscription products for founders." },
-  { when: "2023 to 2025", title: "Full stack developer", text: "Next.js, Node and database work for business dashboards and stores." },
-  { when: "2022 to 2023", title: "Freelance web developer", text: "Landing pages, business sites and WordPress builds." },
+  { when: "2025 to now", title: "AI automation and SaaS developer", text: "Agents, workflow pipelines and subscription products that remove the busywork for founders." },
+  { when: "2023 to 2025", title: "Full stack developer", text: "Next.js, Node and databases — business dashboards, stores and the first subscription products." },
+  { when: "2021 to 2023", title: "Freelance web developer", text: "Started with HTML, CSS and JavaScript, then landing pages, business sites and WordPress builds for local businesses — first paid clients." },
 ];
 
 export const CHART_YEARS = [2022, 2023, 2024, 2025, 2026];
