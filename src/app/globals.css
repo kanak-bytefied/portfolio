@@ -67,6 +67,25 @@ body {
   padding: 0 0.04em 0.14em;
   margin-bottom: -0.14em;
 }
+/* About journey timeline: Anton year numerals, live stop glow */
+.journey-year {
+  font-family: var(--font-anton), var(--font-display), sans-serif;
+  letter-spacing: 0.01em;
+}
+.journey-dot {
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.journey-dot i {
+  transition: background-color 0.35s, transform 0.35s;
+}
+.stop.is-live .journey-dot {
+  border-color: rgb(199 255 0 / 0.85);
+  box-shadow: 0 0 0 5px rgb(199 255 0 / 0.08), 0 0 26px rgb(199 255 0 / 0.35);
+}
+.stop.is-live .journey-dot i {
+  background-color: #c7ff00;
+  transform: scale(1.15);
+}
 .split .c {
   display: inline-block;
   will-change: transform;

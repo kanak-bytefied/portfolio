@@ -70,52 +70,85 @@ export function Journey() {
   useEffect(() => {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
-      const roadEl = ref.current?.querySelector("#road");
+      const roadEl = ref.current;
       const lineEl = ref.current?.querySelector("#line");
+      const headEl = ref.current?.querySelector("#roadhead");
       if (roadEl && lineEl) {
-        gsap.fromTo(lineEl, { scaleY: 0 }, {
-          scaleY: 1, ease: "none",
-          scrollTrigger: { trigger: roadEl, start: "top 60%", end: "bottom 60%", scrub: true },
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: roadEl, start: "top 65%", end: "bottom 75%",
+            scrub: 0.7, invalidateOnRefresh: true,
+          },
         });
+        tl.fromTo(lineEl, { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0);
+        if (headEl) tl.fromTo(headEl, { y: 0 }, { y: () => roadEl.offsetHeight, ease: "none" }, 0);
       }
       gsap.utils.toArray<HTMLElement>(ref.current?.querySelectorAll(".stop") || []).forEach((s, i) => {
         const card = s.querySelector(".card");
-        const dot = s.querySelector(".dot");
+        const dot = s.querySelector(".journey-dot");
+        const link = s.querySelector(".stop-link");
+        const trigger = { trigger: s, start: "top 80%" };
+        if (link)
+          gsap.from(link, {
+            scaleX: 0, duration: 0.8, ease: "expo.out", scrollTrigger: trigger,
+          });
         if (card)
           gsap.from(card, {
-            x: i % 2 ? 90 : -90, opacity: 0, rotate: i % 2 ? 4 : -4, duration: 1, ease: "expo.out",
-            scrollTrigger: { trigger: s, start: "top 85%" },
+            x: i % 2 ? 80 : -80, y: 24, opacity: 0, rotate: i % 2 ? 2 : -2,
+            duration: 1.1, ease: "expo.out", scrollTrigger: trigger,
           });
         if (dot)
           gsap.from(dot, {
-            scale: 0, duration: 0.6, ease: "back.out(3)",
-            scrollTrigger: { trigger: s, start: "top 85%" },
+            scale: 0, duration: 0.6, ease: "back.out(3)", scrollTrigger: trigger,
           });
+        // Highlight the stop whose card is crossing the viewport centre.
+        ScrollTrigger.create({
+          trigger: s, start: "top 70%", end: "bottom 35%",
+          toggleClass: { targets: s, className: "is-live" },
+        });
       });
     }, ref);
     return () => ctx.revert();
   }, []);
   return (
-    <div id="road" ref={ref} className="relative mt-16 max-w-4xl mx-auto">
-      <div className="absolute top-0 bottom-0 left-4 md:left-1/2 w-1 -ml-0.5 bg-white/10" aria-hidden="true">
-        <div id="line" className="w-full h-full bg-lime origin-top" />
+    <div id="road" ref={ref} className="relative mt-16 max-w-5xl mx-auto">
+      {/* rail: full track, lime progress and a travelling head */}
+      <div className="absolute top-0 bottom-0 left-5 md:left-1/2 w-px -ml-px bg-white/10" aria-hidden="true">
+        <div id="line" className="h-full w-full origin-top bg-lime shadow-[0_0_14px_rgba(199,255,0,.45)]" />
+        <span
+          id="roadhead"
+          className="absolute top-0 left-0 -mt-1.5 -ml-1.5 h-3 w-3 rounded-full bg-lime motion-reduce:hidden shadow-[0_0_0_4px_rgba(199,255,0,.12),0_0_18px_rgba(199,255,0,.75)]"
+        />
       </div>
       {JOURNEY.map((j, i) => {
         const right = i % 2 === 1;
         return (
           <div
             key={j.year}
-            className={`stop relative pl-14 md:pl-0 md:w-1/2 pb-14 ${right ? "md:ml-auto md:pl-14" : "md:pr-14 md:text-right"}`}
+            className={`stop relative pl-16 md:w-1/2 pb-12 md:pb-16 md:pl-0 ${right ? "md:ml-auto md:pl-16" : "md:pr-16"}`}
           >
             <span
-              className={`dot absolute top-2 left-4 -ml-3 w-6 h-6 rounded-full bg-violet border-4 border-ink ${right ? "md:left-0" : "md:left-full"}`}
+              className={`stop-link absolute top-[42px] left-5 h-px w-11 origin-left bg-gradient-to-r from-lime/70 to-transparent md:w-16 ${right ? "md:left-0 md:origin-left" : "md:right-0 md:left-auto md:origin-right md:bg-gradient-to-l"}`}
               aria-hidden="true"
             />
-            <div className="card rounded-[1.75rem] bg-panel p-7">
-              <div className="font-display font-extrabold text-5xl text-lime">{j.year}</div>
-              <h3 className="font-display font-bold text-2xl mt-2">{j.title}</h3>
-              <p className="mt-2 text-white/70">{j.text}</p>
-            </div>
+            <span
+              className={`journey-dot absolute top-8 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-ink ${right ? "left-5 md:left-0" : "left-5 md:left-auto md:right-0 md:translate-x-1/2"}`}
+              aria-hidden="true"
+            >
+              <i className="block h-2 w-2 rounded-full bg-violet" />
+            </span>
+            <article className="card group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-6 transition-colors duration-500 hover:border-lime/25 md:p-7">
+              <span className="topline absolute inset-x-0 top-0 h-px bg-gradient-to-r from-lime/70 via-lime/15 to-transparent" aria-hidden="true" />
+              <span className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-violet/20 blur-2xl" aria-hidden="true" />
+              <div className="relative">
+                <p className="text-[10px] font-semibold uppercase tracking-[.3em] text-white/35">
+                  Stop {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="journey-year mt-3 text-5xl leading-none text-lime md:text-6xl">{j.year}</p>
+                <h3 className="mt-3 font-display text-xl font-bold md:text-2xl">{j.title}</h3>
+                <p className="mt-2 text-white/65">{j.text}</p>
+              </div>
+            </article>
           </div>
         );
       })}

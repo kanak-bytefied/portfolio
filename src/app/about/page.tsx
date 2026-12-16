@@ -51,7 +51,12 @@ export default function AboutPage() {
 
         <section id="journey" className="py-24 md:py-36 overflow-hidden">
           <div className="wrap">
-            <h2 className="h2 split reveal text-center"><Words text="The road so far" /></h2>
+            <p className="flex items-center justify-center gap-4 text-[11px] md:text-xs font-semibold uppercase tracking-[.32em] text-white/40">
+              <span className="h-px w-8 md:w-10 bg-lime/60" aria-hidden="true" />
+              2022 — now
+              <span className="h-px w-8 md:w-10 bg-lime/60" aria-hidden="true" />
+            </p>
+            <h2 className="h2 split reveal text-center mt-5"><Words text="The road so far" /></h2>
             <Journey />
           </div>
         </section>
