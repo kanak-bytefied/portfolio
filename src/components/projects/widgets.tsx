@@ -8,6 +8,7 @@ import { shot } from "@/data/site";
 import { CaseModal } from "@/components/home/WorkSection";
 import { isCalm, isFine } from "@/lib/scroll";
 import { Words } from "@/components/motion/anim";
+import { LOADING_DURATION } from "@/components/home/LoaderFx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +42,9 @@ export function Wall() {
       const htitleEl = root.querySelector("#htitle");
       const heroEl = root.querySelector("#hero");
       if (wallEl) {
-        gsap.from(wallEl.querySelectorAll("div"), { y: (i) => (i % 2 ? -500 : 500), opacity: 0, duration: 1.6, stagger: 0.08, ease: "expo.out" });
+        // Delay synced to the global loader exit (same as RouteHeroFx), so
+        // the wall sweeps in as the panels lift instead of behind them.
+        gsap.from(wallEl.querySelectorAll("div"), { y: (i) => (i % 2 ? -500 : 500), opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", delay: LOADING_DURATION + 0.6 });
       }
       if (wallEl && heroEl) {
         gsap.to(wallEl, {

@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { CaseList } from "@/components/case/widgets";
+import { RouteHeroFx } from "@/components/home/LoaderFx";
 import { art } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Case studies" };
 
 export default function CaseStudyIndexPage() {
   return (
-    <PageMotion intro>
+    <PageMotion>
+      <RouteHeroFx />
       <main id="top">
         <section id="hero" className="relative min-h-[92svh] flex items-center overflow-hidden pt-28 pb-16">
           <div className="absolute -right-40 top-0 w-[55vw] h-[55vw] rounded-full bg-violet/30 blur-[130px]" aria-hidden="true" />
@@ -22,11 +24,11 @@ export default function CaseStudyIndexPage() {
               <p className="hfade mt-8 text-xl text-white/70 max-w-lg">
                 Twelve projects, each with the problem, the old way, the system I built and what changed.
               </p>
-              <Magnetic>
-                <a href="#list" className="mag inline-block mt-8 rounded-full bg-lime text-ink font-semibold px-8 py-4">Read the case studies</a>
+              <Magnetic className="hfade mt-8">
+                <a href="#list" className="mag inline-block rounded-full bg-lime text-ink font-semibold px-8 py-4">Read the case studies</a>
               </Magnetic>
             </div>
-            <div className="relative aspect-square w-full max-w-115 mx-auto">
+            <div className="hero-art relative aspect-square w-full max-w-115 mx-auto">
               <FloatArt src={art("discs")} float={0.8} className="absolute inset-0 w-full" />
               <FloatArt src={art("plus")} float={-1.4} className="absolute -left-4 top-6 w-24" />
               <FloatArt src={art("bumpy")} float={1.6} className="absolute right-0 bottom-4 w-28" />

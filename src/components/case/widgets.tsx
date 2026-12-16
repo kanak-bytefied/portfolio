@@ -8,6 +8,7 @@ import { CASES, CASE_CATEGORIES, type Category } from "@/data/cases";
 import { shot, shotBefore } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { Words } from "@/components/motion/anim";
+import { LOADING_DURATION } from "@/components/home/LoaderFx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,7 +30,7 @@ export function CaseList() {
         {CASE_CATEGORIES.map((c) => (
           <button
             key={c}
-            className={`ft mag rounded-full border border-white/25 px-5 py-2.5 font-semibold ${cat === c ? "bg-lime text-ink" : ""}`}
+            className={`ft mag cursor-pointer rounded-full border border-white/25 px-5 py-2.5 font-semibold ${cat === c ? "bg-lime text-ink" : ""}`}
             data-c={c} aria-pressed={cat === c}
             onClick={() => setCat(c)}
           >
@@ -155,8 +156,11 @@ export function CaseFx() {
     if (!scope) return;
     const ctx = gsap.context(() => {
       gsap.set("#htitle .c", { yPercent: 115 });
-      gsap.to("#htitle .c", { yPercent: 0, duration: 1.1, stagger: 0.06, ease: "expo.out", delay: 0.15 });
-      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, delay: 0.35, clearProps: "all" });
+      // Delays synced to the global loader exit (LOADING_DURATION + panel
+      // lift, same as ServicesHeroFx/RouteHeroFx) so the hero animates in
+      // as the panels lift instead of finishing hidden behind them.
+      gsap.to("#htitle .c", { yPercent: 0, duration: 0.7, stagger: 0.045, ease: "expo.out", delay: LOADING_DURATION + 0.6 });
+      gsap.from(".hfade", { y: 30, opacity: 0, duration: 0.55, stagger: 0.08, delay: LOADING_DURATION + 0.7, clearProps: "all" });
       gsap.from("#cover", {
         scale: 0.82, y: 80, rotateX: 28, transformPerspective: 1200, ease: "none",
         scrollTrigger: { trigger: "#cover", start: "top bottom", end: "top 25%", scrub: 1 },

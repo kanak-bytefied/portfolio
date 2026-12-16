@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
+import { RouteHeroFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Projects" };
 
 export default function ProjectsPage() {
   return (
-    <PageMotion intro>
+    <PageMotion>
+      <RouteHeroFx />
       <main id="top">
         <section id="hero" className="relative h-svh min-h-160 overflow-hidden flex items-center justify-center text-center">
           <Wall />

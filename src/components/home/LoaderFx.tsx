@@ -266,6 +266,39 @@ export function CtaKnotFx() {
   return null;
 }
 
+/** Generic loader-synced hero entrance for routes without their own Fx
+ *  (projects, case-study index): hides #htitle words / .hfade / .hero-art
+ *  immediately on mount, then plays them in as the global loader panels
+ *  lift — same timing as ServicesHeroFx (LOADING_DURATION + panel-lift
+ *  overlap). Cleanup lives ONLY in the effect return (see the
+ *  ServicesHeroFx note below on ctx.revert() recursion). */
+export function RouteHeroFx() {
+  useEffect(() => {
+    if (isCalm()) return;
+    const scope = document.getElementById("top");
+    if (!scope) return;
+    const ctx = gsap.context(() => {
+      gsap.set("#htitle .c", { yPercent: 115 });
+      gsap.set(".hfade", { y: 30, autoAlpha: 0 });
+      const art = scope.querySelectorAll(".hero-art");
+      if (art.length) gsap.set(art, { scale: 0.6, autoAlpha: 0, rotate: -8 });
+      const tl = gsap.timeline({ delay: LOADING_DURATION + 0.6 });
+      tl.to("#htitle .c", { yPercent: 0, duration: 0.7, stagger: 0.045, ease: "expo.out" })
+        .to(".hfade", { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "all" }, "<0.1");
+      if (art.length) {
+        tl.to(art, { scale: 1, autoAlpha: 1, rotate: 0, duration: 0.9, ease: "expo.out" }, "<");
+      }
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+  return null;
+}
+
 /** Services page hero entrance + continuous moon orbit + scroll-linked core rotation.
  *  Mirrors reference/suman-services.html. Cleanup lives ONLY in the effect
  *  return below: returning a cleanup from inside gsap.context() that calls
