@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JOURNEY, TOOLBOX, VALUES } from "@/data/about";
@@ -8,41 +9,57 @@ import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ---------------- portrait upload ---------------- */
+/* ---------------- portrait card ---------------- */
 export function Portrait() {
-  const [photo, setPhoto] = useState<string | null>(null);
-  const ref = useRef<HTMLLabelElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
       gsap.from(ref.current, {
         clipPath: "inset(100% 0 0 0)", duration: 1.6, delay: 1, ease: "expo.inOut",
       });
+      gsap.from(".portrait-photo", {
+        scale: 1.18, duration: 2.2, delay: 1, ease: "expo.out",
+      });
     });
     return () => ctx.revert();
   }, []);
   return (
-    <div className="hfade relative mx-auto w-full max-w-sm">
-      <div className="absolute inset-0 rounded-t-full bg-lime translate-x-4 translate-y-4" aria-hidden="true" />
-      <label id="portrait" ref={ref} className="relative block aspect-3/4 rounded-t-full overflow-hidden bg-violet cursor-pointer">
-        <svg viewBox="0 0 300 400" className="w-full h-full" aria-hidden="true">
-          <circle cx="150" cy="165" r="70" fill="#0D1321" />
-          <path d="M25 400c10-100 62-145 125-145s115 45 125 145z" fill="#0D1321" />
-        </svg>
-        {photo && <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} role="img" aria-label="Suman" />}
-        {!photo && (
-          <span className="absolute bottom-4 inset-x-6 rounded-full bg-paper text-ink text-center text-sm py-2.5 font-semibold">
-            Add your photo
+    <div id="portrait" ref={ref} className="hfade relative mx-auto w-full max-w-110">
+      {/* offset lime plate behind the card */}
+      <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] bg-lime" aria-hidden="true" />
+      <figure className="group relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-white/10">
+        <div className="relative aspect-square overflow-hidden">
+          <Image
+            src="/images/suman.webp"
+            alt="Suman, full stack developer and AI automation engineer"
+            width={1024}
+            height={1024}
+            priority
+            sizes="(min-width: 1024px) 28rem, 90vw"
+            className="portrait-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" aria-hidden="true" />
+          <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 px-3.5 py-1.5 text-xs font-semibold backdrop-blur">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
+              <span className="relative h-2 w-2 rounded-full bg-lime" />
+            </span>
+            Open for new projects
           </span>
-        )}
-        <input
-          type="file" accept="image/*" className="sr-only" aria-label="Add your photo"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) setPhoto(URL.createObjectURL(f));
-          }}
-        />
-      </label>
+          <span className="absolute top-5 right-5 font-display text-2xl text-lime" aria-hidden="true">✳</span>
+          <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+            <p className="font-display font-extrabold text-2xl md:text-3xl tracking-[-.02em]">Suman</p>
+            <p className="text-sm text-white/60 md:text-base">Full stack · AI automation</p>
+          </figcaption>
+        </div>
+      </figure>
+      <div className="absolute -right-4 -bottom-4 grid h-22 w-22 md:h-24 md:w-24 place-items-center rounded-full bg-violet text-center text-[11px] font-bold uppercase leading-tight text-white ring-4 ring-ink rotate-[8deg] md:-right-6 md:-bottom-6" aria-hidden="true">
+        <span>
+          <span className="block font-display text-lg leading-none">6+</span>
+          yrs building
+        </span>
+      </div>
     </div>
   );
 }
