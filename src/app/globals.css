@@ -216,7 +216,7 @@ button:hover .roll span {
 .wire i {
   position: absolute;
   inset: 0;
-  background: #c7ff00;
+  background: #7e3af2;
   transform: scale(0);
   transform-origin: left top;
   transition: transform 0.5s linear;

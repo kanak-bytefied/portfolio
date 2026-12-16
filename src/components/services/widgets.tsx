@@ -117,7 +117,7 @@ export function FlowSim() {
   // Advance one step at a time; after a pause at the end, loop back.
   useEffect(() => {
     if (!playing) return;
-    const delay = step < 0 ? 500 : done ? 2800 : 1000;
+    const delay = step < 0 ? 350 : done ? 1800 : 650;
     const t = setTimeout(() => {
       if (done) setStep(-1);
       else setStep((s) => s + 1);
@@ -157,32 +157,30 @@ export function FlowSim() {
       <div className="mt-12 rounded-[2rem] border border-white/10 bg-panel/60 p-6 md:p-8">
         <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
           {FLOW_SIM.map(([n, sub], i) => {
-            const state = i < step ? "done" : i === step ? "active" : "todo";
+            const state = i <= step ? "done" : "todo";
             return (
               <div key={n} className="contents">
                 {i > 0 && (
                   <div className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`} aria-hidden="true"><i /></div>
                 )}
                 <div
-                  aria-current={state === "active" ? "step" : undefined}
+                  aria-current={i === step ? "step" : undefined}
                   className={`relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
-                    state === "active"
-                      ? "-translate-y-1.5 scale-[1.04] border-lime bg-lime text-ink shadow-[0_18px_40px_-12px_rgba(199,255,0,0.55)]"
-                      : state === "done"
-                        ? "border-violet/70 bg-violet/25 text-white"
-                        : "border-white/15 bg-white/[0.03] text-white/60"
+                    state === "done"
+                      ? "border-violet/70 bg-violet/25 text-white"
+                      : "border-white/15 bg-white/[0.03] text-white/60"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`absolute -left-1.5 -top-3 flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-extrabold transition-colors duration-500 ${
-                      state === "active" ? "bg-ink text-lime" : state === "done" ? "bg-violet text-white" : "bg-white/15 text-white/60"
+                      state === "done" ? "bg-violet text-white" : "bg-white/15 text-white/60"
                     }`}
                   >
                     {state === "done" ? "✓" : i + 1}
                   </span>
                   <div className="font-display font-bold text-lg leading-tight">{n}</div>
-                  <div className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-500 ${state === "active" ? "bg-ink/15 text-ink" : state === "done" ? "bg-white/10 text-white/80" : "bg-white/5 text-white/45"}`}>
+                  <div className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-500 ${state === "done" ? "bg-white/10 text-white/80" : "bg-white/5 text-white/45"}`}>
                     {sub}
                   </div>
                 </div>
@@ -193,14 +191,14 @@ export function FlowSim() {
         <div id="log" role="status" className="mt-8 rounded-2xl bg-black/25 px-6 py-5">
           <div className="flex items-center justify-between gap-4">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/45">
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-lime" : "bg-white/25"}`} />
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-violet" : "bg-white/25"}`} />
               {playing ? (done ? "Restarting" : "Automation running") : done ? "Complete" : step < 0 ? "Ready" : "Paused"}
             </span>
             <span className="text-xs tabular-nums text-white/40">{Math.max(step + 1, 0)} / {FLOW_SIM.length}</span>
           </div>
           <p key={step} className="flowlog mt-2 text-lg">{logText}</p>
           <div className="mt-4 h-1.5 rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-lime transition-all duration-700 ease-out" style={{ width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-violet transition-all duration-700 ease-out" style={{ width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%` }} />
           </div>
         </div>
       </div>
