@@ -64,11 +64,11 @@ export default function Home() {
                 <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
                   I design, code and deploy the whole thing: the website people see, the product behind the login and the automations that run at 3 a.m. One person who owns it from first call to launch day.
                 </p>
-                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15">
-                  <div className="py-6"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="780">780</span>+</dd><dt className="text-ink/60 text-sm mt-1">Projects shipped</dt></div>
-                  <div className="py-6 pl-4 md:pl-6"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="6">6</span>+</dd><dt className="text-ink/60 text-sm mt-1">Years building</dt></div>
-                  <div className="py-6 pl-4 md:pl-6"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 text-sm mt-1">Happy clients</dt></div>
-                  <div className="py-6 pl-4 md:pl-6"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="87">87</span>%</dd><dt className="text-ink/60 text-sm mt-1">Repeat clients</dt></div>
+                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15 text-center">
+                  <div className="py-6 px-2"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="780">780</span>+</dd><dt className="text-ink/60 text-sm mt-1">Projects shipped</dt></div>
+                  <div className="py-6 px-2"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="6">6</span>+</dd><dt className="text-ink/60 text-sm mt-1">Years building</dt></div>
+                  <div className="py-6 px-2"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="60">60</span>+</dd><dt className="text-ink/60 text-sm mt-1">Happy clients</dt></div>
+                  <div className="py-6 px-2"><dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl"><span data-count="87">87</span>%</dd><dt className="text-ink/60 text-sm mt-1">Repeat clients</dt></div>
                 </dl>
                 <ol className="mt-4" id="exp">
                   {EXPERIENCE.map((e) => (
