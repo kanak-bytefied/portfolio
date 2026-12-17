@@ -101,6 +101,7 @@ export const COMPARISON_SECTION = {
 
 export const PROCESS_SECTION = {
   heading: "How I build",
+  subtext: "Fixed scope up front, live previews at every step.",
 } as const;
 
 export const PROCESS_STEPS: Array<[string, string, string]> = [

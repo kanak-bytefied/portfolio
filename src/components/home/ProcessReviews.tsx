@@ -55,28 +55,37 @@ export function ProcessPin() {
     >
       <div className="wrap py-20 md:py-28">
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
+        <p className="mt-4 text-ink text-lg max-w-xl">
+          {PROCESS_SECTION.subtext}
+        </p>
         <div
           ref={gridRef}
-          className="mt-8 grid grid-cols-1 md:grid-cols-5 gap-4"
+          className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4"
         >
+          {/* Desktop: thin connector line behind the row of cards */}
+          <div className="hidden md:block absolute inset-x-0 top-1/2 h-[1px] bg-ink/20 -z-10" />
+          {/* Mobile: connector line on the left */}
+          <div className="block md:hidden absolute left-[24px] inset-y-0 w-[1px] bg-ink/20 -z-10" />
           {PROCESS_STEPS.map(([n, w, d], i) => (
-              <div
-                key={n}
-                className="step rounded-4xl bg-white text-ink border border-ink/15 p-6 flex flex-col gap-5"
-              >
-                <div className="flex flex-wrap justify-between items-start gap-2">
-                  <span className="font-display font-extrabold text-5xl lg:text-6xl text-lime">
-                    {i + 1}
-                  </span>
-                  <span className="rounded-full border border-current px-3 py-1 text-sm">
-                    {w}
-                  </span>
-                </div>
-                <div>
-                  <h3 className="font-display font-bold text-2xl lg:text-3xl">{n}</h3>
-                  <p className="mt-3 text-ink">{d}</p>
-                </div>
+            <article
+              key={n}
+              className="step relative flex flex-col gap-3 rounded-xl border border-ink/20 bg-white text-ink p-6"
+            >
+              <div className="relative z-10 flex shrink-0 h-10 w-10 items-center justify-center rounded-full bg-ink text-lime font-display font-bold text-lg">
+                {i + 1}
               </div>
+              <div className="mt-2 flex items-start gap-3">
+                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-medium text-ink">
+                  {w}
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-xl text-ink tracking-tight">
+                {n}
+              </h3>
+              <p className="text-base leading-relaxed text-ink">
+                {d}
+              </p>
+            </article>
           ))}
         </div>
       </div>
