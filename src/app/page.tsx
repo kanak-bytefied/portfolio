@@ -138,32 +138,18 @@ export default function Home() {
                 </Magnetic>
               </div>
             </div>
-            <div className="hfade mt-4 flex flex-col items-start gap-3 text-left md:flex-row md:items-center md:gap-5">
-              <div className="flex min-w-0 items-center gap-3">
-                <Image
-                  src={HERO_PROOF.avatarSrc}
-                  alt={HERO_PROOF.name}
-                  width={44}
-                  height={44}
-                  className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-lime"
-                />
-                <div className="min-w-0">
-                  <p className="font-medium text-white">{HERO_PROOF.name}</p>
-                  <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
-                </div>
-              </div>
-              <span
-                aria-hidden="true"
-                className="hidden h-10 w-px shrink-0 bg-white/15 md:block"
+            <div className="hfade mt-4 flex min-w-0 items-center gap-3 text-left">
+              <Image
+                src={HERO_PROOF.avatarSrc}
+                alt={HERO_PROOF.name}
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-lime"
               />
-              <p className="flex items-baseline gap-2">
-                <span className="font-display font-extrabold text-2xl text-lime">
-                  {HERO_PROOF.statValue}
-                </span>
-                <span className="text-sm text-body">
-                  {HERO_PROOF.statLabel}
-                </span>
-              </p>
+              <div className="min-w-0">
+                <p className="font-medium text-white">{HERO_PROOF.name}</p>
+                <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
+              </div>
             </div>
           </div>
         </section>

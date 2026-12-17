@@ -39,18 +39,18 @@ export default function TrustStrip() {
     <section
       id="trust"
       ref={ref}
-      className="py-16 md:py-20 bg-violet/30 border-y border-white/10"
+      className="py-16 md:py-20 bg-ink border-y border-white/10"
       aria-labelledby="trust-heading"
     >
       <div className="wrap">
         <h2 id="trust-heading" className="sr-only">
           Trust indicators
         </h2>
-        <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <dl className="mx-auto grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {STATS.map((stat, i) => (
             <div
               key={stat.label}
-              className="text-center md:text-left"
+              className="text-center"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
               <dd className="font-display font-extrabold uppercase text-3xl md:text-5xl text-lime">

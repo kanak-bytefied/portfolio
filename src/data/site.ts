@@ -95,16 +95,10 @@ export const CONTACT_CHANNELS = [
 
 export const PREFER_CHAT_LABEL = "Prefer chat?";
 
-const projectsShipped =
-  STATS.find((s) => s.label === "Projects shipped") ?? STATS[0];
-
 export const HERO_PROOF = {
   name: "Suman Patwary",
   roleLine: "Work directly with the developer, first call to launch",
   avatarSrc: "/images/suman.webp",
-  // Same source as the Trust strip STATS above — do not hardcode the number.
-  statValue: `${projectsShipped.value}${projectsShipped.suffix}`,
-  statLabel: "projects delivered",
 } as const;
 
 export const LEGAL_LINKS = [
