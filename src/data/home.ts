@@ -11,6 +11,15 @@ export const HOME_FAQ_SECTION = {
   heading: "FAQ",
 } as const;
 
+export const HOME_ABOUT_SECTION = {
+  heading: "A developer who thinks like your operations team",
+  body: "I design, code and deploy the whole thing: the website people see, the product behind the login and the automations that run at 3 a.m. One person who owns it from first call to launch day.",
+  portraitSrc: "/images/suman.webp",
+  portraitAlt: "Suman, full stack developer and AI automation engineer",
+  moreLinkLabel: "More about me",
+  moreLinkHref: "/about",
+} as const;
+
 /** Indices into FAQ (data/services.ts) shown on the home page. */
 export const HOME_FAQ_INDICES = [1, 2, 4, 3] as const;
 

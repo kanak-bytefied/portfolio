@@ -2,11 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
-import {
-  Lanyard,
-  ChartBlock,
-  ServiceCards,
-} from "@/components/home/widgets";
+import { ServiceCards } from "@/components/home/widgets";
 import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
@@ -15,10 +11,9 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import {
   COMPARISON,
-  EXPERIENCE,
+  HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
-  STATS,
   WORK_SECTION,
 } from "@/data/home";
 import { FAQ } from "@/data/services";
@@ -242,46 +237,35 @@ export default function Home() {
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
-              <Lanyard />
+              <figure className="relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-ink/10">
+                <Image
+                  src={HOME_ABOUT_SECTION.portraitSrc}
+                  alt={HOME_ABOUT_SECTION.portraitAlt}
+                  width={1024}
+                  height={1024}
+                  sizes="(min-width: 1024px) 28rem, 90vw"
+                  className="aspect-square h-full w-full object-cover"
+                />
+              </figure>
               <div>
                 <h2 className="h2 split reveal">
-                  <Words text="A developer who thinks like your operations team" />
+                  <Words text={HOME_ABOUT_SECTION.heading} />
                 </h2>
                 <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
-                  I design, code and deploy the whole thing: the website people
-                  see, the product behind the login and the automations that run
-                  at 3 a.m. One person who owns it from first call to launch
-                  day.
+                  {HOME_ABOUT_SECTION.body}
                 </p>
-                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15 text-center">
-                  {STATS.map((stat) => (
-                    <div key={stat.label} className="py-6 px-2">
-                      <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                        <span data-count={stat.value}>{stat.value}</span>{stat.suffix}
-                      </dd>
-                      <dt className="text-ink/60 text-sm mt-1">{stat.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-                <ol className="mt-4" id="exp">
-                  {EXPERIENCE.map((e) => (
-                    <li
-                      key={e.title}
-                      className="exp grid sm:grid-cols-[9rem_1fr] gap-1 py-5 border-b border-ink/10 last:border-b-0"
+                <div className="mt-10">
+                  <Magnetic>
+                    <Link
+                      href={HOME_ABOUT_SECTION.moreLinkHref}
+                      className="mag inline-block rounded-full bg-ink text-white font-semibold px-8 py-4"
                     >
-                      <span className="text-violet font-semibold">
-                        {e.when}
-                      </span>
-                      <span>
-                        <b className="block">{e.title}</b>
-                        <span className="text-ink/60">{e.text}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                      {HOME_ABOUT_SECTION.moreLinkLabel}
+                    </Link>
+                  </Magnetic>
+                </div>
               </div>
             </div>
-            <ChartBlock />
           </div>
         </section>
 
