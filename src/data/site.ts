@@ -1,6 +1,8 @@
 export const SITE = {
   name: "SUMAN",
   email: "Suman@bytefied.com",
+  phoneDisplay: "+880 1785 396746",
+  phoneHref: "tel:+8801785396746",
   // Empty until real profile URLs are set; empty links are hidden in the UI.
   github: "",
   linkedin: "",

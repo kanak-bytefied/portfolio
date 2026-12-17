@@ -520,7 +520,7 @@ export function FaqList({
           <button
             id={`faq-btn-${i}`}
             aria-controls={`faq-panel-${i}`}
-            className="w-full flex cursor-pointer items-center justify-between gap-4 text-left py-6"
+            className="w-full flex cursor-pointer items-center justify-between gap-4 text-left min-h-[56px] py-3"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? -1 : i)}
           >
@@ -543,7 +543,7 @@ export function FaqList({
             style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
           >
             <div className="min-h-0 overflow-hidden">
-              <p className="pb-6 text-ink/70 text-lg">{a}</p>
+              <p className="pb-6 text-body text-[15px]">{a}</p>
             </div>
           </div>
         </div>

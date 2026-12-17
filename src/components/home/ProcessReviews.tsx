@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -15,6 +15,7 @@ import { PLATFORM_PROOF } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { ArrowIcon, StarIcon } from "@/components/icons";
+import { SectionHeader } from "@/components/home/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,36 +58,36 @@ export function ProcessPin() {
       ref={section}
       className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} rounded-4xl md:rounded-[3rem] overflow-hidden`}
     >
-      <div className="wrap py-20 md:py-28">
+      <div className="wrap py-14 md:py-28">
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <p className="mt-4 text-ink text-lg max-w-xl">
           {PROCESS_SECTION.subtext}
         </p>
         <div
           ref={gridRef}
-          className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4"
+          className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6"
         >
           {/* Desktop: thin connector line behind the row of cards */}
           <div className="hidden md:block absolute inset-x-0 top-1/2 h-[1px] bg-ink/20 -z-10" />
           {/* Mobile: connector line on the left */}
-          <div className="block md:hidden absolute left-[24px] inset-y-0 w-[1px] bg-ink/20 -z-10" />
+          <div className="block md:hidden absolute left-[16px] inset-y-0 w-[1px] bg-ink/20 -z-10" />
           {PROCESS_STEPS.map(([n, w, d], i) => (
             <article
               key={n}
-              className="step relative flex flex-col gap-3 rounded-xl border border-ink/20 bg-white text-ink p-6"
+              className={`step relative flex flex-col gap-2 ${i > 0 ? "mt-5" : ""} rounded-xl border border-ink/20 text-ink p-4 pl-10`}
             >
-              <div className="relative z-10 flex shrink-0 h-10 w-10 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-lg">
+              <div className="absolute left-[16px] top-1/2 -translate-y-1/2 z-10 flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-[15px]">
                 {i + 1}
               </div>
-              <div className="mt-2 flex items-start gap-3">
-                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-medium text-ink">
+              <div className="mt-1 flex items-start gap-3">
+                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-xs font-medium text-ink">
                   {w}
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl text-ink tracking-tight">
+              <h3 className="font-display font-bold text-lg text-ink tracking-tight">
                 {n}
               </h3>
-              <p className="text-base leading-relaxed text-ink">
+              <p className="text-[15px] leading-relaxed line-clamp-2 text-ink">
                 {d}
               </p>
             </article>
@@ -100,6 +101,7 @@ export function ProcessPin() {
 /* ------- Reviews grid (static, featured only, simple reveal) ------- */
 export function ReviewsGrid() {
   const gridRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const fiverr = PLATFORM_PROOF.find((p) => p.name === "Fiverr");
   // Featured reviews only; fall back to the first 6 when none are flagged.
   const featured = REVIEWS.filter((r) => r.featured);
@@ -132,35 +134,46 @@ export function ReviewsGrid() {
     };
   }, []);
 
+  // Dot indicator: track which review card is most visible.
+  useEffect(() => {
+    if (!gridRef.current) return;
+    const node = gridRef.current;
+    const cards = node.querySelectorAll<HTMLElement>("figure");
+    if (!cards.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Array.from(cards).indexOf(entry.target as HTMLElement);
+            if (idx >= 0) setActiveIndex(idx);
+          }
+        });
+      },
+      { threshold: 0.5, root: node },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
       id="reviews"
-      className={`${SECTION_THEME.testimonials.bg} py-20 md:py-28 overflow-hidden`}
+      className={`${SECTION_THEME.testimonials.bg} py-14 md:py-28 overflow-hidden`}
     >
-      <div className="wrap">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
-          <div>
-            <h2 className="h2 split reveal">
-              {REVIEWS_SECTION.heading}
-            </h2>
-            <p className="mt-4 text-lg text-white max-w-md">
-              {REVIEWS_SECTION.subtext}
-            </p>
-          </div>
-          <Link
-            href={fiverr?.profileUrl ?? "#"}
+        <div className="wrap">
+          <SectionHeader
+            heading={REVIEWS_SECTION.heading}
+            subtext={REVIEWS_SECTION.subtext}
+            linkHref={fiverr?.profileUrl ?? "#"}
+            linkLabel={REVIEWS_SECTION.linkLabel}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
-          >
-            Read more reviews <ArrowIcon />
-          </Link>
-        </div>
+          />
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
+          <div
+            ref={gridRef}
+            className="flex flex-nowrap gap-3 overflow-x-auto scroll-snap-x snap-mandatory -mb-1 pb-8 scrollbar-hide"
+          >
           {shown.map((review, i) => {
             const isFirst = i === 0;
             const initials = review.author
@@ -172,7 +185,7 @@ export function ReviewsGrid() {
             return (
               <figure
                 key={review.quote}
-                className={`relative overflow-hidden rounded-4xl border ${isFirst ? "border-accent" : "border-white/10"} bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
+                className={`relative overflow-hidden shrink-0 snap-start min-w-[85vw] rounded-4xl border ${isFirst ? "border-accent" : "border-white/10"} bg-panel text-white p-6 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
               >
                 <div
                   className="flex gap-1 text-xl text-accent"
@@ -234,6 +247,18 @@ export function ReviewsGrid() {
               </figure>
             );
           })}
+        </div>
+        <div className="mt-2 flex justify-center gap-1.5">
+          {shown.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Review ${i + 1}`}
+              aria-current={activeIndex === i ? "true" : undefined}
+              className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                activeIndex === i ? "bg-accent" : "bg-white/30"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -56,17 +56,17 @@ export default function MobileDock() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-60 md:hidden"
+      className="fixed inset-x-3 bottom-[env(safe-area-inset-bottom)] z-60 md:hidden"
     >
       <ul className="mx-auto flex max-w-md items-stretch justify-between rounded-[1.35rem] border border-white/10 bg-ink/85 p-1.5 shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         {NAV_LINKS.map((link) => {
           const active = isActive(link.href);
           return (
-            <li key={link.href} className="flex-1">
+            <li key={link.href} className="flex-1 min-h-[44px]">
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-semibold leading-none whitespace-nowrap transition-colors sm:text-[10px] ${
+                className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-2 text-[11px] font-semibold leading-none whitespace-nowrap transition-colors ${
                   active ? "text-accent" : "text-white/55 hover:text-white"
                 }`}
               >
@@ -78,7 +78,7 @@ export default function MobileDock() {
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="h-4.5 w-4.5"
+                    className="h-[22px] w-[22px]"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"

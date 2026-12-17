@@ -197,11 +197,11 @@ export default function WorkSection() {
             key={w.slug}
             className="scard flex flex-col gap-5 rounded-4xl border border-white/10 bg-panel p-5 text-white shadow-xl shadow-black/20 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-white/30 md:p-6"
           >
-            <div className="view flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
+            <div className="view flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6 max-h-[150px]">
               <span className="flex w-full justify-center">
                 {/* Mock art has fixed internal heights; scale it to fit
-                    the 16/10 frame at each breakpoint without clipping. */}
-                <span className="block origin-center scale-[.58] sm:scale-95 lg:scale-75 xl:scale-100">
+                    the 16/9 frame at each breakpoint without clipping. */}
+                <span className="block origin-center scale-90 sm:scale-95 lg:scale-75 xl:scale-100">
                   <Mock kind={w.mockKind} />
                 </span>
               </span>
@@ -227,30 +227,30 @@ export default function WorkSection() {
                 </span>
                 {w.problem}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap gap-2 overflow-x-auto -mb-1 pb-1 scrollbar-hide">
                 {w.stack.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-white/20 px-3 py-1 text-sm text-body"
+                    className="rounded-full border border-white/20 px-3 py-1 text-sm text-body whitespace-nowrap"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <div className="mt-auto flex flex-wrap gap-3 pt-2">
+              <div className="mt-auto flex gap-3 pt-2">
                 {w.liveUrl && (
                   <a
                     href={w.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-ink"
+                    className="inline-block min-h-[44px] rounded-full bg-accent px-6 py-3 font-semibold text-ink"
                   >
                     {WORK_SECTION.liveProjectLabel}
                   </a>
                 )}
                 <Link
                   href={`/case-study/${w.slug}`}
-                  className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60"
+                  className="inline-block min-h-[44px] rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60"
                 >
                   {WORK_SECTION.readCaseStudyLabel}
                 </Link>

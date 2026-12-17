@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Cursor() {
   const cur = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
+  const [isFine, setIsFine] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+    setIsFine(window.matchMedia("(hover:hover) and (pointer:fine)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || !isFine) return;
     const c = cur.current,
       d = dot.current;
     if (!c || !d) return;
@@ -36,12 +44,16 @@ export default function Cursor() {
       window.removeEventListener("pointermove", move);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [isFine, mounted]);
 
   return (
     <>
-      <div id="cur" ref={cur} aria-hidden="true" />
-      <div id="dot" ref={dot} aria-hidden="true" />
+      {mounted && isFine && (
+        <>
+          <div id="cur" ref={cur} aria-hidden="true" />
+          <div id="dot" ref={dot} aria-hidden="true" />
+        </>
+      )}
     </>
   );
 }

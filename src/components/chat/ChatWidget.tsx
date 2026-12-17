@@ -267,10 +267,58 @@ export default function ChatWidget() {
 
   const fabLabel = open ? "Close chat" : "Chat with Suman AI";
 
+  const [calm, setCalm] = useState(false);
+  const [fadeVisible, setFadeVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const fadeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (calm) return;
+    let ticking = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastScrollY) {
+        setFadeVisible(false);
+      } else if (y < lastScrollY) {
+        setFadeVisible(true);
+      }
+      if (fadeTimerRef.current !== null) {
+        clearTimeout(fadeTimerRef.current);
+      }
+      fadeTimerRef.current = window.setTimeout(() => {
+        setFadeVisible(true);
+        fadeTimerRef.current = null;
+      }, 800);
+      setLastScrollY(y);
+      ticking = false;
+    };
+    const onScrollThrottled = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          onScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", onScrollThrottled, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScrollThrottled);
+      if (fadeTimerRef.current !== null) {
+        clearTimeout(fadeTimerRef.current);
+      }
+    };
+  }, [lastScrollY, calm]);
+
   // On phones the dock owns the bottom edge, so the launcher floats just above
-  // it (dock is ~70px tall + 12px inset + a little breathing room).
+  // it (dock is --dock-height + 12px + safe-area inset).
   return (
-    <div className="pointer-events-none fixed right-4 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-85 flex flex-col items-end gap-3 sm:right-6 md:bottom-6">
+    <div className="pointer-events-none fixed right-4 bottom-[calc(var(--dock-height)+env(safe-area-inset-bottom)+12px)] z-85 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
       {/* Chat panel */}
       <section
         role="dialog"
@@ -422,17 +470,17 @@ export default function ChatWidget() {
         onClick={() => (open ? setOpen(false) : openChat())}
         aria-expanded={open}
         aria-label={fabLabel}
-        className="pointer-events-auto relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-ink shadow-2xl shadow-accent/25 transition hover:scale-105 active:scale-95"
+        className={`pointer-events-auto relative grid shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-ink ring-2 ring-ink shadow-xl shadow-black/25 transition-colors duration-200 ${fadeVisible ? "opacity-100 pointer-events-auto hover:scale-105 active:scale-95" : "opacity-0 pointer-events-none"} h-12 w-12 md:h-14 md:w-14`}
       >
-        {!seen && !open && (
+        {!calm && !seen && !open && (
           <span
-            className="chat-ping absolute inset-0 rounded-full bg-accent/40"
+            className="chat-ping absolute inset-0 rounded-full bg-accent/40 hidden md:flex"
             aria-hidden="true"
           />
         )}
-        {!seen && !open && (
+        {!calm && !seen && !open && (
           <span
-            className="absolute -top-1 -right-1 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-accent-soft text-[10px] font-bold text-ink"
+            className="absolute -top-1 -right-1 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-accent-soft text-[10px] font-bold text-ink hidden md:flex"
             aria-hidden="true"
           >
             1

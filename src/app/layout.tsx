@@ -72,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
             {/* Keeps the footer's last line scrollable above the mobile dock. */}
             <div
-              className="h-[calc(5.5rem+env(safe-area-inset-bottom))] md:hidden"
+              className="h-[calc(var(--dock-height)+env(safe-area-inset-bottom)+1rem)] md:hidden"
               aria-hidden="true"
             />
             <ChatWidget />

@@ -73,35 +73,60 @@ export default function Footer() {
   return (
     <footer ref={ref} className="pt-20 pb-8 overflow-hidden">
       <div className="wrap">
-        <div className="grid sm:grid-cols-3 gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-10">
           <p className="text-white/60 max-w-xs">{SITE.tagline}</p>
           <ul className="space-y-2">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
+                <Link
+                  href={l.href}
+                  className="min-h-[44px] flex items-center text-[15px]"
+                >
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
           <ul className="space-y-2">
             {socialLinks.map((l) => (
               <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center text-[15px]"
+                >
                   {l.label}
                 </a>
               </li>
             ))}
             {platformLinks.map((c) => (
               <li key={c.id}>
-                <a href={c.href} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center text-[15px]"
+                >
                   {c.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="tel:01785396746">01785396746</a>
+              <a
+                href={SITE.phoneHref}
+                className="min-h-[44px] flex items-center text-[15px]"
+              >
+                {SITE.phoneDisplay}
+              </a>
             </li>
             <li>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="min-h-[44px] flex items-center text-[15px]"
+              >
+                {SITE.email}
+              </a>
             </li>
           </ul>
         </div>

@@ -11,14 +11,15 @@ import { ServiceCards, EngagementModels, TechTools } from "@/components/home/wid
 import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
+import { SectionHeader } from "@/components/home/SectionHeader";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
-import { ArrowIcon } from "@/components/icons";
 import {
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
+  SERVICES_SECTION,
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
@@ -26,7 +27,6 @@ import {
 } from "@/data/home";
 import { FAQ } from "@/data/services";
 import {
-  art,
   CONTACT_CHANNELS,
   HERO_PROOF,
   PREFER_CHAT_LABEL,
@@ -81,7 +81,7 @@ export default function Home() {
         {/* HERO */}
         <section
           id="hero"
-          className={`${theme.hero.bg} relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16`}
+          className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden md:min-h-svh pt-[5.5rem] md:pt-[7rem] pb-8 md:pb-16`}
         >
           <div
             className="orb"
@@ -131,13 +131,13 @@ export default function Home() {
             </h1>
             <div className="hfade mt-8 text-center">
               <p className="text-lg md:text-xl text-body max-w-xl mx-auto">
-                I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
+                I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone whitespace-nowrap">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <div className="mt-8 grid grid-cols-2 gap-3 min-w-0">
                 <Magnetic>
                   <a
                     href="#work"
-                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-7 py-4"
+                    className="mag inline-block w-full min-h-[44px] rounded-full bg-accent text-ink font-semibold px-7 py-4 text-center"
                   >
                     See selected work
                   </a>
@@ -145,7 +145,7 @@ export default function Home() {
                 <Magnetic>
                   <a
                     href="#contact"
-                    className="mag inline-block rounded-full border border-white/25 px-7 py-4"
+                    className="mag inline-block w-full min-h-[44px] rounded-full border border-white/25 px-7 py-4 text-center"
                   >
                     Start a project
                   </a>
@@ -161,7 +161,7 @@ export default function Home() {
                 className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-accent"
               />
               <div className="min-w-0">
-                <p className="font-medium text-white">{HERO_PROOF.name}</p>
+                <p className="font-medium text-[15px] text-white">{HERO_PROOF.name}</p>
                 <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
               </div>
             </div>
@@ -174,24 +174,16 @@ export default function Home() {
         {/* SELECTED WORK */}
         <section
           id="work"
-          className={`${theme.work.bg} ${theme.work.fg} rounded-4xl md:rounded-[3rem] py-20 md:py-28`}
+          className={`${theme.work.bg} ${theme.work.fg} rounded-4xl md:rounded-[3rem] py-14 md:py-28`}
         >
           <div className="wrap">
-            <h2 className="h2 split reveal mb-4">
-              <Words text="Selected work, with the story behind it" />
-            </h2>
-            <p className="text-body-paper text-lg mb-14 max-w-xl">
-              {WORK_SECTION.intro}
-            </p>
+            <SectionHeader
+              heading={WORK_SECTION.heading}
+              subtext={WORK_SECTION.intro}
+              linkHref={WORK_SECTION.linkHref}
+              linkLabel={WORK_SECTION.linkLabel}
+            />
             <WorkSection />
-            <Magnetic>
-              <Link
-                href="/projects"
-                className="mag inline-block mt-6 rounded-full bg-ink text-white font-semibold px-8 py-4"
-              >
-                View all projects
-              </Link>
-            </Magnetic>
           </div>
         </section>
 
@@ -201,25 +193,15 @@ export default function Home() {
         {/* SERVICES */}
         <section
           id="services"
-          className={`${theme.services.bg} ${theme.services.fg} py-20 md:py-28`}
+          className={`${theme.services.bg} ${theme.services.fg} py-14 md:py-28`}
         >
           <div className="wrap">
-            <div className="mb-14">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <h2 className="h2 split reveal">
-                  <Words text="My Services" />
-                </h2>
-                <Link
-                  href="/services"
-                  className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
-                >
-                  All services <ArrowIcon />
-                </Link>
-              </div>
-              <p className="mt-4 md:mt-0 text-ink text-lg max-w-xl">
-                Six ways I can help — pick a card to see the full details.
-              </p>
-            </div>
+            <SectionHeader
+              heading={SERVICES_SECTION.heading}
+              subtext={SERVICES_SECTION.subtext}
+              linkHref={SERVICES_SECTION.linkHref}
+              linkLabel={SERVICES_SECTION.linkLabel}
+            />
             <ServiceCards />
           </div>
         </section>
@@ -227,30 +209,20 @@ export default function Home() {
         {/* WHY CLIENTS SWITCH */}
         <section
           id="why"
-          className={`${theme.whyMe.bg} ${theme.whyMe.fg} py-20 md:py-28`}
+          className={`${theme.whyMe.bg} ${theme.whyMe.fg} py-14 md:py-28`}
         >
           <div className="wrap">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
-              <div>
-                <h2 className="h2 split reveal max-w-4xl">
-                  <Words text={WHY_CLIENTS_SWITCH_SECTION.heading} />
-                </h2>
-                <p className="mt-4 text-lg text-body max-w-xl">
-                  {WHY_CLIENTS_SWITCH_SECTION.subtext}
-                </p>
-              </div>
-              <Link
-                href="/services#compare"
-                className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
-              >
-                How I work <ArrowIcon />
-              </Link>
-            </div>
+            <SectionHeader
+              heading={WHY_CLIENTS_SWITCH_SECTION.heading}
+              subtext={WHY_CLIENTS_SWITCH_SECTION.subtext}
+              linkHref={WHY_CLIENTS_SWITCH_SECTION.linkHref}
+              linkLabel={WHY_CLIENTS_SWITCH_SECTION.linkLabel}
+            />
             <div className="grid md:grid-cols-3 gap-6">
               {WHY_CLIENTS_SWITCH.map((item, i) => (
                 <article
                   key={item.label}
-                  className="flex h-full flex-col rounded-3xl bg-panel border border-white/10 p-8"
+                  className="flex h-full flex-col rounded-3xl bg-panel border border-white/10 p-5"
                 >
                   <div className="flex items-center gap-2 mb-6">
                     <span
@@ -258,11 +230,11 @@ export default function Home() {
                     >
                       {i + 1}
                     </span>
-                    <span className="italic text-[15px] leading-relaxed text-body">
+                    <span className="italic text-[14px] leading-relaxed text-body">
                       {item.label}
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-2xl md:text-3xl text-white leading-snug">
+                  <h3 className="font-display font-bold text-[18px] md:text-3xl text-white leading-snug">
                     {item.answer}
                   </h3>
                 </article>
@@ -283,7 +255,7 @@ export default function Home() {
         {/* ABOUT */}
         <section
           id="about"
-          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden rounded-4xl md:rounded-[3rem] py-20 md:py-28`}
+          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden rounded-4xl md:rounded-[3rem] py-14 md:py-28`}
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
@@ -294,7 +266,7 @@ export default function Home() {
                   width={1024}
                   height={1024}
                   sizes="(min-width: 1024px) 28rem, 90vw"
-                  className="aspect-square h-full w-full object-cover"
+                  className="aspect-[4/3] max-h-[280px] h-full w-full object-cover object-top"
                 />
               </figure>
               <div>
@@ -322,7 +294,7 @@ export default function Home() {
         {/* FAQ */}
         <section
           id="faq"
-          className={`${theme.faq.bg} ${theme.faq.fg} py-20 md:py-28`}
+          className={`${theme.faq.bg} ${theme.faq.fg} py-14 md:py-28`}
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
@@ -337,24 +309,15 @@ export default function Home() {
         {/* FINAL CTA */}
         <section
           id="contact"
-          className={`relative ${theme.cta.bg} ${theme.cta.fg} rounded-4xl md:rounded-[3rem] py-20 md:py-28 overflow-hidden`}
+          className={`relative ${theme.cta.bg} ${theme.cta.fg} rounded-4xl md:rounded-[3rem] py-14 md:py-28 overflow-hidden`}
         >
-          <Image
-            id="ctaknot"
-            src={art("knot")}
-            alt=""
-            aria-hidden="true"
-            width={560}
-            height={560}
-            className="absolute -right-40 -bottom-40 w-140 max-w-[90vw]"
-          />
-          <div className="wrap relative">
-            <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em]">
+          <div className="wrap relative max-w-[720px] mx-auto">
+            <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em] text-left">
               <span className="block">
                 <Words text="Got an idea? Let's ship it." />
               </span>
             </h2>
-            <p className="mt-8 text-xl max-w-lg">
+            <p className="mt-8 text-xl max-w-lg text-left">
               Tell me what eats your time or what you want to sell. You get a
               plan and a quote within two working days.
             </p>

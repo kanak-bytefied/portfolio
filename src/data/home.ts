@@ -1,6 +1,9 @@
 export const WORK_SECTION = {
+  heading: "Selected work, with the story behind it",
   intro:
     "Four builds. Each card shows the problem, result and stack — open a case study for the full story.",
+  linkLabel: "View all projects",
+  linkHref: "/projects",
   liveProjectLabel: "Live project",
   readCaseStudyLabel: "Read case study",
   problemLabel: "Problem",
@@ -70,10 +73,20 @@ export const COMPARISON: Array<[string, string, string, string]> = [
   ["Free fixes after launch", "30 days", "Varies", "Paid retainer"],
 ];
 
+export const SERVICES_SECTION = {
+  heading: "My Services",
+  subtext:
+    "Six ways I can help — pick a card to see the full details.",
+  linkLabel: "All services",
+  linkHref: "/services",
+} as const;
+
 export const WHY_CLIENTS_SWITCH_SECTION = {
   heading: "Why clients switch to me",
   subtext:
     "One builder who owns it from first call to launch — no hand-offs, no surprises.",
+  linkLabel: "How I work",
+  linkHref: "/services#compare",
 } as const;
 
 export const WHY_CLIENTS_SWITCH: Array<{ label: string; answer: string }> = [
@@ -103,6 +116,8 @@ export const ENGAGEMENT_MODELS_SECTION = {
   heading: "How we can work together",
   subtext:
     "A fixed project with a set scope, a monthly partner for ongoing work, or a one-week sprint to test an idea.",
+  linkLabel: "Compare in detail",
+  linkHref: "/services#models",
 } as const;
 
 export const PROCESS_SECTION = {
@@ -149,6 +164,7 @@ export const REVIEWS_SECTION = {
   heading: "What clients say after launch",
   subtext:
     "Real client reviews after launch — featured reviews below.",
+  linkLabel: "Read more reviews",
 } as const;
 
 export interface Review {

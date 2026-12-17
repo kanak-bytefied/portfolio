@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Words } from "@/components/motion/anim";
 import {
   SiClaude,
   SiDocker,
@@ -35,7 +34,8 @@ import { MODELS, SERVICES } from "@/data/services";
 import { CONTACT_CHANNELS, SITE } from "@/data/site";
 import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
-import { ArrowIcon, CheckIcon, CrossIcon } from "@/components/icons";
+import { CheckIcon, CrossIcon } from "@/components/icons";
+import { SectionHeader } from "@/components/home/SectionHeader";
 import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -633,37 +633,36 @@ export function ServiceCards() {
   }, []);
 
   return (
-    <div ref={scope} className="grid gap-6 md:grid-cols-3">
+    <div ref={scope} className="grid gap-4 grid-cols-2 md:grid-cols-3">
       {SERVICES.map((s) => {
         const Icon = SERVICE_ICONS[s.id];
         return (
-          <article
+          <Link
             key={s.id}
-            className="svc-card flex flex-col gap-4 rounded-xl border border-ink/20 bg-white p-6 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
+            href={`/services#${s.id}`}
+            className="block"
           >
-            <div className="flex shrink-0">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
-                <Icon size={20} aria-hidden="true" />
-              </div>
-            </div>
-            <h3 className="font-display font-bold text-xl tracking-tight text-ink">
-              {s.name}
-            </h3>
-            <p className="text-base text-ink leading-relaxed line-clamp-2">
-              {s.blurb}
-            </p>
-            <div className="mt-auto flex items-center gap-2">
-              <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-semibold text-ink">
-                {s.weeks} week{s.weeks === 1 ? "" : "s"}
-              </span>
-            </div>
-            <Link
-              href={`/services#${s.id}`}
-              className="mt-auto inline-flex items-center gap-1 font-semibold text-accent-ink text-sm transition-transform duration-300 hover:translate-x-1"
+            <article
+              className="svc-card flex flex-col gap-3 min-h-[140px] rounded-xl border border-ink/20 bg-white p-4 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
             >
-              See details <ArrowIcon />
-            </Link>
-          </article>
+              <div className="flex shrink-0">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <Icon size={20} aria-hidden="true" />
+                </div>
+              </div>
+              <h3 className="font-display font-bold text-[16px] tracking-tight text-ink line-clamp-2">
+                {s.name}
+              </h3>
+              <p className="hidden md:block text-base text-ink leading-relaxed line-clamp-2">
+                {s.blurb}
+              </p>
+              <div className="mt-auto flex items-center gap-2">
+                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-semibold text-ink">
+                  {s.weeks} week{s.weeks === 1 ? "" : "s"}
+                </span>
+              </div>
+            </article>
+          </Link>
         );
       })}
     </div>
@@ -704,30 +703,20 @@ export function EngagementModels() {
     <section
       id="engagement"
       ref={scope}
-      className={`${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-20 md:py-28`}
+      className={`${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-14 md:py-28`}
     >
       <div className="wrap">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
-          <div>
-            <h2 className="h2 split reveal max-w-4xl">
-              <Words text={ENGAGEMENT_MODELS_SECTION.heading} />
-            </h2>
-            <p className="mt-4 text-lg text-body max-w-xl">
-              {ENGAGEMENT_MODELS_SECTION.subtext}
-            </p>
-          </div>
-          <Link
-            href="/services#models"
-            className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
-          >
-            Compare in detail <ArrowIcon />
-          </Link>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
+          <SectionHeader
+            heading={ENGAGEMENT_MODELS_SECTION.heading}
+            subtext={ENGAGEMENT_MODELS_SECTION.subtext}
+            linkHref={ENGAGEMENT_MODELS_SECTION.linkHref}
+            linkLabel={ENGAGEMENT_MODELS_SECTION.linkLabel}
+          />
+          <div className="grid md:grid-cols-3 gap-6">
           {MODELS.map((m) => (
             <article
               key={m.id}
-                className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-8 pt-6 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-5 pt-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
                 m.badge ? "hover:border-accent" : "hover:border-white/30"
               }`}
             >
@@ -744,7 +733,7 @@ export function EngagementModels() {
               <p className="mt-4 text-lg text-body leading-relaxed">
                 {m.sub}
               </p>
-              <ul className="mt-6 flex-1 space-y-3">
+              <ul className="mt-6 flex-1 space-y-2">
                 {m.points.map((p) => (
                   <li key={p} className="flex gap-2">
                     <CheckIcon className="shrink-0 h-4 w-4 text-accent" />
@@ -758,7 +747,7 @@ export function EngagementModels() {
                 href={`mailto:${email}?subject=${encodeURIComponent(
                   `Project enquiry: ${m.name}`,
                 )}`}
-                className="mt-auto inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
+                className="mt-auto mt-[20px] inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
               >
                 Start this
               </a>
@@ -823,26 +812,16 @@ export function TechTools() {
     <section
       id="tech"
       ref={scope}
-      className={`${SECTION_THEME.tech.bg} ${SECTION_THEME.tech.fg} py-14 md:py-16`}
+      className={`${SECTION_THEME.tech.bg} ${SECTION_THEME.tech.fg} py-10 md:py-16`}
     >
       <div className="wrap">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-12">
-          <div>
-            <h2 className="h2 split reveal">
-              <Words text={TECH_TOOLS_SECTION.heading} />
-            </h2>
-            <p className="mt-4 text-ink text-lg max-w-xl">
-              {TECH_TOOLS_SECTION.subtext}
-            </p>
-          </div>
-          <Link
-            href={TECH_TOOLS_SECTION.linkHref}
-            className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
-          >
-            {TECH_TOOLS_SECTION.linkLabel} <ArrowIcon />
-          </Link>
-        </div>
-        <div className="flex flex-wrap justify-center gap-3" role="list" aria-label="Tools and technologies">
+          <SectionHeader
+            heading={TECH_TOOLS_SECTION.heading}
+            subtext={TECH_TOOLS_SECTION.subtext}
+            linkHref={TECH_TOOLS_SECTION.linkHref}
+            linkLabel={TECH_TOOLS_SECTION.linkLabel}
+          />
+          <div className="flex flex-wrap justify-center gap-2" role="list" aria-label="Tools and technologies">
           {TOOLBOX.map((t) => {
             const entry = TOOL_ICONS[t];
             const Icon = entry?.icon ?? null;
@@ -850,7 +829,7 @@ export function TechTools() {
             return (
               <span
                 key={t}
-                className="tech-chip flex items-center gap-2 rounded-full border border-ink/20 bg-white text-ink px-4 py-2 text-base font-medium"
+                className="tech-chip flex items-center gap-2 h-9 rounded-full border border-ink/20 bg-white text-ink px-4 text-sm font-medium shrink-0"
                 role="listitem"
               >
                 {Icon ? (

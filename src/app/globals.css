@@ -13,6 +13,7 @@
   --color-border: #262B36;
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "Instrument Sans", sans-serif;
+  --dock-height: 4rem;
 }
 
 html {
