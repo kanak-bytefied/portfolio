@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -74,7 +74,7 @@ export function ProcessPin() {
               key={n}
               className="step relative flex flex-col gap-3 rounded-xl border border-ink/20 bg-white text-ink p-6"
             >
-              <div className="relative z-10 flex shrink-0 h-10 w-10 items-center justify-center rounded-full bg-ink text-lime font-display font-bold text-lg">
+              <div className="relative z-10 flex shrink-0 h-10 w-10 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-lg">
                 {i + 1}
               </div>
               <div className="mt-2 flex items-start gap-3">
@@ -152,7 +152,7 @@ export function ReviewsGrid() {
             rel="noopener noreferrer"
             className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
           >
-            Read more reviews <span aria-hidden="true">→</span>
+            Read more reviews <span aria-hidden="true">â†’</span>
           </Link>
         </div>
 
@@ -171,16 +171,16 @@ export function ReviewsGrid() {
             return (
               <figure
                 key={review.quote}
-                className={`relative overflow-hidden rounded-4xl border ${isFirst ? "border-lime" : "border-white/10"} bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
+                className={`relative overflow-hidden rounded-4xl border ${isFirst ? "border-accent" : "border-white/10"} bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
               >
                 <div
-                  className="flex gap-1 text-xl text-lime"
+                  className="flex gap-1 text-xl text-accent"
                   role="img"
                   aria-label={`${review.rating} out of 5`}
                 >
                   {Array.from({ length: review.rating }).map((_, si) => (
                     <span key={si} aria-hidden="true">
-                      ★
+                      â˜…
                     </span>
                   ))}
                 </div>
@@ -216,7 +216,7 @@ export function ReviewsGrid() {
                       )}
                     </div>
                     {review.source && (
-                      <span className="ml-auto block text-sm font-medium text-lime">
+                      <span className="ml-auto block text-sm font-medium text-accent">
                         {review.source}
                       </span>
                     )}
@@ -227,9 +227,9 @@ export function ReviewsGrid() {
                     href={review.screenshotUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-lime"
+                    className="inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-accent"
                   >
-                    View review <span aria-hidden="true">→</span>
+                    View review <span aria-hidden="true">â†’</span>
                   </Link>
                 )}
               </figure>
@@ -240,3 +240,4 @@ export function ReviewsGrid() {
     </section>
   );
 }
+

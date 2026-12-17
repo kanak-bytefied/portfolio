@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import {
@@ -10,7 +10,7 @@ import {
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE, STATS } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN — About" };
+export const metadata: Metadata = { title: "SUMAN â€” About" };
 
 export default function AboutPage() {
   return (
@@ -22,7 +22,7 @@ export default function AboutPage() {
           className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16"
         >
           <div
-            className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]"
+            className="absolute -left-32 bottom-0 w-[50vw] h-[50vw] rounded-full bg-accent-soft/30 blur-[130px]"
             aria-hidden="true"
           />
           <FloatArt
@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <span className="block">
                   <Words text="Hi, I'm" />
                 </span>
-                <span className="block text-lime">
+                <span className="block text-accent">
                   <Words text="Suman" />
                 </span>
               </h1>
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 <Magnetic>
                   <a
                     href="#journey"
-                    className="mag inline-block rounded-full bg-lime text-ink font-semibold px-8 py-4"
+                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-8 py-4"
                   >
                     Read my journey
                   </a>
@@ -93,12 +93,12 @@ export default function AboutPage() {
           <div className="wrap">
             <p className="flex items-center justify-center gap-4 text-[11px] md:text-xs font-semibold uppercase tracking-[.32em] text-white/40">
               <span
-                className="h-px w-8 md:w-10 bg-lime/60"
+                className="h-px w-8 md:w-10 bg-accent/60"
                 aria-hidden="true"
               />
-              2022 — now
+              2022 â€” now
               <span
-                className="h-px w-8 md:w-10 bg-lime/60"
+                className="h-px w-8 md:w-10 bg-accent/60"
                 aria-hidden="true"
               />
             </p>
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="toolbox" className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+        <section id="toolbox" className="paper bg-accent text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
           <div className="wrap">
             <h2 className="h2 split reveal">
               <Words text="My toolbox" />
@@ -123,7 +123,7 @@ export default function AboutPage() {
 
         <section className="py-24 md:py-36 relative overflow-hidden">
           <div
-            className="absolute -left-24 top-1/4 h-64 w-64 rounded-full bg-violet/25 blur-[120px]"
+            className="absolute -left-24 top-1/4 h-64 w-64 rounded-full bg-accent-soft/25 blur-[120px]"
             aria-hidden="true"
           />
           <FloatArt
@@ -135,22 +135,22 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-20">
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.32em] text-white/40">
-                  <span className="h-px w-8 bg-lime/60" aria-hidden="true" />
+                  <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
                   Working style
                 </p>
                 <h2 className="h2 split reveal mt-5">
                   <Words text="How I like to work" />
                 </h2>
                 <p className="mt-6 max-w-sm text-lg text-white/60">
-                  Four rules I keep on every project — what you can expect from
+                  Four rules I keep on every project â€” what you can expect from
                   me long before launch day.
                 </p>
                 <Magnetic>
                   <a
                     href={`mailto:${SITE.email}`}
-                    className="mag mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-7 py-4 font-semibold text-ink"
+                    className="mag mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-ink"
                   >
-                    Work with me <span aria-hidden="true">↗</span>
+                    Work with me <span aria-hidden="true">â†—</span>
                   </a>
                 </Magnetic>
               </div>
@@ -191,3 +191,4 @@ export default function AboutPage() {
     </PageMotion>
   );
 }
+

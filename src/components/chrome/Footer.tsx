@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -107,7 +107,7 @@ export default function Footer() {
         </div>
         <div
           id="giant"
-          className="mt-16 flex justify-between font-display font-extrabold leading-[.8] text-[22vw] xl:text-[17.5rem] text-lime"
+          className="mt-16 flex justify-between font-display font-extrabold leading-[.8] text-[22vw] xl:text-[17.5rem] text-accent"
           aria-label="SUMAN"
         >
           {["S", "U", "M", "A", "N"].map((ch) => (
@@ -115,7 +115,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/50">
-          <span>© 2026 SUMAN</span>
+          <span>Â© 2026 SUMAN</span>
           <nav aria-label="Legal" className="flex gap-6">
             {LEGAL_LINKS.map((l) => (
               <Link key={l.href} href={l.href}>
@@ -129,3 +129,4 @@ export default function Footer() {
     </footer>
   );
 }
+

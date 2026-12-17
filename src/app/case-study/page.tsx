@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { CaseList } from "@/components/case/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN — Case studies" };
+export const metadata: Metadata = { title: "SUMAN â€” Case studies" };
 
 export default function CaseStudyIndexPage() {
   return (
@@ -17,7 +17,7 @@ export default function CaseStudyIndexPage() {
           className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16"
         >
           <div
-            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]"
+            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-accent-soft/30 blur-[130px]"
             aria-hidden="true"
           />
           {/* Art sits behind/right of the full-width heading like the home hero
@@ -50,7 +50,7 @@ export default function CaseStudyIndexPage() {
               <span className="block whitespace-nowrap">
                 <Words text="The story" />
               </span>
-              <span className="block whitespace-nowrap text-lime">
+              <span className="block whitespace-nowrap text-accent">
                 <Words text="behind" />
               </span>
               <span className="block whitespace-nowrap">
@@ -64,7 +64,7 @@ export default function CaseStudyIndexPage() {
             <Magnetic className="hfade mt-8">
               <a
                 href="#list"
-                className="mag inline-block rounded-full bg-lime text-ink font-semibold px-8 py-4"
+                className="mag inline-block rounded-full bg-accent text-ink font-semibold px-8 py-4"
               >
                 Read the case studies
               </a>
@@ -84,3 +84,4 @@ export default function CaseStudyIndexPage() {
     </PageMotion>
   );
 }
+

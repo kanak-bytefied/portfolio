@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -62,7 +62,7 @@ export default function TrustStrip() {
               className="text-center"
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              <dd className="font-display font-extrabold uppercase text-3xl md:text-5xl text-lime">
+              <dd className="font-display font-extrabold uppercase text-3xl md:text-5xl text-accent">
                 <span data-count={stat.value}>{stat.value}</span>{stat.suffix}
               </dd>
               <dt className="mt-1 text-body text-sm font-medium">{stat.label}</dt>
@@ -103,7 +103,7 @@ export default function TrustStrip() {
                           aria-hidden="true"
                           className="text-2xl leading-none text-amber-500"
                         >
-                          ★
+                          â˜…
                         </span>
                         <span className="font-display text-4xl font-extrabold tabular-nums">
                           {platform.rating}
@@ -126,7 +126,7 @@ export default function TrustStrip() {
                       <span>View profile</span>
                       <span>View profile</span>
                     </span>
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true">â†’</span>
                   </span>
                 </a>
               );

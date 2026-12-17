@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -126,7 +126,7 @@ export default function Header() {
   return (
     <>
       <div
-        className="fixed top-0 left-0 h-0.75 w-full bg-lime origin-left z-80"
+        className="fixed top-0 left-0 h-0.75 w-full bg-accent origin-left z-80"
         style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
@@ -144,7 +144,7 @@ export default function Header() {
             >
               <Image
                 src="/images/logo.png"
-                alt="SUMAN — Creative Developer"
+                alt="SUMAN â€” Creative Developer"
                 width={1888}
                 height={539}
                 priority
@@ -177,7 +177,7 @@ export default function Header() {
                 >
                   <Link
                     href={l.href}
-                    className={`flex items-center gap-1.5 ${isActive(l.href) ? "text-lime" : ""}`}
+                    className={`flex items-center gap-1.5 ${isActive(l.href) ? "text-accent" : ""}`}
                     aria-current={isActive(l.href) ? "page" : undefined}
                     aria-expanded={l.href === "/services" ? svcOpen : undefined}
                     aria-haspopup={l.href === "/services" ? "true" : undefined}
@@ -232,7 +232,7 @@ export default function Header() {
                                           color:
                                             s.id === "websites" ||
                                             s.id === "fullstack"
-                                              ? "#D6FF45"
+                                              ? "var(--color-accent-soft)"
                                               : s.color,
                                         }}
                                       >
@@ -259,7 +259,7 @@ export default function Header() {
                                       </span>
                                       <span
                                         aria-hidden="true"
-                                        className="mt-1 shrink-0 text-violet opacity-0 transition-all duration-200 transform-[translateX(-4px)] group-hover:opacity-100 group-hover:transform-none group-focus-visible:opacity-100 group-focus-visible:transform-none"
+                                        className="mt-1 shrink-0 text-accent-soft opacity-0 transition-all duration-200 transform-[translateX(-4px)] group-hover:opacity-100 group-hover:transform-none group-focus-visible:opacity-100 group-focus-visible:transform-none"
                                       >
                                         <ArrowRight />
                                       </span>
@@ -272,7 +272,7 @@ export default function Header() {
                                   href="/services"
                                   tabIndex={svcOpen ? 0 : -1}
                                   onClick={() => setSvcOpen(false)}
-                                  className="group inline-flex min-h-11 items-center gap-4.5 text-sm font-semibold text-violet hover:underline"
+                                  className="group inline-flex min-h-11 items-center gap-4.5 text-sm font-semibold text-accent-soft hover:underline"
                                 >
                                   View all services
                                   <span
@@ -287,7 +287,7 @@ export default function Header() {
                             <aside
                               className="hidden min-h-92.5 flex-col justify-between gap-8 p-8 text-white lg:flex"
                               style={{
-                                background: `radial-gradient(ellipse at 100% 100%, ${activeService.id === "fullstack" || activeService.id === "websites" ? "#D6FF4580" : `${activeService.color}70`}, transparent 75%), #0F1C16`,
+                                 background: `radial-gradient(ellipse at 100% 100%, ${activeService.id === "fullstack" || activeService.id === "websites" ? "rgba(255, 179, 107, 0.5)" : activeService.color}, transparent 75%), var(--color-secondary)`,
                               }}
                             >
                               <div
@@ -317,7 +317,7 @@ export default function Header() {
                                 <span className="mt-4 block text-sm leading-[1.7] text-body">
                                   {activeService.headline}
                                 </span>
-                                <span className="mt-3 block text-xs font-semibold uppercase tracking-wide text-lime">
+                                <span className="mt-3 block text-xs font-semibold uppercase tracking-wide text-accent">
                                   {activeService.weeks}-week build
                                 </span>
                                 <Link
@@ -379,7 +379,7 @@ export default function Header() {
               <Magnetic>
                 <Link
                   href="/#contact"
-                  className="mag inline-block rounded-full bg-lime text-ink font-semibold px-5 py-2.5 text-sm"
+                  className="mag inline-block rounded-full bg-accent text-ink font-semibold px-5 py-2.5 text-sm"
                 >
                   Let&apos;s talk
                 </Link>
@@ -391,3 +391,5 @@ export default function Header() {
     </>
   );
 }
+
+

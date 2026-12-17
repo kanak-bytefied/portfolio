@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -178,7 +178,7 @@ export function Spotlight({ onOpen }: { onOpen: (i: number) => void }) {
             </span>
             <span className="text-white/70">{p.summary}</span>
           </span>
-          <span className="font-display font-extrabold text-3xl md:text-6xl text-lime">
+          <span className="font-display font-extrabold text-3xl md:text-6xl text-accent">
             {p.resultNumber} drafted
           </span>
         </span>
@@ -268,7 +268,7 @@ export function ProjectsExplorer({
             return (
               <button
                 key={c}
-                className={`ft mag rounded-full border-2 px-5 py-2.5 font-semibold ${on ? "bg-ink text-lime border-ink" : "border-ink/15"}`}
+                className={`ft mag rounded-full border-2 px-5 py-2.5 font-semibold ${on ? "bg-ink text-accent border-ink" : "border-ink/15"}`}
                 aria-pressed={on}
                 onClick={() => setCat(c)}
               >
@@ -290,7 +290,7 @@ export function ProjectsExplorer({
           {(["grid", "list"] as const).map((v) => (
             <button
               key={v}
-              className={`vw rounded-full px-5 py-2 ${view === v ? "bg-ink text-lime" : ""}`}
+              className={`vw rounded-full px-5 py-2 ${view === v ? "bg-ink text-accent" : ""}`}
               data-v={v}
               aria-pressed={view === v}
               onClick={() => setView(v)}
@@ -344,7 +344,7 @@ export function ProjectsExplorer({
                     loading="lazy"
                   />
                   <span className="glare" />
-                  <span className="absolute left-4 bottom-4 rounded-full bg-lime text-ink text-sm font-semibold px-4 py-1.5">
+                  <span className="absolute left-4 bottom-4 rounded-full bg-accent text-ink text-sm font-semibold px-4 py-1.5">
                     {p.resultNumber} {p.resultLabel}
                   </span>
                 </button>
@@ -444,11 +444,11 @@ export function ProjectsBody() {
 const NEXT_STEPS = [
   {
     title: "Share the outcome",
-    text: "A few lines on the problem and the result you want. Plain language is enough — I'll ask the technical questions.",
+    text: "A few lines on the problem and the result you want. Plain language is enough â€” I'll ask the technical questions.",
   },
   {
     title: "Get scope + fixed quote",
-    text: "Within two working days you get the plan, timeline and price in writing. No code — and no commitment — until you approve it.",
+    text: "Within two working days you get the plan, timeline and price in writing. No code â€” and no commitment â€” until you approve it.",
   },
   {
     title: "Build, tested in the open",
@@ -483,7 +483,7 @@ export function NextSteps() {
       {NEXT_STEPS.map((s) => (
         <li key={s.title} className="step-pop h-full">
           <div
-            className="tile group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-panel p-7 shadow-xl shadow-black/20 hover:border-lime/60 hover:shadow-2xl hover:shadow-black/40"
+            className="tile group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-panel p-7 shadow-xl shadow-black/20 hover:border-accent/60 hover:shadow-2xl hover:shadow-black/40"
             style={{
               transition:
                 "transform .25s ease-out, border-color .3s ease, box-shadow .3s ease",
@@ -507,8 +507,8 @@ export function NextSteps() {
               className="relative inline-block"
               style={{ transform: "translateZ(24px)" }}
             >
-              <span className="inline-block font-display text-2xl text-lime transition-transform duration-500 group-hover:rotate-180">
-                ✳
+              <span className="inline-block font-display text-2xl text-accent transition-transform duration-500 group-hover:rotate-180">
+                âœ³
               </span>
             </span>
             <h3
@@ -529,3 +529,4 @@ export function NextSteps() {
     </ol>
   );
 }
+

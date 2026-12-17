@@ -1,4 +1,4 @@
-import {
+﻿import {
   SiFiverr,
   SiUpwork,
   SiWhatsapp,
@@ -89,7 +89,7 @@ export default function Home() {
               left: "-8%",
               width: "42vw",
               height: "42vw",
-              background: "radial-gradient(circle at 40% 40%, #C8FF00, transparent 55%)",
+              background: "radial-gradient(circle at 40% 40%, var(--color-accent), transparent 55%)",
               maxWidth: 520,
               maxHeight: 520,
             }}
@@ -102,7 +102,7 @@ export default function Home() {
               right: "-12%",
               width: "34vw",
               height: "34vw",
-              background: "radial-gradient(circle at 55% 50%, #D6FF45, transparent 55%)",
+              background: "radial-gradient(circle at 55% 50%, var(--color-accent-soft), transparent 55%)",
               maxWidth: 420,
               maxHeight: 420,
               animationDelay: "-2s",
@@ -121,7 +121,7 @@ export default function Home() {
               <span className="block whitespace-nowrap">
                 <Words text="I build" />
               </span>
-              <span className="block whitespace-nowrap text-lime">
+              <span className="block whitespace-nowrap text-accent">
                 <Words text="software that" />
               </span>
               <span className="block whitespace-nowrap">
@@ -130,13 +130,13 @@ export default function Home() {
             </h1>
             <div className="hfade mt-8 text-center">
               <p className="text-lg md:text-xl text-body max-w-xl mx-auto">
-                I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
+                I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Magnetic>
                   <a
                     href="#work"
-                    className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4"
+                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-7 py-4"
                   >
                     See selected work
                   </a>
@@ -157,7 +157,7 @@ export default function Home() {
                 alt={HERO_PROOF.name}
                 width={44}
                 height={44}
-                className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-lime"
+                className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-accent"
               />
               <div className="min-w-0">
                 <p className="font-medium text-white">{HERO_PROOF.name}</p>
@@ -212,11 +212,11 @@ export default function Home() {
                   href="/services"
                   className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
                 >
-                  All services <span aria-hidden="true">→</span>
+                  All services <span aria-hidden="true">â†’</span>
                 </Link>
               </div>
               <p className="mt-4 md:mt-0 text-ink text-lg max-w-xl">
-                Six ways I can help — pick a card to see the full details.
+                Six ways I can help â€” pick a card to see the full details.
               </p>
             </div>
             <ServiceCards />
@@ -242,7 +242,7 @@ export default function Home() {
                 href="/services#compare"
                 className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                How I work <span aria-hidden="true">→</span>
+                How I work <span aria-hidden="true">â†’</span>
               </Link>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
@@ -253,7 +253,7 @@ export default function Home() {
                 >
                   <div className="flex items-center gap-2 mb-6">
                     <span
-                      className="flex shrink-0 h-9 w-9 items-center justify-center rounded-full bg-lime text-ink font-display font-bold text-sm"
+                      className="flex shrink-0 h-9 w-9 items-center justify-center rounded-full bg-accent text-ink font-display font-bold text-sm"
                     >
                       {i + 1}
                     </span>
@@ -414,3 +414,5 @@ export default function Home() {
     </PageMotion>
   );
 }
+
+

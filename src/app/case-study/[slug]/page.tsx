@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const c = getCase(slug);
-  return { title: c ? `SUMAN — ${c.name} case study` : "SUMAN — Case study" };
+  return { title: c ? `SUMAN â€” ${c.name} case study` : "SUMAN â€” Case study" };
 }
 
 async function CaseStudyContent({
@@ -43,7 +43,7 @@ async function CaseStudyContent({
       <main id="top">
         <section id="hero" className="relative overflow-hidden hero-top pb-16">
           <div
-            className="absolute -top-40 left-1/3 w-[50vw] h-[50vw] rounded-full bg-violet/30 blur-[130px]"
+            className="absolute -top-40 left-1/3 w-[50vw] h-[50vw] rounded-full bg-accent-soft/30 blur-[130px]"
             aria-hidden="true"
           />
           <FloatArt
@@ -59,14 +59,14 @@ async function CaseStudyContent({
               All case studies
             </Link>
             {/* mt-5 (not mt-8): the hero-top plus the 38px back-link pill puts
-                this heading at 170px — the same y as the home heading. */}
+                this heading at 170px â€” the same y as the home heading. */}
             <h1
               className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] mt-5"
               id="htitle"
             >
               <Words text={c.name} />
             </h1>
-            <p className="hfade mt-4 text-2xl md:text-4xl font-display font-bold text-lime max-w-3xl">
+            <p className="hfade mt-4 text-2xl md:text-4xl font-display font-bold text-accent max-w-3xl">
               {c.headline}
             </p>
             <dl className="hfade mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/15 pt-6">
@@ -167,7 +167,7 @@ async function CaseStudyContent({
 
         <section
           id="build"
-          className="chap bg-violet rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden relative"
+          className="chap bg-accent-soft rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden relative"
         >
           <FloatArt
             src={art(c.buildArt)}
@@ -197,7 +197,7 @@ async function CaseStudyContent({
                   className="ph border-t-2 border-white/40 pt-4"
                 >
                   <b className="font-display text-2xl">{ph.name}</b>
-                  <div className="text-lime text-sm mt-1">{ph.when}</div>
+                  <div className="text-accent text-sm mt-1">{ph.when}</div>
                   <p className="mt-2 text-white/80">{ph.text}</p>
                 </li>
               ))}
@@ -214,7 +214,7 @@ async function CaseStudyContent({
               {c.metrics.map((m) => (
                 <div key={m.label} className="met rounded-4xl bg-panel p-7">
                   <h3 className="font-semibold text-lg">{m.label}</h3>
-                  <p className="font-display font-extrabold text-6xl text-lime mt-3">
+                  <p className="font-display font-extrabold text-6xl text-accent mt-3">
                     <span data-count={m.value}>{m.value}</span>
                   </p>
                   <p className="text-white/50">{m.suffix}</p>
@@ -233,7 +233,7 @@ async function CaseStudyContent({
                       <span className="w-12 text-white/50">After</span>
                       <div className="flex-1">
                         <i
-                          className="mbar block h-3 rounded-full bg-violet origin-left"
+                          className="mbar block h-3 rounded-full bg-accent-soft origin-left"
                           style={{ width: `${m.afterPct}%` }}
                         />
                       </div>
@@ -256,7 +256,7 @@ async function CaseStudyContent({
           </div>
         </section>
 
-        <section className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] overflow-hidden">
+        <section className="paper bg-accent text-ink rounded-4xl md:rounded-[3rem] overflow-hidden">
           <Link
             href={`/case-study/${next.slug}`}
             data-cur="Next"
@@ -297,7 +297,7 @@ export default async function CaseStudyPage({
     <Suspense
       fallback={
         <div className="min-h-[50vh] flex items-center justify-center text-white/50">
-          Loading…
+          Loadingâ€¦
         </div>
       }
     >
@@ -305,3 +305,4 @@ export default async function CaseStudyPage({
     </Suspense>
   );
 }
+

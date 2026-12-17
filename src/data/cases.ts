@@ -1,4 +1,4 @@
-import extended from "./cases.extended.json";
+﻿import extended from "./cases.extended.json";
 
 export type Category = "AI" | "SaaS" | "Web app" | "Website";
 
@@ -100,7 +100,7 @@ const BASE: Array<
     resultNumber: "70%",
     resultLabel: "replies drafted by AI",
     stack: ["Claude", "n8n", "Next.js"],
-    color: "#D6FF45",
+    color: "var(--color-accent-soft)",
     fg: "#030719",
     mockKind: "chat",
   },
@@ -117,7 +117,7 @@ const BASE: Array<
     resultLabel: "faster month close",
     stack: ["Next.js", "Stripe", "PostgreSQL"],
     color: "#030719",
-    fg: "#F5F7F5",
+    fg: "var(--color-paper)",
     mockKind: "chart",
   },
   {
@@ -132,7 +132,7 @@ const BASE: Array<
     resultNumber: "+38%",
     resultLabel: "online orders",
     stack: ["Next.js", "Tailwind", "Stripe"],
-    color: "#C8FF00",
+    color: "var(--color-accent)",
     fg: "#030719",
     mockKind: "shop",
   },
@@ -148,7 +148,7 @@ const BASE: Array<
     resultNumber: "<1 min",
     resultLabel: "first response",
     stack: ["Make", "HubSpot", "OpenAI"],
-    color: "#F5F7F5",
+    color: "var(--color-paper)",
     fg: "#030719",
     mockKind: "flow",
   },
@@ -161,10 +161,10 @@ const BASE: Array<
     summary: "Patients book a real time slot without calling.",
     problem: "Reception spent mornings on the phone.",
     built: "Doctor schedules, booking, reminders and an admin panel.",
-    resultNumber: "−45%",
+    resultNumber: "âˆ’45%",
     resultLabel: "booking calls",
     stack: ["React", "Node", "PostgreSQL"],
-    color: "#D6FF45",
+    color: "var(--color-accent-soft)",
     fg: "#030719",
     mockKind: "chat",
   },
@@ -181,7 +181,7 @@ const BASE: Array<
     resultLabel: "to find a policy",
     stack: ["RAG", "Claude", "Supabase"],
     color: "#030719",
-    fg: "#F5F7F5",
+    fg: "var(--color-paper)",
     mockKind: "chart",
   },
   {
@@ -196,7 +196,7 @@ const BASE: Array<
     resultNumber: "1.4 s",
     resultLabel: "mobile load",
     stack: ["Next.js", "Shopify", "GSAP"],
-    color: "#C8FF00",
+    color: "var(--color-accent)",
     fg: "#030719",
     mockKind: "shop",
   },
@@ -209,10 +209,10 @@ const BASE: Array<
     summary: "Live vehicle positions and arrival estimates.",
     problem: "Dispatchers phoned drivers to ask where they were.",
     built: "Live map, status list, delay alerts and trip history.",
-    resultNumber: "−60%",
+    resultNumber: "âˆ’60%",
     resultLabel: "check-in calls",
     stack: ["React", "Node", "WebSocket"],
-    color: "#F5F7F5",
+    color: "var(--color-paper)",
     fg: "#030719",
     mockKind: "flow",
   },
@@ -228,7 +228,7 @@ const BASE: Array<
     resultNumber: "2,400",
     resultLabel: "learners onboarded",
     stack: ["Next.js", "Supabase", "Stripe"],
-    color: "#D6FF45",
+    color: "var(--color-accent-soft)",
     fg: "#030719",
     mockKind: "chart",
   },
@@ -244,7 +244,7 @@ const BASE: Array<
     resultNumber: "+52%",
     resultLabel: "online reservations",
     stack: ["WordPress", "PHP", "GSAP"],
-    color: "#C8FF00",
+    color: "var(--color-accent)",
     fg: "#030719",
     mockKind: "shop",
   },
@@ -261,7 +261,7 @@ const BASE: Array<
     resultLabel: "per invoice",
     stack: ["Python", "Claude", "n8n"],
     color: "#030719",
-    fg: "#F5F7F5",
+    fg: "var(--color-paper)",
     mockKind: "flow",
   },
   {
@@ -276,7 +276,7 @@ const BASE: Array<
     resultNumber: "86",
     resultLabel: "live listings",
     stack: ["Next.js", "PostgreSQL", "Maps API"],
-    color: "#F5F7F5",
+    color: "var(--color-paper)",
     fg: "#030719",
     mockKind: "chat",
   },
@@ -316,3 +316,4 @@ export const CASE_CATEGORIES: Array<"All" | Category> = [
 export const HOME_WORK = CASES.filter((c) =>
   ["flowdesk", "ledgerly", "caferoute", "leadpilot"].includes(c.slug),
 );
+

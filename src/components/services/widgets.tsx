@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   useEffect,
@@ -42,14 +42,14 @@ export function MarqueeStrip() {
     ...SERVICES.map((s) => s.name),
   ];
   return (
-    <div className="-rotate-2 bg-lime text-ink py-3 -mx-6 overflow-hidden">
+    <div className="-rotate-2 bg-accent text-ink py-3 -mx-6 overflow-hidden">
       <div
         className="marq font-display font-extrabold text-3xl md:text-5xl"
         ref={ref}
       >
         {words.map((w, i) => (
           <span key={i} className="px-5">
-            {w} ✳
+            {w} âœ³
           </span>
         ))}
       </div>
@@ -80,8 +80,8 @@ export function ServiceIndex() {
     <nav aria-label="Service list" className="hidden lg:block">
       <div className="sticky top-28">
         <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/45">
-          <span aria-hidden="true" className="text-violet">
-            ✳
+          <span aria-hidden="true" className="text-accent-soft">
+            âœ³
           </span>{" "}
           Index
         </p>
@@ -97,27 +97,27 @@ export function ServiceIndex() {
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-3 left-0 top-3 w-0.75 origin-top rounded-full bg-lime transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  className={`absolute bottom-3 left-0 top-3 w-0.75 origin-top rounded-full bg-accent transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
                     i === active ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
                 <span
-                  className={`font-display text-xs font-extrabold tabular-nums transition-colors duration-300 ${i === active ? "text-violet" : "text-ink/35 group-hover:text-violet"}`}
+                  className={`font-display text-xs font-extrabold tabular-nums transition-colors duration-300 ${i === active ? "text-ink" : "text-ink/35 group-hover:text-ink"}`}
                 >
                   0{i + 1}
                 </span>
                 <span
-                  className={`flex-1 font-display text-lg font-extrabold leading-[1.15] tracking-tight transition-colors duration-300 ${
+className={`flex-1 font-display text-lg font-extrabold leading-[1.15] tracking-tight transition-colors duration-300 ${
                     i === active
-                      ? "text-violet"
-                      : "text-ink group-hover:text-violet"
+                      ? "text-ink"
+                      : "text-ink group-hover:text-ink"
                   }`}
                 >
                   {s.name}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 text-violet transition-all duration-300 ${
+                  className={`shrink-0 text-accent-soft transition-all duration-300 ${
                     i === active
                       ? "translate-x-0 opacity-100"
                       : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
@@ -190,28 +190,28 @@ export function FlowSim() {
             id="run"
             onClick={toggle}
             aria-pressed={playing}
-            className="cursor-pointer rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95"
+            className="cursor-pointer rounded-full bg-accent px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95"
           >
             {playing
-              ? "❚❚ Pause"
+              ? "âšâš Pause"
               : step < 0
-                ? "▶ Run the workflow"
+                ? "â–¶ Run the workflow"
                 : done
-                  ? "▶ Run again"
-                  : "▶ Resume"}
+                  ? "â–¶ Run again"
+                  : "â–¶ Resume"}
           </button>
           <button
             type="button"
             onClick={replay}
             className="cursor-pointer rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95"
           >
-            ↻ Replay
+            â†» Replay
           </button>
         </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
-        A new enquiry arrives on your website. Press play and watch it travel —
-        step by step — until your team hears about it.
+        A new enquiry arrives on your website. Press play and watch it travel â€”
+        step by step â€” until your team hears about it.
       </p>
       <div className="mt-12 rounded-4xl border border-white/10 bg-panel/60 p-6 md:p-8">
         <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
@@ -231,7 +231,7 @@ export function FlowSim() {
                   aria-current={i === step ? "step" : undefined}
                   className={`fnode relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
                     state === "done"
-                      ? "border-violet/70 bg-violet/25 text-white"
+                      ? "border-accent-soft/70 bg-accent-soft/25 text-white"
                       : "border-white/15 bg-white/3 text-white/60"
                   }`}
                 >
@@ -239,11 +239,11 @@ export function FlowSim() {
                     aria-hidden="true"
                     className={`absolute -left-1.5 -top-3 flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-extrabold transition-colors duration-500 ${
                       state === "done"
-                        ? "bg-violet text-white"
+                        ? "bg-accent-soft text-ink"
                         : "bg-white/15 text-white/60"
                     }`}
                   >
-                    {state === "done" ? "✓" : i + 1}
+                    {state === "done" ? "âœ“" : i + 1}
                   </span>
                   <div className="font-display font-bold text-lg leading-tight">
                     {n}
@@ -267,7 +267,7 @@ export function FlowSim() {
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/45">
               <span
                 aria-hidden="true"
-                className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-violet" : "bg-white/25"}`}
+                className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-accent-soft" : "bg-white/25"}`}
               />
               {playing
                 ? done
@@ -288,7 +288,7 @@ export function FlowSim() {
           </p>
           <div className="mt-4 h-1.5 rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-violet transition-all duration-700 ease-out"
+              className="h-full rounded-full bg-accent-soft transition-all duration-700 ease-out"
               style={{
                 width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%`,
               }}
@@ -321,8 +321,8 @@ export function ModelCard({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
-  // the lime card is light — its spotlight is a soft ink wash, the dark cards get white glow
-  const darkSpot = cls.includes("bg-lime");
+  // the lime card is light â€” its spotlight is a soft ink wash, the dark cards get white glow
+  const darkSpot = cls.includes("bg-accent");
 
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -380,7 +380,7 @@ export function ModelCard({
           style={{ transform: "translateZ(14px)" }}
         >
           {points.map((p) => (
-            <li key={p}>✓ {p}</li>
+            <li key={p}>âœ“ {p}</li>
           ))}
         </ul>
         <div
@@ -397,7 +397,7 @@ export function ModelCard({
                 aria-hidden="true"
                 className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1"
               >
-                →
+                â†’
               </span>
             </a>
           </Magnetic>
@@ -472,7 +472,7 @@ export function Estimator() {
         <div className="text-white/60">Rough timeline</div>
         <div
           id="weeks"
-          className="font-display font-extrabold text-6xl md:text-7xl text-lime mt-2 tabular-nums"
+          className="font-display font-extrabold text-6xl md:text-7xl text-accent mt-2 tabular-nums"
           aria-live="polite"
         >
           {weeks}{" "}
@@ -481,20 +481,20 @@ export function Estimator() {
         <div className="mt-4 h-2 rounded bg-white/10">
           <div
             id="meter"
-            className="h-full rounded bg-violet transition-all duration-700"
+            className="h-full rounded bg-accent-soft transition-all duration-700"
             style={{ width: `${Math.min(100, (weeks / 16) * 100)}%` }}
           />
         </div>
         <ul id="summary" className="mt-6 space-y-2">
           {summary.map((s) => (
-            <li key={s}>✳ {s}</li>
+            <li key={s}>âœ³ {s}</li>
           ))}
         </ul>
         <Magnetic className="w-full">
           <a
             id="send"
             href={mailto}
-            className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4"
+            className="mag mt-8 block text-center rounded-full bg-accent text-ink font-semibold px-8 py-4"
           >
             Email me this plan
           </a>
@@ -550,3 +550,4 @@ export function FaqList({
     </div>
   );
 }
+

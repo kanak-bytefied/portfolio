@@ -1,4 +1,4 @@
-export const SECTION_THEME = {
+﻿export const SECTION_THEME = {
   hero: { bg: "bg-ink", fg: "text-white" },
   trust: { bg: "bg-ink", fg: "text-white" },
   work: { bg: "bg-paper", fg: "text-ink" },
@@ -10,7 +10,7 @@ export const SECTION_THEME = {
   tech: { bg: "bg-paper", fg: "text-ink" },
   about: { bg: "bg-ink", fg: "text-white" },
   faq: { bg: "bg-paper", fg: "text-ink" },
-  cta: { bg: "bg-lime", fg: "text-ink" },
+  cta: { bg: "bg-accent", fg: "text-ink" },
 } as const;
 
 export type SectionThemeKey = keyof typeof SECTION_THEME;
@@ -22,3 +22,4 @@ export function sectionBg(key: SectionThemeKey) {
 export function sectionFg(key: SectionThemeKey) {
   return SECTION_THEME[key].fg;
 }
+

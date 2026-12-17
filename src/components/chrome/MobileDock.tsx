@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -67,12 +67,12 @@ export default function MobileDock() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-semibold leading-none whitespace-nowrap transition-colors sm:text-[10px] ${
-                  active ? "text-lime" : "text-white/55 hover:text-white"
+                  active ? "text-accent" : "text-white/55 hover:text-white"
                 }`}
               >
                 <span
                   className={`grid h-8 w-8 place-items-center rounded-xl transition-colors ${
-                    active ? "bg-lime text-ink" : "bg-white/5 text-white/70"
+                    active ? "bg-accent text-ink" : "bg-white/5 text-white/70"
                   }`}
                 >
                   <svg
@@ -97,3 +97,4 @@ export default function MobileDock() {
     </nav>
   );
 }
+

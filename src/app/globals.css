@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lime: #C8FF00;
-  --color-paper: #F5F7F5;
-  --color-violet: #D6FF45;
+  --color-accent: #FF7A1A;
+  --color-accent-soft: #FFB36B;
+  --color-accent-ink: #C2410C;
+  --color-paper: #F7F5F2;
   --color-ink: #030719;
-  --color-panel: #0C1718;
-  --color-secondary: #0F1C16;
-  --color-body: #A6B0A8;
+  --color-panel: #0F1218;
+  --color-secondary: #141821;
+  --color-body: #A9B0BC;
   --color-body-paper: #3D4640;
-  --color-border: #24332A;
+  --color-border: #262B36;
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "Instrument Sans", sans-serif;
 }
@@ -19,21 +20,21 @@ html {
 }
 body {
   background: #030719;
-  color: #A6B0A8;
+  color: var(--color-body);
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 ::selection {
-  background: #C8FF00;
+  background: var(--color-accent);
   color: #030719;
 }
 :focus-visible {
-  outline: 2px solid #C8FF00;
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 .paper :focus-visible,
 .paper:focus-visible {
-  outline-color: #D6FF45;
+  outline-color: var(--color-accent-soft);
 }
 .wrap {
   max-width: 1280px;
@@ -71,8 +72,8 @@ body {
 /* Light surfaces (paper/lime sections and cards) keep headings ink. */
 .paper .h2,
 .bg-paper .h2,
-.bg-lime .h2,
-.bg-violet .h2 {
+.bg-accent .h2,
+.bg-accent-soft .h2 {
   color: var(--color-ink);
 }
 /* Outlined counting stats (home about section): hollow stroke numerals.
@@ -103,11 +104,11 @@ body {
   transition: background-color 0.35s, transform 0.35s;
 }
 .stop.is-live .journey-dot {
-  border-color: rgb(200 255 0 / 0.85);
-  box-shadow: 0 0 0 5px rgb(200 255 0 / 0.08), 0 0 26px rgb(200 255 0 / 0.35);
+  border-color: rgb(255 122 26 / 0.85);
+  box-shadow: 0 0 0 5px rgb(255 122 26 / 0.08), 0 0 26px rgb(255 122 26 / 0.35);
 }
 .stop.is-live .journey-dot i {
-  background-color: #C8FF00;
+  background-color: var(--color-accent);
   transform: scale(1.15);
 }
 .split .c {
@@ -171,7 +172,7 @@ body {
   width: 40px;
   height: 40px;
   margin: -20px;
-  border: 1px solid #C8FF00;
+  border: 1px solid var(--color-accent);
   transition: width 0.25s, height 0.25s, margin 0.25s, background 0.25s;
   align-items: center;
   justify-content: center;
@@ -183,13 +184,13 @@ body {
   width: 88px;
   height: 88px;
   margin: -44px;
-  background: #C8FF00;
+  background: var(--color-accent);
 }
 #dot {
   width: 6px;
   height: 6px;
   margin: -3px;
-  background: #C8FF00;
+  background: var(--color-accent);
 }
 @media (hover: hover) and (pointer: fine) {
   #cur {
@@ -253,9 +254,9 @@ button:hover .roll span {
   transition: background 0.35s, color 0.35s, transform 0.35s, border-color 0.35s;
 }
 .node.on {
-  background: #C8FF00;
+  background: var(--color-accent);
   color: #030719;
-  border-color: #C8FF00;
+  border-color: var(--color-accent);
   transform: translateY(-8px) scale(1.04);
 }
 .node.on .sub {
@@ -268,7 +269,7 @@ button:hover .roll span {
 .wire i {
   position: absolute;
   inset: 0;
-  background: #D6FF45;
+  background: var(--color-accent-soft);
   transform: scale(0);
   transform-origin: left top;
   transition: transform 0.5s linear;
@@ -288,7 +289,7 @@ button:hover .roll span {
 }
 .opt[aria-pressed="true"] {
   background: #030719;
-  color: #C8FF00;
+  color: var(--color-accent);
   border-color: #030719;
 }
 .orbit {
@@ -348,7 +349,7 @@ button:hover .roll span {
 .lrow:hover .nm,
 .lrow:focus-visible .nm {
   translate: 24px 0;
-  color: #D6FF45;
+  color: var(--color-accent-soft);
 }
 #ba {
   --p: 50%;
@@ -366,7 +367,7 @@ button:hover .roll span {
   cursor: ew-resize;
 }
 #ba:focus-within {
-  outline: 3px solid #C8FF00;
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 .skill {

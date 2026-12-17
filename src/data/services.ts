@@ -1,4 +1,4 @@
-export interface Service {
+﻿export interface Service {
   id: string;
   name: string;
   short: string;
@@ -28,7 +28,7 @@ export const SERVICES: Service[] = [
     ],
     tags: ["n8n", "Make", "OpenAI", "Claude"],
     weeks: 2,
-    color: "#D6FF45",
+    color: "var(--color-accent-soft)",
     fg: "#030719",
     visual: ["New email", "AI reads it", "Sheet updated", "Team notified"],
   },
@@ -48,7 +48,7 @@ export const SERVICES: Service[] = [
     tags: ["Next.js", "Stripe", "Supabase", "Vercel"],
     weeks: 6,
     color: "#030719",
-    fg: "#F5F7F5",
+    fg: "var(--color-paper)",
     visual: ["Sign up", "Choose plan", "Pay", "Dashboard"],
   },
   {
@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
     ],
     tags: ["React", "Node", "PostgreSQL", "Docker"],
     weeks: 4,
-    color: "#C8FF00",
+    color: "var(--color-accent)",
     fg: "#030719",
     visual: ["Interface", "API", "Database", "Backups"],
   },
@@ -85,7 +85,7 @@ export const SERVICES: Service[] = [
     ],
     tags: ["Next.js", "Tailwind", "GSAP", "WordPress"],
     weeks: 2,
-    color: "#F5F7F5",
+    color: "var(--color-paper)",
     fg: "#030719",
     visual: ["Design", "Build", "Content", "Live"],
   },
@@ -104,7 +104,7 @@ export const SERVICES: Service[] = [
     ],
     tags: ["RAG", "Vector DB", "Claude", "WhatsApp"],
     weeks: 3,
-    color: "#D6FF45",
+    color: "var(--color-accent-soft)",
     fg: "#030719",
     visual: ["Question", "Search docs", "Answer", "Hand-off"],
   },
@@ -124,7 +124,7 @@ export const SERVICES: Service[] = [
     tags: ["HubSpot", "Zapier", "Webhooks", "REST"],
     weeks: 1,
     color: "#030719",
-    fg: "#F5F7F5",
+    fg: "var(--color-paper)",
     visual: ["Website", "Webhook", "CRM", "Slack"],
   },
 ];
@@ -175,7 +175,7 @@ export const MODELS: Array<{
       "New features and upkeep",
       "Pause or stop any month",
     ],
-    cls: "bg-violet",
+    cls: "bg-accent-soft",
     badge: "Ongoing work",
   },
   {
@@ -187,7 +187,7 @@ export const MODELS: Array<{
       "Working demo on day five",
       "Keep the code either way",
     ],
-    cls: "bg-lime text-ink",
+    cls: "bg-accent text-ink",
   },
 ];
 
@@ -222,3 +222,5 @@ export const FLOW_SIM: Array<[string, string, string]> = [
   ["Reply sent", "Email", "The visitor gets a time slot to book a call."],
   ["Team told", "Slack", "Sales sees the lead with the summary."],
 ];
+
+

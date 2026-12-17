@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -38,7 +38,7 @@ export function Portrait() {
     >
       {/* offset lime plate behind the card */}
       <div
-        className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] bg-lime"
+        className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] bg-accent"
         aria-hidden="true"
       />
       <figure className="group relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-white/10">
@@ -58,29 +58,29 @@ export function Portrait() {
           />
           <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 px-3.5 py-1.5 text-xs font-semibold backdrop-blur">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
-              <span className="relative h-2 w-2 rounded-full bg-lime" />
+              <span className="absolute inset-0 rounded-full bg-accent animate-ping" />
+              <span className="relative h-2 w-2 rounded-full bg-accent" />
             </span>
             Open for new projects
           </span>
           <span
-            className="absolute top-5 right-5 font-display text-2xl text-lime"
+            className="absolute top-5 right-5 font-display text-2xl text-accent"
             aria-hidden="true"
           >
-            ✳
+            âœ³
           </span>
           <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6">
             <p className="font-display font-extrabold text-2xl md:text-3xl tracking-[-.02em]">
               Suman
             </p>
             <p className="text-sm text-white/60 md:text-base">
-              Full stack · AI automation
+              Full stack Â· AI automation
             </p>
           </figcaption>
         </div>
       </figure>
       <div
-        className="absolute -right-4 -bottom-4 grid h-22 w-22 md:h-24 md:w-24 place-items-center rounded-full bg-violet text-center text-[11px] font-bold uppercase leading-tight text-white ring-4 ring-ink rotate-[8deg] md:-right-6 md:-bottom-6"
+        className="absolute -right-4 -bottom-4 grid h-22 w-22 md:h-24 md:w-24 place-items-center rounded-full bg-accent-soft text-center text-[11px] font-bold uppercase leading-tight text-white ring-4 ring-ink rotate-[8deg] md:-right-6 md:-bottom-6"
         aria-hidden="true"
       >
         <span>
@@ -171,11 +171,11 @@ export function Journey() {
       >
         <div
           id="line"
-          className="h-full w-full origin-top bg-lime shadow-[0_0_14px_rgba(200,255,0,.45)]"
+          className="h-full w-full origin-top bg-accent shadow-[0_0_14px_rgba(255,122,26,.45)]"
         />
         <span
           id="roadhead"
-          className="absolute top-0 left-0 -mt-1.5 -ml-1.5 h-3 w-3 rounded-full bg-lime motion-reduce:hidden shadow-[0_0_0_4px_rgba(200,255,0,.12),0_0_18px_rgba(200,255,0,.75)]"
+          className="absolute top-0 left-0 -mt-1.5 -ml-1.5 h-3 w-3 rounded-full bg-accent motion-reduce:hidden shadow-[0_0_0_4px_rgba(255,122,26,.12),0_0_18px_rgba(255,122,26,.75)]"
         />
       </div>
       {JOURNEY.map((j, i) => {
@@ -186,29 +186,29 @@ export function Journey() {
             className={`stop relative pl-16 md:w-1/2 pb-12 md:pb-16 md:pl-0 ${right ? "md:ml-auto md:pl-16" : "md:pr-16"}`}
           >
             <span
-              className={`stop-link absolute top-10.5 left-5 h-px w-11 origin-left bg-linear-to-r from-lime/70 to-transparent md:w-16 ${right ? "md:left-0 md:origin-left" : "md:right-0 md:left-auto md:origin-right md:bg-linear-to-l"}`}
+              className={`stop-link absolute top-10.5 left-5 h-px w-11 origin-left bg-linear-to-r from-accent/70 to-transparent md:w-16 ${right ? "md:left-0 md:origin-left" : "md:right-0 md:left-auto md:origin-right md:bg-linear-to-l"}`}
               aria-hidden="true"
             />
             <span
               className={`journey-dot absolute top-8 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-ink ${right ? "left-5 md:left-0" : "left-5 md:left-auto md:right-0 md:translate-x-1/2"}`}
               aria-hidden="true"
             >
-              <i className="block h-2 w-2 rounded-full bg-violet" />
+              <i className="block h-2 w-2 rounded-full bg-accent-soft" />
             </span>
-            <article className="card group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-6 transition-colors duration-500 hover:border-lime/25 md:p-7">
+            <article className="card group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-6 transition-colors duration-500 hover:border-accent/25 md:p-7">
               <span
-                className="topline absolute inset-x-0 top-0 h-px bg-linear-to-r from-lime/70 via-lime/15 to-transparent"
+                className="topline absolute inset-x-0 top-0 h-px bg-linear-to-r from-accent/70 via-accent/15 to-transparent"
                 aria-hidden="true"
               />
               <span
-                className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-violet/20 blur-2xl"
+                className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-accent-soft/20 blur-2xl"
                 aria-hidden="true"
               />
               <div className="relative">
                 <p className="text-[10px] font-semibold uppercase tracking-[.3em] text-white/35">
                   Stop {String(i + 1).padStart(2, "0")}
                 </p>
-                <p className="journey-year mt-3 text-5xl leading-none text-lime md:text-6xl">
+                <p className="journey-year mt-3 text-5xl leading-none text-accent md:text-6xl">
                   {j.year}
                 </p>
                 <h3 className="mt-3 font-display text-xl font-bold md:text-2xl">
@@ -386,7 +386,7 @@ export function Toolbox() {
     };
   }, [calmMode]);
 
-  const cls = ["bg-lime text-ink", "bg-violet text-white", "bg-paper text-ink"];
+  const cls = ["bg-accent text-ink", "bg-accent-soft text-ink", "bg-paper text-ink"];
   if (calmMode) {
     return (
       <div
@@ -461,7 +461,7 @@ export function Principles() {
                 onClick={() => setOpen(active ? -1 : i)}
               >
                 <span
-                  className={`font-display text-xs font-bold tabular-nums tracking-[.2em] transition-colors ${active ? "text-lime" : "text-white/25 group-hover:text-lime/70"}`}
+                  className={`font-display text-xs font-bold tabular-nums tracking-[.2em] transition-colors ${active ? "text-accent" : "text-white/25 group-hover:text-accent/70"}`}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -470,20 +470,20 @@ export function Principles() {
                     {v.kicker}
                   </span>
                   <span
-                    className={`mt-1 block font-display text-2xl font-bold transition-colors md:text-3xl ${active ? "text-lime" : "text-white group-hover:text-lime/80"}`}
+                    className={`mt-1 block font-display text-2xl font-bold transition-colors md:text-3xl ${active ? "text-accent" : "text-white group-hover:text-accent/80"}`}
                   >
                     {v.title}
                   </span>
                 </span>
                 <span
-                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${active ? "border-lime bg-lime" : "border-white/20 group-hover:border-lime/60"}`}
+                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${active ? "border-accent bg-accent" : "border-white/20 group-hover:border-accent/60"}`}
                   aria-hidden="true"
                 >
                   <span
-                    className={`absolute h-px w-3.5 transition-colors ${active ? "bg-ink" : "bg-white/70 group-hover:bg-lime"}`}
+                    className={`absolute h-px w-3.5 transition-colors ${active ? "bg-ink" : "bg-white/70 group-hover:bg-accent"}`}
                   />
                   <span
-                    className={`absolute h-3.5 w-px transition-all duration-300 ${active ? "rotate-90 bg-ink opacity-0" : "bg-white/70 group-hover:bg-lime"}`}
+                    className={`absolute h-3.5 w-px transition-all duration-300 ${active ? "rotate-90 bg-ink opacity-0" : "bg-white/70 group-hover:bg-accent"}`}
                   />
                 </span>
               </button>
@@ -503,9 +503,10 @@ export function Principles() {
         );
       })}
       <p className="mt-8 flex items-center gap-3 text-sm text-white/40">
-        <span className="h-px w-8 bg-lime/60" aria-hidden="true" />
+        <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
         No surprises. No lock-in. That&apos;s the deal.
       </p>
     </div>
   );
 }
+

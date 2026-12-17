@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -80,26 +80,26 @@ export function Marquees() {
   ];
   return (
     <div className="relative py-10 overflow-hidden" aria-hidden="true">
-      <div className="-rotate-2 bg-lime text-ink py-3 -mx-6">
+      <div className="-rotate-2 bg-accent text-ink py-3 -mx-6">
         <div
           className="marq font-display font-extrabold text-3xl md:text-5xl"
           ref={a}
         >
           {words.map((w, i) => (
             <span key={i} className="px-5">
-              {w} ✳
+              {w} âœ³
             </span>
           ))}
         </div>
       </div>
-      <div className="rotate-1 bg-violet py-3 -mx-6 -mt-3">
+      <div className="rotate-1 bg-accent-soft py-3 -mx-6 -mt-3">
         <div
           className="marq font-display font-bold text-xl md:text-3xl"
           ref={b}
         >
           {words.map((w, i) => (
             <span key={i} className="px-5">
-              {w} ✳
+              {w} âœ³
             </span>
           ))}
         </div>
@@ -309,11 +309,11 @@ export function Lanyard() {
         >
           <defs>
             <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#C8FF00" />
-              <stop offset="28%" stopColor="#D6FF45" />
-              <stop offset="48%" stopColor="#D6FF45" />
-              <stop offset="72%" stopColor="#D6FF45" />
-              <stop offset="100%" stopColor="#C8FF00" />
+              <stop offset="0%" stopColor="var(--color-accent)" />
+              <stop offset="28%" stopColor="var(--color-accent-soft)" />
+              <stop offset="48%" stopColor="var(--color-accent-soft)" />
+              <stop offset="72%" stopColor="var(--color-accent-soft)" />
+              <stop offset="100%" stopColor="var(--color-accent)" />
             </linearGradient>
             <filter id="strapSoft" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="2.2" />
@@ -373,7 +373,7 @@ export function Lanyard() {
             data-part="foldLightL"
             d={strap0.foldLightL}
             fill="none"
-            stroke="#F5F7F5"
+            stroke="var(--color-paper)"
             strokeOpacity="0.22"
             strokeWidth="4"
             strokeLinecap="round"
@@ -383,7 +383,7 @@ export function Lanyard() {
             data-part="foldLightR"
             d={strap0.foldLightR}
             fill="none"
-            stroke="#F5F7F5"
+            stroke="var(--color-paper)"
             strokeOpacity="0.22"
             strokeWidth="4"
             strokeLinecap="round"
@@ -471,8 +471,8 @@ export function Lanyard() {
             className="absolute -top-4 left-1/2 h-7 w-6 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm"
           />
         </div>
-        <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
-          <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-violet">
+        <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-accent-soft/30 -mt-1">
+          <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-accent-soft">
             <img
               src="/images/suman.webp"
               alt="Suman Patwary"
@@ -488,7 +488,7 @@ export function Lanyard() {
                 AI and full stack developer
               </div>
             </div>
-            <div className="text-lime text-3xl">✳</div>
+            <div className="text-accent text-3xl">âœ³</div>
           </div>
         </div>
       </div>
@@ -537,7 +537,7 @@ export function ChartBlock() {
               className="rounded-full px-4 py-1.5"
               style={
                 kind === k
-                  ? { background: "#C8FF00", color: "#030719" }
+                  ? { background: "var(--color-accent)", color: "#030719" }
                   : undefined
               }
             >
@@ -570,7 +570,7 @@ export function ChartBlock() {
                 className="bar relative block w-full rounded-t-xl md:rounded-t-2xl"
                 style={{
                   height: `${(v / max) * 86}%`,
-                  background: i === pick ? "#C8FF00" : "#D6FF45",
+                  background: i === pick ? "var(--color-accent)" : "var(--color-accent-soft)",
                   transition:
                     "height .7s cubic-bezier(.7,0,.2,1),background .3s",
                 }}
@@ -638,7 +638,7 @@ export function ServiceCards() {
         return (
           <article
             key={s.id}
-            className="svc-card flex flex-col gap-4 rounded-xl border border-ink/20 bg-white p-6 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-lime"
+            className="svc-card flex flex-col gap-4 rounded-xl border border-ink/20 bg-white p-6 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
           >
             <div className="flex shrink-0">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
@@ -658,9 +658,9 @@ export function ServiceCards() {
             </div>
             <Link
               href={`/services#${s.id}`}
-              className="mt-auto inline-flex items-center gap-1 font-semibold text-lime text-sm transition-transform duration-300 hover:translate-x-1"
+              className="mt-auto inline-flex items-center gap-1 font-semibold text-accent-ink text-sm transition-transform duration-300 hover:translate-x-1"
             >
-              See details <span aria-hidden="true">→</span>
+              See details <span aria-hidden="true">â†’</span>
             </Link>
           </article>
         );
@@ -719,20 +719,20 @@ export function EngagementModels() {
             href="/services#models"
             className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
           >
-            Compare in detail <span aria-hidden="true">→</span>
+            Compare in detail <span aria-hidden="true">â†’</span>
           </Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {MODELS.map((m) => (
             <article
               key={m.id}
-              className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-lime" : "border-white/10"} p-8 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
-                m.badge ? "hover:border-lime" : "hover:border-white/30"
+              className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-8 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                m.badge ? "hover:border-accent" : "hover:border-white/30"
               }`}
             >
               {m.badge && (
                 <span
-                  className="mb-6 inline-flex items-center rounded-full border border-lime bg-ink text-lime px-3 py-1 text-sm font-semibold uppercase tracking-tight"
+                  className="mb-6 inline-flex items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-sm font-semibold uppercase tracking-tight"
                 >
                   {m.badge}
                 </span>
@@ -746,7 +746,7 @@ export function EngagementModels() {
               <ul className="mt-6 flex-1 space-y-3">
                 {m.points.map((p) => (
                   <li key={p} className="flex gap-2">
-                    <span className="shrink-0 text-lime">✓</span>
+                    <span className="shrink-0 text-accent">âœ“</span>
                     <span className="text-[15px] leading-relaxed text-body">
                       {p}
                     </span>
@@ -838,7 +838,7 @@ export function TechTools() {
             href={TECH_TOOLS_SECTION.linkHref}
             className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
           >
-            {TECH_TOOLS_SECTION.linkLabel} <span aria-hidden="true">→</span>
+            {TECH_TOOLS_SECTION.linkLabel} <span aria-hidden="true">â†’</span>
           </Link>
         </div>
         <div className="flex flex-wrap justify-center gap-3" role="list" aria-label="Tools and technologies">
@@ -869,3 +869,5 @@ export function TechTools() {
     </section>
   );
 }
+
+

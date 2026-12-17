@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ export function CaseList() {
         {CASE_CATEGORIES.map((c) => (
           <button
             key={c}
-            className={`ft mag cursor-pointer rounded-full border border-white/25 px-5 py-2.5 font-semibold ${cat === c ? "bg-lime text-ink" : ""}`}
+            className={`ft mag cursor-pointer rounded-full border border-white/25 px-5 py-2.5 font-semibold ${cat === c ? "bg-accent text-ink" : ""}`}
             data-c={c}
             aria-pressed={cat === c}
             onClick={() => setCat(c)}
@@ -134,7 +134,7 @@ export function ChapterNav() {
           <li key={id}>
             <a
               href={`#${id}`}
-              className={`ch block rounded-full px-4 py-2 ${active === id ? "bg-lime text-ink" : ""}`}
+              className={`ch block rounded-full px-4 py-2 ${active === id ? "bg-accent text-ink" : ""}`}
             >
               {label}
             </a>
@@ -187,18 +187,18 @@ export function BeforeAfter({ slug, name }: { slug: string; name: string }) {
         />
       </div>
       <div
-        className="absolute inset-y-0 w-1 -ml-0.5 bg-lime pointer-events-none"
+        className="absolute inset-y-0 w-1 -ml-0.5 bg-accent pointer-events-none"
         style={{ left: `${p}%` }}
         aria-hidden="true"
       >
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-lime flex items-center justify-center font-bold text-ink">
-          ↔
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-accent flex items-center justify-center font-bold text-ink">
+          â†”
         </span>
       </div>
       <span className="absolute left-4 bottom-4 rounded-full bg-ink text-white px-4 py-1.5 text-sm pointer-events-none">
         Before
       </span>
-      <span className="absolute right-4 bottom-4 rounded-full bg-lime px-4 py-1.5 text-sm font-semibold pointer-events-none text-ink">
+      <span className="absolute right-4 bottom-4 rounded-full bg-accent px-4 py-1.5 text-sm font-semibold pointer-events-none text-ink">
         After
       </span>
       <input
@@ -277,3 +277,4 @@ export function CaseFx() {
 
 /** Heading helper re-exported for case pages. */
 export { Words };
+

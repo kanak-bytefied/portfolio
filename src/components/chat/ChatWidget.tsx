@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -56,7 +56,7 @@ function RichText({ text }: { text: string }) {
               href={p}
               target="_blank"
               rel="noreferrer"
-              className="cursor-pointer font-medium text-lime underline decoration-lime/40 underline-offset-2 hover:decoration-lime"
+              className="cursor-pointer font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
             >
               {p}
             </a>
@@ -67,7 +67,7 @@ function RichText({ text }: { text: string }) {
             <Link
               key={i}
               href={p}
-              className="cursor-pointer font-medium text-lime underline decoration-lime/40 underline-offset-2 hover:decoration-lime"
+              className="cursor-pointer font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
             >
               {p}
             </Link>
@@ -78,7 +78,7 @@ function RichText({ text }: { text: string }) {
             <a
               key={i}
               href={`mailto:${p}`}
-              className="cursor-pointer font-medium text-lime underline decoration-lime/40 underline-offset-2 hover:decoration-lime"
+              className="cursor-pointer font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
             >
               {p}
             </a>
@@ -198,7 +198,7 @@ export default function ChatWidget() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)));
     } catch {
-      /* storage unavailable — chat still works in-memory */
+      /* storage unavailable â€” chat still works in-memory */
     }
   }, [messages]);
 
@@ -256,7 +256,7 @@ export default function ChatWidget() {
     setInput("");
     setTyping(true);
 
-    // Local brain only — never call the chat API route, so the widget
+    // Local brain only â€” never call the chat API route, so the widget
     // works fully whether or not that route exists or a key is set.
     const started = perfNow();
     const local = getBotReply(text);
@@ -278,7 +278,7 @@ export default function ChatWidget() {
       {/* Chat panel */}
       <section
         role="dialog"
-        aria-label={`Chat with Suman AI — ${SITE.name}`}
+        aria-label={`Chat with Suman AI â€” ${SITE.name}`}
         aria-hidden={!open}
         inert={!open}
         className={`flex h-[min(560px,calc(100svh-14rem))] w-[min(384px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink shadow-2xl shadow-black/50 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:h-[min(560px,calc(100svh-7.5rem))] ${
@@ -296,10 +296,10 @@ export default function ChatWidget() {
             </p>
             <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/50">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-70" />
-                <span className="relative h-2 w-2 rounded-full bg-lime" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-70" />
+                <span className="relative h-2 w-2 rounded-full bg-accent" />
               </span>
-              Online · replies instantly
+              Online Â· replies instantly
             </p>
           </div>
           <button
@@ -351,7 +351,7 @@ export default function ChatWidget() {
               </div>
             ) : (
               <div key={`${i}-${m.ts}`} className="chat-msg flex justify-end">
-                <p className="max-w-[82%] rounded-2xl rounded-br-md bg-lime px-3.5 py-2.5 text-sm leading-relaxed wrap-break-word text-ink">
+                <p className="max-w-[82%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2.5 text-sm leading-relaxed wrap-break-word text-ink">
                   {m.text}
                 </p>
               </div>
@@ -384,7 +384,7 @@ export default function ChatWidget() {
                 key={c}
                 type="button"
                 onClick={() => send(c)}
-                className="cursor-pointer rounded-full border border-white/15 px-3 py-1.5 text-xs text-paper/80 transition hover:border-lime hover:bg-lime hover:text-ink"
+                className="cursor-pointer rounded-full border border-white/15 px-3 py-1.5 text-xs text-paper/80 transition hover:border-accent hover:bg-accent hover:text-ink"
               >
                 {c}
               </button>
@@ -405,15 +405,15 @@ export default function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             type="text"
-            placeholder="Ask about services, pricing…"
+            placeholder="Ask about services, pricingâ€¦"
             aria-label="Type your message"
-            className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-paper placeholder:text-white/35 focus:border-lime/60 focus:outline-none"
+            className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-paper placeholder:text-white/35 focus:border-accent/60 focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || typing}
             aria-label="Send message"
-            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full bg-lime text-ink transition hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+            className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-ink transition hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
           >
             {IconSend}
           </button>
@@ -426,17 +426,17 @@ export default function ChatWidget() {
         onClick={() => (open ? setOpen(false) : openChat())}
         aria-expanded={open}
         aria-label={fabLabel}
-        className="pointer-events-auto relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-lime text-ink shadow-2xl shadow-lime/25 transition hover:scale-105 active:scale-95"
+        className="pointer-events-auto relative grid h-14 w-14 shrink-0 cursor-pointer place-items-center rounded-full bg-accent text-ink shadow-2xl shadow-accent/25 transition hover:scale-105 active:scale-95"
       >
         {!seen && !open && (
           <span
-            className="chat-ping absolute inset-0 rounded-full bg-lime/40"
+            className="chat-ping absolute inset-0 rounded-full bg-accent/40"
             aria-hidden="true"
           />
         )}
         {!seen && !open && (
           <span
-            className="absolute -top-1 -right-1 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-violet text-[10px] font-bold text-white"
+            className="absolute -top-1 -right-1 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-accent-soft text-[10px] font-bold text-ink"
             aria-hidden="true"
           >
             1
@@ -456,3 +456,4 @@ export default function ChatWidget() {
     </div>
   );
 }
+

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art, SITE } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN — Projects" };
+export const metadata: Metadata = { title: "SUMAN â€” Projects" };
 
 export default function ProjectsPage() {
   return (
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
               <span className="block">
                 <Words text="Work that" />
               </span>
-              <span className="block text-lime">
+              <span className="block text-accent">
                 <Words text="ships" />
               </span>
             </h1>
@@ -49,14 +49,14 @@ export default function ProjectsPage() {
             <Magnetic className="hfade mt-8">
               <a
                 href="#all"
-                className="mag group inline-flex items-center gap-2.5 rounded-full bg-lime text-ink font-semibold px-8 py-4 shadow-xl shadow-black/25"
+                className="mag group inline-flex items-center gap-2.5 rounded-full bg-accent text-ink font-semibold px-8 py-4 shadow-xl shadow-black/25"
               >
                 Browse all projects
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform duration-300 group-hover:translate-y-0.5"
                 >
-                  ↓
+                  â†“
                 </span>
               </a>
             </Magnetic>
@@ -75,20 +75,20 @@ export default function ProjectsPage() {
             className="absolute -right-10 md:right-[6%] top-10 w-40 md:w-80"
           />
           <div className="wrap relative">
-            <p className="font-semibold uppercase tracking-[0.2em] text-sm text-lime">
+            <p className="font-semibold uppercase tracking-[0.2em] text-sm text-accent">
               From browsing to building
             </p>
             <h2 className="split reveal font-display font-extrabold uppercase text-[12vw] md:text-[7.5vw] xl:text-[7rem] leading-[.9] tracking-[-.04em] mt-4">
               <span className="block">
                 <Words text="Bring me the idea." />
               </span>
-              <span className="block text-lime">
+              <span className="block text-accent">
                 <Words text="Leave with a plan." />
               </span>
             </h2>
             <p className="mt-8 text-xl text-white/70 max-w-2xl">
               You don&apos;t need exact specs or a technical brief. Tell me
-              what&apos;s eating your time — or what you want to launch — and
+              what&apos;s eating your time â€” or what you want to launch â€” and
               I&apos;ll map the build, fix the scope and quote it in writing
               before any code starts.
             </p>
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
               <Magnetic>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="mag inline-block rounded-full bg-lime text-ink font-semibold px-10 py-6 text-lg"
+                  className="mag inline-block rounded-full bg-accent text-ink font-semibold px-10 py-6 text-lg"
                 >
                   Start a project
                 </a>
@@ -113,3 +113,4 @@ export default function ProjectsPage() {
     </PageMotion>
   );
 }
+

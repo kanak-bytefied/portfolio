@@ -1,4 +1,4 @@
-import type { CaseStudy } from "@/data/cases";
+﻿import type { CaseStudy } from "@/data/cases";
 
 const box = "rounded-xl bg-white text-[#030719] shadow-2xl";
 
@@ -9,7 +9,7 @@ export default function Mock({ kind }: { kind: CaseStudy["mockKind"] }) {
         <div className="mk rounded-2xl rounded-bl-none bg-paper p-3 w-4/5">
           Where is my order?
         </div>
-        <div className="mk rounded-2xl rounded-br-none bg-lime p-3 ml-auto w-4/5">
+        <div className="mk rounded-2xl rounded-br-none bg-accent p-3 ml-auto w-4/5">
           It ships today. Here is your tracking link.
         </div>
         <div className="mk text-sm text-body">
@@ -26,7 +26,7 @@ export default function Mock({ kind }: { kind: CaseStudy["mockKind"] }) {
           {[35, 48, 42, 60, 57, 76, 70, 96].map((h, i) => (
             <i
               key={i}
-              className={`mk flex-1 rounded-t ${i > 5 ? "bg-violet" : "bg-ink/15"}`}
+              className={`mk flex-1 rounded-t ${i > 5 ? "bg-accent-soft" : "bg-ink/15"}`}
               style={{ height: `${h}%` }}
             />
           ))}
@@ -64,10 +64,11 @@ export default function Mock({ kind }: { kind: CaseStudy["mockKind"] }) {
           className={`mk ${box} p-4 flex gap-3 items-center text-ink`}
           style={{ marginLeft: i * 14 }}
         >
-          <span className="w-3 h-3 rounded-full bg-violet shrink-0" />
+          <span className="w-3 h-3 rounded-full bg-accent-soft shrink-0" />
           {x}
         </div>
       ))}
     </div>
   );
 }
+

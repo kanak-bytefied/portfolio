@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -87,7 +87,7 @@ export function CaseModal({
               </button>
               <button
                 onClick={() => onNavigate(1)}
-                className="rounded-full bg-lime px-5 py-3 font-semibold"
+                className="rounded-full bg-accent px-5 py-3 font-semibold"
               >
                 Next project
               </button>
@@ -99,7 +99,7 @@ export function CaseModal({
             <h2 id="mtitle" className="h2 mt-10">
               {item.name}
             </h2>
-            <p className="text-xl text-violet mt-3">
+            <p className="text-xl text-accent-soft mt-3">
               {item.type}
               {item.year ? `, ${item.year}` : ""}
             </p>
@@ -163,7 +163,7 @@ export function CaseModal({
 export default function WorkSection() {
   const scope = useRef<HTMLDivElement>(null);
 
-  // Simple staggered reveal on enter only — no scrub or dimming.
+  // Simple staggered reveal on enter only â€” no scrub or dimming.
   // Guarded by isCalm() so prefers-reduced-motion users see static cards.
   useEffect(() => {
     if (isCalm() || !scope.current) return;
@@ -209,14 +209,14 @@ export default function WorkSection() {
             <div className="flex flex-1 flex-col gap-4">
               <div>
                 <p className="text-sm text-body">
-                  {w.category} · {w.year}
+                  {w.category} Â· {w.year}
                 </p>
                 <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight">
                   {w.name}
                 </h3>
               </div>
               <div>
-                <div className="font-display text-7xl leading-none font-extrabold text-lime sm:text-8xl">
+                <div className="font-display text-7xl leading-none font-extrabold text-accent sm:text-8xl">
                   {w.resultNumber}
                 </div>
                 <div className="mt-2 text-sm text-body">{w.resultLabel}</div>
@@ -243,7 +243,7 @@ export default function WorkSection() {
                     href={w.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block rounded-full bg-lime px-6 py-3 font-semibold text-ink"
+                    className="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-ink"
                   >
                     {WORK_SECTION.liveProjectLabel}
                   </a>
@@ -263,3 +263,4 @@ export default function WorkSection() {
     </div>
   );
 }
+

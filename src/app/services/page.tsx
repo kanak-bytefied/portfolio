@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
@@ -15,7 +15,7 @@ import { art, SITE } from "@/data/site";
 import { COMPARISON, COMPARISON_SECTION } from "@/data/home";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
 
-export const metadata: Metadata = { title: "SUMAN — Services" };
+export const metadata: Metadata = { title: "SUMAN â€” Services" };
 
 export default function ServicesPage() {
   return (
@@ -27,7 +27,7 @@ export default function ServicesPage() {
           className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16"
         >
           <div
-            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]"
+            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-accent-soft/30 blur-[130px]"
             aria-hidden="true"
           />
           {/* Orbit system sits behind the heading like the home hero knot:
@@ -58,7 +58,7 @@ export default function ServicesPage() {
                   <a
                     key={s.id}
                     href={`#${s.id}`}
-                    className={`moon absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-lime text-ink" : "bg-paper text-ink"}`}
+                    className={`moon absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-accent text-ink" : "bg-paper text-ink"}`}
                     style={{
                       left: `${50 + Math.cos((i / 6) * Math.PI * 2) * 40}%`,
                       top: `${50 + Math.sin((i / 6) * Math.PI * 2) * 40}%`,
@@ -79,7 +79,7 @@ export default function ServicesPage() {
               <span className="block whitespace-nowrap">
                 <Words text="Services" />
               </span>
-              <span className="block whitespace-nowrap text-lime">
+              <span className="block whitespace-nowrap text-accent">
                 <Words text="that earn" />
               </span>
               <span className="block whitespace-nowrap">
@@ -95,7 +95,7 @@ export default function ServicesPage() {
                 <Magnetic>
                   <a
                     href="#list"
-                    className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4"
+                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-7 py-4"
                   >
                     Explore services
                   </a>
@@ -150,7 +150,7 @@ export default function ServicesPage() {
                               className="gi flex gap-2.5 py-2.5 border-b text-lg leading-relaxed"
                               style={{ borderColor: "rgba(127,127,127,.35)" }}
                             >
-                              <span>✳</span>
+                              <span>âœ³</span>
                               {g}
                             </li>
                           ))}
@@ -161,7 +161,7 @@ export default function ServicesPage() {
                               key={v}
                               className="mk rounded-lg bg-white text-ink px-2.5 py-1.5 flex items-center gap-2 text-xs font-medium"
                             >
-                              <span className="w-2 h-2 rounded-full bg-violet" />
+                              <span className="w-2 h-2 rounded-full bg-accent-soft" />
                               {v}
                             </div>
                           ))}
@@ -201,7 +201,7 @@ export default function ServicesPage() {
 
         <section
           id="estimate"
-          className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden"
+          className="paper bg-accent text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden"
         >
           <Estimator />
         </section>
@@ -249,7 +249,7 @@ export default function ServicesPage() {
                     <th className="sticky left-0 z-20 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left font-medium text-white md:w-[15rem]">
                       What you get
                     </th>
-                    <th className="rounded-t-3xl bg-lime px-6 py-4 font-display text-lg font-bold text-ink">
+                    <th className="rounded-t-3xl bg-accent px-6 py-4 font-display text-lg font-bold text-ink">
                       SUMAN
                     </th>
                     <th className="px-6 py-4 font-display text-lg font-bold text-white">
@@ -269,8 +269,8 @@ export default function ServicesPage() {
                       <th className="sticky left-0 z-10 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left align-top font-medium text-white text-[15px] leading-6 md:w-[15rem] md:text-base md:leading-7">
                         {r[0]}
                       </th>
-                      <td className="w-[8.5rem] bg-lime px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
-                        <span className="inline-block">✓ {r[1]}</span>
+                      <td className="w-[8.5rem] bg-accent px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
+                        <span className="inline-block">âœ“ {r[1]}</span>
                       </td>
                       <td className="px-6 py-4 text-body">{r[2]}</td>
                       <td className="px-6 py-4 text-body">{r[3]}</td>
@@ -319,7 +319,7 @@ export default function ServicesPage() {
             <Magnetic>
               <a
                 href={`mailto:${SITE.email}`}
-                className="mag inline-block mt-10 rounded-full bg-lime text-ink font-semibold px-10 py-6 text-lg"
+                className="mag inline-block mt-10 rounded-full bg-accent text-ink font-semibold px-10 py-6 text-lg"
               >
                 Tell me the problem
               </a>
@@ -330,3 +330,4 @@ export default function ServicesPage() {
     </PageMotion>
   );
 }
+
