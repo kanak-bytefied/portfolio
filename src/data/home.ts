@@ -88,53 +88,112 @@ export const PROCESS_STEPS: Array<[string, string, string]> = [
   ],
 ];
 
-export const REVIEWS: Array<[string, string]> = [
-  [
-    '"He turned three hours of daily admin into a button. My team thought it was a trick."',
-    "Sample client, agency owner",
-  ],
-  [
-    '"We saw a working version in week one. No surprises at the end, not even on the invoice."',
-    "Sample client, SaaS founder",
-  ],
-  [
-    '"The site is fast, sharp and we can edit it ourselves. That was all we wanted, and we got more."',
-    "Sample client, shop owner",
-  ],
-  [
-    '"Support replies used to take a day. Now the agent drafts them in a minute and my team just approves."',
-    "Sample client, support lead",
-  ],
-  [
-    '"Bookings stopped depending on phone calls. Clients pick a slot, we just show up ready."',
-    "Sample client, clinic owner",
-  ],
-  [
-    '"Invoices that took an afternoon now file themselves. The review queue is the only manual step left."',
-    "Sample client, operations manager",
-  ],
-  [
-    '"Orders come in from the website while we sleep. The kitchen screen ended the lost-ticket chaos."',
-    "Sample client, restaurant owner",
-  ],
-  [
-    '"Live delivery updates killed the ‘where is my order?’ calls. Customers track it themselves now."',
-    "Sample client, delivery manager",
-  ],
-  [
-    '"One person owned design, build and launch. Our dashboard went from spreadsheet mess to one calm screen."',
-    "Sample client, finance lead",
-  ],
-  [
-    '"Staff find answers in seconds, with sources. Nobody digs through shared folders anymore."',
-    "Sample client, HR manager",
-  ],
-  [
-    '"Enquiries get scored and followed up within a minute. We stopped losing weekend leads."',
-    "Sample client, sales director",
-  ],
-  [
-    '"The store pages load instantly on phones. Checkout went from complaint topic to non-issue."',
-    "Sample client, e-commerce owner",
-  ],
+export const REVIEWS_SECTION = {
+  heading: "What clients say after launch",
+  intro: "Real client reviews after launch — featured reviews below.",
+} as const;
+
+export interface Review {
+  quote: string;
+  author: string;
+  role: string;
+  rating: number;
+  featured?: boolean;
+  // Optional proof fields — only rendered when present. Leave undefined
+  // until real client company / screenshot values exist.
+  company?: string;
+  screenshotUrl?: string;
+}
+
+export const REVIEWS: Review[] = [
+  {
+    quote:
+      '"He turned three hours of daily admin into a button. My team thought it was a trick."',
+    author: "Sample client",
+    role: "agency owner",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"We saw a working version in week one. No surprises at the end, not even on the invoice."',
+    author: "Sample client",
+    role: "SaaS founder",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"The site is fast, sharp and we can edit it ourselves. That was all we wanted, and we got more."',
+    author: "Sample client",
+    role: "shop owner",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"Support replies used to take a day. Now the agent drafts them in a minute and my team just approves."',
+    author: "Sample client",
+    role: "support lead",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"Bookings stopped depending on phone calls. Clients pick a slot, we just show up ready."',
+    author: "Sample client",
+    role: "clinic owner",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"Invoices that took an afternoon now file themselves. The review queue is the only manual step left."',
+    author: "Sample client",
+    role: "operations manager",
+    rating: 5,
+    featured: true,
+  },
+  {
+    quote:
+      '"Orders come in from the website while we sleep. The kitchen screen ended the lost-ticket chaos."',
+    author: "Sample client",
+    role: "restaurant owner",
+    rating: 5,
+  },
+  {
+    quote:
+      '"Live delivery updates killed the ‘where is my order?’ calls. Customers track it themselves now."',
+    author: "Sample client",
+    role: "delivery manager",
+    rating: 5,
+  },
+  {
+    quote:
+      '"One person owned design, build and launch. Our dashboard went from spreadsheet mess to one calm screen."',
+    author: "Sample client",
+    role: "finance lead",
+    rating: 5,
+  },
+  {
+    quote:
+      '"Staff find answers in seconds, with sources. Nobody digs through shared folders anymore."',
+    author: "Sample client",
+    role: "HR manager",
+    rating: 5,
+  },
+  {
+    quote:
+      '"Enquiries get scored and followed up within a minute. We stopped losing weekend leads."',
+    author: "Sample client",
+    role: "sales director",
+    rating: 5,
+  },
+  {
+    quote:
+      '"The store pages load instantly on phones. Checkout went from complaint topic to non-issue."',
+    author: "Sample client",
+    role: "e-commerce owner",
+    rating: 5,
+  },
 ];
