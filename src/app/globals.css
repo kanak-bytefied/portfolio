@@ -375,41 +375,19 @@ button:hover .roll span {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes float3d {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -24px, 0) rotate(4deg); }
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -16px, 0); }
 }
-@keyframes slowspin {
-  from { transform: rotate3d(1, 1, 0, 0deg); }
-  to { transform: rotate3d(1, 1, 0, 360deg); }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; filter: blur(64px); }
+  50% { opacity: 0.75; filter: blur(96px); }
 }
-.orb-3d {
+.orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(72px);
-  opacity: 0.55;
-  animation: float3d 7s ease-in-out infinite;
+  animation: float 8s ease-in-out infinite, pulse-glow 6s ease-in-out infinite;
 }
-.cube-3d {
-  position: absolute;
-  width: 110px;
-  height: 110px;
-  transform-style: preserve-3d;
-  animation: slowspin 14s linear infinite;
-}
-.cube-3d > div {
-  position: absolute;
-  inset: 0;
-  border: 1px solid;
-  border-radius: 10px;
-  opacity: 0.45;
-}
-.cube-3d > div:nth-child(1) { transform: rotateX(0deg) translateZ(55px); }
-.cube-3d > div:nth-child(2) { transform: rotateX(180deg) translateZ(55px); }
-.cube-3d > div:nth-child(3) { transform: rotateY(90deg) translateZ(55px); }
-.cube-3d > div:nth-child(4) { transform: rotateY(-90deg) translateZ(55px); }
-.cube-3d > div:nth-child(5) { transform: rotateX(90deg) translateZ(55px); }
-.cube-3d > div:nth-child(6) { transform: rotateX(-90deg) translateZ(55px); }
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

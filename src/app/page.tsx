@@ -26,7 +26,7 @@ export default function Home() {
           className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16"
         >
           <div
-            className="orb-3d"
+            className="orb"
             style={{
               top: "-12%",
               left: "-8%",
@@ -39,7 +39,7 @@ export default function Home() {
             aria-hidden="true"
           />
           <div
-            className="orb-3d"
+            className="orb"
             style={{
               top: "24%",
               right: "-12%",
@@ -52,22 +52,6 @@ export default function Home() {
             }}
             aria-hidden="true"
           />
-          <div
-            className="cube-3d"
-            style={{
-              top: "48%",
-              left: "44%",
-              opacity: 0.5,
-            }}
-            aria-hidden="true"
-          >
-            <div style={{ borderColor: "#C8FF00" }} />
-            <div style={{ borderColor: "#D6FF45" }} />
-            <div style={{ borderColor: "#F5F7F5" }} />
-            <div style={{ borderColor: "#F5F7F5" }} />
-            <div style={{ borderColor: "#A6B0A8" }} />
-            <div style={{ borderColor: "#A6B0A8" }} />
-          </div>
           <div className="wrap relative w-full text-center flex flex-col items-center">
             <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
               <span className="relative flex w-2 h-2">
