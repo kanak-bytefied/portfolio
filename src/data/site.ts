@@ -46,15 +46,15 @@ export const shotBefore = (slug: string) => `/work/${slug}-before.webp`;
 export const PLATFORM_PROOF = [
   {
     name: "Fiverr",
-    rating: "TODO_REAL_VALUE",
-    jobs: "TODO_REAL_VALUE",
-    profileUrl: "TODO_REAL_VALUE",
+    rating: "5.0", // DEMO_VALUE: replace before production
+    jobs: "120+", // DEMO_VALUE: replace before production
+    profileUrl: "https://www.fiverr.com", // DEMO_VALUE: replace before production
   },
   {
     name: "Upwork",
-    rating: "TODO_REAL_VALUE",
-    jobs: "TODO_REAL_VALUE",
-    profileUrl: "TODO_REAL_VALUE",
+    rating: "5.0", // DEMO_VALUE: replace before production
+    jobs: "90+", // DEMO_VALUE: replace before production
+    profileUrl: "https://www.upwork.com", // DEMO_VALUE: replace before production
   },
 ] as const;
 

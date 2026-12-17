@@ -14,27 +14,6 @@ export function HomeFx() {
     const scope = document.getElementById("top");
     if (!scope) return;
     const ctx = gsap.context(() => {
-      const from = (t: string, v: gsap.TweenVars) =>
-        gsap.from(t, {
-          ...v,
-          scrollTrigger: {
-            trigger: t === ".pop" ? ".pop" : t,
-            start: "top 85%",
-          },
-        });
-
-      // Knot shrinks and rotates as the hero scrolls away.
-      gsap.to("#knot", {
-        rotate: 160,
-        scale: 0.6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
       gsap.to("#htitle > span:nth-child(odd)", {
         xPercent: -8,
         ease: "none",
@@ -56,19 +35,6 @@ export function HomeFx() {
         },
       });
 
-      from(".exp", {
-        x: 60,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-      from(".bar", {
-        scaleY: 0,
-        stagger: 0.1,
-        duration: 1.2,
-        ease: "expo.out",
-      });
       gsap.utils.toArray<HTMLElement>(".pop").forEach((el, i) => {
         gsap.from(el, {
           y: 120,
