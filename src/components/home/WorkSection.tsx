@@ -6,9 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HOME_WORK, type CaseStudy } from "@/data/cases";
 import { WORK_SECTION } from "@/data/home";
-import { art } from "@/data/site";
 import Mock from "@/components/Mock";
-import { Magnetic } from "@/components/motion/FloatArt";
 import { isCalm, startScroll, stopScroll } from "@/lib/scroll";
 import { useToast } from "@/components/chrome/Toast";
 
@@ -165,20 +163,22 @@ export function CaseModal({
 export default function WorkSection() {
   const scope = useRef<HTMLDivElement>(null);
 
-  // Simple reveal on enter only — no dimming, scaling or scrub effects.
+  // Simple staggered reveal on enter only — no scrub or dimming.
   // Guarded by isCalm() so prefers-reduced-motion users see static cards.
   useEffect(() => {
     if (isCalm() || !scope.current) return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".scard").forEach((card) => {
-        gsap.from(card, {
+      const cards = gsap.utils.toArray<HTMLElement>(".scard");
+      if (cards.length)
+        gsap.from(cards, {
           y: 24,
           autoAlpha: 0,
           duration: 0.6,
           ease: "power2.out",
-          scrollTrigger: { trigger: card, start: "top 85%" },
+          stagger: 0.1,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
         });
-      });
     }, scope);
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
@@ -191,83 +191,69 @@ export default function WorkSection() {
 
   return (
     <div ref={scope}>
-      <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-        {HOME_WORK.map((w, i) => (
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        {HOME_WORK.map((w) => (
           <article
             key={w.slug}
-            className="scard rounded-4xl overflow-hidden flex flex-col shadow-2xl shadow-black/20"
-            style={{ background: w.color, color: w.fg }}
+            className="scard flex flex-col gap-5 rounded-4xl border border-white/10 bg-panel p-5 text-white shadow-xl shadow-black/20 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-white/30 md:p-6"
           >
-            <div
-              className="view relative flex items-center justify-center p-8 overflow-hidden min-h-72"
-              style={{ background: "rgba(127,127,127,.18)" }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={art(i % 2 ? "cube" : "blob")}
-                alt=""
-                aria-hidden="true"
-                width={420}
-                height={420}
-                className="absolute -right-8 -top-8 w-40 opacity-90"
-              />
-              <span className="relative w-full flex justify-center">
-                <Mock kind={w.mockKind} />
+            <div className="view flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
+              <span className="flex w-full justify-center">
+                {/* Mock art has fixed internal heights; scale it to fit
+                    the 16/10 frame at each breakpoint without clipping. */}
+                <span className="block origin-center scale-[.58] sm:scale-95 lg:scale-75 xl:scale-100">
+                  <Mock kind={w.mockKind} />
+                </span>
               </span>
             </div>
-            <div className="p-7 md:p-8 flex flex-col gap-5 flex-1">
+            <div className="flex flex-1 flex-col gap-4">
               <div>
-                <p className="opacity-70 text-sm font-semibold">
+                <p className="text-sm text-body">
                   {w.category} · {w.year}
                 </p>
-                <h3 className="font-display font-extrabold text-4xl lg:text-5xl tracking-tight mt-2">
+                <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight">
                   {w.name}
                 </h3>
               </div>
-              <p className="text-base md:text-lg">
-                <span className="font-semibold">
+              <div>
+                <div className="font-display text-7xl leading-none font-extrabold text-lime sm:text-8xl">
+                  {w.resultNumber}
+                </div>
+                <div className="mt-2 text-sm text-body">{w.resultLabel}</div>
+              </div>
+              <p className="line-clamp-2 text-body">
+                <span className="font-semibold text-white/80">
                   {WORK_SECTION.problemLabel}:{" "}
                 </span>
                 {w.problem}
               </p>
-              <div>
-                <div className="font-display font-extrabold text-5xl md:text-6xl leading-none">
-                  {w.resultNumber}
-                </div>
-                <div className="opacity-70 mt-1">{w.resultLabel}</div>
-              </div>
               <div className="flex flex-wrap gap-2">
                 {w.stack.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-current px-3 py-1 text-sm"
+                    className="rounded-full border border-white/20 px-3 py-1 text-sm text-white/70"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-3 mt-auto pt-2">
+              <div className="mt-auto flex flex-wrap gap-3 pt-2">
                 {w.liveUrl && (
-                  <Magnetic>
-                    <a
-                      href={w.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mag inline-block rounded-full px-6 py-3 font-semibold"
-                      style={{ background: w.fg, color: w.color }}
-                    >
-                      {WORK_SECTION.liveProjectLabel}
-                    </a>
-                  </Magnetic>
-                )}
-                <Magnetic>
-                  <Link
-                    href={`/case-study/${w.slug}`}
-                    className="mag inline-block rounded-full border-2 border-current px-6 py-3 font-semibold"
+                  <a
+                    href={w.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block rounded-full bg-lime px-6 py-3 font-semibold text-ink"
                   >
-                    {WORK_SECTION.readCaseStudyLabel}
-                  </Link>
-                </Magnetic>
+                    {WORK_SECTION.liveProjectLabel}
+                  </a>
+                )}
+                <Link
+                  href={`/case-study/${w.slug}`}
+                  className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60"
+                >
+                  {WORK_SECTION.readCaseStudyLabel}
+                </Link>
               </div>
             </div>
           </article>

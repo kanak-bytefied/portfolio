@@ -17,7 +17,7 @@ import { isCalm } from "@/lib/scroll";
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  // Hide any social/platform link whose URL is still a TODO placeholder.
+  // Hide any social/platform link whose URL is not set yet.
   const socialLinks = SOCIAL_LINKS.filter((l) => hasRealValue(l.href));
   const platformLinks = CONTACT_CHANNELS.filter(
     (c) => (c.id === "fiverr" || c.id === "upwork") && hasRealValue(c.href),

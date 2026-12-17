@@ -3,8 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { STATS } from "@/data/home";
-import { PLATFORM_PROOF } from "@/data/site";
+import { PLATFORM_PROOF, STATS } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -80,7 +79,7 @@ export default function TrustStrip() {
                 <span className="text-white/40">/ 5.0</span>
               </div>
               <div className="mt-1 text-white/50 text-sm">
-                {platform.jobs} jobs completed
+                {platform.jobsCompleted} jobs completed
               </div>
               <span
                 aria-hidden="true"

@@ -120,7 +120,7 @@ export default function Header() {
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
-  // Hide any social link whose URL is still a TODO placeholder.
+  // Hide any social link whose URL is not set yet.
   const socialLinks = SOCIAL_LINKS.filter((l) => hasRealValue(l.href));
 
   return (

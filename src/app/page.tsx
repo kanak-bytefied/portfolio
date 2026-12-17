@@ -11,7 +11,6 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import {
   COMPARISON,
-  HERO_PROOF,
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
@@ -21,6 +20,8 @@ import { FAQ } from "@/data/services";
 import {
   art,
   CONTACT_CHANNELS,
+  HERO_PROOF,
+  PREFER_CHAT_LABEL,
   hasRealValue,
   SITE,
   SITE_DESCRIPTION,
@@ -53,10 +54,7 @@ export default function Home() {
   };
   const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
   const contactChannels = CONTACT_CHANNELS.filter(
-    (channel) =>
-      channel.id !== "email" &&
-      !channel.value.includes("TODO_REAL_VALUE") &&
-      !channel.href.includes("TODO_REAL_VALUE"),
+    (channel) => channel.id !== "email" && hasRealValue(channel.href),
   );
   return (
     <PageMotion>
@@ -374,22 +372,20 @@ export default function Home() {
               </Magnetic>
             </div>
             {contactChannels.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-4 items-center">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <span className="text-ink/60">{PREFER_CHAT_LABEL}</span>
                 {contactChannels.map((channel) => (
-                  <Magnetic key={channel.id}>
-                    <a
-                      href={channel.href}
-                      {...(channel.href.startsWith("http")
-                        ? {
-                            target: "_blank",
-                            rel: "noopener noreferrer",
-                          }
-                        : {})}
-                      className="mag inline-block rounded-full border-2 border-ink font-semibold px-8 py-5"
-                    >
-                      {channel.label}
-                    </a>
-                  </Magnetic>
+                  <a
+                    key={channel.id}
+                    href={channel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="roll">
+                      <span>{channel.label}</span>
+                      <span>{channel.label}</span>
+                    </span>
+                  </a>
                 ))}
               </div>
             )}

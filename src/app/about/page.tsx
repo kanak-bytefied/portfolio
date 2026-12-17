@@ -8,7 +8,7 @@ import {
   Principles,
 } from "@/components/about/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
-import { art, SITE } from "@/data/site";
+import { art, SITE, STATS } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — About" };
 
@@ -76,30 +76,15 @@ export default function AboutPage() {
               <Words text="Design got me in. Automation kept me: I build the page people see and the system that runs it." />
             </p>
             <dl className="mt-20 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15 text-center">
-              <div className="py-6 px-2">
-                <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                  <span data-count="780">780</span>+
-                </dd>
-                <dt className="text-ink/60 text-sm mt-1">Projects shipped</dt>
-              </div>
-              <div className="py-6 px-2">
-                <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                  <span data-count="6">6</span>+
-                </dd>
-                <dt className="text-ink/60 text-sm mt-1">Years building</dt>
-              </div>
-              <div className="py-6 px-2">
-                <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                  <span data-count="60">60</span>+
-                </dd>
-                <dt className="text-ink/60 text-sm mt-1">Happy clients</dt>
-              </div>
-              <div className="py-6 px-2">
-                <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                  <span data-count="6">6</span>
-                </dd>
-                <dt className="text-ink/60 text-sm mt-1">Services offered</dt>
-              </div>
+              {STATS.map((stat) => (
+                <div key={stat.label} className="py-6 px-2">
+                  <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
+                    <span data-count={stat.value}>{stat.value}</span>
+                    {stat.suffix}
+                  </dd>
+                  <dt className="text-ink/60 text-sm mt-1">{stat.label}</dt>
+                </div>
+              ))}
             </dl>
           </div>
         </section>
