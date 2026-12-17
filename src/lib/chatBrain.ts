@@ -4,9 +4,9 @@ import { SITE } from "@/data/site";
 
 /**
  * Local (offline) brain for the site chatbot. Answers come from the same
- * data files that render the site, so they never drift out of date. When
- * an OPENAI_API_KEY is configured server-side, /api/chat answers with a
- * real LLM instead and this engine is only the fallback.
+ * data files that render the site, so they never drift out of date. The
+ * widget always uses this engine and never calls /api/chat, so chat
+ * works whether or not that route exists or an OPENAI_API_KEY is set.
  */
 
 export interface BotReply {

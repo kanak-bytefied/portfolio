@@ -7,6 +7,20 @@ export const SITE = {
     "AI automation, full stack and SaaS development for founders and growing teams.",
 };
 
+// Real site URL comes from the SITE_URL env var; until it is set this stays
+// a clearly marked placeholder (metadata/sitemap/robots treat it as unset).
+export const SITE_URL = (
+  process.env.SITE_URL ?? "TODO_REAL_VALUE"
+).replace(/\/+$/, "") || "TODO_REAL_VALUE";
+
+export const SITE_TITLE =
+  "SUMAN — AI automation, full stack and SaaS developer";
+export const SITE_DESCRIPTION = SITE.tagline;
+export const OG_IMAGE = "/og.png";
+
+export const absoluteUrl = (path: string) =>
+  `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
 // A link/value still containing this marker is a placeholder and must
 // be hidden in the UI (header/footer social links, contact channels).
 export const hasRealValue = (value: string) =>

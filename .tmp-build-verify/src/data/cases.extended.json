@@ -1,0 +1,974 @@
+[
+  {
+    "slug": "caferoute",
+    "name": "CafeRoute",
+    "meta": {
+      "Type": "Cafe ordering website",
+      "Year": "2025",
+      "Timeline": "3 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Mobile first ordering for a cafe chain.",
+    "brief": "Phone orders were lost at rush hour. After launch: +38% online orders.",
+    "builtLong": "Online menu, pickup times, payment and a kitchen screen.",
+    "flowNodes": [
+      "Customer orders",
+      "Slot reserved",
+      "Payment taken",
+      "Kitchen screen",
+      "Ready message"
+    ],
+    "stack": ["Next.js", "Tailwind", "Stripe"],
+    "features": [
+      "Menu that staff can edit",
+      "Pickup time slots that prevent pile ups",
+      "Card and mobile payment",
+      "Live kitchen screen"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 3",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 3",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Missed orders",
+        "value": "2",
+        "suffix": "a day, after launch",
+        "before": "22",
+        "after": "2",
+        "beforePct": "100",
+        "afterPct": "9"
+      },
+      {
+        "label": "Time to order",
+        "value": "1",
+        "suffix": "minutes, after launch",
+        "before": "4",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "25"
+      },
+      {
+        "label": "Online share",
+        "value": "46",
+        "suffix": "%, after launch",
+        "before": "8",
+        "after": "46",
+        "beforePct": "17",
+        "afterPct": "100"
+      }
+    ],
+    "lesson": "Three taps to reorder mattered more than any animation.",
+    "arts": ["molecule", "spring"],
+    "nextSlug": "ledgerly"
+  },
+  {
+    "slug": "docmind",
+    "name": "DocMind",
+    "meta": {
+      "Type": "Document question answering",
+      "Year": "2026",
+      "Timeline": "3 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Staff ask questions and get answers with sources.",
+    "brief": "Policies were buried across hundreds of pages. After launch: 8 sec to find a policy.",
+    "builtLong": "Search over company files with cited answers and access rules.",
+    "flowNodes": [
+      "Question asked",
+      "Access checked",
+      "Files searched",
+      "Answer written",
+      "Sources shown"
+    ],
+    "stack": ["RAG", "Claude", "Supabase"],
+    "features": [
+      "Upload and sync company files",
+      "Answers with page level sources",
+      "Access rules by department",
+      "Log of unanswered questions"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 3",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 3",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Time to find a policy",
+        "value": "8",
+        "suffix": "seconds, after launch",
+        "before": "900",
+        "after": "8",
+        "beforePct": "100",
+        "afterPct": "2"
+      },
+      {
+        "label": "Repeat HR questions",
+        "value": "25",
+        "suffix": "a week, after launch",
+        "before": "80",
+        "after": "25",
+        "beforePct": "100",
+        "afterPct": "31"
+      },
+      {
+        "label": "Onboarding reading",
+        "value": "5",
+        "suffix": "hours, after launch",
+        "before": "12",
+        "after": "5",
+        "beforePct": "100",
+        "afterPct": "42"
+      }
+    ],
+    "lesson": "Showing the source made people believe the answer, and check it when it mattered.",
+    "arts": ["gem", "capsule"],
+    "nextSlug": "medibook"
+  },
+  {
+    "slug": "fleetmap",
+    "name": "FleetMap",
+    "meta": {
+      "Type": "Delivery tracking dashboard",
+      "Year": "2025",
+      "Timeline": "6 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Live vehicle positions and arrival estimates.",
+    "brief": "Dispatchers phoned drivers to ask where they were. After launch: −60% check-in calls.",
+    "builtLong": "Live map, status list, delay alerts and trip history.",
+    "flowNodes": [
+      "GPS ping",
+      "Server stores it",
+      "ETA computed",
+      "Map updates",
+      "Delay alert"
+    ],
+    "stack": ["React", "Node", "WebSocket"],
+    "features": [
+      "Live map of every vehicle",
+      "Arrival time estimates",
+      "Late and idle alerts",
+      "Trip history and export"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 6",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 6",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Check in calls",
+        "value": "60",
+        "suffix": "a day, after launch",
+        "before": "150",
+        "after": "60",
+        "beforePct": "100",
+        "afterPct": "40"
+      },
+      {
+        "label": "Late arrivals",
+        "value": "11",
+        "suffix": "%, after launch",
+        "before": "24",
+        "after": "11",
+        "beforePct": "100",
+        "afterPct": "46"
+      },
+      {
+        "label": "Time to locate",
+        "value": "1",
+        "suffix": "minutes, after launch",
+        "before": "7",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "14"
+      }
+    ],
+    "lesson": "A map is nice. An alert before the customer calls is what people pay for.",
+    "arts": ["ring", "cube"],
+    "nextSlug": "threadline"
+  },
+  {
+    "slug": "flowdesk",
+    "name": "FlowDesk",
+    "meta": {
+      "Type": "AI support automation",
+      "Year": "2026",
+      "Timeline": "3 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "An agent that reads, sorts and drafts replies.",
+    "brief": "Half of each day went on the same questions. After launch: 70% replies drafted by AI.",
+    "builtLong": "Document search, confidence scoring and human approval for risky replies.",
+    "flowNodes": [
+      "Email arrives",
+      "Topic detected",
+      "Docs searched",
+      "Reply drafted",
+      "Human approves"
+    ],
+    "stack": ["Claude", "n8n", "Next.js"],
+    "features": [
+      "Inbox that sorts by urgency and topic",
+      "Draft replies from your own help documents",
+      "Confidence score with one click approval",
+      "Weekly report of repeated questions"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 3",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 3",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "First reply time",
+        "value": "1",
+        "suffix": "hours, after launch",
+        "before": "9",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "11"
+      },
+      {
+        "label": "Tickets typed by hand",
+        "value": "30",
+        "suffix": "%, after launch",
+        "before": "100",
+        "after": "30",
+        "beforePct": "100",
+        "afterPct": "30"
+      },
+      {
+        "label": "Daily inbox hours",
+        "value": "1",
+        "suffix": "hours, after launch",
+        "before": "4",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "25"
+      }
+    ],
+    "lesson": "Let the AI draft and let a person decide. Trust came from the approval step.",
+    "arts": ["discs", "plus"],
+    "nextSlug": "nestora"
+  },
+  {
+    "slug": "invoiceiq",
+    "name": "InvoiceIQ",
+    "meta": {
+      "Type": "Invoice reading automation",
+      "Year": "2025",
+      "Timeline": "3 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Reads supplier invoices and files them.",
+    "brief": "Two people typed invoices into accounting. After launch: 4.2 sec per invoice.",
+    "builtLong": "Extraction, matching against orders and a review queue.",
+    "flowNodes": [
+      "Invoice received",
+      "Fields read",
+      "Order matched",
+      "Doubts reviewed",
+      "Posted to books"
+    ],
+    "stack": ["Python", "Claude", "n8n"],
+    "features": [
+      "Reads PDF and photo invoices",
+      "Matches against purchase orders",
+      "Review queue for doubtful fields",
+      "Pushes to accounting"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 3",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 3",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Time per invoice",
+        "value": "4",
+        "suffix": "seconds, after launch",
+        "before": "300",
+        "after": "4",
+        "beforePct": "100",
+        "afterPct": "2"
+      },
+      {
+        "label": "Typing errors",
+        "value": "1",
+        "suffix": "%, after launch",
+        "before": "7",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "14"
+      },
+      {
+        "label": "Month end backlog",
+        "value": "12",
+        "suffix": "invoices, after launch",
+        "before": "220",
+        "after": "12",
+        "beforePct": "100",
+        "afterPct": "5"
+      }
+    ],
+    "lesson": "Send only the doubtful fields to a person. That is where the time was saved.",
+    "arts": ["knot", "molecule"],
+    "nextSlug": "tablehaus"
+  },
+  {
+    "slug": "leadpilot",
+    "name": "LeadPilot",
+    "meta": {
+      "Type": "CRM automation",
+      "Year": "2026",
+      "Timeline": "2 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Every lead scored and followed up within a minute.",
+    "brief": "Leads waited a day for a first reply. After launch: <1 min first response.",
+    "builtLong": "Webhooks, enrichment and a scoring workflow tied to the CRM.",
+    "flowNodes": [
+      "Form sent",
+      "Lead enriched",
+      "Score given",
+      "CRM updated",
+      "Reply sent"
+    ],
+    "stack": ["Make", "HubSpot", "OpenAI"],
+    "features": [
+      "Instant capture from every form",
+      "Enrichment and lead scoring",
+      "Routing to the right salesperson",
+      "Follow up that stops on reply"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 2",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "First response",
+        "value": "1",
+        "suffix": "minutes, after launch",
+        "before": "1440",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "2"
+      },
+      {
+        "label": "Leads never contacted",
+        "value": "3",
+        "suffix": "%, after launch",
+        "before": "31",
+        "after": "3",
+        "beforePct": "100",
+        "afterPct": "10"
+      },
+      {
+        "label": "Data entry",
+        "value": "1",
+        "suffix": "hours a week, after launch",
+        "before": "10",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "10"
+      }
+    ],
+    "lesson": "Speed wins. A simple score that sales understands beats a clever one they ignore.",
+    "arts": ["bumpy", "ring"],
+    "nextSlug": "caferoute"
+  },
+  {
+    "slug": "ledgerly",
+    "name": "Ledgerly",
+    "meta": {
+      "Type": "Subscription billing platform",
+      "Year": "2026",
+      "Timeline": "8 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Invoices, plans and revenue on one calm screen.",
+    "brief": "Renewals were tracked in spreadsheets and missed. After launch: 3x faster month close.",
+    "builtLong": "Multi-tenant app with billing, roles and reminders.",
+    "flowNodes": [
+      "Customer signs up",
+      "Plan selected",
+      "Stripe charges",
+      "Invoice sent",
+      "Dashboard updates"
+    ],
+    "stack": ["Next.js", "Stripe", "PostgreSQL"],
+    "features": [
+      "Plans, trials and coupons",
+      "Automatic invoices and payment reminders",
+      "Roles for owner, finance and support",
+      "Revenue and churn dashboard"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 8",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 8",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Month close",
+        "value": "3",
+        "suffix": "days, after launch",
+        "before": "9",
+        "after": "3",
+        "beforePct": "100",
+        "afterPct": "33"
+      },
+      {
+        "label": "Late invoices",
+        "value": "4",
+        "suffix": "%, after launch",
+        "before": "18",
+        "after": "4",
+        "beforePct": "100",
+        "afterPct": "22"
+      },
+      {
+        "label": "Manual reminders",
+        "value": "0",
+        "suffix": "a month, after launch",
+        "before": "60",
+        "after": "0",
+        "beforePct": "100",
+        "afterPct": "2"
+      }
+    ],
+    "lesson": "Billing rules need writing down first. The code was the easy part.",
+    "arts": ["twist", "gem"],
+    "nextSlug": "flowdesk"
+  },
+  {
+    "slug": "medibook",
+    "name": "Medibook",
+    "meta": {
+      "Type": "Clinic appointment system",
+      "Year": "2025",
+      "Timeline": "5 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Patients book a real time slot without calling.",
+    "brief": "Reception spent mornings on the phone. After launch: −45% booking calls.",
+    "builtLong": "Doctor schedules, booking, reminders and an admin panel.",
+    "flowNodes": [
+      "Patient picks doctor",
+      "Slot checked",
+      "Booking saved",
+      "Reminder sent",
+      "Clinic notified"
+    ],
+    "stack": ["React", "Node", "PostgreSQL"],
+    "features": [
+      "Doctor schedules and leave days",
+      "Online booking with real slots",
+      "SMS and email reminders",
+      "Reception admin panel"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 5",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 5",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Booking calls",
+        "value": "66",
+        "suffix": "a day, after launch",
+        "before": "120",
+        "after": "66",
+        "beforePct": "100",
+        "afterPct": "55"
+      },
+      {
+        "label": "No shows",
+        "value": "9",
+        "suffix": "%, after launch",
+        "before": "19",
+        "after": "9",
+        "beforePct": "100",
+        "afterPct": "47"
+      },
+      {
+        "label": "Time to book",
+        "value": "1",
+        "suffix": "minutes, after launch",
+        "before": "6",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "17"
+      }
+    ],
+    "lesson": "Reception staff designed the best screen. I sat next to them for a morning.",
+    "arts": ["plus", "gyro"],
+    "nextSlug": "leadpilot"
+  },
+  {
+    "slug": "nestora",
+    "name": "Nestora",
+    "meta": {
+      "Type": "Property listing portal",
+      "Year": "2024",
+      "Timeline": "6 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Search homes by area, size and budget.",
+    "brief": "Agents kept listings in chat groups. After launch: 86 live listings.",
+    "builtLong": "Listings, map search, agent dashboard and enquiries.",
+    "flowNodes": [
+      "Agent adds home",
+      "Listing checked",
+      "Buyer searches",
+      "Enquiry sent",
+      "Visit booked"
+    ],
+    "stack": ["Next.js", "PostgreSQL", "Maps API"],
+    "features": [
+      "Search by area, size and budget",
+      "Map view with saved searches",
+      "Agent dashboard for listings",
+      "Enquiries routed to the agent"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 6",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 6",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Live listings",
+        "value": "86",
+        "suffix": "homes, after launch",
+        "before": "20",
+        "after": "86",
+        "beforePct": "23",
+        "afterPct": "100"
+      },
+      {
+        "label": "Enquiry reply",
+        "value": "2",
+        "suffix": "hours, after launch",
+        "before": "24",
+        "after": "2",
+        "beforePct": "100",
+        "afterPct": "8"
+      },
+      {
+        "label": "Outdated posts",
+        "value": "4",
+        "suffix": "%, after launch",
+        "before": "35",
+        "after": "4",
+        "beforePct": "100",
+        "afterPct": "11"
+      }
+    ],
+    "lesson": "Making it easy for agents to remove a sold home kept buyers trusting the site.",
+    "arts": ["cube", "bumpy"],
+    "nextSlug": "invoiceiq"
+  },
+  {
+    "slug": "skillnest",
+    "name": "SkillNest",
+    "meta": {
+      "Type": "Online learning platform",
+      "Year": "2024",
+      "Timeline": "7 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "Courses, progress and subscriptions in one place.",
+    "brief": "Lessons were shared as loose video links. After launch: 2,400 learners onboarded.",
+    "builtLong": "Course player, progress tracking, quizzes and monthly plans.",
+    "flowNodes": [
+      "Learner joins",
+      "Plan paid",
+      "Course unlocked",
+      "Progress saved",
+      "Mentor alerted"
+    ],
+    "stack": ["Next.js", "Supabase", "Stripe"],
+    "features": [
+      "Course player that remembers place",
+      "Quizzes and progress tracking",
+      "Monthly and yearly plans",
+      "Mentor dashboard"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 7",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 7",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Setup per learner",
+        "value": "1",
+        "suffix": "minutes, after launch",
+        "before": "20",
+        "after": "1",
+        "beforePct": "100",
+        "afterPct": "5"
+      },
+      {
+        "label": "Course completion",
+        "value": "49",
+        "suffix": "%, after launch",
+        "before": "22",
+        "after": "49",
+        "beforePct": "45",
+        "afterPct": "100"
+      },
+      {
+        "label": "Access requests",
+        "value": "3",
+        "suffix": "a week, after launch",
+        "before": "45",
+        "after": "3",
+        "beforePct": "100",
+        "afterPct": "7"
+      }
+    ],
+    "lesson": "Progress you can see keeps learners coming back.",
+    "arts": ["gyro", "discs"],
+    "nextSlug": "fleetmap"
+  },
+  {
+    "slug": "tablehaus",
+    "name": "Table Haus",
+    "meta": {
+      "Type": "Restaurant website and booking",
+      "Year": "2023",
+      "Timeline": "2 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "A warm, loud site that fills tables.",
+    "brief": "Guests could not see the menu or reserve online. After launch: +52% online reservations.",
+    "builtLong": "Story led pages, live menu and table booking.",
+    "flowNodes": [
+      "Guest visits",
+      "Menu browsed",
+      "Table chosen",
+      "Booking saved",
+      "Confirmation sent"
+    ],
+    "stack": ["WordPress", "PHP", "GSAP"],
+    "features": [
+      "Story led pages with motion",
+      "Menu the chef can update",
+      "Table booking with limits",
+      "Event and private dining enquiries"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 1",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 2",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Online bookings",
+        "value": "73",
+        "suffix": "a week, after launch",
+        "before": "21",
+        "after": "73",
+        "beforePct": "29",
+        "afterPct": "100"
+      },
+      {
+        "label": "Phone bookings",
+        "value": "48",
+        "suffix": "a week, after launch",
+        "before": "90",
+        "after": "48",
+        "beforePct": "100",
+        "afterPct": "53"
+      },
+      {
+        "label": "Double bookings",
+        "value": "0",
+        "suffix": "a week, after launch",
+        "before": "6",
+        "after": "0",
+        "beforePct": "100",
+        "afterPct": "2"
+      }
+    ],
+    "lesson": "Good food photography and one clear button did most of the work.",
+    "arts": ["capsule", "twist"],
+    "nextSlug": "skillnest"
+  },
+  {
+    "slug": "threadline",
+    "name": "Threadline",
+    "meta": {
+      "Type": "Fashion online store",
+      "Year": "2024",
+      "Timeline": "4 weeks",
+      "My role": "Design and full build"
+    },
+    "headline": "An editorial store that still checks out fast.",
+    "brief": "The old shop was slow on phones. After launch: 1.4 s mobile load.",
+    "builtLong": "New storefront, filters, lookbook pages and a lighter checkout.",
+    "flowNodes": [
+      "Shopper lands",
+      "Filters applied",
+      "Product viewed",
+      "Added to bag",
+      "Checkout"
+    ],
+    "stack": ["Next.js", "Shopify", "GSAP"],
+    "features": [
+      "Editorial home and lookbook",
+      "Fast filtering by size and colour",
+      "Shorter checkout",
+      "Image pipeline for every screen"
+    ],
+    "phases": [
+      {
+        "name": "Discover",
+        "when": "Week 1",
+        "text": "Watched the current process and agreed the one number to improve."
+      },
+      {
+        "name": "Design",
+        "when": "Week 2",
+        "text": "Clickable screens, approved before any code."
+      },
+      {
+        "name": "Build",
+        "when": "Week 2 to 4",
+        "text": "Working preview links, reviewed with the team as features landed."
+      },
+      {
+        "name": "Launch",
+        "when": "Week 4",
+        "text": "Tested with real data, handed over with docs."
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Mobile load",
+        "value": "14",
+        "suffix": "tenths of a second, after launch",
+        "before": "61",
+        "after": "14",
+        "beforePct": "100",
+        "afterPct": "23"
+      },
+      {
+        "label": "Checkout steps",
+        "value": "2",
+        "suffix": "steps, after launch",
+        "before": "5",
+        "after": "2",
+        "beforePct": "100",
+        "afterPct": "40"
+      },
+      {
+        "label": "Cart drop off",
+        "value": "61",
+        "suffix": "%, after launch",
+        "before": "78",
+        "after": "61",
+        "beforePct": "100",
+        "afterPct": "78"
+      }
+    ],
+    "lesson": "Performance is a design decision. Smaller images changed sales more than new colours.",
+    "arts": ["spring", "knot"],
+    "nextSlug": "docmind"
+  }
+]

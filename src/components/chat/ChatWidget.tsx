@@ -12,9 +12,11 @@ import { SITE } from "@/data/site";
 
 /**
  * Floating AI chat (bottom-right, all pages).
- * Answers come from the LLM route (/api/chat) when OPENAI_API_KEY is
- * configured server-side; otherwise the local brain (lib/chatBrain.ts)
- * answers from the site's own data. History persists in localStorage.
+ * Answers always come from the local brain (lib/chatBrain.ts), which
+ * answers from the site's own data. The widget never calls the chat
+ * API route, so it works fully whether or not that route exists or an
+ * OPENAI_API_KEY is configured server-side. History persists in
+ * localStorage.
  */
 
 interface ChatMessage {
@@ -156,7 +158,6 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [chips, setChips] = useState<string[]>(DEFAULT_CHIPS);
-  const [teaser, setTeaser] = useState(false);
   const [seen, setSeen] = useState(true); // until storage says otherwise
   const loadedRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -201,13 +202,6 @@ export default function ChatWidget() {
     }
   }, [messages]);
 
-  // Teaser bubble: invite once, a few seconds after first visits.
-  useEffect(() => {
-    if (seen || open) return;
-    const t = setTimeout(() => setTeaser(true), 4500);
-    return () => clearTimeout(t);
-  }, [seen, open]);
-
   // Auto-scroll to the newest message.
   useEffect(() => {
     const el = scrollRef.current;
@@ -238,7 +232,6 @@ export default function ChatWidget() {
 
   const openChat = () => {
     setOpen(true);
-    setTeaser(false);
     if (!seen) {
       setSeen(true);
       try {
@@ -254,29 +247,6 @@ export default function ChatWidget() {
     setChips(DEFAULT_CHIPS);
   };
 
-  const askRemote = async (hist: ChatMessage[]): Promise<string | null> => {
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: hist.slice(-12).map((m) => ({
-            role: m.role === "bot" ? "assistant" : "user",
-            content: m.text,
-          })),
-        }),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!res.ok) return null;
-      const data = (await res.json()) as { reply?: unknown };
-      return typeof data.reply === "string" && data.reply.trim()
-        ? data.reply.trim()
-        : null;
-    } catch {
-      return null;
-    }
-  };
-
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || typing) return;
@@ -286,25 +256,16 @@ export default function ChatWidget() {
     setInput("");
     setTyping(true);
 
+    // Local brain only — never call the chat API route, so the widget
+    // works fully whether or not that route exists or a key is set.
     const started = perfNow();
     const local = getBotReply(text);
-    const remotePromise = askRemote(hist);
-    const remote = await remotePromise;
-    const minWait = remote ? 650 : Math.min(1900, 750 + local.text.length * 5);
+    const minWait = Math.min(1900, 750 + local.text.length * 5);
     const elapsed = perfNow() - started;
     if (elapsed < minWait) await sleep(minWait - elapsed);
 
-    if (remote) {
-      setMessages([...hist, { role: "bot", text: remote, ts: now() }]);
-      setChips([
-        "What services do you offer?",
-        "How much does it cost?",
-        "Book a call with Suman",
-      ]);
-    } else {
-      setMessages([...hist, { role: "bot", text: local.text, ts: now() }]);
-      setChips(local.chips);
-    }
+    setMessages([...hist, { role: "bot", text: local.text, ts: now() }]);
+    setChips(local.chips);
     setTyping(false);
   };
 
@@ -314,49 +275,6 @@ export default function ChatWidget() {
   // it (dock is ~70px tall + 12px inset + a little breathing room).
   return (
     <div className="pointer-events-none fixed right-4 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-85 flex flex-col items-end gap-3 sm:right-6 md:bottom-6">
-      {/* Teaser invite */}
-      {teaser && !open && (
-        <div className="chat-msg pointer-events-auto flex items-center gap-2 rounded-2xl rounded-br-md border border-white/10 bg-ink px-4 py-2.5 shadow-2xl shadow-black/40">
-          <button
-            type="button"
-            onClick={openChat}
-            className="cursor-pointer text-left text-sm text-paper"
-          >
-            Chat with{" "}
-            <span className="font-display font-bold text-lime">Suman AI</span> ✳
-            <span className="mt-0.5 block text-xs text-white/50">
-              Ask about services or pricing
-            </span>
-          </button>
-          <button
-            type="button"
-            aria-label="Dismiss chat invitation"
-            onClick={() => {
-              setTeaser(false);
-              setSeen(true);
-              try {
-                localStorage.setItem(SEEN_KEY, "1");
-              } catch {
-                /* ignore */
-              }
-            }}
-            className="cursor-pointer rounded-full p-1 text-white/40 transition hover:text-white"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="h-3.5 w-3.5"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      )}
-
       {/* Chat panel */}
       <section
         role="dialog"

@@ -1,0 +1,380 @@
+import Link from "next/link";
+import Image from "next/image";
+import PageMotion, { Words } from "@/components/motion/anim";
+import { Magnetic } from "@/components/motion/FloatArt";
+import { ServiceCards } from "@/components/home/widgets";
+import TrustStrip from "@/components/home/TrustStrip";
+import WorkSection from "@/components/home/WorkSection";
+import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
+import { HomeFx } from "@/components/home/LoaderFx";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import { FaqList } from "@/components/services/widgets";
+import {
+  COMPARISON,
+  HOME_ABOUT_SECTION,
+  HOME_FAQ_INDICES,
+  HOME_FAQ_SECTION,
+  WORK_SECTION,
+} from "@/data/home";
+import { FAQ } from "@/data/services";
+import {
+  art,
+  CONTACT_CHANNELS,
+  hasRealValue,
+  SITE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/data/site";
+
+export default function Home() {
+  const socials = SOCIAL_LINKS.filter((l) => hasRealValue(l.href)).map(
+    (l) => l.href,
+  );
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        name: SITE.name,
+        email: SITE.email,
+        description: SITE_DESCRIPTION,
+        ...(hasRealValue(SITE_URL) ? { url: SITE_URL } : {}),
+        ...(socials.length > 0 ? { sameAs: socials } : {}),
+      },
+      {
+        "@type": "WebSite",
+        name: SITE.name,
+        description: SITE_DESCRIPTION,
+        ...(hasRealValue(SITE_URL) ? { url: SITE_URL } : {}),
+      },
+    ],
+  };
+  const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
+  const contactChannels = CONTACT_CHANNELS.filter(
+    (channel) =>
+      channel.id !== "email" &&
+      !channel.value.includes("TODO_REAL_VALUE") &&
+      !channel.href.includes("TODO_REAL_VALUE"),
+  );
+  return (
+    <PageMotion>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HomeFx />
+      <main id="top">
+        {/* HERO */}
+        <section
+          id="hero"
+          className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16"
+        >
+          <div
+            className="orb"
+            style={{
+              top: "-12%",
+              left: "-8%",
+              width: "42vw",
+              height: "42vw",
+              background: "radial-gradient(circle at 40% 40%, #C8FF00, transparent 55%)",
+              maxWidth: 520,
+              maxHeight: 520,
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="orb"
+            style={{
+              top: "24%",
+              right: "-12%",
+              width: "34vw",
+              height: "34vw",
+              background: "radial-gradient(circle at 55% 50%, #D6FF45, transparent 55%)",
+              maxWidth: 420,
+              maxHeight: 420,
+              animationDelay: "-2s",
+            }}
+            aria-hidden="true"
+          />
+          <div className="wrap relative w-full text-center flex flex-col items-center">
+            <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
+                <span className="relative w-2 h-2 rounded-full bg-lime" />
+              </span>
+              Open for new projects
+            </p>
+            {/* Sizes fitted so the longest line ("software that", 7.93em wide
+                measured) stays within .wrap at every breakpoint; nowrap on
+                each line additionally prevents mid-phrase wraps (e.g. during
+                font swap) from splitting the heading into 4+ visual lines. */}
+            <h1
+              className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] flex flex-col items-center"
+              id="htitle"
+            >
+              <span className="block whitespace-nowrap">
+                <Words text="I build" />
+              </span>
+              <span className="block whitespace-nowrap text-lime">
+                <Words text="software that" />
+              </span>
+              <span className="block whitespace-nowrap">
+                <Words text="works alone" />
+              </span>
+            </h1>
+            <div className="hfade mt-8 text-center">
+              <p className="text-lg md:text-xl text-white/70 max-w-xl mx-auto">
+                I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS. Tell me your problem, I&apos;ll build the system.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Magnetic>
+                  <a
+                    href="#work"
+                    className="mag inline-block rounded-full bg-lime text-ink font-semibold px-7 py-4"
+                  >
+                    See selected work
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a
+                    href="#contact"
+                    className="mag inline-block rounded-full border border-white/25 px-7 py-4"
+                  >
+                    Start a project
+                  </a>
+                </Magnetic>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TRUST STRIP */}
+        <TrustStrip />
+
+        {/* SELECTED WORK */}
+        <section
+          id="work"
+          className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
+        >
+          <div className="wrap">
+            <h2 className="h2 split reveal mb-4">
+              <Words text="Selected work, with the story behind it" />
+            </h2>
+            <p className="text-ink/60 text-lg mb-14 max-w-xl">
+              {WORK_SECTION.intro}
+            </p>
+            <WorkSection />
+            <Magnetic>
+              <Link
+                href="/projects"
+                className="mag inline-block mt-6 rounded-full bg-ink text-white font-semibold px-8 py-4"
+              >
+                View all projects
+              </Link>
+            </Magnetic>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" className="py-24 md:py-36">
+          <div className="wrap">
+            <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
+              <h2 className="h2 split reveal">
+                <Words text="My Services" />
+              </h2>
+              <p className="text-white/60">
+                Six ways I can help — pick a card to see the full details.
+              </p>
+            </div>
+            <ServiceCards />
+          </div>
+        </section>
+
+        {/* REVIEWS */}
+        <ReviewsGrid />
+
+        {/* WHY CLIENTS SWITCH */}
+        <section id="why" className="py-24 md:py-36">
+          <div className="wrap">
+            <h2 className="h2 split reveal max-w-4xl">
+              <Words text="Why clients switch to me" />
+            </h2>
+            <div className="mt-12 grid md:grid-cols-3 gap-4">
+              <div className="pop rounded-3xl bg-panel p-7">
+                <p className="text-white/45 line-through">
+                  &ldquo;My developer disappeared.&rdquo;
+                </p>
+                <p className="mt-4 text-xl font-semibold">
+                  You get a written update every working day, even when the news
+                  is small.
+                </p>
+              </div>
+              <div className="pop rounded-3xl bg-violet p-7">
+                <p className="text-white/60 line-through">
+                  &ldquo;It broke after launch.&rdquo;
+                </p>
+                <p className="mt-4 text-xl font-semibold">
+                  30 days of free fixes, plus docs so anyone can maintain it.
+                </p>
+              </div>
+              <div className="pop rounded-3xl bg-lime text-ink p-7">
+                <p className="text-ink/50 line-through">
+                  &ldquo;The price kept growing.&rdquo;
+                </p>
+                <p className="mt-4 text-xl font-semibold">
+                  Fixed scope and fixed quote before I write a line of code.
+                </p>
+              </div>
+            </div>
+            <div className="mt-16 overflow-x-auto">
+              <table className="w-full min-w-160 text-left" id="cmp">
+                <caption className="sr-only">
+                  Suman compared with a typical freelancer and an agency
+                </caption>
+                <thead>
+                  <tr className="text-white/50">
+                    <th className="py-4 font-medium">What you get</th>
+                    <th className="rounded-t-3xl bg-lime text-ink px-6 font-display text-2xl">
+                      SUMAN
+                    </th>
+                    <th className="px-6 font-medium">Typical freelancer</th>
+                    <th className="px-6 font-medium">Agency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON.map((r, i) => (
+                    <tr key={r[0]} className="border-b border-white/10">
+                      <th className="py-5 pr-4 font-medium">{r[0]}</th>
+                      <td
+                        className={`bg-lime text-ink font-semibold px-6 ${i === COMPARISON.length - 1 ? "rounded-b-3xl" : ""}`}
+                      >
+                        <span className="tick inline-block">✓ {r[1]}</span>
+                      </td>
+                      <td className="px-6 text-white/55">{r[2]}</td>
+                      <td className="px-6 text-white/55">{r[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* PROCESS */}
+        <ProcessPin />
+
+        {/* ABOUT */}
+        <section
+          id="about"
+          className="paper overflow-hidden bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
+        >
+          <div className="wrap">
+            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
+              <figure className="relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-ink/10">
+                <Image
+                  src={HOME_ABOUT_SECTION.portraitSrc}
+                  alt={HOME_ABOUT_SECTION.portraitAlt}
+                  width={1024}
+                  height={1024}
+                  sizes="(min-width: 1024px) 28rem, 90vw"
+                  className="aspect-square h-full w-full object-cover"
+                />
+              </figure>
+              <div>
+                <h2 className="h2 split reveal">
+                  <Words text={HOME_ABOUT_SECTION.heading} />
+                </h2>
+                <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
+                  {HOME_ABOUT_SECTION.body}
+                </p>
+                <div className="mt-10">
+                  <Magnetic>
+                    <Link
+                      href={HOME_ABOUT_SECTION.moreLinkHref}
+                      className="mag inline-block rounded-full bg-ink text-white font-semibold px-8 py-4"
+                    >
+                      {HOME_ABOUT_SECTION.moreLinkLabel}
+                    </Link>
+                  </Magnetic>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="py-24 md:py-36">
+          <div className="wrap">
+            <div className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] p-7 md:p-12 grid lg:grid-cols-[.8fr_1.2fr] gap-12">
+              <h2 className="h2 split reveal">
+                <Words text={HOME_FAQ_SECTION.heading} />
+              </h2>
+              <FaqList items={homeFaq} />
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section
+          id="contact"
+          className="paper relative bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-40 overflow-hidden"
+        >
+          <Image
+            id="ctaknot"
+            src={art("knot")}
+            alt=""
+            aria-hidden="true"
+            width={560}
+            height={560}
+            className="absolute -right-40 -bottom-40 w-140 max-w-[90vw]"
+          />
+          <div className="wrap relative">
+            <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em]">
+              <span className="block">
+                <Words text="Got an idea? Let's ship it." />
+              </span>
+            </h2>
+            <p className="mt-8 text-xl max-w-lg">
+              Tell me what eats your time or what you want to sell. You get a
+              plan and a quote within two working days.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4 items-center">
+              <Magnetic>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="mag inline-block rounded-full bg-ink text-white font-semibold px-10 py-6 text-lg"
+                >
+                  Start a project
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <CopyEmailButton />
+              </Magnetic>
+            </div>
+            {contactChannels.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-4 items-center">
+                {contactChannels.map((channel) => (
+                  <Magnetic key={channel.id}>
+                    <a
+                      href={channel.href}
+                      {...(channel.href.startsWith("http")
+                        ? {
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }
+                        : {})}
+                      className="mag inline-block rounded-full border-2 border-ink font-semibold px-8 py-5"
+                    >
+                      {channel.label}
+                    </a>
+                  </Magnetic>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+    </PageMotion>
+  );
+}

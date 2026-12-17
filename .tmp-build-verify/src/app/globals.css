@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #C8FF00;
+  --color-paper: #F5F7F5;
+  --color-violet: #D6FF45;
+  --color-ink: #030719;
+  --color-panel: #0C1718;
+  --color-secondary: #0F1C16;
+  --color-body: #A6B0A8;
+  --color-border: #24332A;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+}
+
+html {
+  background: #030719;
+}
+body {
+  background: #030719;
+  color: #A6B0A8;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+::selection {
+  background: #C8FF00;
+  color: #030719;
+}
+:focus-visible {
+  outline: 2px solid #C8FF00;
+  outline-offset: 4px;
+}
+.paper :focus-visible,
+.paper:focus-visible {
+  outline-color: #D6FF45;
+}
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+/* Hero top rhythm, taken from the home hero. Its first element starts at
+   7rem; the "Open for new projects" badge is 34px tall with a 1.5rem
+   bottom margin, which puts the home heading at 170px. Heroes without that
+   badge reserve the same 58px as empty space so their heading lands at
+   exactly the home heading's y. */
+.hero-top {
+  padding-top: 7rem;
+}
+.hero-top-badge {
+  padding-top: calc(7rem + 34px + 1.5rem);
+}
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+/* Outlined counting stats (home about section): hollow stroke numerals.
+   @supports guard keeps solid ink text on engines without stroke support. */
+@supports (-webkit-text-stroke: 1px black) {
+  .stat-number {
+    font-family: var(--font-anton), var(--font-display), sans-serif;
+    color: transparent;
+    -webkit-text-stroke: clamp(1.2px, 0.22vw, 2.5px) var(--color-ink);
+  }
+}
+.split .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.04em 0.14em;
+  margin-bottom: -0.14em;
+}
+/* About journey timeline: Anton year numerals, live stop glow */
+.journey-year {
+  font-family: var(--font-anton), var(--font-display), sans-serif;
+  letter-spacing: 0.01em;
+}
+.journey-dot {
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.journey-dot i {
+  transition: background-color 0.35s, transform 0.35s;
+}
+.stop.is-live .journey-dot {
+  border-color: rgb(200 255 0 / 0.85);
+  box-shadow: 0 0 0 5px rgb(200 255 0 / 0.08), 0 0 26px rgb(200 255 0 / 0.35);
+}
+.stop.is-live .journey-dot i {
+  background-color: #C8FF00;
+  transform: scale(1.15);
+}
+.split .c {
+  display: inline-block;
+  will-change: transform;
+}
+.marq {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+/* Chat widget motion */
+@keyframes chatIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chat-msg {
+  animation: chatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes chatPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  80%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.chat-ping {
+  animation: chatPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-msg,
+  .chat-ping {
+    animation: none;
+  }
+}
+#cur,
+#dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 99px;
+  pointer-events: none;
+  z-index: 90;
+  display: none;
+  /* Lime cursor disappears on lime/white sections; difference blending
+     inverts it against any backdrop (black on lime, blue-violet on white,
+     lime on dark) so it stays visible everywhere. */
+  mix-blend-mode: difference;
+}
+#cur {
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border: 1px solid #C8FF00;
+  transition: width 0.25s, height 0.25s, margin 0.25s, background 0.25s;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #030719;
+}
+#cur.big {
+  width: 88px;
+  height: 88px;
+  margin: -44px;
+  background: #C8FF00;
+}
+#dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: #C8FF00;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cur {
+    display: flex;
+  }
+  #dot {
+    display: block;
+  }
+}
+.roll {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+}
+.roll span {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+a:hover .roll span,
+button:hover .roll span {
+  transform: translateY(-100%);
+}
+.bar {
+  transform-origin: bottom;
+  transition: filter 0.2s, background 0.3s;
+}
+/* POV words start fully visible; JS scrubs from dimmed when animating */
+.pov .w {
+  opacity: 1;
+}
+.rcard {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.scard {
+  will-change: transform;
+}
+.grain {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#modal {
+  clip-path: inset(100% 0 0 0);
+  visibility: hidden;
+  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 0.7s;
+}
+#modal.on {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.node {
+  transition: background 0.35s, color 0.35s, transform 0.35s, border-color 0.35s;
+}
+.node.on {
+  background: #C8FF00;
+  color: #030719;
+  border-color: #C8FF00;
+  transform: translateY(-8px) scale(1.04);
+}
+.node.on .sub {
+  color: #030719;
+}
+.wire {
+  position: relative;
+  background: rgba(255, 255, 255, 0.15);
+}
+.wire i {
+  position: absolute;
+  inset: 0;
+  background: #D6FF45;
+  transform: scale(0);
+  transform-origin: left top;
+  transition: transform 0.5s linear;
+}
+.wire.on i {
+  transform: scale(1);
+}
+@keyframes flowlog-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.flowlog {
+  animation: flowlog-in .45s cubic-bezier(.22,1,.36,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowlog { animation: none; }
+}
+.opt[aria-pressed="true"] {
+  background: #030719;
+  color: #C8FF00;
+  border-color: #030719;
+}
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+#wall {
+  transform: rotateX(24deg) rotateZ(-12deg) scale(1.25);
+  transform-style: preserve-3d;
+}
+.tile {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+.shot {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tile:hover .shot {
+  transform: scale(1.07);
+}
+.glare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.35), transparent 55%);
+}
+.tile:hover .glare {
+  opacity: 1;
+}
+#peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  margin: -120px 0 0 40px;
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.3s, scale 0.3s;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#peek.on {
+  opacity: 1;
+  scale: 1;
+}
+.lrow .nm {
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s;
+}
+.lrow:hover .nm,
+.lrow:focus-visible .nm {
+  translate: 24px 0;
+  color: #D6FF45;
+}
+#ba {
+  --p: 50%;
+  touch-action: pan-y;
+}
+#ba .after {
+  clip-path: inset(0 0 0 var(--p));
+}
+#ba input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+#ba:focus-within {
+  outline: 3px solid #C8FF00;
+  outline-offset: 4px;
+}
+.skill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.svc-aside-reveal {
+  animation: svc-aside-reveal .18s ease;
+}
+@keyframes svc-aside-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -16px, 0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; filter: blur(64px); }
+  50% { opacity: 0.75; filter: blur(96px); }
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite, pulse-glow 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

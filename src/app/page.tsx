@@ -17,9 +17,39 @@ import {
   WORK_SECTION,
 } from "@/data/home";
 import { FAQ } from "@/data/services";
-import { art, CONTACT_CHANNELS, SITE } from "@/data/site";
+import {
+  art,
+  CONTACT_CHANNELS,
+  hasRealValue,
+  SITE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/data/site";
 
 export default function Home() {
+  const socials = SOCIAL_LINKS.filter((l) => hasRealValue(l.href)).map(
+    (l) => l.href,
+  );
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        name: SITE.name,
+        email: SITE.email,
+        description: SITE_DESCRIPTION,
+        ...(hasRealValue(SITE_URL) ? { url: SITE_URL } : {}),
+        ...(socials.length > 0 ? { sameAs: socials } : {}),
+      },
+      {
+        "@type": "WebSite",
+        name: SITE.name,
+        description: SITE_DESCRIPTION,
+        ...(hasRealValue(SITE_URL) ? { url: SITE_URL } : {}),
+      },
+    ],
+  };
   const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
   const contactChannels = CONTACT_CHANNELS.filter(
     (channel) =>
@@ -29,6 +59,10 @@ export default function Home() {
   );
   return (
     <PageMotion>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HomeFx />
       <main id="top">
         {/* HERO */}

@@ -8,6 +8,14 @@ import Footer from "@/components/chrome/Footer";
 import Cursor from "@/components/chrome/Cursor";
 import { ToastProvider } from "@/components/chrome/Toast";
 import ChatWidget from "@/components/chat/ChatWidget";
+import {
+  hasRealValue,
+  OG_IMAGE,
+  SITE,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/data/site";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -28,9 +36,23 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "SUMAN — AI automation, full stack and SaaS developer",
-  description:
-    "AI automation, full stack web apps and SaaS development for founders and growing teams.",
+  metadataBase: hasRealValue(SITE_URL) ? new URL(SITE_URL) : undefined,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: hasRealValue(SITE_URL) ? SITE_URL : undefined,
+    siteName: SITE.name,
+    images: [{ url: OG_IMAGE }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
