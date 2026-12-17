@@ -11,6 +11,7 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import {
   COMPARISON,
+  HERO_PROOF,
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
@@ -98,13 +99,6 @@ export default function Home() {
             aria-hidden="true"
           />
           <div className="wrap relative w-full text-center flex flex-col items-center">
-            <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
-              <span className="relative flex w-2 h-2">
-                <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
-                <span className="relative w-2 h-2 rounded-full bg-lime" />
-              </span>
-              Open for new projects
-            </p>
             {/* Sizes fitted so the longest line ("software that", 7.93em wide
                 measured) stays within .wrap at every breakpoint; nowrap on
                 each line additionally prevents mid-phrase wraps (e.g. during
@@ -125,7 +119,7 @@ export default function Home() {
             </h1>
             <div className="hfade mt-8 text-center">
               <p className="text-lg md:text-xl text-white/70 max-w-xl mx-auto">
-                I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS. Tell me your problem, I&apos;ll build the system.
+                I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Magnetic>
@@ -145,6 +139,33 @@ export default function Home() {
                   </a>
                 </Magnetic>
               </div>
+            </div>
+            <div className="hfade mt-4 flex flex-col items-start gap-3 text-left md:flex-row md:items-center md:gap-5">
+              <div className="flex min-w-0 items-center gap-3">
+                <Image
+                  src={HERO_PROOF.avatarSrc}
+                  alt={HERO_PROOF.name}
+                  width={44}
+                  height={44}
+                  className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-lime"
+                />
+                <div className="min-w-0">
+                  <p className="font-medium text-white">{HERO_PROOF.name}</p>
+                  <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
+                </div>
+              </div>
+              <span
+                aria-hidden="true"
+                className="hidden h-10 w-px shrink-0 bg-white/15 md:block"
+              />
+              <p className="flex items-baseline gap-2">
+                <span className="font-display font-extrabold text-2xl text-lime">
+                  {HERO_PROOF.statValue}
+                </span>
+                <span className="text-sm text-body">
+                  {HERO_PROOF.statLabel}
+                </span>
+              </p>
             </div>
           </div>
         </section>
