@@ -96,9 +96,7 @@ export default function Home() {
             </h1>
             <div className="hfade mt-8 text-center">
               <p className="text-lg md:text-xl text-white/70 max-w-xl mx-auto">
-                I&apos;m Suman, a developer for AI automation, full stack web
-                apps and SaaS. You bring the busywork or the idea, I ship the
-                system.
+                I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS. Tell me your problem, I&apos;ll build the system.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Magnetic>
