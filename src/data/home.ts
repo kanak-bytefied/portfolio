@@ -26,6 +26,13 @@ export const EXPERIENCE = [
 ];
 
 export const CHART_YEARS = [2022, 2023, 2024, 2025, 2026];
+
+export const STATS = [
+  { label: "Projects shipped", value: 780, suffix: "+" },
+  { label: "Years building", value: 6, suffix: "+" },
+  { label: "Happy clients", value: 60, suffix: "+" },
+  { label: "Repeat clients", value: 87, suffix: "%" },
+] as const;
 /** [AI, SaaS, Web] per year */
 export const CHART_DATA: number[][] = [
   [0, 0, 6],

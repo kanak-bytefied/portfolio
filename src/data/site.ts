@@ -18,3 +18,18 @@ export const NAV_LINKS = [
 export const art = (name: string) => `/art/${name}.webp`;
 export const shot = (slug: string) => `/work/${slug}.webp`;
 export const shotBefore = (slug: string) => `/work/${slug}-before.webp`;
+
+export const PLATFORM_PROOF = [
+  {
+    name: "Fiverr",
+    rating: "TODO_REAL_VALUE",
+    jobs: "TODO_REAL_VALUE",
+    profileUrl: "TODO_REAL_VALUE",
+  },
+  {
+    name: "Upwork",
+    rating: "TODO_REAL_VALUE",
+    jobs: "TODO_REAL_VALUE",
+    profileUrl: "TODO_REAL_VALUE",
+  },
+] as const;

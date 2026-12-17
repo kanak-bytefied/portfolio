@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
-import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
+import { Magnetic } from "@/components/motion/FloatArt";
 import {
   Lanyard,
   ChartBlock,
   ServiceCards,
-  Marquees,
 } from "@/components/home/widgets";
+import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
-import { HomeFx, CtaKnotFx } from "@/components/home/LoaderFx";
+import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
-import { COMPARISON, EXPERIENCE } from "@/data/home";
+import { COMPARISON, EXPERIENCE, STATS } from "@/data/home";
 import { art, SITE } from "@/data/site";
 
 export default function Home() {
@@ -104,111 +104,10 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquees />
+        {/* TRUST STRIP */}
+        <TrustStrip />
 
-        {/* ABOUT */}
-        <section
-          id="about"
-          className="paper overflow-hidden bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
-        >
-          <div className="wrap">
-            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
-              <Lanyard />
-              <div>
-                <h2 className="h2 split reveal">
-                  <Words text="A developer who thinks like your operations team" />
-                </h2>
-                <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
-                  I design, code and deploy the whole thing: the website people
-                  see, the product behind the login and the automations that run
-                  at 3 a.m. One person who owns it from first call to launch
-                  day.
-                </p>
-                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15 text-center">
-                  <div className="py-6 px-2">
-                    <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                      <span data-count="780">780</span>+
-                    </dd>
-                    <dt className="text-ink/60 text-sm mt-1">
-                      Projects shipped
-                    </dt>
-                  </div>
-                  <div className="py-6 px-2">
-                    <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                      <span data-count="6">6</span>+
-                    </dd>
-                    <dt className="text-ink/60 text-sm mt-1">Years building</dt>
-                  </div>
-                  <div className="py-6 px-2">
-                    <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                      <span data-count="60">60</span>+
-                    </dd>
-                    <dt className="text-ink/60 text-sm mt-1">Happy clients</dt>
-                  </div>
-                  <div className="py-6 px-2">
-                    <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
-                      <span data-count="87">87</span>%
-                    </dd>
-                    <dt className="text-ink/60 text-sm mt-1">Repeat clients</dt>
-                  </div>
-                </dl>
-                <ol className="mt-4" id="exp">
-                  {EXPERIENCE.map((e) => (
-                    <li
-                      key={e.title}
-                      className="exp grid sm:grid-cols-[9rem_1fr] gap-1 py-5 border-b border-ink/10 last:border-b-0"
-                    >
-                      <span className="text-violet font-semibold">
-                        {e.when}
-                      </span>
-                      <span>
-                        <b className="block">{e.title}</b>
-                        <span className="text-ink/60">{e.text}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-            <ChartBlock />
-          </div>
-        </section>
-
-        {/* SERVICES */}
-        <section id="services" className="py-24 md:py-36">
-          <div className="wrap">
-            <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
-              <h2 className="h2 split reveal">
-                <Words text="My Services" />
-              </h2>
-              <p className="text-white/60">
-                Six ways I can help — pick a card to see the full details.
-              </p>
-            </div>
-            <ServiceCards />
-          </div>
-        </section>
-
-        {/* POINT OF VIEW */}
-        <section className="relative py-32 md:py-52">
-          <FloatArt
-            src={art("cube")}
-            float={1.6}
-            className="absolute left-[3%] top-10 w-24 md:w-40"
-          />
-          <FloatArt
-            src={art("blob")}
-            float={-1.6}
-            className="absolute right-[5%] bottom-10 w-24 md:w-44"
-          />
-          <div className="wrap relative">
-            <p className="pov split font-display font-bold text-[2rem] leading-[1.12] md:text-6xl md:leading-[1.08] tracking-tight max-w-5xl mx-auto text-center">
-              <Words text="Looks aren't enough. Your website should bring you customers — even while you sleep." />
-            </p>
-          </div>
-        </section>
-
-        {/* WORK */}
+        {/* SELECTED WORK */}
         <section
           id="work"
           className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
@@ -233,7 +132,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WHY */}
+        {/* SERVICES */}
+        <section id="services" className="py-24 md:py-36">
+          <div className="wrap">
+            <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
+              <h2 className="h2 split reveal">
+                <Words text="My Services" />
+              </h2>
+              <p className="text-white/60">
+                Six ways I can help — pick a card to see the full details.
+              </p>
+            </div>
+            <ServiceCards />
+          </div>
+        </section>
+
+        {/* REVIEWS */}
+        <ReviewsGrid />
+
+        {/* WHY CLIENTS SWITCH */}
         <section id="why" className="py-24 md:py-36">
           <div className="wrap">
             <h2 className="h2 split reveal max-w-4xl">
@@ -300,13 +217,66 @@ export default function Home() {
           </div>
         </section>
 
+        {/* PROCESS */}
         <ProcessPin />
 
-        {/* REVIEWS */}
-        <ReviewsGrid />
+        {/* ABOUT */}
+        <section
+          id="about"
+          className="paper overflow-hidden bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
+        >
+          <div className="wrap">
+            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
+              <Lanyard />
+              <div>
+                <h2 className="h2 split reveal">
+                  <Words text="A developer who thinks like your operations team" />
+                </h2>
+                <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
+                  I design, code and deploy the whole thing: the website people
+                  see, the product behind the login and the automations that run
+                  at 3 a.m. One person who owns it from first call to launch
+                  day.
+                </p>
+                <dl className="mt-12 grid grid-cols-4 border-y border-ink/15 divide-x divide-ink/15 text-center">
+                  {STATS.map((stat) => (
+                    <div key={stat.label} className="py-6 px-2">
+                      <dd className="stat-number font-display font-extrabold uppercase text-4xl md:text-6xl">
+                        <span data-count={stat.value}>{stat.value}</span>{stat.suffix}
+                      </dd>
+                      <dt className="text-ink/60 text-sm mt-1">{stat.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+                <ol className="mt-4" id="exp">
+                  {EXPERIENCE.map((e) => (
+                    <li
+                      key={e.title}
+                      className="exp grid sm:grid-cols-[9rem_1fr] gap-1 py-5 border-b border-ink/10 last:border-b-0"
+                    >
+                      <span className="text-violet font-semibold">
+                        {e.when}
+                      </span>
+                      <span>
+                        <b className="block">{e.title}</b>
+                        <span className="text-ink/60">{e.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <ChartBlock />
+          </div>
+        </section>
 
-        {/* Knot tween must be created after ProcessPin's pin-spacer (see CtaKnotFx) */}
-        <CtaKnotFx />
+        {/* FAQ PLACEHOLDER */}
+        <section id="faq" className="py-24 md:py-36">
+          <div className="wrap text-center">
+            <h2 className="h2 split reveal">FAQ</h2>
+            <p className="mt-4 text-white/60">Coming soon.</p>
+          </div>
+        </section>
 
         {/* CTA */}
         <section
