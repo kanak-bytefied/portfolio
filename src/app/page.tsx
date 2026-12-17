@@ -181,8 +181,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SERVICES */}
-        <section id="services" className="py-24 md:py-36">
+  {/* SERVICES — top of the dark run; tight bottom joint with Reviews */}
+  <section id="services" className="pt-12 pb-4 md:pt-20 md:pb-8">
           <div className="wrap">
             <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
               <h2 className="h2 split reveal">
@@ -200,64 +200,76 @@ export default function Home() {
         <ReviewsGrid />
 
         {/* WHY CLIENTS SWITCH */}
-        <section id="why" className="py-24 md:py-36">
+        <section id="why" className="py-16 md:py-24">
           <div className="wrap">
             <h2 className="h2 split reveal max-w-4xl">
               <Words text="Why clients switch to me" />
             </h2>
             <div className="mt-12 grid md:grid-cols-3 gap-4">
-              <div className="pop rounded-3xl bg-panel p-7">
-                <p className="text-white/45 line-through">
+              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
+                <p className="text-base leading-relaxed text-body line-through">
                   &ldquo;My developer disappeared.&rdquo;
                 </p>
-                <p className="mt-4 text-xl font-semibold">
-                  You get a written update every working day, even when the news
-                  is small.
+                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
+                  You get a written update every working day, even when the
+                  news is small.
                 </p>
               </div>
-              <div className="pop rounded-3xl bg-violet p-7">
-                <p className="text-white/60 line-through">
+              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
+                <p className="text-base leading-relaxed text-body line-through">
                   &ldquo;It broke after launch.&rdquo;
                 </p>
-                <p className="mt-4 text-xl font-semibold">
+                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
                   30 days of free fixes, plus docs so anyone can maintain it.
                 </p>
               </div>
-              <div className="pop rounded-3xl bg-lime text-ink p-7">
-                <p className="text-ink/50 line-through">
+              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
+                <p className="text-base leading-relaxed text-body line-through">
                   &ldquo;The price kept growing.&rdquo;
                 </p>
-                <p className="mt-4 text-xl font-semibold">
+                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
                   Fixed scope and fixed quote before I write a line of code.
                 </p>
               </div>
             </div>
             <div className="mt-16 overflow-x-auto">
-              <table className="w-full min-w-160 text-left" id="cmp">
+              <table
+                className="w-full min-w-[56rem] table-fixed text-left text-base md:text-lg"
+                id="cmp"
+              >
                 <caption className="sr-only">
                   Suman compared with a typical freelancer and an agency
                 </caption>
                 <thead>
-                  <tr className="text-white/50">
-                    <th className="py-4 font-medium">What you get</th>
-                    <th className="rounded-t-3xl bg-lime text-ink px-6 font-display text-2xl">
+                  <tr className="border-b border-[var(--color-border)] text-white">
+                    <th className="sticky left-0 z-20 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left font-medium text-white md:w-[15rem]">
+                      What you get
+                    </th>
+                    <th className="rounded-t-3xl bg-lime px-6 py-4 font-display text-lg font-bold text-ink">
                       SUMAN
                     </th>
-                    <th className="px-6 font-medium">Typical freelancer</th>
-                    <th className="px-6 font-medium">Agency</th>
+                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
+                      Typical freelancer
+                    </th>
+                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
+                      Agency
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {COMPARISON.map((r, i) => (
-                    <tr key={r[0]} className="border-b border-white/10">
-                      <th className="py-5 pr-4 font-medium">{r[0]}</th>
-                      <td
-                        className={`bg-lime text-ink font-semibold px-6 ${i === COMPARISON.length - 1 ? "rounded-b-3xl" : ""}`}
-                      >
-                        <span className="tick inline-block">✓ {r[1]}</span>
+                  {COMPARISON.map((r) => (
+                    <tr
+                      key={r[0]}
+                      className="border-b border-[var(--color-border)] last:border-b-0"
+                    >
+                      <th className="sticky left-0 z-10 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left align-top font-medium text-white text-[15px] leading-6 md:w-[15rem] md:text-base md:leading-7">
+                        {r[0]}
+                      </th>
+                      <td className="w-[8.5rem] bg-lime px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
+                        <span className="inline-block">✓ {r[1]}</span>
                       </td>
-                      <td className="px-6 text-white/55">{r[2]}</td>
-                      <td className="px-6 text-white/55">{r[3]}</td>
+                      <td className="px-6 py-4 text-body">{r[2]}</td>
+                      <td className="px-6 py-4 text-body">{r[3]}</td>
                     </tr>
                   ))}
                 </tbody>

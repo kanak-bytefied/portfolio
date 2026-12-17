@@ -52,6 +52,16 @@ export default function PageMotion({
             scrollTrigger: { trigger: h, start: "top 85%" },
           });
       });
+      // simple reveal for the comparison cards (no scroll scrub)
+      gsap.utils.toArray<HTMLElement>(".why-reveal").forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 90%" },
+        });
+      });
       // counters
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
         const end = parseFloat(el.dataset.count || "0");

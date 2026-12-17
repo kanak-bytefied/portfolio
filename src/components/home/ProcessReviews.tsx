@@ -50,30 +50,28 @@ export function ProcessPin() {
     <section
       id="process"
       ref={section}
-      className="relative bg-violet rounded-4xl md:rounded-[3rem] overflow-hidden"
+      className="relative bg-violet text-ink rounded-4xl md:rounded-[3rem] overflow-hidden"
     >
-      <div className="wrap py-24 md:py-32">
+      <div className="wrap py-16 md:py-24">
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <div
           ref={gridRef}
-          className="mt-10 grid grid-cols-1 md:grid-cols-5 gap-5"
+          className="mt-8 grid grid-cols-1 md:grid-cols-5 gap-4"
         >
           {PROCESS_STEPS.map(([n, w, d], i) => (
             <div
               key={n}
-              className={`step rounded-4xl p-6 lg:p-8 flex flex-col gap-6 ${i % 2 ? "bg-ink text-white" : "bg-paper text-ink"}`}
+              className="step rounded-4xl bg-ink text-white p-6 flex flex-col gap-5"
             >
               <div className="flex flex-wrap justify-between items-start gap-2">
-                <span
-                  className={`font-display font-extrabold text-6xl lg:text-7xl ${i % 2 ? "text-lime" : "text-violet"}`}
-                >
+                <span className="font-display font-extrabold text-5xl lg:text-6xl text-lime">
                   {i + 1}
                 </span>
                 <span className="rounded-full border border-current px-3 py-1 text-sm">
                   {w}
                 </span>
               </div>
-              <div className="mt-auto">
+              <div>
                 <h3 className="font-display font-bold text-2xl lg:text-3xl">{n}</h3>
                 <p className="mt-3 opacity-70">{d}</p>
               </div>
@@ -92,12 +90,8 @@ export function ReviewsGrid() {
   const featured = REVIEWS.filter((r) => r.featured);
   const shown = (featured.length ? featured : REVIEWS).slice(0, 6);
 
-  const colors = [
-    "bg-paper text-ink",
-    "bg-violet text-white",
-    "bg-lime text-ink",
-    "bg-panel text-white",
-  ];
+  // Uniform dark cards; the first card is highlighted with a lime ring.
+  const highlighted = (i: number) => i === 0;
 
   // Simple reveal on enter only. Guarded by isCalm() so
   // prefers-reduced-motion users see static cards.
@@ -141,7 +135,7 @@ export function ReviewsGrid() {
           {shown.map((review, i) => (
             <figure
               key={review.quote}
-              className={`relative overflow-hidden rounded-4xl border border-white/10 p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 ${colors[i % colors.length]}`}
+              className={`relative overflow-hidden rounded-4xl border border-white/10 bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 ${highlighted(i) ? "ring-2 ring-lime" : ""}`}
             >
               <span
                 aria-hidden="true"
@@ -150,7 +144,7 @@ export function ReviewsGrid() {
                 &ldquo;
               </span>
               <div
-                className="relative flex gap-1 text-xl"
+                className={`relative flex gap-1 text-xl ${highlighted(i) ? "text-lime" : ""}`}
                 role="img"
                 aria-label={`${review.rating} out of 5`}
               >

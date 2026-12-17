@@ -64,6 +64,15 @@ body {
   line-height: 0.95;
   letter-spacing: -0.035em;
   text-wrap: balance;
+  /* Solid bright on dark sections (body color is muted grey by design). */
+  color: var(--color-paper);
+}
+/* Light surfaces (paper/lime sections and cards) keep headings ink. */
+.paper .h2,
+.bg-paper .h2,
+.bg-lime .h2,
+.bg-violet .h2 {
+  color: var(--color-ink);
 }
 /* Outlined counting stats (home about section): hollow stroke numerals.
    @supports guard keeps solid ink text on engines without stroke support. */

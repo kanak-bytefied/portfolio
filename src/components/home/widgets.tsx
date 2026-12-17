@@ -566,66 +566,65 @@ export function ChartBlock() {
 
 export function ServiceCards() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {SERVICES.map((s, i) => (
-        <Link
-          key={s.id}
-          href={`/services#${s.id}`}
-          aria-label={`${s.name} — see full service`}
-          className="pop group relative block overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel shadow-xl shadow-black/25 transition-[translate,rotate,scale,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/50 focus-visible:ring-2 focus-visible:ring-lime"
-        >
-          <div
-            className="relative h-48 overflow-hidden"
-            style={{ background: s.color }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`}
-              alt={`${s.name} example screen`}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 opacity-25 mix-blend-multiply"
-              style={{ background: s.color }}
-            />
-            <span
-              className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold"
-              style={{ background: s.color, color: s.fg }}
-            >
-              {s.short}
-            </span>
-            <span className="absolute bottom-3 right-4 rounded-full bg-ink/70 px-2.5 py-0.5 font-display text-sm font-bold text-white backdrop-blur-sm">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <div className="p-6 md:p-7">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight">
-              {s.name}
-            </h3>
-            <p className="mt-2 text-white/65">{s.blurb}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {s.tags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="mt-6 flex items-center justify-between">
-              <span className="text-sm text-white/55">
-                {s.weeks}-week build
-              </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-lime transition-transform duration-300 group-hover:translate-x-1">
-                See details <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </div>
-        </Link>
-      ))}
-    </div>
+  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {SERVICES.map((s, i) => (
+  <Link
+  key={s.id}
+  href={`/services#${s.id}`}
+  aria-label={`${s.name} — see full service`}
+  className="pop group relative block overflow-hidden rounded-[1.25rem] border border-white/10 bg-panel shadow-xl shadow-black/25 transition-[translate,rotate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 focus-visible:ring-2 focus-visible:ring-lime"
+  >
+  <div
+  className="relative h-32 overflow-hidden"
+  style={{ background: s.color }}
+  >
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img
+  src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`}
+  alt={`${s.name} example screen`}
+  loading="lazy"
+  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+  />
+  <span
+  aria-hidden="true"
+  className="absolute inset-0 opacity-25 mix-blend-multiply"
+  style={{ background: s.color }}
+  />
+  <span
+  className="absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
+  style={{ background: s.color, color: s.fg }}
+  >
+  {s.short}
+  </span>
+  <span className="absolute bottom-2 right-3 rounded-full bg-ink/70 px-2 py-0.5 font-display text-xs font-bold text-white backdrop-blur-sm">
+  {String(i + 1).padStart(2, "0")}
+  </span>
+  </div>
+  <div className="p-4 md:p-5">
+  <h3 className="font-display text-lg font-extrabold tracking-tight">
+  {s.name}
+  </h3>
+  <div className="mt-2 flex flex-wrap gap-1.5">
+  {s.tags.slice(0, 3).map((t) => (
+  <span
+  key={t}
+  className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] text-white/70"
+  >
+  {t}
+  </span>
+  ))}
+  </div>
+  <div className="mt-3 flex items-center justify-between">
+  <span className="text-xs text-white/55">
+  {s.weeks}-week build
+  </span>
+  <span className="inline-flex items-center gap-1 font-semibold text-lime text-sm transition-transform duration-300 group-hover:translate-x-1">
+  See details <span aria-hidden="true">→</span>
+  </span>
+  </div>
+  </div>
+  </Link>
+  ))}
+  </div>
   );
 }

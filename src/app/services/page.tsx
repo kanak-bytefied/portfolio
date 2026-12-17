@@ -134,19 +134,19 @@ export default function ServicesPage() {
                     className="block-s scroll-mt-24 rounded-4xl overflow-hidden shadow-2xl shadow-black/10"
                     style={{ background: s.color, color: s.fg }}
                   >
-                    <div className="p-7 md:p-12">
-                      <h3 className="font-display font-extrabold text-4xl md:text-6xl tracking-tight">
+                    <div className="p-6 md:p-8">
+                      <h3 className="font-display font-extrabold text-3xl md:text-4xl tracking-tight">
                         {s.name}
                       </h3>
-                      <p className="mt-4 text-xl max-w-xl opacity-80">
+                      <p className="mt-3 text-xl max-w-xl opacity-90 leading-relaxed">
                         {s.headline}
                       </p>
-                      <div className="mt-8 grid md:grid-cols-2 gap-8">
+                      <div className="mt-6 grid md:grid-cols-2 gap-6">
                         <ul>
                           {s.deliverables.map((g) => (
                             <li
                               key={g}
-                              className="gi flex gap-3 py-3 border-b"
+                              className="gi flex gap-2.5 py-2.5 border-b text-lg leading-relaxed"
                               style={{ borderColor: "rgba(127,127,127,.35)" }}
                             >
                               <span>✳</span>
@@ -154,36 +154,32 @@ export default function ServicesPage() {
                             </li>
                           ))}
                         </ul>
-                        <div
-                          className="rounded-2xl p-5 space-y-2"
-                          style={{ background: "rgba(127,127,127,.18)" }}
-                        >
-                          {s.visual.map((v, i) => (
+                        <div className="rounded-xl p-2.5 space-y-1" style={{ background: "rgba(127,127,127,.15)" }}>
+                          {s.visual.map((v) => (
                             <div
                               key={v}
-                              className="mk rounded-xl bg-white text-ink px-4 py-3 flex items-center gap-3 shadow-lg"
-                              style={{ marginLeft: i * 12 }}
+                              className="mk rounded-lg bg-white text-ink px-2.5 py-1.5 flex items-center gap-2 text-xs font-medium"
                             >
-                              <span className="w-2.5 h-2.5 rounded-full bg-violet" />
+                              <span className="w-2 h-2 rounded-full bg-violet" />
                               {v}
                             </div>
                           ))}
                         </div>
                       </div>
-                      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
                           {s.tags.map((t) => (
                             <span
                               key={t}
-                              className="rounded-full border border-current px-4 py-1.5 text-sm"
+                              className="rounded-full border border-current px-3 py-1 text-xs font-medium"
                             >
                               {t}
                             </span>
                           ))}
                         </div>
-                        <div className="text-sm">
+                        <div className="text-xs font-semibold">
                           Usually from{" "}
-                          <b className="font-display text-2xl">
+                          <b className="font-display text-xl">
                             {s.weeks} {s.weeks > 1 ? "weeks" : "week"}
                           </b>
                         </div>
