@@ -1,3 +1,12 @@
+export const WORK_SECTION = {
+  intro:
+    "Four builds. Each card shows the problem, result and stack — open a case study for the full story.",
+  liveProjectLabel: "Live project",
+  readCaseStudyLabel: "Read case study",
+  problemLabel: "Problem",
+  disclaimer: "Demo projects and numbers. Swap in your real work.",
+} as const;
+
 export const MARQUEE_WORDS = [
   "AI automation",
   "Full stack",

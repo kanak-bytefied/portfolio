@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HOME_WORK, type CaseStudy } from "@/data/cases";
+import { WORK_SECTION } from "@/data/home";
 import { art } from "@/data/site";
 import Mock from "@/components/Mock";
 import { Magnetic } from "@/components/motion/FloatArt";
@@ -162,77 +163,23 @@ export function CaseModal({
 }
 
 export default function WorkSection() {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
   const scope = useRef<HTMLDivElement>(null);
 
-  const open = (i: number) => setOpenIdx(i);
-  const navigate = (d: 1 | -1) =>
-    setOpenIdx((cur) =>
-      cur === null ? cur : (cur + d + HOME_WORK.length) % HOME_WORK.length,
-    );
-
-  // sticky-card scale-down as next card arrives (desktop)
+  // Simple reveal on enter only — no dimming, scaling or scrub effects.
+  // Guarded by isCalm() so prefers-reduced-motion users see static cards.
   useEffect(() => {
     if (isCalm() || !scope.current) return;
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width:768px)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>(".scard");
-        cards.slice(0, -1).forEach((c, i) => {
-          // fromTo: filter must start at brightness(1). A plain to() tweens
-          // brightness from 0 (computed filter is "none", no arg to parse),
-          // so the card renders near-black early in the scrub, then brightens.
-          gsap.fromTo(
-            c,
-            { filter: "brightness(1)" },
-            {
-              scale: 0.9 + i * 0.02,
-              filter: "brightness(.75)",
-              transformOrigin: "center top",
-              ease: "none",
-              scrollTrigger: {
-                trigger: cards[i + 1],
-                start: "top bottom",
-                end: "top 25%",
-                scrub: true,
-              },
-            },
-          );
+      gsap.utils.toArray<HTMLElement>(".scard").forEach((card) => {
+        gsap.from(card, {
+          y: 24,
+          autoAlpha: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          scrollTrigger: { trigger: card, start: "top 85%" },
         });
       });
-      // Match reference: one staggered tween per .view (not one trigger per mock part)
-      gsap.utils.toArray<HTMLElement>(".view").forEach((v) => {
-        const mks = v.querySelectorAll(".mk");
-        if (mks.length)
-          gsap.from(mks, {
-            y: 30,
-            autoAlpha: 0,
-            stagger: 0.12,
-            duration: 0.7,
-            ease: "back.out(1.6)",
-            scrollTrigger: { trigger: v, start: "top 80%" },
-          });
-      });
-      gsap.utils.toArray<HTMLElement>(".view .par").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, rotate: -30 },
-          {
-            y: -30,
-            rotate: 40,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el.closest(".view") as HTMLElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
-          },
-        );
-      });
     }, scope);
-    // Reference refreshes ScrollTrigger on window load + fonts ready; without this
-    // the .par scrub positions are measured before card art/layout settle and snap.
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -242,51 +189,17 @@ export default function WorkSection() {
     };
   }, []);
 
-  const item = openIdx === null ? null : HOME_WORK[openIdx];
-
   return (
     <div ref={scope}>
-      <div id="stack">
-        {/* All cards share one sticky top so each card fully covers the
-            previous ones. Staggered tops (96/114/132/150) left an 18px
-            peek strip of cards 1-3 visible above card 4. */}
+      <div className="grid md:grid-cols-2 gap-6 md:gap-8">
         {HOME_WORK.map((w, i) => (
           <article
             key={w.slug}
-            className="scard md:sticky mb-6 md:mb-10 rounded-4xl overflow-hidden grid md:grid-cols-2 md:h-120 shadow-2xl shadow-black/20"
-            style={{ background: w.color, color: w.fg, top: "96px" }}
+            className="scard rounded-4xl overflow-hidden flex flex-col shadow-2xl shadow-black/20"
+            style={{ background: w.color, color: w.fg }}
           >
-            <div className="p-7 md:p-12 flex flex-col justify-between gap-8">
-              <div>
-                <p className="opacity-70">{w.type}</p>
-                <h3 className="font-display font-extrabold text-5xl md:text-7xl tracking-tight mt-2">
-                  {w.name}
-                </h3>
-                <p className="mt-4 text-lg max-w-sm">{w.summary}</p>
-              </div>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <div className="font-display font-extrabold text-4xl">
-                    {w.resultNumber}
-                  </div>
-                  <div className="opacity-70 text-sm">{w.resultLabel}</div>
-                </div>
-                <Magnetic>
-                  <button
-                    className="mag rounded-full border-2 border-current px-6 py-3 font-semibold"
-                    onClick={() => open(i)}
-                  >
-                    Read case study
-                  </button>
-                </Magnetic>
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label={`Open ${w.name} case study`}
-              data-cur="Open"
-              onClick={() => open(i)}
-              className="view relative flex items-center justify-center p-8 overflow-hidden min-h-80 text-left w-full"
+            <div
+              className="view relative flex items-center justify-center p-8 overflow-hidden min-h-72"
               style={{ background: "rgba(127,127,127,.18)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -296,30 +209,71 @@ export default function WorkSection() {
                 aria-hidden="true"
                 width={420}
                 height={420}
-                className="par absolute -right-8 -top-8 w-40 opacity-90"
+                className="absolute -right-8 -top-8 w-40 opacity-90"
               />
-              <span className="relative w-full flex justify-center pointer-events-none">
+              <span className="relative w-full flex justify-center">
                 <Mock kind={w.mockKind} />
               </span>
-            </button>
+            </div>
+            <div className="p-7 md:p-8 flex flex-col gap-5 flex-1">
+              <div>
+                <p className="opacity-70 text-sm font-semibold">
+                  {w.category} · {w.year}
+                </p>
+                <h3 className="font-display font-extrabold text-4xl lg:text-5xl tracking-tight mt-2">
+                  {w.name}
+                </h3>
+              </div>
+              <p className="text-base md:text-lg">
+                <span className="font-semibold">
+                  {WORK_SECTION.problemLabel}:{" "}
+                </span>
+                {w.problem}
+              </p>
+              <div>
+                <div className="font-display font-extrabold text-5xl md:text-6xl leading-none">
+                  {w.resultNumber}
+                </div>
+                <div className="opacity-70 mt-1">{w.resultLabel}</div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {w.stack.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-current px-3 py-1 text-sm"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-3 mt-auto pt-2">
+                {w.liveUrl && (
+                  <Magnetic>
+                    <a
+                      href={w.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mag inline-block rounded-full px-6 py-3 font-semibold"
+                      style={{ background: w.fg, color: w.color }}
+                    >
+                      {WORK_SECTION.liveProjectLabel}
+                    </a>
+                  </Magnetic>
+                )}
+                <Magnetic>
+                  <Link
+                    href={`/case-study/${w.slug}`}
+                    className="mag inline-block rounded-full border-2 border-current px-6 py-3 font-semibold"
+                  >
+                    {WORK_SECTION.readCaseStudyLabel}
+                  </Link>
+                </Magnetic>
+              </div>
+            </div>
           </article>
         ))}
-        {/* Spacer: gives the last sticky card room to stick inside #stack.
-            Without it, #stack's bottom edge is card 4's bottom edge, so card 4
-            can never stick — it scrolls away instead of settling on the stack
-            like cards 1–3, which borrow room from the siblings after them.
-            Height = one card (h-120); with the card's mb-10 that's a full
-            card-cycle of dwell, matching how cards 1–3 settle. */}
-        <div aria-hidden="true" className="hidden md:block h-120" />
       </div>
-      <p className="text-sm text-ink/50 mt-4">
-        Demo projects and numbers. Swap in your real work.
-      </p>
-      <CaseModal
-        item={item}
-        onClose={() => setOpenIdx(null)}
-        onNavigate={navigate}
-      />
+      <p className="text-sm text-ink/50 mt-4">{WORK_SECTION.disclaimer}</p>
     </div>
   );
 }

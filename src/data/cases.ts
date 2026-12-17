@@ -28,6 +28,9 @@ export interface CaseStudy {
   resultNumber: string;
   resultLabel: string;
   stack: string[];
+  // Optional live URL. Leave undefined until a real project URL exists;
+  // the "Live project" button is only rendered when this is set.
+  liveUrl?: string;
   timeline: string;
   role: string;
   headline: string;

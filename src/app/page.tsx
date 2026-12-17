@@ -12,7 +12,7 @@ import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
-import { COMPARISON, EXPERIENCE, STATS } from "@/data/home";
+import { COMPARISON, EXPERIENCE, STATS, WORK_SECTION } from "@/data/home";
 import { art, SITE } from "@/data/site";
 
 export default function Home() {
@@ -117,8 +117,7 @@ export default function Home() {
               <Words text="Selected work, with the story behind it" />
             </h2>
             <p className="text-ink/60 text-lg mb-14 max-w-xl">
-              Four builds. Each card stacks as you scroll. Open one to read the
-              problem, the build and the result.
+              {WORK_SECTION.intro}
             </p>
             <WorkSection />
             <Magnetic>
