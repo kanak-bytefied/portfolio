@@ -18,11 +18,7 @@
       "Kitchen screen",
       "Ready message"
     ],
-    "stack": [
-      "Next.js",
-      "Tailwind",
-      "Stripe"
-    ],
+    "stack": ["Next.js", "Tailwind", "Stripe"],
     "features": [
       "Menu that staff can edit",
       "Pickup time slots that prevent pile ups",
@@ -81,10 +77,7 @@
       }
     ],
     "lesson": "Three taps to reorder mattered more than any animation.",
-    "arts": [
-      "molecule",
-      "spring"
-    ],
+    "arts": ["molecule", "spring"],
     "nextSlug": "ledgerly"
   },
   {
@@ -106,11 +99,7 @@
       "Answer written",
       "Sources shown"
     ],
-    "stack": [
-      "RAG",
-      "Claude",
-      "Supabase"
-    ],
+    "stack": ["RAG", "Claude", "Supabase"],
     "features": [
       "Upload and sync company files",
       "Answers with page level sources",
@@ -169,10 +158,7 @@
       }
     ],
     "lesson": "Showing the source made people believe the answer, and check it when it mattered.",
-    "arts": [
-      "gem",
-      "capsule"
-    ],
+    "arts": ["gem", "capsule"],
     "nextSlug": "medibook"
   },
   {
@@ -194,11 +180,7 @@
       "Map updates",
       "Delay alert"
     ],
-    "stack": [
-      "React",
-      "Node",
-      "WebSocket"
-    ],
+    "stack": ["React", "Node", "WebSocket"],
     "features": [
       "Live map of every vehicle",
       "Arrival time estimates",
@@ -257,10 +239,7 @@
       }
     ],
     "lesson": "A map is nice. An alert before the customer calls is what people pay for.",
-    "arts": [
-      "ring",
-      "cube"
-    ],
+    "arts": ["ring", "cube"],
     "nextSlug": "threadline"
   },
   {
@@ -282,11 +261,7 @@
       "Reply drafted",
       "Human approves"
     ],
-    "stack": [
-      "Claude",
-      "n8n",
-      "Next.js"
-    ],
+    "stack": ["Claude", "n8n", "Next.js"],
     "features": [
       "Inbox that sorts by urgency and topic",
       "Draft replies from your own help documents",
@@ -345,10 +320,7 @@
       }
     ],
     "lesson": "Let the AI draft and let a person decide. Trust came from the approval step.",
-    "arts": [
-      "discs",
-      "plus"
-    ],
+    "arts": ["discs", "plus"],
     "nextSlug": "nestora"
   },
   {
@@ -370,11 +342,7 @@
       "Doubts reviewed",
       "Posted to books"
     ],
-    "stack": [
-      "Python",
-      "Claude",
-      "n8n"
-    ],
+    "stack": ["Python", "Claude", "n8n"],
     "features": [
       "Reads PDF and photo invoices",
       "Matches against purchase orders",
@@ -433,10 +401,7 @@
       }
     ],
     "lesson": "Send only the doubtful fields to a person. That is where the time was saved.",
-    "arts": [
-      "knot",
-      "molecule"
-    ],
+    "arts": ["knot", "molecule"],
     "nextSlug": "tablehaus"
   },
   {
@@ -458,11 +423,7 @@
       "CRM updated",
       "Reply sent"
     ],
-    "stack": [
-      "Make",
-      "HubSpot",
-      "OpenAI"
-    ],
+    "stack": ["Make", "HubSpot", "OpenAI"],
     "features": [
       "Instant capture from every form",
       "Enrichment and lead scoring",
@@ -521,10 +482,7 @@
       }
     ],
     "lesson": "Speed wins. A simple score that sales understands beats a clever one they ignore.",
-    "arts": [
-      "bumpy",
-      "ring"
-    ],
+    "arts": ["bumpy", "ring"],
     "nextSlug": "caferoute"
   },
   {
@@ -546,11 +504,7 @@
       "Invoice sent",
       "Dashboard updates"
     ],
-    "stack": [
-      "Next.js",
-      "Stripe",
-      "PostgreSQL"
-    ],
+    "stack": ["Next.js", "Stripe", "PostgreSQL"],
     "features": [
       "Plans, trials and coupons",
       "Automatic invoices and payment reminders",
@@ -609,10 +563,7 @@
       }
     ],
     "lesson": "Billing rules need writing down first. The code was the easy part.",
-    "arts": [
-      "twist",
-      "gem"
-    ],
+    "arts": ["twist", "gem"],
     "nextSlug": "flowdesk"
   },
   {
@@ -634,11 +585,7 @@
       "Reminder sent",
       "Clinic notified"
     ],
-    "stack": [
-      "React",
-      "Node",
-      "PostgreSQL"
-    ],
+    "stack": ["React", "Node", "PostgreSQL"],
     "features": [
       "Doctor schedules and leave days",
       "Online booking with real slots",
@@ -697,10 +644,7 @@
       }
     ],
     "lesson": "Reception staff designed the best screen. I sat next to them for a morning.",
-    "arts": [
-      "plus",
-      "gyro"
-    ],
+    "arts": ["plus", "gyro"],
     "nextSlug": "leadpilot"
   },
   {
@@ -722,11 +666,7 @@
       "Enquiry sent",
       "Visit booked"
     ],
-    "stack": [
-      "Next.js",
-      "PostgreSQL",
-      "Maps API"
-    ],
+    "stack": ["Next.js", "PostgreSQL", "Maps API"],
     "features": [
       "Search by area, size and budget",
       "Map view with saved searches",
@@ -785,10 +725,7 @@
       }
     ],
     "lesson": "Making it easy for agents to remove a sold home kept buyers trusting the site.",
-    "arts": [
-      "cube",
-      "bumpy"
-    ],
+    "arts": ["cube", "bumpy"],
     "nextSlug": "invoiceiq"
   },
   {
@@ -810,11 +747,7 @@
       "Progress saved",
       "Mentor alerted"
     ],
-    "stack": [
-      "Next.js",
-      "Supabase",
-      "Stripe"
-    ],
+    "stack": ["Next.js", "Supabase", "Stripe"],
     "features": [
       "Course player that remembers place",
       "Quizzes and progress tracking",
@@ -873,10 +806,7 @@
       }
     ],
     "lesson": "Progress you can see keeps learners coming back.",
-    "arts": [
-      "gyro",
-      "discs"
-    ],
+    "arts": ["gyro", "discs"],
     "nextSlug": "fleetmap"
   },
   {
@@ -898,11 +828,7 @@
       "Booking saved",
       "Confirmation sent"
     ],
-    "stack": [
-      "WordPress",
-      "PHP",
-      "GSAP"
-    ],
+    "stack": ["WordPress", "PHP", "GSAP"],
     "features": [
       "Story led pages with motion",
       "Menu the chef can update",
@@ -961,10 +887,7 @@
       }
     ],
     "lesson": "Good food photography and one clear button did most of the work.",
-    "arts": [
-      "capsule",
-      "twist"
-    ],
+    "arts": ["capsule", "twist"],
     "nextSlug": "skillnest"
   },
   {
@@ -986,11 +909,7 @@
       "Added to bag",
       "Checkout"
     ],
-    "stack": [
-      "Next.js",
-      "Shopify",
-      "GSAP"
-    ],
+    "stack": ["Next.js", "Shopify", "GSAP"],
     "features": [
       "Editorial home and lookbook",
       "Fast filtering by size and colour",
@@ -1049,10 +968,7 @@
       }
     ],
     "lesson": "Performance is a design decision. Smaller images changed sales more than new colours.",
-    "arts": [
-      "spring",
-      "knot"
-    ],
+    "arts": ["spring", "knot"],
     "nextSlug": "docmind"
   }
 ]

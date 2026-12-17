@@ -49,7 +49,9 @@ const ICONS: Record<string, ReactNode> = {
 export default function MobileDock() {
   const pathname = usePathname();
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <nav
@@ -76,7 +78,7 @@ export default function MobileDock() {
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
+                    className="h-4.5 w-4.5"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"

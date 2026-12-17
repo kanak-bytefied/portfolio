@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { EXTRAS, FAQ, FLOW_SIM, SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
@@ -12,7 +17,10 @@ export function MarqueeStrip() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isCalm()) return;
-    let x = 0, raf = 0, lastY = window.scrollY, vel = 0;
+    let x = 0,
+      raf = 0,
+      lastY = window.scrollY,
+      vel = 0;
     const loop = () => {
       const el = ref.current;
       if (el) {
@@ -27,11 +35,23 @@ export function MarqueeStrip() {
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, []);
-  const words = [...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name), ...SERVICES.map((s) => s.name)];
+  const words = [
+    ...SERVICES.map((s) => s.name),
+    ...SERVICES.map((s) => s.name),
+    ...SERVICES.map((s) => s.name),
+    ...SERVICES.map((s) => s.name),
+  ];
   return (
     <div className="-rotate-2 bg-lime text-ink py-3 -mx-6 overflow-hidden">
-      <div className="marq font-display font-extrabold text-3xl md:text-5xl" ref={ref}>
-        {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+      <div
+        className="marq font-display font-extrabold text-3xl md:text-5xl"
+        ref={ref}
+      >
+        {words.map((w, i) => (
+          <span key={i} className="px-5">
+            {w} ✳
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -41,11 +61,14 @@ export function MarqueeStrip() {
 export function ServiceIndex() {
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const secs = SERVICES.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const secs = SERVICES.map((s) => document.getElementById(s.id)).filter(
+      Boolean,
+    ) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(SERVICES.findIndex((s) => s.id === e.target.id));
+          if (e.isIntersecting)
+            setActive(SERVICES.findIndex((s) => s.id === e.target.id));
         });
       },
       { rootMargin: "-40% 0px -55% 0px" },
@@ -57,7 +80,10 @@ export function ServiceIndex() {
     <nav aria-label="Service list" className="hidden lg:block">
       <div className="sticky top-28">
         <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/45">
-          <span aria-hidden="true" className="text-violet">✳</span> Index
+          <span aria-hidden="true" className="text-violet">
+            ✳
+          </span>{" "}
+          Index
         </p>
         <ul>
           {SERVICES.map((s, i) => (
@@ -71,16 +97,20 @@ export function ServiceIndex() {
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-3 left-0 top-3 w-[3px] origin-top rounded-full bg-lime transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  className={`absolute bottom-3 left-0 top-3 w-0.75 origin-top rounded-full bg-lime transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
                     i === active ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
-                <span className={`font-display text-xs font-extrabold tabular-nums transition-colors duration-300 ${i === active ? "text-violet" : "text-ink/35 group-hover:text-violet"}`}>
+                <span
+                  className={`font-display text-xs font-extrabold tabular-nums transition-colors duration-300 ${i === active ? "text-violet" : "text-ink/35 group-hover:text-violet"}`}
+                >
                   0{i + 1}
                 </span>
                 <span
                   className={`flex-1 font-display text-lg font-extrabold leading-[1.15] tracking-tight transition-colors duration-300 ${
-                    i === active ? "text-violet" : "text-ink group-hover:text-violet"
+                    i === active
+                      ? "text-violet"
+                      : "text-ink group-hover:text-violet"
                   }`}
                 >
                   {s.name}
@@ -88,10 +118,20 @@ export function ServiceIndex() {
                 <span
                   aria-hidden="true"
                   className={`shrink-0 text-violet transition-all duration-300 ${
-                    i === active ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                    i === active
+                      ? "translate-x-0 opacity-100"
+                      : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
                   }`}
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M4 12h16m-6-6 6 6-6 6" />
                   </svg>
                 </span>
@@ -141,46 +181,76 @@ export function FlowSim() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="h2 split reveal max-w-3xl"><Words text="Watch an automation run" /></h2>
+        <h2 className="h2 split reveal max-w-3xl">
+          <Words text="Watch an automation run" />
+        </h2>
         <div className="flex flex-wrap gap-3">
-          <button type="button" id="run" onClick={toggle} aria-pressed={playing} className="cursor-pointer rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95">
-            {playing ? "❚❚ Pause" : step < 0 ? "▶ Run the workflow" : done ? "▶ Run again" : "▶ Resume"}
+          <button
+            type="button"
+            id="run"
+            onClick={toggle}
+            aria-pressed={playing}
+            className="cursor-pointer rounded-full bg-lime px-8 py-4 font-semibold text-ink transition-transform duration-150 active:scale-95"
+          >
+            {playing
+              ? "❚❚ Pause"
+              : step < 0
+                ? "▶ Run the workflow"
+                : done
+                  ? "▶ Run again"
+                  : "▶ Resume"}
           </button>
-          <button type="button" onClick={replay} className="cursor-pointer rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95">
+          <button
+            type="button"
+            onClick={replay}
+            className="cursor-pointer rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95"
+          >
             ↻ Replay
           </button>
         </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
-        A new enquiry arrives on your website. Press play and watch it travel — step by step — until your team hears about it.
+        A new enquiry arrives on your website. Press play and watch it travel —
+        step by step — until your team hears about it.
       </p>
-      <div className="mt-12 rounded-[2rem] border border-white/10 bg-panel/60 p-6 md:p-8">
+      <div className="mt-12 rounded-4xl border border-white/10 bg-panel/60 p-6 md:p-8">
         <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
           {FLOW_SIM.map(([n, sub], i) => {
             const state = i <= step ? "done" : "todo";
             return (
               <div key={n} className="contents">
                 {i > 0 && (
-                  <div className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`} aria-hidden="true"><i /></div>
+                  <div
+                    className={`wire w-1 h-6 self-center lg:w-auto lg:h-1 lg:flex-1 lg:min-w-3 ${step >= i ? "on" : ""}`}
+                    aria-hidden="true"
+                  >
+                    <i />
+                  </div>
                 )}
                 <div
                   aria-current={i === step ? "step" : undefined}
                   className={`fnode relative shrink-0 rounded-2xl border px-5 pb-5 pt-6 lg:w-40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
                     state === "done"
                       ? "border-violet/70 bg-violet/25 text-white"
-                      : "border-white/15 bg-white/[0.03] text-white/60"
+                      : "border-white/15 bg-white/3 text-white/60"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`absolute -left-1.5 -top-3 flex h-7 w-7 items-center justify-center rounded-full font-display text-xs font-extrabold transition-colors duration-500 ${
-                      state === "done" ? "bg-violet text-white" : "bg-white/15 text-white/60"
+                      state === "done"
+                        ? "bg-violet text-white"
+                        : "bg-white/15 text-white/60"
                     }`}
                   >
                     {state === "done" ? "✓" : i + 1}
                   </span>
-                  <div className="font-display font-bold text-lg leading-tight">{n}</div>
-                  <div className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-500 ${state === "done" ? "bg-white/10 text-white/80" : "bg-white/5 text-white/45"}`}>
+                  <div className="font-display font-bold text-lg leading-tight">
+                    {n}
+                  </div>
+                  <div
+                    className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors duration-500 ${state === "done" ? "bg-white/10 text-white/80" : "bg-white/5 text-white/45"}`}
+                  >
                     {sub}
                   </div>
                 </div>
@@ -188,21 +258,47 @@ export function FlowSim() {
             );
           })}
         </div>
-        <div id="log" role="status" className="mt-8 rounded-2xl bg-black/25 px-6 py-5">
+        <div
+          id="log"
+          role="status"
+          className="mt-8 rounded-2xl bg-black/25 px-6 py-5"
+        >
           <div className="flex items-center justify-between gap-4">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/45">
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-violet" : "bg-white/25"}`} />
-              {playing ? (done ? "Restarting" : "Automation running") : done ? "Complete" : step < 0 ? "Ready" : "Paused"}
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${playing ? "animate-pulse bg-violet" : "bg-white/25"}`}
+              />
+              {playing
+                ? done
+                  ? "Restarting"
+                  : "Automation running"
+                : done
+                  ? "Complete"
+                  : step < 0
+                    ? "Ready"
+                    : "Paused"}
             </span>
-            <span className="text-xs tabular-nums text-white/40">{Math.max(step + 1, 0)} / {FLOW_SIM.length}</span>
+            <span className="text-xs tabular-nums text-white/40">
+              {Math.max(step + 1, 0)} / {FLOW_SIM.length}
+            </span>
           </div>
-          <p key={step} className="flowlog mt-2 text-lg">{logText}</p>
+          <p key={step} className="flowlog mt-2 text-lg">
+            {logText}
+          </p>
           <div className="mt-4 h-1.5 rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-violet transition-all duration-700 ease-out" style={{ width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%` }} />
+            <div
+              className="h-full rounded-full bg-violet transition-all duration-700 ease-out"
+              style={{
+                width: `${(Math.max(step + 1, 0) / FLOW_SIM.length) * 100}%`,
+              }}
+            />
           </div>
         </div>
       </div>
-      <p className="mt-3 text-sm text-white/40">A simulation for illustration. No data is sent anywhere.</p>
+      <p className="mt-3 text-sm text-white/40">
+        A simulation for illustration. No data is sent anywhere.
+      </p>
     </div>
   );
 }
@@ -212,7 +308,17 @@ export function FlowSim() {
  *  owns the OUTER wrapper's transform; tilt/spotlight live on the inner card
  *  so the two never fight over the same element. Direct DOM style writes
  *  (no React state) keep pointermove at full frame rate. */
-export function ModelCard({ name, sub, points, cls }: { name: string; sub: string; points: string[]; cls: string }) {
+export function ModelCard({
+  name,
+  sub,
+  points,
+  cls,
+}: {
+  name: string;
+  sub: string;
+  points: string[];
+  cls: string;
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
   // the lime card is light — its spotlight is a soft ink wash, the dark cards get white glow
@@ -220,7 +326,12 @@ export function ModelCard({ name, sub, points, cls }: { name: string; sub: strin
 
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = cardRef.current;
-    if (!el || isCalm() || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    if (
+      !el ||
+      isCalm() ||
+      !window.matchMedia("(hover:hover) and (pointer:fine)").matches
+    )
+      return;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
@@ -228,7 +339,7 @@ export function ModelCard({ name, sub, points, cls }: { name: string; sub: strin
     el.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 10).toFixed(2)}deg) translateY(-6px) scale(1.02)`;
     const spot = spotRef.current;
     if (spot) {
-      spot.style.background = `radial-gradient(260px circle at ${Math.round(e.clientX - r.left)}px ${Math.round(e.clientY - r.top)}px, ${darkSpot ? "rgba(13,19,33,.12)" : "rgba(255,255,255,.16)"}, transparent 65%)`;
+      spot.style.background = `radial-gradient(260px circle at ${Math.round(e.clientX - r.left)}px ${Math.round(e.clientY - r.top)}px, ${darkSpot ? "rgba(3,7,25,.12)" : "rgba(255,255,255,.16)"}, transparent 65%)`;
     }
   };
   const onLeave = () => {
@@ -252,19 +363,42 @@ export function ModelCard({ name, sub, points, cls }: { name: string; sub: strin
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-4xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
-        <h3 className="relative font-display font-extrabold text-4xl" style={{ transform: "translateZ(24px)" }}>{name}</h3>
-        <p className="relative mt-2 opacity-70" style={{ transform: "translateZ(18px)" }}>{sub}</p>
-        <ul className="relative mt-8 flex-1 space-y-3" style={{ transform: "translateZ(14px)" }}>
-          {points.map((p) => <li key={p}>✓ {p}</li>)}
+        <h3
+          className="relative font-display font-extrabold text-4xl"
+          style={{ transform: "translateZ(24px)" }}
+        >
+          {name}
+        </h3>
+        <p
+          className="relative mt-2 opacity-70"
+          style={{ transform: "translateZ(18px)" }}
+        >
+          {sub}
+        </p>
+        <ul
+          className="relative mt-8 flex-1 space-y-3"
+          style={{ transform: "translateZ(14px)" }}
+        >
+          {points.map((p) => (
+            <li key={p}>✓ {p}</li>
+          ))}
         </ul>
-        <div className="relative mt-10" style={{ transform: "translateZ(20px)" }}>
+        <div
+          className="relative mt-10"
+          style={{ transform: "translateZ(20px)" }}
+        >
           <Magnetic className="w-full">
             <a
               href={`mailto:${SITE.email}?subject=${encodeURIComponent(name)}`}
               className="mag group/cta block rounded-full border border-current py-3 text-center font-semibold"
             >
               Ask about this{" "}
-              <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1">→</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1"
+              >
+                →
+              </span>
             </a>
           </Magnetic>
         </div>
@@ -277,8 +411,14 @@ export function ModelCard({ name, sub, points, cls }: { name: string; sub: strin
 export function Estimator() {
   const [picked, setPicked] = useState<string[]>([SERVICES[0].id]);
   const [extras, setExtras] = useState<string[]>([]);
-  const base = SERVICES.filter((s) => picked.includes(s.id)).reduce((a, s) => a + s.weeks, 0);
-  const extraWeeks = EXTRAS.filter(([n]) => extras.includes(n)).reduce((a, [, w]) => a + w, 0);
+  const base = SERVICES.filter((s) => picked.includes(s.id)).reduce(
+    (a, s) => a + s.weeks,
+    0,
+  );
+  const extraWeeks = EXTRAS.filter(([n]) => extras.includes(n)).reduce(
+    (a, [, w]) => a + w,
+    0,
+  );
   const weeks = base + extraWeeks;
   const toggle = (list: string[], set: (v: string[]) => void, v: string) =>
     set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -294,8 +434,12 @@ export function Estimator() {
   return (
     <div className="wrap grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-start">
       <div>
-        <h2 className="h2 split reveal"><Words text="Plan your project" /></h2>
-        <h3 className="mt-10 font-display font-bold text-2xl">What do you need?</h3>
+        <h2 className="h2 split reveal">
+          <Words text="Plan your project" />
+        </h2>
+        <h3 className="mt-10 font-display font-bold text-2xl">
+          What do you need?
+        </h3>
         <div id="opts" className="mt-4 flex flex-wrap gap-3">
           {SERVICES.map((s) => (
             <button
@@ -308,7 +452,9 @@ export function Estimator() {
             </button>
           ))}
         </div>
-        <h3 className="mt-10 font-display font-bold text-2xl">Anything extra?</h3>
+        <h3 className="mt-10 font-display font-bold text-2xl">
+          Anything extra?
+        </h3>
         <div id="extras" className="mt-4 flex flex-wrap gap-3">
           {EXTRAS.map(([n]) => (
             <button
@@ -324,21 +470,38 @@ export function Estimator() {
       </div>
       <div className="rounded-4xl bg-ink text-white p-8 lg:sticky lg:top-28">
         <div className="text-white/60">Rough timeline</div>
-        <div id="weeks" className="font-display font-extrabold text-6xl md:text-7xl text-lime mt-2 tabular-nums" aria-live="polite">
-          {weeks} <span className="text-3xl">{weeks === 1 ? "week" : "weeks"}</span>
+        <div
+          id="weeks"
+          className="font-display font-extrabold text-6xl md:text-7xl text-lime mt-2 tabular-nums"
+          aria-live="polite"
+        >
+          {weeks}{" "}
+          <span className="text-3xl">{weeks === 1 ? "week" : "weeks"}</span>
         </div>
         <div className="mt-4 h-2 rounded bg-white/10">
-          <div id="meter" className="h-full rounded bg-violet transition-all duration-700" style={{ width: `${Math.min(100, (weeks / 16) * 100)}%` }} />
+          <div
+            id="meter"
+            className="h-full rounded bg-violet transition-all duration-700"
+            style={{ width: `${Math.min(100, (weeks / 16) * 100)}%` }}
+          />
         </div>
         <ul id="summary" className="mt-6 space-y-2">
-          {summary.map((s) => <li key={s}>✳ {s}</li>)}
+          {summary.map((s) => (
+            <li key={s}>✳ {s}</li>
+          ))}
         </ul>
         <Magnetic className="w-full">
-          <a id="send" href={mailto} className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4">
+          <a
+            id="send"
+            href={mailto}
+            className="mag mt-8 block text-center rounded-full bg-lime text-ink font-semibold px-8 py-4"
+          >
             Email me this plan
           </a>
         </Magnetic>
-        <p className="mt-4 text-sm text-white/50">A guide only. The fixed quote comes after our first call.</p>
+        <p className="mt-4 text-sm text-white/50">
+          A guide only. The fixed quote comes after our first call.
+        </p>
       </div>
     </div>
   );
@@ -358,8 +521,15 @@ export function FaqList() {
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? -1 : i)}
           >
-            <span className="font-display font-bold text-xl md:text-2xl">{q}</span>
-            <span className="text-3xl transition-transform duration-300" style={{ transform: open === i ? "rotate(45deg)" : "" }}>+</span>
+            <span className="font-display font-bold text-xl md:text-2xl">
+              {q}
+            </span>
+            <span
+              className="text-3xl transition-transform duration-300"
+              style={{ transform: open === i ? "rotate(45deg)" : "" }}
+            >
+              +
+            </span>
           </button>
           <div
             id={`faq-panel-${i}`}
@@ -369,7 +539,9 @@ export function FaqList() {
             className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
           >
-            <div className="min-h-0 overflow-hidden"><p className="pb-6 text-ink/70 text-lg">{a}</p></div>
+            <div className="min-h-0 overflow-hidden">
+              <p className="pb-6 text-ink/70 text-lg">{a}</p>
+            </div>
           </div>
         </div>
       ))}

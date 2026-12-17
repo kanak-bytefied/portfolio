@@ -10,8 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Decorative art image with idle float + scroll scrub, mirroring reference data-float. */
 export default function FloatArt({
-  src, float = 1, className = "", sizes = "300px", priority = false,
-}: { src: string; float?: number; className?: string; sizes?: string; priority?: boolean }) {
+  src,
+  float = 1,
+  className = "",
+  sizes = "300px",
+  priority = false,
+}: {
+  src: string;
+  float?: number;
+  className?: string;
+  sizes?: string;
+  priority?: boolean;
+}) {
   const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -19,8 +29,15 @@ export default function FloatArt({
     const el = ref.current;
     const ctx = gsap.context(() => {
       gsap.to(el, {
-        y: -140 * float, rotate: 70 * float, ease: "none",
-        scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
+        y: -140 * float,
+        rotate: 70 * float,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
       });
     });
     // Reference uses gsap.ticker (time in SECONDS). Using a raw rAF timestamp
@@ -51,16 +68,29 @@ export default function FloatArt({
 }
 
 /** Magnetic hover wrapper for buttons/links (fine pointers, non-calm only). */
-export function Magnetic({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Magnetic({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || isCalm() || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    if (
+      !el ||
+      isCalm() ||
+      !window.matchMedia("(hover:hover) and (pointer:fine)").matches
+    )
+      return;
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.25}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`;
     };
-    const leave = () => { el.style.translate = ""; };
+    const leave = () => {
+      el.style.translate = "";
+    };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     return () => {
@@ -68,5 +98,9 @@ export function Magnetic({ children, className = "" }: { children: React.ReactNo
       el.removeEventListener("pointerleave", leave);
     };
   }, []);
-  return <span ref={ref} className={`inline-block ${className}`}>{children}</span>;
+  return (
+    <span ref={ref} className={`inline-block ${className}`}>
+      {children}
+    </span>
+  );
 }

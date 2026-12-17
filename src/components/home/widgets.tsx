@@ -12,18 +12,26 @@ export function Marquees() {
   const b = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isCalm()) return;
-    let x1 = 0, x2 = 0, raf = 0, lastY = window.scrollY, vel = 0;
+    let x1 = 0,
+      x2 = 0,
+      raf = 0,
+      lastY = window.scrollY,
+      vel = 0;
     const loop = () => {
       const y = window.scrollY;
       vel = vel * 0.9 + (y - lastY) * 0.1;
       lastY = y;
-      [[a, 1, vel], [b, -1, vel]].forEach(([r, dir]) => {
+      [
+        [a, 1, vel],
+        [b, -1, vel],
+      ].forEach(([r, dir]) => {
         const el = (r as React.RefObject<HTMLDivElement>).current;
         if (!el) return;
         const w = el.scrollWidth / 4 || 1;
         let cur = dir === 1 ? x1 : x2;
         cur = (cur + (dir as number) * (1 + Math.abs(vel) * 0.25)) % w;
-        if (dir === 1) x1 = cur; else x2 = cur;
+        if (dir === 1) x1 = cur;
+        else x2 = cur;
         el.style.transform = `translateX(${cur > 0 ? cur - w : cur}px) skewX(${Math.max(-12, Math.min(12, vel * -0.4))}deg)`;
       });
       raf = requestAnimationFrame(loop);
@@ -31,17 +39,36 @@ export function Marquees() {
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, []);
-  const words = [...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS];
+  const words = [
+    ...MARQUEE_WORDS,
+    ...MARQUEE_WORDS,
+    ...MARQUEE_WORDS,
+    ...MARQUEE_WORDS,
+  ];
   return (
     <div className="relative py-10 overflow-hidden" aria-hidden="true">
       <div className="-rotate-2 bg-lime text-ink py-3 -mx-6">
-        <div className="marq font-display font-extrabold text-3xl md:text-5xl" ref={a}>
-          {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+        <div
+          className="marq font-display font-extrabold text-3xl md:text-5xl"
+          ref={a}
+        >
+          {words.map((w, i) => (
+            <span key={i} className="px-5">
+              {w} ✳
+            </span>
+          ))}
         </div>
       </div>
       <div className="rotate-1 bg-violet py-3 -mx-6 -mt-3">
-        <div className="marq font-display font-bold text-xl md:text-3xl" ref={b}>
-          {words.map((w, i) => <span key={i} className="px-5">{w} ✳</span>)}
+        <div
+          className="marq font-display font-bold text-xl md:text-3xl"
+          ref={b}
+        >
+          {words.map((w, i) => (
+            <span key={i} className="px-5">
+              {w} ✳
+            </span>
+          ))}
         </div>
       </div>
     </div>
@@ -58,7 +85,8 @@ export function Marquees() {
 function strapPaths(bend: number) {
   const b = Math.max(-22, Math.min(22, bend));
   const strand = (topX: number, c1x: number, c2x: number, endX: number) => {
-    const line = (ox: number) => `M ${topX + ox} 0 C ${c1x + ox} 38, ${c2x + ox} 78, ${endX + ox} 114`;
+    const line = (ox: number) =>
+      `M ${topX + ox} 0 C ${c1x + ox} 38, ${c2x + ox} 78, ${endX + ox} 114`;
     const body = [
       `M ${topX - 11} 0 C ${c1x - 11} 38, ${c2x - 11} 78, ${endX - 11} 114`,
       `L ${endX + 11} 114 C ${c2x + 11} 78, ${c1x + 11} 38, ${topX + 11} 0 Z`,
@@ -104,13 +132,25 @@ export function Lanyard() {
     strap?.querySelectorAll("[data-part]").forEach((node) => {
       parts.set(node.getAttribute("data-part") ?? "", node);
     });
-    let a = 9, v = 0, down = false, x0 = 0, a0 = 0, vis = true, raf = 0;
-    let targetA = a, hoverRot = 0, targetHoverRot = 0;
+    let a = 9,
+      v = 0,
+      down = false,
+      x0 = 0,
+      a0 = 0,
+      vis = true,
+      raf = 0;
+    let targetA = a,
+      hoverRot = 0,
+      targetHoverRot = 0;
     let lastT = performance.now();
 
     const downFn = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("label")) return;
-      down = true; x0 = e.clientX; a0 = a; targetA = a; v = 0;
+      down = true;
+      x0 = e.clientX;
+      a0 = a;
+      targetA = a;
+      v = 0;
       el.setPointerCapture(e.pointerId);
     };
     const moveFn = (e: PointerEvent) => {
@@ -141,7 +181,9 @@ export function Lanyard() {
       }
     };
 
-    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
+    const io = new IntersectionObserver(([e]) => {
+      vis = e.isIntersecting;
+    });
     io.observe(el);
     window.addEventListener("mousemove", hoverFn);
 
@@ -165,7 +207,10 @@ export function Lanyard() {
             v += (-omega2 * a - damping * v) * h;
             a += v * h;
           }
-          if (Math.abs(a) < 0.02 && Math.abs(v) < 0.05) { a = 0; v = 0; }
+          if (Math.abs(a) < 0.02 && Math.abs(v) < 0.05) {
+            a = 0;
+            v = 0;
+          }
         }
         // Smooth hover interpolation (frame-rate independent)
         hoverRot += (targetHoverRot - hoverRot) * (1 - Math.exp(-dt * 8));
@@ -176,7 +221,8 @@ export function Lanyard() {
         // velocity, trailing behind the card like a real ribbon loop.
         if (parts.size) {
           const p = strapPaths(-v * 0.12 - a * 0.35);
-          const set = (key: string, d: string) => parts.get(key)?.setAttribute("d", d);
+          const set = (key: string, d: string) =>
+            parts.get(key)?.setAttribute("d", d);
           set("bodyL", p.bodyL);
           set("bodyR", p.bodyR);
           set("shadowL", p.bodyL);
@@ -216,46 +262,181 @@ export function Lanyard() {
   const strap0 = strapPaths(-3);
   return (
     <div className="relative flex flex-col items-center">
-      <div ref={ref} className="origin-top flex flex-col items-center cursor-grab active:cursor-grabbing select-none touch-none will-change-transform" style={{ transform: "rotate(9deg)" }}>
-        <svg ref={strapRef} viewBox="0 0 140 120" className="w-35 h-30 overflow-visible" aria-hidden="true" focusable="false">
+      <div
+        ref={ref}
+        className="origin-top flex flex-col items-center cursor-grab active:cursor-grabbing select-none touch-none will-change-transform"
+        style={{ transform: "rotate(9deg)" }}
+      >
+        <svg
+          ref={strapRef}
+          viewBox="0 0 140 120"
+          className="w-35 h-30 overflow-visible"
+          aria-hidden="true"
+          focusable="false"
+        >
           <defs>
             <linearGradient id="strapShade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#6528d8" />
-              <stop offset="28%" stopColor="#7e3af2" />
-              <stop offset="48%" stopColor="#8f57ff" />
-              <stop offset="72%" stopColor="#7e3af2" />
-              <stop offset="100%" stopColor="#5f23c4" />
+              <stop offset="0%" stopColor="#C8FF00" />
+              <stop offset="28%" stopColor="#D6FF45" />
+              <stop offset="48%" stopColor="#D6FF45" />
+              <stop offset="72%" stopColor="#D6FF45" />
+              <stop offset="100%" stopColor="#C8FF00" />
             </linearGradient>
             <filter id="strapSoft" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="2.2" />
             </filter>
-            <path id="strapTextPathL" data-part="textPathL" d={strap0.textL} fill="none" />
-            <path id="strapTextPathR" data-part="textPathR" d={strap0.textR} fill="none" />
+            <path
+              id="strapTextPathL"
+              data-part="textPathL"
+              d={strap0.textL}
+              fill="none"
+            />
+            <path
+              id="strapTextPathR"
+              data-part="textPathR"
+              d={strap0.textR}
+              fill="none"
+            />
           </defs>
-          <path data-part="shadowL" d={strap0.bodyL} transform="translate(3 5)" fill="#0d1321" opacity="0.14" filter="url(#strapSoft)" />
-          <path data-part="shadowR" d={strap0.bodyR} transform="translate(3 5)" fill="#0d1321" opacity="0.14" filter="url(#strapSoft)" />
+          <path
+            data-part="shadowL"
+            d={strap0.bodyL}
+            transform="translate(3 5)"
+            fill="#030719"
+            opacity="0.14"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="shadowR"
+            d={strap0.bodyR}
+            transform="translate(3 5)"
+            fill="#030719"
+            opacity="0.14"
+            filter="url(#strapSoft)"
+          />
           <path data-part="bodyL" d={strap0.bodyL} fill="url(#strapShade)" />
           <path data-part="bodyR" d={strap0.bodyR} fill="url(#strapShade)" />
-          <path data-part="foldDarkL" d={strap0.foldDarkL} fill="none" stroke="#2a0a5e" strokeOpacity="0.16" strokeWidth="6" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="foldDarkR" d={strap0.foldDarkR} fill="none" stroke="#2a0a5e" strokeOpacity="0.16" strokeWidth="6" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="foldLightL" d={strap0.foldLightL} fill="none" stroke="#d9c6ff" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="foldLightR" d={strap0.foldLightR} fill="none" stroke="#d9c6ff" strokeOpacity="0.22" strokeWidth="4" strokeLinecap="round" filter="url(#strapSoft)" />
-          <path data-part="twistL" d={strap0.twistL} fill="#2a0a5e" opacity="0.12" filter="url(#strapSoft)" />
-          <path data-part="twistR" d={strap0.twistR} fill="#2a0a5e" opacity="0.12" filter="url(#strapSoft)" />
-          <path data-part="stitchLL" d={strap0.stitchLL} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
-          <path data-part="stitchLR" d={strap0.stitchLR} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
-          <path data-part="stitchRL" d={strap0.stitchRL} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
-          <path data-part="stitchRR" d={strap0.stitchRR} fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1.3" strokeDasharray="4 4" />
+          <path
+            data-part="foldDarkL"
+            d={strap0.foldDarkL}
+            fill="none"
+            stroke="#030719"
+            strokeOpacity="0.16"
+            strokeWidth="6"
+            strokeLinecap="round"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="foldDarkR"
+            d={strap0.foldDarkR}
+            fill="none"
+            stroke="#030719"
+            strokeOpacity="0.16"
+            strokeWidth="6"
+            strokeLinecap="round"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="foldLightL"
+            d={strap0.foldLightL}
+            fill="none"
+            stroke="#F5F7F5"
+            strokeOpacity="0.22"
+            strokeWidth="4"
+            strokeLinecap="round"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="foldLightR"
+            d={strap0.foldLightR}
+            fill="none"
+            stroke="#F5F7F5"
+            strokeOpacity="0.22"
+            strokeWidth="4"
+            strokeLinecap="round"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="twistL"
+            d={strap0.twistL}
+            fill="#030719"
+            opacity="0.12"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="twistR"
+            d={strap0.twistR}
+            fill="#030719"
+            opacity="0.12"
+            filter="url(#strapSoft)"
+          />
+          <path
+            data-part="stitchLL"
+            d={strap0.stitchLL}
+            fill="none"
+            stroke="#ffffff"
+            strokeOpacity="0.38"
+            strokeWidth="1.3"
+            strokeDasharray="4 4"
+          />
+          <path
+            data-part="stitchLR"
+            d={strap0.stitchLR}
+            fill="none"
+            stroke="#ffffff"
+            strokeOpacity="0.38"
+            strokeWidth="1.3"
+            strokeDasharray="4 4"
+          />
+          <path
+            data-part="stitchRL"
+            d={strap0.stitchRL}
+            fill="none"
+            stroke="#ffffff"
+            strokeOpacity="0.38"
+            strokeWidth="1.3"
+            strokeDasharray="4 4"
+          />
+          <path
+            data-part="stitchRR"
+            d={strap0.stitchRR}
+            fill="none"
+            stroke="#ffffff"
+            strokeOpacity="0.38"
+            strokeWidth="1.3"
+            strokeDasharray="4 4"
+          />
           <text className="fill-white text-[9px] font-bold tracking-[0.22em]">
-            <textPath href="#strapTextPathL" startOffset="50%" textAnchor="middle">SUMAN</textPath>
+            <textPath
+              href="#strapTextPathL"
+              startOffset="50%"
+              textAnchor="middle"
+            >
+              SUMAN
+            </textPath>
           </text>
           <text className="fill-white text-[9px] font-bold tracking-[0.22em]">
-            <textPath href="#strapTextPathR" startOffset="50%" textAnchor="middle">PATWARY</textPath>
+            <textPath
+              href="#strapTextPathR"
+              startOffset="50%"
+              textAnchor="middle"
+            >
+              PATWARY
+            </textPath>
           </text>
         </svg>
-        <div className="relative -mt-2 flex h-5 w-16 items-center justify-center rounded-md shadow-md shadow-ink/30" style={{ background: "linear-gradient(180deg,#e8eaef 0%,#b9bec9 38%,#8f96a5 62%,#cdd2dc 100%)" }}>
+        <div
+          className="relative -mt-2 flex h-5 w-16 items-center justify-center rounded-md shadow-md shadow-ink/30"
+          style={{
+            background:
+              "linear-gradient(180deg,#e8eaef 0%,#b9bec9 38%,#8f96a5 62%,#cdd2dc 100%)",
+          }}
+        >
           <span className="h-1.5 w-8 rounded-full bg-ink/55" />
-          <span aria-hidden="true" className="absolute -top-4 left-1/2 h-7 w-6 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm" />
+          <span
+            aria-hidden="true"
+            className="absolute -top-4 left-1/2 h-7 w-6 -translate-x-1/2 rounded-full border-[3px] border-zinc-300 shadow-sm"
+          />
         </div>
         <div className="w-72 rounded-3xl bg-ink text-white p-4 shadow-2xl shadow-violet/30 -mt-1">
           <div className="block relative aspect-4/5 rounded-2xl overflow-hidden pointer-events-none bg-violet">
@@ -267,8 +448,12 @@ export function Lanyard() {
           </div>
           <div className="flex justify-between items-end mt-4 px-1">
             <div>
-              <div className="font-display font-extrabold text-2xl">Suman Patwary</div>
-              <div className="text-white/60 text-sm">AI and full stack developer</div>
+              <div className="font-display font-extrabold text-2xl">
+                Suman Patwary
+              </div>
+              <div className="text-white/60 text-sm">
+                AI and full stack developer
+              </div>
             </div>
             <div className="text-lime text-3xl">✳</div>
           </div>
@@ -284,52 +469,93 @@ export function ChartBlock() {
   const [kind, setKind] = useState("all");
   const [pick, setPick] = useState(4);
   const names = ["AI", "SaaS", "Web"];
-  const val = (i: number) => (kind === "all" ? CHART_DATA[i].reduce((a, b) => a + b, 0) : CHART_DATA[i][+kind]);
+  const val = (i: number) =>
+    kind === "all"
+      ? CHART_DATA[i].reduce((a, b) => a + b, 0)
+      : CHART_DATA[i][+kind];
   const max = Math.max(...CHART_YEARS.map((_, i) => val(i)), 1);
   const readout = `${CHART_YEARS[pick]}: ${val(pick)} ${kind === "all" ? "projects" : `${names[+kind]} projects`} completed. ${
-    kind === "all" ? CHART_DATA[pick].map((n, k) => `${n} ${names[k]}`).join(", ") + "." : ""
+    kind === "all"
+      ? CHART_DATA[pick].map((n, k) => `${n} ${names[k]}`).join(", ") + "."
+      : ""
   }`;
   return (
     <div className="mt-20 rounded-4xl bg-ink text-white p-6 md:p-10">
       <div className="flex flex-wrap justify-between gap-4 items-end">
-        <h3 className="font-display font-bold text-3xl md:text-4xl">Projects completed every year</h3>
-        <div className="flex rounded-full border border-white/15 p-1 text-sm" role="group" aria-label="Project type">
-          {[["all", "All"], ["0", "AI"], ["1", "SaaS"], ["2", "Web"]].map(([k, label]) => (
+        <h3 className="font-display font-bold text-3xl md:text-4xl">
+          Projects completed every year
+        </h3>
+        <div
+          className="flex rounded-full border border-white/15 p-1 text-sm"
+          role="group"
+          aria-label="Project type"
+        >
+          {[
+            ["all", "All"],
+            ["0", "AI"],
+            ["1", "SaaS"],
+            ["2", "Web"],
+          ].map(([k, label]) => (
             <button
-              key={k} data-k={k} aria-pressed={kind === k}
+              key={k}
+              data-k={k}
+              aria-pressed={kind === k}
               onClick={() => setKind(k)}
               className="rounded-full px-4 py-1.5"
-              style={kind === k ? { background: "#C7FF00", color: "#0D1321" } : undefined}
+              style={
+                kind === k
+                  ? { background: "#C8FF00", color: "#030719" }
+                  : undefined
+              }
             >
               {label}
             </button>
           ))}
         </div>
       </div>
-      <p className="mt-4 text-white/60 min-h-12" aria-live="polite">{readout}</p>
-      <div id="chart" className="mt-4 flex items-end gap-2 md:gap-6 h-72 border-b border-white/15">
+      <p className="mt-4 text-white/60 min-h-12" aria-live="polite">
+        {readout}
+      </p>
+      <div
+        id="chart"
+        className="mt-4 flex items-end gap-2 md:gap-6 h-72 border-b border-white/15"
+      >
         {CHART_YEARS.map((y, i) => {
           const v = val(i);
           return (
             <button
-              key={y} className="relative flex-1 h-full flex items-end" data-i={i}
-              aria-label={`${y}: ${v} projects`} aria-pressed={i === pick}
+              key={y}
+              className="relative flex-1 h-full flex items-end"
+              data-i={i}
+              aria-label={`${y}: ${v} projects`}
+              aria-pressed={i === pick}
               onClick={() => setPick(i)}
               onMouseEnter={() => setPick(i)}
               onFocus={() => setPick(i)}
             >
               <span
                 className="bar relative block w-full rounded-t-xl md:rounded-t-2xl"
-                style={{ height: `${(v / max) * 86}%`, background: i === pick ? "#C7FF00" : "#7E3AF2", transition: "height .7s cubic-bezier(.7,0,.2,1),background .3s" }}
+                style={{
+                  height: `${(v / max) * 86}%`,
+                  background: i === pick ? "#C8FF00" : "#D6FF45",
+                  transition:
+                    "height .7s cubic-bezier(.7,0,.2,1),background .3s",
+                }}
               >
-                <b className="absolute -top-8 inset-x-0 font-display text-xl md:text-2xl">{v}</b>
+                <b className="absolute -top-8 inset-x-0 font-display text-xl md:text-2xl">
+                  {v}
+                </b>
               </span>
             </button>
           );
         })}
       </div>
       <div className="flex gap-2 md:gap-6 mt-3 text-sm text-white/50">
-        {CHART_YEARS.map((y) => <span key={y} className="flex-1 text-center">{y}</span>)}
+        {CHART_YEARS.map((y) => (
+          <span key={y} className="flex-1 text-center">
+            {y}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -348,11 +574,26 @@ export function ServiceCards() {
           aria-label={`${s.name} — see full service`}
           className="pop group relative block overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel shadow-xl shadow-black/25 transition-[translate,rotate,scale,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/50 focus-visible:ring-2 focus-visible:ring-lime"
         >
-          <div className="relative h-48 overflow-hidden" style={{ background: s.color }}>
+          <div
+            className="relative h-48 overflow-hidden"
+            style={{ background: s.color }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`} alt={`${s.name} example screen`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" />
-            <span aria-hidden="true" className="absolute inset-0 opacity-25 mix-blend-multiply" style={{ background: s.color }} />
-            <span className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: s.color, color: s.fg }}>
+            <img
+              src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`}
+              alt={`${s.name} example screen`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 opacity-25 mix-blend-multiply"
+              style={{ background: s.color }}
+            />
+            <span
+              className="absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold"
+              style={{ background: s.color, color: s.fg }}
+            >
               {s.short}
             </span>
             <span className="absolute bottom-3 right-4 rounded-full bg-ink/70 px-2.5 py-0.5 font-display text-sm font-bold text-white backdrop-blur-sm">
@@ -360,15 +601,24 @@ export function ServiceCards() {
             </span>
           </div>
           <div className="p-6 md:p-7">
-            <h3 className="font-display text-2xl font-extrabold tracking-tight">{s.name}</h3>
+            <h3 className="font-display text-2xl font-extrabold tracking-tight">
+              {s.name}
+            </h3>
             <p className="mt-2 text-white/65">{s.blurb}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {s.tags.map((t) => (
-                <span key={t} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70">{t}</span>
+                <span
+                  key={t}
+                  className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/70"
+                >
+                  {t}
+                </span>
               ))}
             </div>
             <div className="mt-6 flex items-center justify-between">
-              <span className="text-sm text-white/55">{s.weeks}-week build</span>
+              <span className="text-sm text-white/55">
+                {s.weeks}-week build
+              </span>
               <span className="inline-flex items-center gap-1 font-semibold text-lime transition-transform duration-300 group-hover:translate-x-1">
                 See details <span aria-hidden="true">→</span>
               </span>

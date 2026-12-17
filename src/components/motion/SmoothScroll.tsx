@@ -9,7 +9,11 @@ import { setLenis, getLenis, isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+export default function SmoothScroll({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -23,14 +27,17 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     // anchor clicks (same-page hash links, incl. header offset)
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const a = (e.target as HTMLElement).closest(
+        'a[href^="#"]',
+      ) as HTMLAnchorElement | null;
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const href = a.getAttribute("href");
       if (!href || href === "#") return;
       const el = href === "#top" ? null : document.querySelector(href);
       e.preventDefault();
       if (href === "#top") lenis.scrollTo(0, { duration: 1.6 });
-      else if (el) lenis.scrollTo(el as HTMLElement, { duration: 1.6, offset: -90 });
+      else if (el)
+        lenis.scrollTo(el as HTMLElement, { duration: 1.6, offset: -90 });
       else window.scrollTo({ top: 0, behavior: "smooth" });
     };
     document.addEventListener("click", onClick);
@@ -70,7 +77,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       if (hash) {
         const el = document.querySelector(hash);
         if (el) {
-          if (lenis) lenis.scrollTo(el as HTMLElement, { duration: 1.2, offset: -90 });
+          if (lenis)
+            lenis.scrollTo(el as HTMLElement, { duration: 1.2, offset: -90 });
           else (el as HTMLElement).scrollIntoView();
         }
       } else if (lenis) {

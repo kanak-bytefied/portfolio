@@ -29,12 +29,16 @@ const anton = Anton({
 
 export const metadata: Metadata = {
   title: "SUMAN — AI automation, full stack and SaaS developer",
-  description: "AI automation, full stack web apps and SaaS development for founders and growing teams.",
+  description:
+    "AI automation, full stack web apps and SaaS development for founders and growing teams.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${anton.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${anton.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">
         <ToastProvider>
           <SmoothScroll>
@@ -45,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <Footer />
             {/* Keeps the footer's last line scrollable above the mobile dock. */}
-            <div className="h-[calc(5.5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
+            <div
+              className="h-[calc(5.5rem+env(safe-area-inset-bottom))] md:hidden"
+              aria-hidden="true"
+            />
             <ChatWidget />
           </SmoothScroll>
         </ToastProvider>

@@ -1,35 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lime: #c7ff00;
-  --color-paper: #f5f6f8;
-  --color-violet: #7e3af2;
-  --color-ink: #0d1321;
-  --color-panel: #151d30;
+  --color-lime: #C8FF00;
+  --color-paper: #F5F7F5;
+  --color-violet: #D6FF45;
+  --color-ink: #030719;
+  --color-panel: #0C1718;
+  --color-secondary: #0F1C16;
+  --color-body: #A6B0A8;
+  --color-border: #24332A;
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "Instrument Sans", sans-serif;
 }
 
 html {
-  background: #0d1321;
+  background: #030719;
 }
 body {
-  background: #0d1321;
-  color: #f5f6f8;
+  background: #030719;
+  color: #A6B0A8;
   font-family: var(--font-sans);
   overflow-x: clip;
 }
 ::selection {
-  background: #c7ff00;
-  color: #0d1321;
+  background: #C8FF00;
+  color: #030719;
 }
 :focus-visible {
-  outline: 2px solid #c7ff00;
+  outline: 2px solid #C8FF00;
   outline-offset: 4px;
 }
 .paper :focus-visible,
 .paper:focus-visible {
-  outline-color: #7e3af2;
+  outline-color: #D6FF45;
 }
 .wrap {
   max-width: 1280px;
@@ -90,11 +93,11 @@ body {
   transition: background-color 0.35s, transform 0.35s;
 }
 .stop.is-live .journey-dot {
-  border-color: rgb(199 255 0 / 0.85);
-  box-shadow: 0 0 0 5px rgb(199 255 0 / 0.08), 0 0 26px rgb(199 255 0 / 0.35);
+  border-color: rgb(200 255 0 / 0.85);
+  box-shadow: 0 0 0 5px rgb(200 255 0 / 0.08), 0 0 26px rgb(200 255 0 / 0.35);
 }
 .stop.is-live .journey-dot i {
-  background-color: #c7ff00;
+  background-color: #C8FF00;
   transform: scale(1.15);
 }
 .split .c {
@@ -158,25 +161,25 @@ body {
   width: 40px;
   height: 40px;
   margin: -20px;
-  border: 1px solid #c7ff00;
+  border: 1px solid #C8FF00;
   transition: width 0.25s, height 0.25s, margin 0.25s, background 0.25s;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   font-weight: 600;
-  color: #0d1321;
+  color: #030719;
 }
 #cur.big {
   width: 88px;
   height: 88px;
   margin: -44px;
-  background: #c7ff00;
+  background: #C8FF00;
 }
 #dot {
   width: 6px;
   height: 6px;
   margin: -3px;
-  background: #c7ff00;
+  background: #C8FF00;
 }
 @media (hover: hover) and (pointer: fine) {
   #cur {
@@ -240,13 +243,13 @@ button:hover .roll span {
   transition: background 0.35s, color 0.35s, transform 0.35s, border-color 0.35s;
 }
 .node.on {
-  background: #c7ff00;
-  color: #0d1321;
-  border-color: #c7ff00;
+  background: #C8FF00;
+  color: #030719;
+  border-color: #C8FF00;
   transform: translateY(-8px) scale(1.04);
 }
 .node.on .sub {
-  color: #0d1321;
+  color: #030719;
 }
 .wire {
   position: relative;
@@ -255,7 +258,7 @@ button:hover .roll span {
 .wire i {
   position: absolute;
   inset: 0;
-  background: #7e3af2;
+  background: #D6FF45;
   transform: scale(0);
   transform-origin: left top;
   transition: transform 0.5s linear;
@@ -274,9 +277,9 @@ button:hover .roll span {
   .flowlog { animation: none; }
 }
 .opt[aria-pressed="true"] {
-  background: #0d1321;
-  color: #c7ff00;
-  border-color: #0d1321;
+  background: #030719;
+  color: #C8FF00;
+  border-color: #030719;
 }
 .orbit {
   position: absolute;
@@ -335,7 +338,7 @@ button:hover .roll span {
 .lrow:hover .nm,
 .lrow:focus-visible .nm {
   translate: 24px 0;
-  color: #7e3af2;
+  color: #D6FF45;
 }
 #ba {
   --p: 50%;
@@ -353,7 +356,7 @@ button:hover .roll span {
   cursor: ew-resize;
 }
 #ba:focus-within {
-  outline: 3px solid #c7ff00;
+  outline: 3px solid #C8FF00;
   outline-offset: 4px;
 }
 .skill {

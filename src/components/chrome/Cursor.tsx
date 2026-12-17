@@ -8,18 +8,25 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-    const c = cur.current, d = dot.current;
+    const c = cur.current,
+      d = dot.current;
     if (!c || !d) return;
-    let x = -100, y = -100, cx = x, cy = y, raf = 0;
+    let x = -100,
+      y = -100,
+      cx = x,
+      cy = y,
+      raf = 0;
     const move = (e: PointerEvent) => {
-      x = e.clientX; y = e.clientY;
+      x = e.clientX;
+      y = e.clientY;
       d.style.transform = `translate(${x}px,${y}px)`;
       const v = (e.target as HTMLElement).closest<HTMLElement>("[data-cur]");
       c.classList.toggle("big", !!v);
       c.textContent = v?.dataset.cur || "";
     };
     const loop = () => {
-      cx += (x - cx) * 0.16; cy += (y - cy) * 0.16;
+      cx += (x - cx) * 0.16;
+      cy += (y - cy) * 0.16;
       c.style.transform = `translate(${cx}px,${cy}px)`;
       raf = requestAnimationFrame(loop);
     };

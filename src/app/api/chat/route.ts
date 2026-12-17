@@ -38,7 +38,8 @@ export async function POST(req: Request) {
       (m): m is ChatMsg =>
         !!m &&
         typeof m === "object" &&
-        ((m as ChatMsg).role === "user" || (m as ChatMsg).role === "assistant") &&
+        ((m as ChatMsg).role === "user" ||
+          (m as ChatMsg).role === "assistant") &&
         typeof (m as ChatMsg).content === "string",
     )
     .slice(-12)
@@ -69,7 +70,10 @@ export async function POST(req: Request) {
     };
     const reply = data.choices?.[0]?.message?.content?.trim();
     if (!reply) return NextResponse.json({ fallback: true }, { status: 502 });
-    return NextResponse.json({ reply }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(
+      { reply },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
     return NextResponse.json({ fallback: true }, { status: 502 });
   }

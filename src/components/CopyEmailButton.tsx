@@ -3,7 +3,11 @@
 import { SITE } from "@/data/site";
 import { useToast } from "@/components/chrome/Toast";
 
-export default function CopyEmailButton({ label = "Copy email" }: { label?: string }) {
+export default function CopyEmailButton({
+  label = "Copy email",
+}: {
+  label?: string;
+}) {
   const toast = useToast();
   return (
     <button

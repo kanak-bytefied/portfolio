@@ -16,18 +16,31 @@ export function Portrait() {
     if (isCalm() || !ref.current) return;
     const ctx = gsap.context(() => {
       gsap.from(ref.current, {
-        clipPath: "inset(100% 0 0 0)", duration: 1.6, delay: 1, ease: "expo.inOut",
+        clipPath: "inset(100% 0 0 0)",
+        duration: 1.6,
+        delay: 1,
+        ease: "expo.inOut",
       });
       gsap.from(".portrait-photo", {
-        scale: 1.18, duration: 2.2, delay: 1, ease: "expo.out",
+        scale: 1.18,
+        duration: 2.2,
+        delay: 1,
+        ease: "expo.out",
       });
     });
     return () => ctx.revert();
   }, []);
   return (
-    <div id="portrait" ref={ref} className="hfade relative mx-auto w-full max-w-110">
+    <div
+      id="portrait"
+      ref={ref}
+      className="hfade relative mx-auto w-full max-w-110"
+    >
       {/* offset lime plate behind the card */}
-      <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] bg-lime" aria-hidden="true" />
+      <div
+        className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2.5rem] bg-lime"
+        aria-hidden="true"
+      />
       <figure className="group relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-white/10">
         <div className="relative aspect-square overflow-hidden">
           <Image
@@ -39,7 +52,10 @@ export function Portrait() {
             sizes="(min-width: 1024px) 28rem, 90vw"
             className="portrait-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" aria-hidden="true" />
+          <div
+            className="absolute inset-0 bg-linear-to-t from-ink via-ink/25 to-transparent"
+            aria-hidden="true"
+          />
           <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 px-3.5 py-1.5 text-xs font-semibold backdrop-blur">
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
@@ -47,14 +63,26 @@ export function Portrait() {
             </span>
             Open for new projects
           </span>
-          <span className="absolute top-5 right-5 font-display text-2xl text-lime" aria-hidden="true">✳</span>
+          <span
+            className="absolute top-5 right-5 font-display text-2xl text-lime"
+            aria-hidden="true"
+          >
+            ✳
+          </span>
           <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-            <p className="font-display font-extrabold text-2xl md:text-3xl tracking-[-.02em]">Suman</p>
-            <p className="text-sm text-white/60 md:text-base">Full stack · AI automation</p>
+            <p className="font-display font-extrabold text-2xl md:text-3xl tracking-[-.02em]">
+              Suman
+            </p>
+            <p className="text-sm text-white/60 md:text-base">
+              Full stack · AI automation
+            </p>
           </figcaption>
         </div>
       </figure>
-      <div className="absolute -right-4 -bottom-4 grid h-22 w-22 md:h-24 md:w-24 place-items-center rounded-full bg-violet text-center text-[11px] font-bold uppercase leading-tight text-white ring-4 ring-ink rotate-[8deg] md:-right-6 md:-bottom-6" aria-hidden="true">
+      <div
+        className="absolute -right-4 -bottom-4 grid h-22 w-22 md:h-24 md:w-24 place-items-center rounded-full bg-violet text-center text-[11px] font-bold uppercase leading-tight text-white ring-4 ring-ink rotate-[8deg] md:-right-6 md:-bottom-6"
+        aria-hidden="true"
+      >
         <span>
           <span className="block font-display text-lg leading-none">6+</span>
           yrs building
@@ -76,48 +104,78 @@ export function Journey() {
       if (roadEl && lineEl) {
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: roadEl, start: "top 65%", end: "bottom 75%",
-            scrub: 0.7, invalidateOnRefresh: true,
+            trigger: roadEl,
+            start: "top 65%",
+            end: "bottom 75%",
+            scrub: 0.7,
+            invalidateOnRefresh: true,
           },
         });
         tl.fromTo(lineEl, { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0);
-        if (headEl) tl.fromTo(headEl, { y: 0 }, { y: () => roadEl.offsetHeight, ease: "none" }, 0);
+        if (headEl)
+          tl.fromTo(
+            headEl,
+            { y: 0 },
+            { y: () => roadEl.offsetHeight, ease: "none" },
+            0,
+          );
       }
-      gsap.utils.toArray<HTMLElement>(ref.current?.querySelectorAll(".stop") || []).forEach((s, i) => {
-        const card = s.querySelector(".card");
-        const dot = s.querySelector(".journey-dot");
-        const link = s.querySelector(".stop-link");
-        const trigger = { trigger: s, start: "top 80%" };
-        if (link)
-          gsap.from(link, {
-            scaleX: 0, duration: 0.8, ease: "expo.out", scrollTrigger: trigger,
+      gsap.utils
+        .toArray<HTMLElement>(ref.current?.querySelectorAll(".stop") || [])
+        .forEach((s, i) => {
+          const card = s.querySelector(".card");
+          const dot = s.querySelector(".journey-dot");
+          const link = s.querySelector(".stop-link");
+          const trigger = { trigger: s, start: "top 80%" };
+          if (link)
+            gsap.from(link, {
+              scaleX: 0,
+              duration: 0.8,
+              ease: "expo.out",
+              scrollTrigger: trigger,
+            });
+          if (card)
+            gsap.from(card, {
+              x: i % 2 ? 80 : -80,
+              y: 24,
+              opacity: 0,
+              rotate: i % 2 ? 2 : -2,
+              duration: 1.1,
+              ease: "expo.out",
+              scrollTrigger: trigger,
+            });
+          if (dot)
+            gsap.from(dot, {
+              scale: 0,
+              duration: 0.6,
+              ease: "back.out(3)",
+              scrollTrigger: trigger,
+            });
+          // Highlight the stop whose card is crossing the viewport centre.
+          ScrollTrigger.create({
+            trigger: s,
+            start: "top 70%",
+            end: "bottom 35%",
+            toggleClass: { targets: s, className: "is-live" },
           });
-        if (card)
-          gsap.from(card, {
-            x: i % 2 ? 80 : -80, y: 24, opacity: 0, rotate: i % 2 ? 2 : -2,
-            duration: 1.1, ease: "expo.out", scrollTrigger: trigger,
-          });
-        if (dot)
-          gsap.from(dot, {
-            scale: 0, duration: 0.6, ease: "back.out(3)", scrollTrigger: trigger,
-          });
-        // Highlight the stop whose card is crossing the viewport centre.
-        ScrollTrigger.create({
-          trigger: s, start: "top 70%", end: "bottom 35%",
-          toggleClass: { targets: s, className: "is-live" },
         });
-      });
     }, ref);
     return () => ctx.revert();
   }, []);
   return (
     <div id="road" ref={ref} className="relative mt-16 max-w-5xl mx-auto">
       {/* rail: full track, lime progress and a travelling head */}
-      <div className="absolute top-0 bottom-0 left-5 md:left-1/2 w-px -ml-px bg-white/10" aria-hidden="true">
-        <div id="line" className="h-full w-full origin-top bg-lime shadow-[0_0_14px_rgba(199,255,0,.45)]" />
+      <div
+        className="absolute top-0 bottom-0 left-5 md:left-1/2 w-px -ml-px bg-white/10"
+        aria-hidden="true"
+      >
+        <div
+          id="line"
+          className="h-full w-full origin-top bg-lime shadow-[0_0_14px_rgba(200,255,0,.45)]"
+        />
         <span
           id="roadhead"
-          className="absolute top-0 left-0 -mt-1.5 -ml-1.5 h-3 w-3 rounded-full bg-lime motion-reduce:hidden shadow-[0_0_0_4px_rgba(199,255,0,.12),0_0_18px_rgba(199,255,0,.75)]"
+          className="absolute top-0 left-0 -mt-1.5 -ml-1.5 h-3 w-3 rounded-full bg-lime motion-reduce:hidden shadow-[0_0_0_4px_rgba(200,255,0,.12),0_0_18px_rgba(200,255,0,.75)]"
         />
       </div>
       {JOURNEY.map((j, i) => {
@@ -128,7 +186,7 @@ export function Journey() {
             className={`stop relative pl-16 md:w-1/2 pb-12 md:pb-16 md:pl-0 ${right ? "md:ml-auto md:pl-16" : "md:pr-16"}`}
           >
             <span
-              className={`stop-link absolute top-[42px] left-5 h-px w-11 origin-left bg-gradient-to-r from-lime/70 to-transparent md:w-16 ${right ? "md:left-0 md:origin-left" : "md:right-0 md:left-auto md:origin-right md:bg-gradient-to-l"}`}
+              className={`stop-link absolute top-10.5 left-5 h-px w-11 origin-left bg-linear-to-r from-lime/70 to-transparent md:w-16 ${right ? "md:left-0 md:origin-left" : "md:right-0 md:left-auto md:origin-right md:bg-linear-to-l"}`}
               aria-hidden="true"
             />
             <span
@@ -138,14 +196,24 @@ export function Journey() {
               <i className="block h-2 w-2 rounded-full bg-violet" />
             </span>
             <article className="card group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-6 transition-colors duration-500 hover:border-lime/25 md:p-7">
-              <span className="topline absolute inset-x-0 top-0 h-px bg-gradient-to-r from-lime/70 via-lime/15 to-transparent" aria-hidden="true" />
-              <span className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-violet/20 blur-2xl" aria-hidden="true" />
+              <span
+                className="topline absolute inset-x-0 top-0 h-px bg-linear-to-r from-lime/70 via-lime/15 to-transparent"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute -top-12 -right-10 h-32 w-32 rounded-full bg-violet/20 blur-2xl"
+                aria-hidden="true"
+              />
               <div className="relative">
                 <p className="text-[10px] font-semibold uppercase tracking-[.3em] text-white/35">
                   Stop {String(i + 1).padStart(2, "0")}
                 </p>
-                <p className="journey-year mt-3 text-5xl leading-none text-lime md:text-6xl">{j.year}</p>
-                <h3 className="mt-3 font-display text-xl font-bold md:text-2xl">{j.title}</h3>
+                <p className="journey-year mt-3 text-5xl leading-none text-lime md:text-6xl">
+                  {j.year}
+                </p>
+                <h3 className="mt-3 font-display text-xl font-bold md:text-2xl">
+                  {j.title}
+                </h3>
                 <p className="mt-2 text-white/65">{j.text}</p>
               </div>
             </article>
@@ -157,7 +225,15 @@ export function Journey() {
 }
 
 /* ---------------- toolbox gravity physics ---------------- */
-type Body = { el: HTMLElement; w: number; h: number; x: number; y: number; vx: number; vy: number };
+type Body = {
+  el: HTMLElement;
+  w: number;
+  h: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+};
 
 export function Toolbox() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -180,25 +256,45 @@ export function Toolbox() {
 
     const setup = () => {
       bodies = els.map((el, i) => ({
-        el, w: el.offsetWidth, h: el.offsetHeight,
-        x: (((i * 5) % els.length) / els.length) * Math.max(1, box.clientWidth - el.offsetWidth),
+        el,
+        w: el.offsetWidth,
+        h: el.offsetHeight,
+        x:
+          (((i * 5) % els.length) / els.length) *
+          Math.max(1, box.clientWidth - el.offsetWidth),
         y: -60 - i * 50,
-        vx: (Math.random() - 0.5) * 4, vy: 0,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 0,
       }));
     };
     const step = () => {
-      const W = box.clientWidth, H = box.clientHeight;
+      const W = box.clientWidth,
+        H = box.clientHeight;
       bodies.forEach((b) => {
         if (b === held) return;
-        b.vy += 0.45; b.x += b.vx; b.y += b.vy; b.vx *= 0.99;
-        if (b.x < 0) { b.x = 0; b.vx *= -0.6; }
-        if (b.x > W - b.w) { b.x = W - b.w; b.vx *= -0.6; }
-        if (b.y > H - b.h) { b.y = H - b.h; b.vy *= -0.35; b.vx *= 0.92; }
+        b.vy += 0.45;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.99;
+        if (b.x < 0) {
+          b.x = 0;
+          b.vx *= -0.6;
+        }
+        if (b.x > W - b.w) {
+          b.x = W - b.w;
+          b.vx *= -0.6;
+        }
+        if (b.y > H - b.h) {
+          b.y = H - b.h;
+          b.vy *= -0.35;
+          b.vx *= 0.92;
+        }
       });
       for (let n = 0; n < 3; n++)
         for (let i = 0; i < bodies.length; i++)
           for (let j = i + 1; j < bodies.length; j++) {
-            const A = bodies[i], C = bodies[j];
+            const A = bodies[i],
+              C = bodies[j];
             const dx = C.x + C.w / 2 - (A.x + A.w / 2);
             const dy = C.y + C.h / 2 - (A.y + A.h / 2);
             const ox = (A.w + C.w) / 2 - Math.abs(dx);
@@ -206,11 +302,14 @@ export function Toolbox() {
             if (ox > 0 && oy > 0) {
               const k = ox < oy ? "x" : "y";
               const v = (k === "x" ? "vx" : "vy") as "vx" | "vy";
-              const d = ((ox < oy ? ox * Math.sign(dx || 1) : oy * Math.sign(dy || 1)) / 2);
+              const d =
+                (ox < oy ? ox * Math.sign(dx || 1) : oy * Math.sign(dy || 1)) /
+                2;
               if (A !== held) A[k] -= d;
               if (C !== held) C[k] += d;
               const m = (A[v] + C[v]) / 2;
-              A[v] = m * 0.9; C[v] = m * 0.9;
+              A[v] = m * 0.9;
+              C[v] = m * 0.9;
             }
           }
       bodies.forEach((b) => {
@@ -223,38 +322,56 @@ export function Toolbox() {
       if (vis) step();
       raf = requestAnimationFrame(loop);
     };
-    const io = new IntersectionObserver(([e]) => {
-      vis = e.isIntersecting;
-      if (vis && !started) {
-        started = true;
-        document.fonts.ready.then(() => { setup(); loop(); });
-      }
-    }, { threshold: 0.3 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        vis = e.isIntersecting;
+        if (vis && !started) {
+          started = true;
+          document.fonts.ready.then(() => {
+            setup();
+            loop();
+          });
+        }
+      },
+      { threshold: 0.3 },
+    );
     io.observe(box);
 
     const handlers = els.map((el, i) => {
-      let px = 0, py = 0;
+      let px = 0,
+        py = 0;
       const down = (e: PointerEvent) => {
         held = bodies[i] || null;
         if (!held) return;
-        px = e.clientX; py = e.clientY;
+        px = e.clientX;
+        py = e.clientY;
         el.setPointerCapture(e.pointerId);
         el.style.zIndex = "5";
       };
       const move = (e: PointerEvent) => {
         if (!held || held !== bodies[i]) return;
-        held.vx = e.clientX - px; held.vy = e.clientY - py;
-        held.x += held.vx; held.y += held.vy;
-        px = e.clientX; py = e.clientY;
+        held.vx = e.clientX - px;
+        held.vy = e.clientY - py;
+        held.x += held.vx;
+        held.y += held.vy;
+        px = e.clientX;
+        py = e.clientY;
       };
-      const up = () => { held = null; el.style.zIndex = ""; };
+      const up = () => {
+        held = null;
+        el.style.zIndex = "";
+      };
       el.addEventListener("pointerdown", down);
       el.addEventListener("pointermove", move);
       el.addEventListener("pointerup", up);
       el.addEventListener("pointercancel", up);
       return { el, down, move, up };
     });
-    const onResize = () => bodies.forEach((b) => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; });
+    const onResize = () =>
+      bodies.forEach((b) => {
+        b.w = b.el.offsetWidth;
+        b.h = b.el.offsetHeight;
+      });
     window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
@@ -272,17 +389,34 @@ export function Toolbox() {
   const cls = ["bg-lime text-ink", "bg-violet text-white", "bg-paper text-ink"];
   if (calmMode) {
     return (
-      <div id="box" className="relative mt-8 rounded-4xl bg-ink overflow-hidden flex flex-wrap gap-3 p-6 content-start">
+      <div
+        id="box"
+        className="relative mt-8 rounded-4xl bg-ink overflow-hidden flex flex-wrap gap-3 p-6 content-start"
+      >
         {TOOLBOX.map((t, i) => (
-          <span key={t} className={`rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}>{t}</span>
+          <span
+            key={t}
+            className={`rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}
+          >
+            {t}
+          </span>
         ))}
       </div>
     );
   }
   return (
-    <div id="box" ref={boxRef} className="relative mt-8 h-104 rounded-4xl bg-ink overflow-hidden">
+    <div
+      id="box"
+      ref={boxRef}
+      className="relative mt-8 h-104 rounded-4xl bg-ink overflow-hidden"
+    >
       {TOOLBOX.map((t, i) => (
-        <span key={t} className={`skill rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}>{t}</span>
+        <span
+          key={t}
+          className={`skill rounded-full px-6 py-3 font-semibold md:text-xl ${cls[i % 3]}`}
+        >
+          {t}
+        </span>
       ))}
     </div>
   );
@@ -298,7 +432,11 @@ export function Principles() {
       const rows = ref.current?.querySelectorAll<HTMLElement>(".val");
       if (rows?.length)
         gsap.from(Array.from(rows), {
-          y: 28, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.09,
+          y: 28,
+          opacity: 0,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.09,
           scrollTrigger: { trigger: ref.current, start: "top 80%" },
         });
     }, ref);
@@ -322,12 +460,18 @@ export function Principles() {
                 aria-controls={`principle-${i}`}
                 onClick={() => setOpen(active ? -1 : i)}
               >
-                <span className={`font-display text-xs font-bold tabular-nums tracking-[.2em] transition-colors ${active ? "text-lime" : "text-white/25 group-hover:text-lime/70"}`}>
+                <span
+                  className={`font-display text-xs font-bold tabular-nums tracking-[.2em] transition-colors ${active ? "text-lime" : "text-white/25 group-hover:text-lime/70"}`}
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">
-                  <span className="block text-[10px] uppercase tracking-[.3em] text-white/30">{v.kicker}</span>
-                  <span className={`mt-1 block font-display text-2xl font-bold transition-colors md:text-3xl ${active ? "text-lime" : "text-white group-hover:text-lime/80"}`}>
+                  <span className="block text-[10px] uppercase tracking-[.3em] text-white/30">
+                    {v.kicker}
+                  </span>
+                  <span
+                    className={`mt-1 block font-display text-2xl font-bold transition-colors md:text-3xl ${active ? "text-lime" : "text-white group-hover:text-lime/80"}`}
+                  >
                     {v.title}
                   </span>
                 </span>
@@ -335,8 +479,12 @@ export function Principles() {
                   className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors ${active ? "border-lime bg-lime" : "border-white/20 group-hover:border-lime/60"}`}
                   aria-hidden="true"
                 >
-                  <span className={`absolute h-px w-3.5 transition-colors ${active ? "bg-ink" : "bg-white/70 group-hover:bg-lime"}`} />
-                  <span className={`absolute h-3.5 w-px transition-all duration-300 ${active ? "rotate-90 bg-ink opacity-0" : "bg-white/70 group-hover:bg-lime"}`} />
+                  <span
+                    className={`absolute h-px w-3.5 transition-colors ${active ? "bg-ink" : "bg-white/70 group-hover:bg-lime"}`}
+                  />
+                  <span
+                    className={`absolute h-3.5 w-px transition-all duration-300 ${active ? "rotate-90 bg-ink opacity-0" : "bg-white/70 group-hover:bg-lime"}`}
+                  />
                 </span>
               </button>
             </h3>

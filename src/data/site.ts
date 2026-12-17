@@ -3,7 +3,8 @@ export const SITE = {
   email: "Suman@bytefied.com",
   github: "https://github.com",
   linkedin: "https://linkedin.com",
-  tagline: "AI automation, full stack and SaaS development for founders and growing teams.",
+  tagline:
+    "AI automation, full stack and SaaS development for founders and growing teams.",
 };
 
 export const NAV_LINKS = [
