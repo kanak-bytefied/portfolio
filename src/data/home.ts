@@ -67,6 +67,10 @@ export const COMPARISON: Array<[string, string, string, string]> = [
   ["Free fixes after launch", "30 days", "Varies", "Paid retainer"],
 ];
 
+export const PROCESS_SECTION = {
+  heading: "How I build",
+} as const;
+
 export const PROCESS_STEPS: Array<[string, string, string]> = [
   [
     "Discover",

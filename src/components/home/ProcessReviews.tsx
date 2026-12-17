@@ -3,55 +3,47 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PROCESS_STEPS, REVIEWS, REVIEWS_SECTION } from "@/data/home";
+import {
+  PROCESS_SECTION,
+  PROCESS_STEPS,
+  REVIEWS,
+  REVIEWS_SECTION,
+} from "@/data/home";
 import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ---------------- Pinned horizontal process (desktop) ---------------- */
+/* -------- Static process steps (5-column row, vertical on mobile) -------- */
 export function ProcessPin() {
   const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
+  // Simple stagger reveal on enter only. Guarded by isCalm() so
+  // prefers-reduced-motion users see the static layout.
   useEffect(() => {
-    if (isCalm() || !section.current || !track.current) return;
+    if (isCalm() || !section.current || !gridRef.current) return;
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width:768px)", () => {
-        const dist = () =>
-          Math.max(
-            0,
-            (track.current?.scrollWidth || 0) -
-              document.documentElement.clientWidth,
-          );
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: section.current,
-              start: "top top",
-              end: () => `+=${dist()}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          })
-          .to(track.current, { x: () => -dist(), ease: "none" }, 0)
-          .fromTo(bar.current, { scaleX: 0.1 }, { scaleX: 1, ease: "none" }, 0);
-      });
-      mm.add("(max-width:767px)", () => {
-        gsap.utils.toArray<HTMLElement>(".step").forEach((s) => {
-          gsap.from(s, {
-            y: 70,
-            opacity: 0,
-            duration: 0.8,
-            scrollTrigger: { trigger: s, start: "top 85%" },
-          });
-        });
-        if (bar.current) gsap.set(bar.current, { scaleX: 1 });
+      gsap.from(".step", {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.6,
+        ease: "power2.out",
+        stagger: 0.08,
+        clearProps: "transform,opacity,visibility",
+        scrollTrigger: {
+          trigger: gridRef.current,
+          start: "top 85%",
+          once: true,
+        },
       });
     }, section);
-    return () => ctx.revert();
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -60,39 +52,29 @@ export function ProcessPin() {
       ref={section}
       className="relative bg-violet rounded-4xl md:rounded-[3rem] overflow-hidden"
     >
-      <div id="pin" className="min-h-svh flex flex-col justify-center py-24">
-        <div className="wrap w-full">
-          <h2 className="h2 split reveal">How I build</h2>
-          <div className="mt-6 h-1 bg-white/20 rounded">
-            <div
-              id="pbar"
-              ref={bar}
-              className="h-full bg-lime rounded origin-left"
-            />
-          </div>
-        </div>
+      <div className="wrap py-24 md:py-32">
+        <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <div
-          id="track"
-          ref={track}
-          className="mt-10 flex flex-col md:flex-row gap-5 px-5 md:px-10 md:w-max"
+          ref={gridRef}
+          className="mt-10 grid grid-cols-1 md:grid-cols-5 gap-5"
         >
           {PROCESS_STEPS.map(([n, w, d], i) => (
             <div
               key={n}
-              className={`step shrink-0 md:w-104 md:h-88 rounded-4xl p-8 flex flex-col justify-between gap-8 ${i % 2 ? "bg-ink text-white" : "bg-paper text-ink"}`}
+              className={`step rounded-4xl p-6 lg:p-8 flex flex-col gap-6 ${i % 2 ? "bg-ink text-white" : "bg-paper text-ink"}`}
             >
-              <div className="flex justify-between items-start">
+              <div className="flex flex-wrap justify-between items-start gap-2">
                 <span
-                  className={`font-display font-extrabold text-7xl ${i % 2 ? "text-lime" : "text-violet"}`}
+                  className={`font-display font-extrabold text-6xl lg:text-7xl ${i % 2 ? "text-lime" : "text-violet"}`}
                 >
                   {i + 1}
                 </span>
-                <span className="rounded-full border border-current px-4 py-1 text-sm">
+                <span className="rounded-full border border-current px-3 py-1 text-sm">
                   {w}
                 </span>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-3xl">{n}</h3>
+              <div className="mt-auto">
+                <h3 className="font-display font-bold text-2xl lg:text-3xl">{n}</h3>
                 <p className="mt-3 opacity-70">{d}</p>
               </div>
             </div>
