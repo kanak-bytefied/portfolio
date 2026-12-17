@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/data/site";
+import { NAV_LINKS, SOCIAL_LINKS, hasRealValue } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { Magnetic } from "../motion/FloatArt";
 
@@ -119,6 +119,9 @@ export default function Header() {
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
+
+  // Hide any social link whose URL is still a TODO placeholder.
+  const socialLinks = SOCIAL_LINKS.filter((l) => hasRealValue(l.href));
 
   return (
     <>
@@ -356,6 +359,23 @@ export default function Header() {
               ))}
             </ul>
             <div className="flex items-center gap-2">
+              {socialLinks.length > 0 && (
+                <nav
+                  aria-label="Social links"
+                  className="mr-3 hidden items-center gap-5 text-sm md:flex"
+                >
+                  {socialLinks.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </nav>
+              )}
               <Magnetic>
                 <Link
                   href="/#contact"

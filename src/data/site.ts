@@ -1,11 +1,21 @@
 export const SITE = {
   name: "SUMAN",
   email: "Suman@bytefied.com",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+  github: "TODO_REAL_VALUE",
+  linkedin: "TODO_REAL_VALUE",
   tagline:
     "AI automation, full stack and SaaS development for founders and growing teams.",
 };
+
+// A link/value still containing this marker is a placeholder and must
+// be hidden in the UI (header/footer social links, contact channels).
+export const hasRealValue = (value: string) =>
+  !value.includes("TODO_REAL_VALUE");
+
+export const SOCIAL_LINKS = [
+  { label: "GitHub", href: SITE.github },
+  { label: "LinkedIn", href: SITE.linkedin },
+] as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -61,3 +71,19 @@ export const CONTACT_CHANNELS = [
     href: "TODO_REAL_VALUE",
   },
 ] as const;
+
+export const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
+] as const;
+
+// Placeholder legal pages — replace bodies with the real texts before launch.
+export const PRIVACY_POLICY = {
+  title: "Privacy Policy",
+  body: "TODO_REAL_VALUE — This page is a placeholder. Replace this text with the real privacy policy before launch.",
+} as const;
+
+export const TERMS_OF_USE = {
+  title: "Terms",
+  body: "TODO_REAL_VALUE — This page is a placeholder. Replace this text with the real terms of use before launch.",
+} as const;

@@ -4,12 +4,24 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { NAV_LINKS, SITE } from "@/data/site";
+import {
+  CONTACT_CHANNELS,
+  LEGAL_LINKS,
+  NAV_LINKS,
+  SITE,
+  SOCIAL_LINKS,
+  hasRealValue,
+} from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  // Hide any social/platform link whose URL is still a TODO placeholder.
+  const socialLinks = SOCIAL_LINKS.filter((l) => hasRealValue(l.href));
+  const platformLinks = CONTACT_CHANNELS.filter(
+    (c) => (c.id === "fiverr" || c.id === "upwork") && hasRealValue(c.href),
+  );
 
   // Giant-letters entrance. The reference uses a ScrollTrigger tween
   // (start "top 98%"), but in this app the trigger's measured start goes
@@ -71,16 +83,20 @@ export default function Footer() {
             ))}
           </ul>
           <ul className="space-y-2">
-            <li>
-              <a href={SITE.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </li>
+            {socialLinks.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            {platformLinks.map((c) => (
+              <li key={c.id}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer">
+                  {c.label}
+                </a>
+              </li>
+            ))}
             <li>
               <a href="tel:01785396746">01785396746</a>
             </li>
@@ -98,8 +114,15 @@ export default function Footer() {
             <span key={ch}>{ch}</span>
           ))}
         </div>
-        <div className="mt-8 flex justify-between border-t border-white/15 pt-6 text-sm text-white/50">
+        <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/50">
           <span>© 2026 SUMAN</span>
+          <nav aria-label="Legal" className="flex gap-6">
+            {LEGAL_LINKS.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <a href="#top">Back to top</a>
         </div>
       </div>
