@@ -26,35 +26,49 @@ export default function Home() {
           className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16"
         >
           <div
-            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-violet/30 blur-[130px]"
+            className="orb-3d"
+            style={{
+              top: "-12%",
+              left: "-8%",
+              width: "42vw",
+              height: "42vw",
+              background: "radial-gradient(circle at 40% 40%, #C8FF00, transparent 55%)",
+              maxWidth: 520,
+              maxHeight: 520,
+            }}
             aria-hidden="true"
           />
           <div
-            id="knotWrap"
-            className="absolute right-[-18%] top-[10%] w-[88vw] md:right-[-4%] md:top-[8%] md:w-[52vw] max-w-205 opacity-40 md:opacity-90"
+            className="orb-3d"
+            style={{
+              top: "24%",
+              right: "-12%",
+              width: "34vw",
+              height: "34vw",
+              background: "radial-gradient(circle at 55% 50%, #D6FF45, transparent 55%)",
+              maxWidth: 420,
+              maxHeight: 420,
+              animationDelay: "-2s",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="cube-3d"
+            style={{
+              top: "48%",
+              left: "44%",
+              opacity: 0.5,
+            }}
+            aria-hidden="true"
           >
-            <Image
-              id="knot"
-              src={art("knot")}
-              alt=""
-              aria-hidden="true"
-              width={800}
-              height={800}
-              priority
-              className="w-full"
-            />
+            <div style={{ borderColor: "#C8FF00" }} />
+            <div style={{ borderColor: "#D6FF45" }} />
+            <div style={{ borderColor: "#F5F7F5" }} />
+            <div style={{ borderColor: "#F5F7F5" }} />
+            <div style={{ borderColor: "#A6B0A8" }} />
+            <div style={{ borderColor: "#A6B0A8" }} />
           </div>
-          <FloatArt
-            src={art("blob")}
-            float={1.4}
-            className="absolute left-[44%] top-[16%] w-20 md:w-32"
-          />
-          <FloatArt
-            src={art("cube")}
-            float={-1}
-            className="absolute right-[5%] bottom-[30%] w-20 md:w-36 hidden md:block"
-          />
-          <div className="wrap relative w-full">
+          <div className="wrap relative w-full text-center flex flex-col items-center">
             <p className="hfade inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 text-sm mb-6">
               <span className="relative flex w-2 h-2">
                 <span className="absolute inset-0 rounded-full bg-lime animate-ping" />
@@ -67,7 +81,7 @@ export default function Home() {
                 each line additionally prevents mid-phrase wraps (e.g. during
                 font swap) from splitting the heading into 4+ visual lines. */}
             <h1
-              className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]"
+              className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] flex flex-col items-center"
               id="htitle"
             >
               <span className="block whitespace-nowrap">
@@ -80,13 +94,13 @@ export default function Home() {
                 <Words text="works alone" />
               </span>
             </h1>
-            <div className="hfade mt-8">
-              <p className="text-lg md:text-xl text-white/70 max-w-xl">
+            <div className="hfade mt-8 text-center">
+              <p className="text-lg md:text-xl text-white/70 max-w-xl mx-auto">
                 I&apos;m Suman, a developer for AI automation, full stack web
                 apps and SaaS. You bring the busywork or the idea, I ship the
                 system.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Magnetic>
                   <a
                     href="#work"
