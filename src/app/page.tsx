@@ -129,7 +129,7 @@ export default function Home() {
               </span>
             </h1>
             <div className="hfade mt-8 text-center">
-              <p className="text-lg md:text-xl text-white/70 max-w-xl mx-auto">
+              <p className="text-lg md:text-xl text-body max-w-xl mx-auto">
                 I&apos;m <span className="bg-lime text-ink px-2 py-0.5 rounded">Suman</span>, a developer for <span className="bg-lime text-ink px-2 py-0.5 rounded">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -179,7 +179,7 @@ export default function Home() {
             <h2 className="h2 split reveal mb-4">
               <Words text="Selected work, with the story behind it" />
             </h2>
-            <p className="text-ink/60 text-lg mb-14 max-w-xl">
+            <p className="text-body-paper text-lg mb-14 max-w-xl">
               {WORK_SECTION.intro}
             </p>
             <WorkSection />
@@ -224,7 +224,10 @@ export default function Home() {
         </section>
 
         {/* WHY CLIENTS SWITCH */}
-        <section id="why" className="bg-ink py-20 md:py-28">
+        <section
+          id="why"
+          className={`${theme.whyMe.bg} ${theme.whyMe.fg} py-20 md:py-28`}
+        >
           <div className="wrap">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
               <div>
@@ -279,7 +282,7 @@ export default function Home() {
         {/* ABOUT */}
         <section
           id="about"
-          className="bg-ink overflow-hidden rounded-4xl md:rounded-[3rem] py-20 md:py-28"
+          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden rounded-4xl md:rounded-[3rem] py-20 md:py-28`}
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
@@ -297,7 +300,7 @@ export default function Home() {
                 <h2 className="h2 split reveal">
                   <Words text={HOME_ABOUT_SECTION.heading} />
                 </h2>
-                <p className="mt-8 text-lg md:text-xl font-medium text-white/70 max-w-2xl">
+                <p className="mt-8 text-lg md:text-xl font-medium text-body max-w-2xl">
                   {HOME_ABOUT_SECTION.body}
                 </p>
                 <div className="mt-10">
@@ -316,7 +319,10 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-paper py-20 md:py-28">
+        <section
+          id="faq"
+          className={`${theme.faq.bg} ${theme.faq.fg} py-20 md:py-28`}
+        >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
               <h2 className="h2 split reveal">

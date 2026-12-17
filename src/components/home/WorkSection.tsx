@@ -128,7 +128,7 @@ export function CaseModal({
               ).map(([h, t]) => (
                 <div key={h} className="border-t-2 border-ink pt-5">
                   <h3 className="font-display font-bold text-2xl">{h}</h3>
-                  <p className="mt-3 text-ink/70">{t}</p>
+                  <p className="mt-3 text-body">{t}</p>
                 </div>
               ))}
             </div>
@@ -222,7 +222,7 @@ export default function WorkSection() {
                 <div className="mt-2 text-sm text-body">{w.resultLabel}</div>
               </div>
               <p className="line-clamp-2 text-body">
-                <span className="font-semibold text-white/80">
+                <span className="font-semibold text-body">
                   {WORK_SECTION.problemLabel}:{" "}
                 </span>
                 {w.problem}
@@ -231,7 +231,7 @@ export default function WorkSection() {
                 {w.stack.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-white/20 px-3 py-1 text-sm text-white/70"
+                    className="rounded-full border border-white/20 px-3 py-1 text-sm text-body"
                   >
                     {t}
                   </span>

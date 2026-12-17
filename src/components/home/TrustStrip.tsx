@@ -65,7 +65,7 @@ export default function TrustStrip() {
               <dd className="font-display font-extrabold uppercase text-3xl md:text-5xl text-lime">
                 <span data-count={stat.value}>{stat.value}</span>{stat.suffix}
               </dd>
-              <dt className="mt-1 text-white/60 text-sm font-medium">{stat.label}</dt>
+              <dt className="mt-1 text-body text-sm font-medium">{stat.label}</dt>
             </div>
           ))}
         </dl>
@@ -109,14 +109,14 @@ export default function TrustStrip() {
                           {platform.rating}
                         </span>
                       </div>
-                      <div className="mt-1 text-sm text-ink/70">rating</div>
+                      <div className="mt-1 text-sm text-body-paper">rating</div>
                     </div>
                     <span aria-hidden="true" className="w-px bg-ink/15" />
                     <div>
                       <div className="font-display text-4xl font-extrabold tabular-nums">
                         {platform.jobsCompleted}
                       </div>
-                      <div className="mt-1 text-sm text-ink/70">
+                      <div className="mt-1 text-sm text-body-paper">
                         jobs completed
                       </div>
                     </div>

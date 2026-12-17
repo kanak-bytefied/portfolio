@@ -14,27 +14,6 @@ export function HomeFx() {
     const scope = document.getElementById("top");
     if (!scope) return;
     const ctx = gsap.context(() => {
-      gsap.to("#htitle > span:nth-child(odd)", {
-        xPercent: -8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-      gsap.to("#htitle > span:nth-child(2)", {
-        xPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
       gsap.utils.toArray<HTMLElement>(".pop").forEach((el, i) => {
         gsap.from(el, {
           y: 120,
