@@ -109,7 +109,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
+        <section id="toolbox" className="paper bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-32 overflow-hidden">
           <div className="wrap">
             <h2 className="h2 split reveal">
               <Words text="My toolbox" />

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
-import { ServiceCards, EngagementModels } from "@/components/home/widgets";
+import { ServiceCards, EngagementModels, TechTools } from "@/components/home/widgets";
 import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
@@ -263,7 +263,8 @@ export default function Home() {
         {/* ENGAGEMENT MODELS */}
         <EngagementModels />
 
-        {/* TECH / TOOLS ROW (added later — sits between Process and About) */}
+        {/* TECH / TOOLS ROW */}
+        <TechTools />
 
         {/* ABOUT */}
         <section

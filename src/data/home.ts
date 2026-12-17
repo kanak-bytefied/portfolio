@@ -110,6 +110,13 @@ export const PROCESS_SECTION = {
   subtext: "Fixed scope up front, live previews at every step.",
 } as const;
 
+export const TECH_TOOLS_SECTION = {
+  heading: "Tools I build with",
+  subtext: "The stack behind every project — chosen for speed, reliability and long-term maintainability.",
+  linkLabel: "Full toolbox →",
+  linkHref: "/about#toolbox",
+} as const;
+
 export const PROCESS_STEPS: Array<[string, string, string]> = [
   [
     "Discover",

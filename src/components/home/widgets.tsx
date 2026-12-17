@@ -6,11 +6,21 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Words } from "@/components/motion/anim";
 import {
-  SiN8N,
-  SiNextdotjs,
-  SiReact,
-  SiTailwindcss,
   SiClaude,
+  SiDocker,
+  SiGsap,
+  SiHubspot,
+  SiMake,
+  SiN8N,
+  SiNodedotjs,
+  SiNextdotjs,
+  SiPostgresql,
+  SiReact,
+  SiStripe,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiWordpress,
   SiZapier,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
@@ -19,9 +29,11 @@ import {
   CHART_YEARS,
   ENGAGEMENT_MODELS_SECTION,
   MARQUEE_WORDS,
+  TECH_TOOLS_SECTION,
 } from "@/data/home";
 import { MODELS, SERVICES } from "@/data/services";
 import { CONTACT_CHANNELS, SITE } from "@/data/site";
+import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { isCalm } from "@/lib/scroll";
 
@@ -751,6 +763,107 @@ export function EngagementModels() {
               </a>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Home tech/tools row (static chips) ---------------- */
+const TOOL_ICONS: Record<string, { icon: IconType; color: string } | null> = {
+  "Next.js": { icon: SiNextdotjs, color: "#000000" },
+  React: { icon: SiReact, color: "#61DAFB" },
+  Node: { icon: SiNodedotjs, color: "#339933" },
+  PostgreSQL: { icon: SiPostgresql, color: "#336791" },
+  Tailwind: { icon: SiTailwindcss, color: "#06B6D4" },
+  GSAP: { icon: SiGsap, color: "#88CE02" },
+  Claude: { icon: SiClaude, color: "#D9753D" },
+  OpenAI: null,
+  n8n: { icon: SiN8N, color: "#EE6734" },
+  Make: { icon: SiMake, color: "#FF0063" },
+  Stripe: { icon: SiStripe, color: "#635BFF" },
+  Supabase: { icon: SiSupabase, color: "#3ECF8E" },
+  RAG: null,
+  Docker: { icon: SiDocker, color: "#2496ED" },
+  WordPress: { icon: SiWordpress, color: "#21759B" },
+  "REST APIs": null,
+  HubSpot: { icon: SiHubspot, color: "#FF7A59" },
+  TypeScript: { icon: SiTypescript, color: "#3178C6" },
+};
+
+export function TechTools() {
+  const scope = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isCalm() || !scope.current) return;
+    const ctx = gsap.context(() => {
+      const chips = gsap.utils.toArray<HTMLElement>(".tech-chip");
+      if (chips.length)
+        gsap.from(chips, {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.5,
+          ease: "power2.out",
+          stagger: 0.03,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: scope.current, start: "top 85%", once: true },
+        });
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      id="tech"
+      ref={scope}
+      className={`${SECTION_THEME.tech.bg} ${SECTION_THEME.tech.fg} py-14 md:py-16`}
+    >
+      <div className="wrap">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-12">
+          <div>
+            <h2 className="h2 split reveal">
+              <Words text={TECH_TOOLS_SECTION.heading} />
+            </h2>
+            <p className="mt-4 text-ink text-lg max-w-xl">
+              {TECH_TOOLS_SECTION.subtext}
+            </p>
+          </div>
+          <Link
+            href={TECH_TOOLS_SECTION.linkHref}
+            className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+          >
+            {TECH_TOOLS_SECTION.linkLabel} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="flex flex-wrap justify-center gap-3" role="list" aria-label="Tools and technologies">
+          {TOOLBOX.map((t) => {
+            const entry = TOOL_ICONS[t];
+            const Icon = entry?.icon ?? null;
+            const color = entry?.color;
+            return (
+              <span
+                key={t}
+                className="tech-chip flex items-center gap-2 rounded-full border border-ink/20 bg-white text-ink px-4 py-2 text-base font-medium"
+                role="listitem"
+              >
+                {Icon ? (
+                  <Icon
+                    size={16}
+                    aria-hidden="true"
+                    style={{ color }}
+                    className="shrink-0"
+                  />
+                ) : null}
+                {t}
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>
