@@ -132,21 +132,17 @@ const IconReset = (
   </svg>
 );
 
-/** Robot logo avatar. The artwork's gradient disc sits centered on white
- *  with margin, so it is scaled up (1.85x) to crop-fill the round frame. */
+/** Robot logo avatar: 3D icon shown as-is, no container scaling or cropping. */
 function RobotAvatar({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`relative block shrink-0 overflow-hidden rounded-full ${className}`}
-      aria-hidden="true"
-    >
+    <span className={`shrink-0 ${className}`} aria-hidden="true">
       <Image
         src="/images/chatbot.webp"
         alt=""
-        fill
+        width={56}
+        height={56}
         priority
-        sizes="56px"
-        className="scale-[1.85] object-cover"
+        className="block"
       />
     </span>
   );
