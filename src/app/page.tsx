@@ -1,3 +1,8 @@
+import {
+  SiFiverr,
+  SiUpwork,
+  SiWhatsapp,
+} from "react-icons/si";
 import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
@@ -32,6 +37,11 @@ import {
 } from "@/data/site";
 
 export default function Home() {
+  const chatIcons: Record<string, typeof SiWhatsapp> = {
+    whatsapp: SiWhatsapp,
+    fiverr: SiFiverr,
+    upwork: SiUpwork,
+  };
   const socials = SOCIAL_LINKS.filter((l) => hasRealValue(l.href)).map(
     (l) => l.href,
   );
@@ -355,21 +365,41 @@ export default function Home() {
               </Magnetic>
             </div>
             {contactChannels.length > 0 && (
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                <span className="text-ink">{PREFER_CHAT_LABEL}</span>
-                {contactChannels.map((channel) => (
-                  <a
-                    key={channel.id}
-                    href={channel.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="roll">
-                      <span>{channel.label}</span>
-                      <span>{channel.label}</span>
-                    </span>
-                  </a>
-                ))}
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
+                <span className="text-ink font-semibold">
+                  {PREFER_CHAT_LABEL}
+                </span>
+                {contactChannels.map((channel, i) => {
+                  const Icon = chatIcons[channel.id];
+                  return (
+                    <>
+                      {i > 0 && (
+                        <span className="text-ink font-medium" aria-hidden="true">
+                          &middot;
+                        </span>
+                      )}
+                      <a
+                        key={channel.id}
+                        href={channel.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="roll inline-flex items-center gap-2 min-h-[44px] h-11 px-3 py-2 rounded-full border border-ink/20 hover:border-ink transition-colors font-bold text-ink text-base underline underline-offset-4"
+                      >
+                        {Icon && (
+                          <Icon
+                            size={18}
+                            aria-hidden="true"
+                            className="shrink-0"
+                          />
+                        )}
+                        <span className="roll">
+                          <span>{channel.label}</span>
+                          <span>{channel.label}</span>
+                        </span>
+                      </a>
+                    </>
+                  );
+                })}
               </div>
             )}
           </div>
