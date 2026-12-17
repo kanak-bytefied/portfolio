@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 /** Section reveals specific to the home page (runs over #top main). */
 export function HomeFx() {
   useEffect(() => {
+    if (isCalm()) return;
     const scope = document.getElementById("top");
     if (!scope) return;
     const ctx = gsap.context(() => {
