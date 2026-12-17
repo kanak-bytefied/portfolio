@@ -12,10 +12,26 @@ import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
-import { COMPARISON, EXPERIENCE, STATS, WORK_SECTION } from "@/data/home";
-import { art, SITE } from "@/data/site";
+import { FaqList } from "@/components/services/widgets";
+import {
+  COMPARISON,
+  EXPERIENCE,
+  HOME_FAQ_INDICES,
+  HOME_FAQ_SECTION,
+  STATS,
+  WORK_SECTION,
+} from "@/data/home";
+import { FAQ } from "@/data/services";
+import { art, CONTACT_CHANNELS, SITE } from "@/data/site";
 
 export default function Home() {
+  const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
+  const contactChannels = CONTACT_CHANNELS.filter(
+    (channel) =>
+      channel.id !== "email" &&
+      !channel.value.includes("TODO_REAL_VALUE") &&
+      !channel.href.includes("TODO_REAL_VALUE"),
+  );
   return (
     <PageMotion>
       <HomeFx />
@@ -269,11 +285,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ PLACEHOLDER */}
+        {/* FAQ */}
         <section id="faq" className="py-24 md:py-36">
-          <div className="wrap text-center">
-            <h2 className="h2 split reveal">FAQ</h2>
-            <p className="mt-4 text-white/60">Coming soon.</p>
+          <div className="wrap">
+            <div className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] p-7 md:p-12 grid lg:grid-cols-[.8fr_1.2fr] gap-12">
+              <h2 className="h2 split reveal">
+                <Words text={HOME_FAQ_SECTION.heading} />
+              </h2>
+              <FaqList items={homeFaq} />
+            </div>
           </div>
         </section>
 
@@ -314,6 +334,26 @@ export default function Home() {
                 <CopyEmailButton />
               </Magnetic>
             </div>
+            {contactChannels.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-4 items-center">
+                {contactChannels.map((channel) => (
+                  <Magnetic key={channel.id}>
+                    <a
+                      href={channel.href}
+                      {...(channel.href.startsWith("http")
+                        ? {
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }
+                        : {})}
+                      className="mag inline-block rounded-full border-2 border-ink font-semibold px-8 py-5"
+                    >
+                      {channel.label}
+                    </a>
+                  </Magnetic>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       </main>

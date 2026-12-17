@@ -33,3 +33,31 @@ export const PLATFORM_PROOF = [
     profileUrl: "TODO_REAL_VALUE",
   },
 ] as const;
+
+// Channels whose value/href is still a TODO placeholder are hidden in the UI.
+export const CONTACT_CHANNELS = [
+  {
+    id: "email",
+    label: "Email",
+    value: "Suman@bytefied.com",
+    href: "mailto:Suman@bytefied.com",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    value: "TODO_REAL_VALUE",
+    href: "TODO_REAL_VALUE",
+  },
+  {
+    id: "fiverr",
+    label: "Fiverr",
+    value: "TODO_REAL_VALUE",
+    href: "TODO_REAL_VALUE",
+  },
+  {
+    id: "upwork",
+    label: "Upwork",
+    value: "TODO_REAL_VALUE",
+    href: "TODO_REAL_VALUE",
+  },
+] as const;

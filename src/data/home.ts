@@ -7,6 +7,13 @@ export const WORK_SECTION = {
   disclaimer: "Demo projects and numbers. Swap in your real work.",
 } as const;
 
+export const HOME_FAQ_SECTION = {
+  heading: "FAQ",
+} as const;
+
+/** Indices into FAQ (data/services.ts) shown on the home page. */
+export const HOME_FAQ_INDICES = [1, 2, 4, 3] as const;
+
 export const MARQUEE_WORDS = [
   "AI automation",
   "Full stack",

@@ -508,11 +508,13 @@ export function Estimator() {
 }
 
 /* ---------------- FAQ accordion ---------------- */
-export function FaqList() {
+export function FaqList({
+  items = FAQ,
+}: { items?: Array<[string, string]> } = {}) {
   const [open, setOpen] = useState(0);
   return (
     <div id="faqs" className="border-t border-ink/15">
-      {FAQ.map(([q, a], i) => (
+      {items.map(([q, a], i) => (
         <div key={q} className="border-b border-ink/15">
           <button
             id={`faq-btn-${i}`}
