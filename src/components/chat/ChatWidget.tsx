@@ -194,7 +194,7 @@ export default function ChatWidget() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)));
     } catch {
-      /* storage unavailable â€” chat still works in-memory */
+      /* storage unavailable — chat still works in-memory */
     }
   }, [messages]);
 
@@ -252,7 +252,7 @@ export default function ChatWidget() {
     setInput("");
     setTyping(true);
 
-    // Local brain only â€” never call the chat API route, so the widget
+    // Local brain only — never call the chat API route, so the widget
     // works fully whether or not that route exists or a key is set.
     const started = perfNow();
     const local = getBotReply(text);
@@ -274,7 +274,7 @@ export default function ChatWidget() {
       {/* Chat panel */}
       <section
         role="dialog"
-        aria-label={`Chat with Suman AI â€” ${SITE.name}`}
+        aria-label={`Chat with Suman AI — ${SITE.name}`}
         aria-hidden={!open}
         inert={!open}
         className={`flex h-[min(560px,calc(100svh-14rem))] w-[min(384px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink shadow-2xl shadow-black/50 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:h-[min(560px,calc(100svh-7.5rem))] ${
@@ -295,7 +295,7 @@ export default function ChatWidget() {
                 <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-70" />
                 <span className="relative h-2 w-2 rounded-full bg-accent" />
               </span>
-              Online Â· replies instantly
+              Online · replies instantly
             </p>
           </div>
           <button
@@ -401,7 +401,7 @@ export default function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             type="text"
-            placeholder="Ask about services, pricingâ€¦"
+            placeholder="Ask about services, pricing…"
             aria-label="Type your message"
             className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-paper placeholder:text-white/35 focus:border-accent/60 focus:outline-none"
           />

@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const c = getCase(slug);
-  return { title: c ? `SUMAN â€” ${c.name} case study` : "SUMAN â€” Case study" };
+  return { title: c ? `SUMAN — ${c.name} case study` : "SUMAN — Case study" };
 }
 
 async function CaseStudyContent({
@@ -59,7 +59,7 @@ async function CaseStudyContent({
               All case studies
             </Link>
             {/* mt-5 (not mt-8): the hero-top plus the 38px back-link pill puts
-                this heading at 170px â€” the same y as the home heading. */}
+                this heading at 170px — the same y as the home heading. */}
             <h1
               className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] mt-5"
               id="htitle"
@@ -297,7 +297,7 @@ export default async function CaseStudyPage({
     <Suspense
       fallback={
         <div className="min-h-[50vh] flex items-center justify-center text-white/50">
-          Loadingâ€¦
+          Loading…
         </div>
       }
     >

@@ -8,6 +8,7 @@ import { CASES, CASE_CATEGORIES, type Category } from "@/data/cases";
 import { shot, shotBefore } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { Words } from "@/components/motion/anim";
+import { ArrowIcon as ArrowRightIcon } from "@/components/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -192,7 +193,7 @@ export function BeforeAfter({ slug, name }: { slug: string; name: string }) {
         aria-hidden="true"
       >
         <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-accent flex items-center justify-center font-bold text-ink">
-          â†”
+          <ArrowRightIcon className="h-6 w-6" />
         </span>
       </div>
       <span className="absolute left-4 bottom-4 rounded-full bg-ink text-white px-4 py-1.5 text-sm pointer-events-none">

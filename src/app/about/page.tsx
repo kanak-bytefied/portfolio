@@ -8,9 +8,10 @@ import {
   Principles,
 } from "@/components/about/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
+import { ArrowIcon } from "@/components/icons";
 import { art, SITE, STATS } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN â€” About" };
+export const metadata: Metadata = { title: "SUMAN — About" };
 
 export default function AboutPage() {
   return (
@@ -96,7 +97,7 @@ export default function AboutPage() {
                 className="h-px w-8 md:w-10 bg-accent/60"
                 aria-hidden="true"
               />
-              2022 â€” now
+              2022 — now
               <span
                 className="h-px w-8 md:w-10 bg-accent/60"
                 aria-hidden="true"
@@ -142,7 +143,7 @@ export default function AboutPage() {
                   <Words text="How I like to work" />
                 </h2>
                 <p className="mt-6 max-w-sm text-lg text-white/60">
-                  Four rules I keep on every project â€” what you can expect from
+                  Four rules I keep on every project — what you can expect from
                   me long before launch day.
                 </p>
                 <Magnetic>
@@ -150,7 +151,7 @@ export default function AboutPage() {
                     href={`mailto:${SITE.email}`}
                     className="mag mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-ink"
                   >
-                    Work with me <span aria-hidden="true">â†—</span>
+                    Work with me <ArrowIcon />
                   </a>
                 </Magnetic>
               </div>

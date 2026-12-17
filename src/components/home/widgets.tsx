@@ -35,6 +35,7 @@ import { MODELS, SERVICES } from "@/data/services";
 import { CONTACT_CHANNELS, SITE } from "@/data/site";
 import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
+import { ArrowIcon, CheckIcon, CrossIcon } from "@/components/icons";
 import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -85,9 +86,9 @@ export function Marquees() {
           className="marq font-display font-extrabold text-3xl md:text-5xl"
           ref={a}
         >
-          {words.map((w, i) => (
+              {words.map((w, i) => (
             <span key={i} className="px-5">
-              {w} âœ³
+              {w} <CrossIcon className="inline" />
             </span>
           ))}
         </div>
@@ -99,7 +100,7 @@ export function Marquees() {
         >
           {words.map((w, i) => (
             <span key={i} className="px-5">
-              {w} âœ³
+              {w} <CrossIcon className="inline" />
             </span>
           ))}
         </div>
@@ -488,7 +489,7 @@ export function Lanyard() {
                 AI and full stack developer
               </div>
             </div>
-            <div className="text-accent text-3xl">âœ³</div>
+            <div className="text-accent text-3xl"><CrossIcon /></div>
           </div>
         </div>
       </div>
@@ -660,7 +661,7 @@ export function ServiceCards() {
               href={`/services#${s.id}`}
               className="mt-auto inline-flex items-center gap-1 font-semibold text-accent-ink text-sm transition-transform duration-300 hover:translate-x-1"
             >
-              See details <span aria-hidden="true">â†’</span>
+              See details <ArrowIcon />
             </Link>
           </article>
         );
@@ -719,20 +720,20 @@ export function EngagementModels() {
             href="/services#models"
             className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
           >
-            Compare in detail <span aria-hidden="true">â†’</span>
+            Compare in detail <ArrowIcon />
           </Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {MODELS.map((m) => (
             <article
               key={m.id}
-              className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-8 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-8 pt-6 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
                 m.badge ? "hover:border-accent" : "hover:border-white/30"
               }`}
             >
               {m.badge && (
                 <span
-                  className="mb-6 inline-flex items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-sm font-semibold uppercase tracking-tight"
+                  className="mb-6 inline-flex items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-[13px] font-semibold uppercase tracking-tight"
                 >
                   {m.badge}
                 </span>
@@ -746,7 +747,7 @@ export function EngagementModels() {
               <ul className="mt-6 flex-1 space-y-3">
                 {m.points.map((p) => (
                   <li key={p} className="flex gap-2">
-                    <span className="shrink-0 text-accent">âœ“</span>
+                    <CheckIcon className="shrink-0 h-4 w-4 text-accent" />
                     <span className="text-[15px] leading-relaxed text-body">
                       {p}
                     </span>
@@ -838,7 +839,7 @@ export function TechTools() {
             href={TECH_TOOLS_SECTION.linkHref}
             className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
           >
-            {TECH_TOOLS_SECTION.linkLabel} <span aria-hidden="true">â†’</span>
+            {TECH_TOOLS_SECTION.linkLabel} <ArrowIcon />
           </Link>
         </div>
         <div className="flex flex-wrap justify-center gap-3" role="list" aria-label="Tools and technologies">

@@ -14,8 +14,9 @@ import { MODELS, SERVICES } from "@/data/services";
 import { art, SITE } from "@/data/site";
 import { COMPARISON, COMPARISON_SECTION } from "@/data/home";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
+import { CheckIcon, CrossIcon } from "@/components/icons";
 
-export const metadata: Metadata = { title: "SUMAN â€” Services" };
+export const metadata: Metadata = { title: "SUMAN — Services" };
 
 export default function ServicesPage() {
   return (
@@ -150,7 +151,7 @@ export default function ServicesPage() {
                               className="gi flex gap-2.5 py-2.5 border-b text-lg leading-relaxed"
                               style={{ borderColor: "rgba(127,127,127,.35)" }}
                             >
-                              <span>âœ³</span>
+                              <CrossIcon className="h-4 w-4 text-accent" />
                               {g}
                             </li>
                           ))}
@@ -270,7 +271,7 @@ export default function ServicesPage() {
                         {r[0]}
                       </th>
                       <td className="w-[8.5rem] bg-accent px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
-                        <span className="inline-block">âœ“ {r[1]}</span>
+                                <CheckIcon className="shrink-0 h-4 w-4 text-accent" /> {r[1]}
                       </td>
                       <td className="px-6 py-4 text-body">{r[2]}</td>
                       <td className="px-6 py-4 text-body">{r[3]}</td>

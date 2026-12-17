@@ -115,7 +115,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/50">
-          <span>Â© 2026 SUMAN</span>
+          <span>© 2026 SUMAN</span>
           <nav aria-label="Legal" className="flex gap-6">
             {LEGAL_LINKS.map((l) => (
               <Link key={l.href} href={l.href}>

@@ -5,7 +5,7 @@ import { CaseList } from "@/components/case/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN â€” Case studies" };
+export const metadata: Metadata = { title: "SUMAN — Case studies" };
 
 export default function CaseStudyIndexPage() {
   return (

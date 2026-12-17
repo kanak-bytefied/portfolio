@@ -8,6 +8,7 @@ import { shot } from "@/data/site";
 import { CaseModal } from "@/components/home/WorkSection";
 import { isCalm, isFine } from "@/lib/scroll";
 import { Words } from "@/components/motion/anim";
+import { CrossIcon } from "@/components/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -444,11 +445,11 @@ export function ProjectsBody() {
 const NEXT_STEPS = [
   {
     title: "Share the outcome",
-    text: "A few lines on the problem and the result you want. Plain language is enough â€” I'll ask the technical questions.",
+    text: "A few lines on the problem and the result you want. Plain language is enough — I'll ask the technical questions.",
   },
   {
     title: "Get scope + fixed quote",
-    text: "Within two working days you get the plan, timeline and price in writing. No code â€” and no commitment â€” until you approve it.",
+    text: "Within two working days you get the plan, timeline and price in writing. No code — and no commitment — until you approve it.",
   },
   {
     title: "Build, tested in the open",
@@ -507,9 +508,7 @@ export function NextSteps() {
               className="relative inline-block"
               style={{ transform: "translateZ(24px)" }}
             >
-              <span className="inline-block font-display text-2xl text-accent transition-transform duration-500 group-hover:rotate-180">
-                âœ³
-              </span>
+                <CrossIcon className="h-5 w-5 text-accent transition-transform duration-500 group-hover:rotate-180" />
             </span>
             <h3
               className="relative font-display font-bold text-2xl mt-4"

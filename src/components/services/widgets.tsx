@@ -8,6 +8,7 @@ import {
 } from "react";
 import { EXTRAS, FAQ, FLOW_SIM, SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
+import { ArrowIcon, CheckIcon, CrossIcon } from "@/components/icons";
 import { isCalm } from "@/lib/scroll";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { Words } from "@/components/motion/anim";
@@ -49,7 +50,7 @@ export function MarqueeStrip() {
       >
         {words.map((w, i) => (
           <span key={i} className="px-5">
-            {w} âœ³
+            {w} <CrossIcon className="inline" />
           </span>
         ))}
       </div>
@@ -81,7 +82,7 @@ export function ServiceIndex() {
       <div className="sticky top-28">
         <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink/45">
           <span aria-hidden="true" className="text-accent-soft">
-            âœ³
+            <CrossIcon className="inline" />
           </span>{" "}
           Index
         </p>
@@ -205,13 +206,13 @@ export function FlowSim() {
             onClick={replay}
             className="cursor-pointer rounded-full border border-white/25 px-8 py-4 font-semibold transition-transform duration-150 active:scale-95"
           >
-            â†» Replay
+            Replay <ArrowIcon />
           </button>
         </div>
       </div>
       <p className="mt-6 text-white/60 text-lg max-w-xl">
-        A new enquiry arrives on your website. Press play and watch it travel â€”
-        step by step â€” until your team hears about it.
+        A new enquiry arrives on your website. Press play and watch it travel —
+        step by step — until your team hears about it.
       </p>
       <div className="mt-12 rounded-4xl border border-white/10 bg-panel/60 p-6 md:p-8">
         <div id="flow" className="flex flex-col lg:flex-row lg:items-stretch">
@@ -243,7 +244,7 @@ export function FlowSim() {
                         : "bg-white/15 text-white/60"
                     }`}
                   >
-                    {state === "done" ? "âœ“" : i + 1}
+                    {state === "done" ? <CheckIcon className="h-4 w-4" /> : i + 1}
                   </span>
                   <div className="font-display font-bold text-lg leading-tight">
                     {n}
@@ -321,7 +322,7 @@ export function ModelCard({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
-  // the lime card is light â€” its spotlight is a soft ink wash, the dark cards get white glow
+  // the lime card is light — its spotlight is a soft ink wash, the dark cards get white glow
   const darkSpot = cls.includes("bg-accent");
 
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -380,7 +381,7 @@ export function ModelCard({
           style={{ transform: "translateZ(14px)" }}
         >
           {points.map((p) => (
-            <li key={p}>âœ“ {p}</li>
+            <li key={p}><CheckIcon className="shrink-0 h-4 w-4 text-accent" /> {p}</li>
           ))}
         </ul>
         <div
@@ -397,7 +398,7 @@ export function ModelCard({
                 aria-hidden="true"
                 className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1"
               >
-                â†’
+                <ArrowIcon />
               </span>
             </a>
           </Magnetic>
@@ -487,7 +488,7 @@ export function Estimator() {
         </div>
         <ul id="summary" className="mt-6 space-y-2">
           {summary.map((s) => (
-            <li key={s}>âœ³ {s}</li>
+            <li key={s}><CrossIcon className="shrink-0 h-4 w-4 text-accent" /> {s}</li>
           ))}
         </ul>
         <Magnetic className="w-full">

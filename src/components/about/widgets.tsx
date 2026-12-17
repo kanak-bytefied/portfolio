@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JOURNEY, TOOLBOX, VALUES } from "@/data/about";
 import { isCalm } from "@/lib/scroll";
+import { CrossIcon } from "@/components/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,14 +68,14 @@ export function Portrait() {
             className="absolute top-5 right-5 font-display text-2xl text-accent"
             aria-hidden="true"
           >
-            âœ³
+            <CrossIcon className="h-5 w-5 text-accent" />
           </span>
           <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-6">
             <p className="font-display font-extrabold text-2xl md:text-3xl tracking-[-.02em]">
               Suman
             </p>
             <p className="text-sm text-white/60 md:text-base">
-              Full stack Â· AI automation
+              Full stack · AI automation
             </p>
           </figcaption>
         </div>

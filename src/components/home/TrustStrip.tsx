@@ -9,6 +9,7 @@ type BrandIconType = typeof SiFiverr;
 import { PLATFORM_PROOF, STATS, hasRealValue } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
+import { ArrowIcon, StarIcon } from "@/components/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,12 +100,7 @@ export default function TrustStrip() {
                   <div className="flex items-stretch gap-5">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span
-                          aria-hidden="true"
-                          className="text-2xl leading-none text-amber-500"
-                        >
-                          â˜…
-                        </span>
+                        <StarIcon className="h-5 w-5 text-accent" />
                         <span className="font-display text-4xl font-extrabold tabular-nums">
                           {platform.rating}
                         </span>
@@ -126,7 +122,7 @@ export default function TrustStrip() {
                       <span>View profile</span>
                       <span>View profile</span>
                     </span>
-                    <span aria-hidden="true">â†’</span>
+                    <ArrowIcon />
                   </span>
                 </a>
               );

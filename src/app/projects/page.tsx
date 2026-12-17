@@ -3,9 +3,10 @@ import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
+import { ArrowIcon } from "@/components/icons";
 import { art, SITE } from "@/data/site";
 
-export const metadata: Metadata = { title: "SUMAN â€” Projects" };
+export const metadata: Metadata = { title: "SUMAN — Projects" };
 
 export default function ProjectsPage() {
   return (
@@ -51,13 +52,7 @@ export default function ProjectsPage() {
                 href="#all"
                 className="mag group inline-flex items-center gap-2.5 rounded-full bg-accent text-ink font-semibold px-8 py-4 shadow-xl shadow-black/25"
               >
-                Browse all projects
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-300 group-hover:translate-y-0.5"
-                >
-                  â†“
-                </span>
+                Browse all projects <ArrowIcon />
               </a>
             </Magnetic>
           </div>
@@ -88,7 +83,7 @@ export default function ProjectsPage() {
             </h2>
             <p className="mt-8 text-xl text-white/70 max-w-2xl">
               You don&apos;t need exact specs or a technical brief. Tell me
-              what&apos;s eating your time â€” or what you want to launch â€” and
+              what&apos;s eating your time — or what you want to launch — and
               I&apos;ll map the build, fix the scope and quote it in writing
               before any code starts.
             </p>

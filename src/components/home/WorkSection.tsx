@@ -163,7 +163,7 @@ export function CaseModal({
 export default function WorkSection() {
   const scope = useRef<HTMLDivElement>(null);
 
-  // Simple staggered reveal on enter only â€” no scrub or dimming.
+  // Simple staggered reveal on enter only — no scrub or dimming.
   // Guarded by isCalm() so prefers-reduced-motion users see static cards.
   useEffect(() => {
     if (isCalm() || !scope.current) return;
@@ -209,7 +209,7 @@ export default function WorkSection() {
             <div className="flex flex-1 flex-col gap-4">
               <div>
                 <p className="text-sm text-body">
-                  {w.category} Â· {w.year}
+                  {w.category} · {w.year}
                 </p>
                 <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight">
                   {w.name}

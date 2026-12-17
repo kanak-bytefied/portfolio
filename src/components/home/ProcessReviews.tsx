@@ -14,6 +14,7 @@ import {
 import { PLATFORM_PROOF } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
+import { ArrowIcon, StarIcon } from "@/components/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -152,7 +153,7 @@ export function ReviewsGrid() {
             rel="noopener noreferrer"
             className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
           >
-            Read more reviews <span aria-hidden="true">â†’</span>
+            Read more reviews <ArrowIcon />
           </Link>
         </div>
 
@@ -179,9 +180,7 @@ export function ReviewsGrid() {
                   aria-label={`${review.rating} out of 5`}
                 >
                   {Array.from({ length: review.rating }).map((_, si) => (
-                    <span key={si} aria-hidden="true">
-                      â˜…
-                    </span>
+                    <StarIcon key={si} className="h-5 w-5" />
                   ))}
                 </div>
                 <blockquote className="relative font-display font-bold text-[17px] leading-snug text-white flex-1">
@@ -229,7 +228,7 @@ export function ReviewsGrid() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-accent"
                   >
-                    View review <span aria-hidden="true">â†’</span>
+                    View review <ArrowIcon />
                   </Link>
                 )}
               </figure>

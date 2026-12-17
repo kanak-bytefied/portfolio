@@ -15,6 +15,7 @@ import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
+import { ArrowIcon } from "@/components/icons";
 import {
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
@@ -212,11 +213,11 @@ export default function Home() {
                   href="/services"
                   className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
                 >
-                  All services <span aria-hidden="true">â†’</span>
+                  All services <ArrowIcon />
                 </Link>
               </div>
               <p className="mt-4 md:mt-0 text-ink text-lg max-w-xl">
-                Six ways I can help â€” pick a card to see the full details.
+                Six ways I can help — pick a card to see the full details.
               </p>
             </div>
             <ServiceCards />
@@ -242,7 +243,7 @@ export default function Home() {
                 href="/services#compare"
                 className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                How I work <span aria-hidden="true">â†’</span>
+                How I work <ArrowIcon />
               </Link>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
@@ -371,39 +372,26 @@ export default function Home() {
               </Magnetic>
             </div>
             {contactChannels.length > 0 && (
-              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
-                <span className="text-ink font-semibold">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
+                <span className="text-ink font-semibold text-[16px] whitespace-nowrap">
                   {PREFER_CHAT_LABEL}
                 </span>
-                {contactChannels.map((channel, i) => {
+                {contactChannels.map((channel) => {
                   const Icon = chatIcons[channel.id];
+                  const showIcon = channel.id !== "fiverr";
                   return (
-                    <>
-                      {i > 0 && (
-                        <span className="text-ink font-medium" aria-hidden="true">
-                          &middot;
-                        </span>
+                    <a
+                      key={channel.id}
+                      href={channel.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 min-h-[44px] font-bold text-ink text-[16px] whitespace-nowrap hover:underline transition-colors"
+                    >
+                      {showIcon && Icon && (
+                        <Icon size={20} aria-hidden="true" className="shrink-0 text-ink" />
                       )}
-                      <a
-                        key={channel.id}
-                        href={channel.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="roll inline-flex items-center gap-2 min-h-[44px] h-11 px-3 py-2 rounded-full border border-ink/20 hover:border-ink transition-colors font-bold text-ink text-base underline underline-offset-4"
-                      >
-                        {Icon && (
-                          <Icon
-                            size={18}
-                            aria-hidden="true"
-                            className="shrink-0"
-                          />
-                        )}
-                        <span className="roll">
-                          <span>{channel.label}</span>
-                          <span>{channel.label}</span>
-                        </span>
-                      </a>
-                    </>
+                      <span className="text-[16px]">{channel.label}</span>
+                    </a>
                   );
                 })}
               </div>

@@ -144,7 +144,7 @@ export default function Header() {
             >
               <Image
                 src="/images/logo.png"
-                alt="SUMAN â€” Creative Developer"
+                alt="SUMAN — Creative Developer"
                 width={1888}
                 height={539}
                 priority
