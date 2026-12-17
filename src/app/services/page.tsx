@@ -12,6 +12,7 @@ import {
 } from "@/components/services/widgets";
 import { MODELS, SERVICES } from "@/data/services";
 import { art, SITE } from "@/data/site";
+import { COMPARISON, COMPARISON_SECTION } from "@/data/home";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
 
 export const metadata: Metadata = { title: "SUMAN — Services" };
@@ -220,6 +221,63 @@ export default function ServicesPage() {
                   cls={m.cls}
                 />
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="compare"
+          className="bg-ink py-20 md:py-28 overflow-hidden"
+        >
+          <div className="wrap">
+            <h2 className="h2 split reveal max-w-4xl">
+              <Words text={COMPARISON_SECTION.heading} />
+            </h2>
+            <p className="mt-4 text-lg text-body max-w-xl">
+              {COMPARISON_SECTION.subtext}
+            </p>
+            <div className="mt-16 overflow-x-auto">
+              <table
+                className="w-full min-w-[56rem] table-fixed text-left text-base md:text-lg"
+                id="cmp"
+              >
+                <caption className="sr-only">
+                  Suman compared with a typical freelancer and an agency
+                </caption>
+                <thead>
+                  <tr className="border-b border-[var(--color-border)] text-white">
+                    <th className="sticky left-0 z-20 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left font-medium text-white md:w-[15rem]">
+                      What you get
+                    </th>
+                    <th className="rounded-t-3xl bg-lime px-6 py-4 font-display text-lg font-bold text-ink">
+                      SUMAN
+                    </th>
+                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
+                      Typical freelancer
+                    </th>
+                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
+                      Agency
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON.map((r) => (
+                    <tr
+                      key={r[0]}
+                      className="border-b border-[var(--color-border)] last:border-b-0"
+                    >
+                      <th className="sticky left-0 z-10 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left align-top font-medium text-white text-[15px] leading-6 md:w-[15rem] md:text-base md:leading-7">
+                        {r[0]}
+                      </th>
+                      <td className="w-[8.5rem] bg-lime px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
+                        <span className="inline-block">✓ {r[1]}</span>
+                      </td>
+                      <td className="px-6 py-4 text-body">{r[2]}</td>
+                      <td className="px-6 py-4 text-body">{r[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>

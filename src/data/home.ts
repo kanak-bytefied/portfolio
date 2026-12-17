@@ -70,6 +70,35 @@ export const COMPARISON: Array<[string, string, string, string]> = [
   ["Free fixes after launch", "30 days", "Varies", "Paid retainer"],
 ];
 
+export const WHY_CLIENTS_SWITCH_SECTION = {
+  heading: "Why clients switch to me",
+  subtext:
+    "One builder who owns it from first call to launch — no hand-offs, no surprises.",
+} as const;
+
+export const WHY_CLIENTS_SWITCH: Array<{ label: string; answer: string }> = [
+  {
+    label: "My developer disappeared.",
+    answer:
+      "You get a written update every working day, even when the news is small.",
+  },
+  {
+    label: "It broke after launch.",
+    answer:
+      "30 days of free fixes, plus docs so anyone can maintain it.",
+  },
+  {
+    label: "The price kept growing.",
+    answer:
+      "Fixed scope and fixed quote before I write a line of code.",
+  },
+];
+
+export const COMPARISON_SECTION = {
+  heading: "How I compare",
+  subtext: "Suman compared with a typical freelancer and an agency.",
+} as const;
+
 export const PROCESS_SECTION = {
   heading: "How I build",
 } as const;

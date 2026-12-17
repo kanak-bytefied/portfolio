@@ -11,7 +11,8 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
-  COMPARISON,
+  WHY_CLIENTS_SWITCH,
+  WHY_CLIENTS_SWITCH_SECTION,
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
@@ -215,78 +216,43 @@ export default function Home() {
         {/* WHY CLIENTS SWITCH */}
         <section id="why" className="bg-ink py-20 md:py-28">
           <div className="wrap">
-            <h2 className="h2 split reveal max-w-4xl">
-              <Words text="Why clients switch to me" />
-            </h2>
-            <div className="mt-12 grid md:grid-cols-3 gap-4">
-              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
-                <p className="text-base leading-relaxed text-body line-through">
-                  &ldquo;My developer disappeared.&rdquo;
-                </p>
-                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
-                  You get a written update every working day, even when the
-                  news is small.
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
+              <div>
+                <h2 className="h2 split reveal max-w-4xl">
+                  <Words text={WHY_CLIENTS_SWITCH_SECTION.heading} />
+                </h2>
+                <p className="mt-4 text-lg text-body max-w-xl">
+                  {WHY_CLIENTS_SWITCH_SECTION.subtext}
                 </p>
               </div>
-              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
-                <p className="text-base leading-relaxed text-body line-through">
-                  &ldquo;It broke after launch.&rdquo;
-                </p>
-                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
-                  30 days of free fixes, plus docs so anyone can maintain it.
-                </p>
-              </div>
-              <div className="why-reveal flex h-full flex-col rounded-3xl bg-panel p-7 ring-1 ring-white/10 sm:p-8">
-                <p className="text-base leading-relaxed text-body line-through">
-                  &ldquo;The price kept growing.&rdquo;
-                </p>
-                <p className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl md:text-2xl">
-                  Fixed scope and fixed quote before I write a line of code.
-                </p>
-              </div>
-            </div>
-            <div className="mt-16 overflow-x-auto">
-              <table
-                className="w-full min-w-[56rem] table-fixed text-left text-base md:text-lg"
-                id="cmp"
+              <Link
+                href="/services#compare"
+                className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
               >
-                <caption className="sr-only">
-                  Suman compared with a typical freelancer and an agency
-                </caption>
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] text-white">
-                    <th className="sticky left-0 z-20 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left font-medium text-white md:w-[15rem]">
-                      What you get
-                    </th>
-                    <th className="rounded-t-3xl bg-lime px-6 py-4 font-display text-lg font-bold text-ink">
-                      SUMAN
-                    </th>
-                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
-                      Typical freelancer
-                    </th>
-                    <th className="px-6 py-4 font-display text-lg font-bold text-white">
-                      Agency
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARISON.map((r) => (
-                    <tr
-                      key={r[0]}
-                      className="border-b border-[var(--color-border)] last:border-b-0"
+                How I work <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {WHY_CLIENTS_SWITCH.map((item, i) => (
+                <article
+                  key={item.label}
+                  className="flex h-full flex-col rounded-3xl bg-panel border border-white/10 p-8"
+                >
+                  <div className="flex items-center gap-2 mb-6">
+                    <span
+                      className="flex shrink-0 h-9 w-9 items-center justify-center rounded-full bg-lime text-ink font-display font-bold text-sm"
                     >
-                      <th className="sticky left-0 z-10 w-[13rem] bg-ink py-4 pl-4 pr-4 text-left align-top font-medium text-white text-[15px] leading-6 md:w-[15rem] md:text-base md:leading-7">
-                        {r[0]}
-                      </th>
-                      <td className="w-[8.5rem] bg-lime px-6 py-4 font-semibold text-ink text-[15px] leading-6 md:w-[10rem] md:text-base md:leading-7">
-                        <span className="inline-block">✓ {r[1]}</span>
-                      </td>
-                      <td className="px-6 py-4 text-body">{r[2]}</td>
-                      <td className="px-6 py-4 text-body">{r[3]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      {i + 1}
+                    </span>
+                    <span className="italic text-[15px] leading-relaxed text-body">
+                      {item.label}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-2xl md:text-3xl text-white leading-snug">
+                    {item.answer}
+                  </h3>
+                </article>
+              ))}
             </div>
           </div>
         </section>
