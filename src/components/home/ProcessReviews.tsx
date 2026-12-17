@@ -10,6 +10,7 @@ import {
   REVIEWS_SECTION,
 } from "@/data/home";
 import { isCalm } from "@/lib/scroll";
+import { SECTION_THEME } from "@/components/home/sectionTheme";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,32 +51,32 @@ export function ProcessPin() {
     <section
       id="process"
       ref={section}
-      className="relative bg-violet text-ink rounded-4xl md:rounded-[3rem] overflow-hidden"
+      className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} rounded-4xl md:rounded-[3rem] overflow-hidden`}
     >
-      <div className="wrap py-16 md:py-24">
+      <div className="wrap py-20 md:py-28">
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <div
           ref={gridRef}
           className="mt-8 grid grid-cols-1 md:grid-cols-5 gap-4"
         >
           {PROCESS_STEPS.map(([n, w, d], i) => (
-            <div
-              key={n}
-              className="step rounded-4xl bg-ink text-white p-6 flex flex-col gap-5"
-            >
-              <div className="flex flex-wrap justify-between items-start gap-2">
-                <span className="font-display font-extrabold text-5xl lg:text-6xl text-lime">
-                  {i + 1}
-                </span>
-                <span className="rounded-full border border-current px-3 py-1 text-sm">
-                  {w}
-                </span>
+              <div
+                key={n}
+                className="step rounded-4xl bg-white text-ink border border-ink/15 p-6 flex flex-col gap-5"
+              >
+                <div className="flex flex-wrap justify-between items-start gap-2">
+                  <span className="font-display font-extrabold text-5xl lg:text-6xl text-lime">
+                    {i + 1}
+                  </span>
+                  <span className="rounded-full border border-current px-3 py-1 text-sm">
+                    {w}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-2xl lg:text-3xl">{n}</h3>
+                  <p className="mt-3 text-ink">{d}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-display font-bold text-2xl lg:text-3xl">{n}</h3>
-                <p className="mt-3 opacity-70">{d}</p>
-              </div>
-            </div>
           ))}
         </div>
       </div>
@@ -119,7 +120,10 @@ export function ReviewsGrid() {
   }, []);
 
   return (
-    <section id="reviews" className="py-24 md:py-40 overflow-hidden">
+    <section
+      id="reviews"
+      className={`${SECTION_THEME.testimonials.bg} py-20 md:py-28 overflow-hidden`}
+    >
       <div className="wrap">
         <div className="mb-14">
           <h2 className="h2 split reveal">{REVIEWS_SECTION.heading}</h2>

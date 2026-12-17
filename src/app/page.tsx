@@ -9,6 +9,7 @@ import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
+import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
   COMPARISON,
   HOME_ABOUT_SECTION,
@@ -56,6 +57,7 @@ export default function Home() {
   const contactChannels = CONTACT_CHANNELS.filter(
     (channel) => channel.id !== "email" && hasRealValue(channel.href),
   );
+  const theme = SECTION_THEME;
   return (
     <PageMotion>
       <script
@@ -67,7 +69,7 @@ export default function Home() {
         {/* HERO */}
         <section
           id="hero"
-          className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16"
+          className={`${theme.hero.bg} relative min-h-svh flex flex-col justify-start overflow-hidden hero-top pb-16`}
         >
           <div
             className="orb"
@@ -160,7 +162,7 @@ export default function Home() {
         {/* SELECTED WORK */}
         <section
           id="work"
-          className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
+          className={`${theme.work.bg} ${theme.work.fg} rounded-4xl md:rounded-[3rem] py-20 md:py-28`}
         >
           <div className="wrap">
             <h2 className="h2 split reveal mb-4">
@@ -181,14 +183,28 @@ export default function Home() {
           </div>
         </section>
 
-  {/* SERVICES — top of the dark run; tight bottom joint with Reviews */}
-  <section id="services" className="pt-12 pb-4 md:pt-20 md:pb-8">
+        {/* TESTIMONIALS (REVIEWS) */}
+        <ReviewsGrid />
+
+        {/* SERVICES */}
+        <section
+          id="services"
+          className={`${theme.services.bg} ${theme.services.fg} py-20 md:py-28`}
+        >
           <div className="wrap">
-            <div className="grid md:grid-cols-[1fr_20rem] gap-6 items-end mb-14">
-              <h2 className="h2 split reveal">
-                <Words text="My Services" />
-              </h2>
-              <p className="text-white/60">
+            <div className="mb-14">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <h2 className="h2 split reveal">
+                  <Words text="My Services" />
+                </h2>
+                <Link
+                  href="/services"
+                  className="inline-block rounded-full border border-ink px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+                >
+                  All services <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <p className="mt-4 md:mt-0 text-ink text-lg max-w-xl">
                 Six ways I can help — pick a card to see the full details.
               </p>
             </div>
@@ -196,11 +212,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* REVIEWS */}
-        <ReviewsGrid />
-
         {/* WHY CLIENTS SWITCH */}
-        <section id="why" className="py-16 md:py-24">
+        <section id="why" className="bg-ink py-20 md:py-28">
           <div className="wrap">
             <h2 className="h2 split reveal max-w-4xl">
               <Words text="Why clients switch to me" />
@@ -281,10 +294,13 @@ export default function Home() {
         {/* PROCESS */}
         <ProcessPin />
 
+        {/* ENGAGEMENT MODELS (added later — sits between Process and About) */}
+        {/* TECH / TOOLS ROW (added later — sits between Process and About) */}
+
         {/* ABOUT */}
         <section
           id="about"
-          className="paper overflow-hidden bg-paper text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-36"
+          className="bg-ink overflow-hidden rounded-4xl md:rounded-[3rem] py-20 md:py-28"
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
@@ -302,14 +318,14 @@ export default function Home() {
                 <h2 className="h2 split reveal">
                   <Words text={HOME_ABOUT_SECTION.heading} />
                 </h2>
-                <p className="mt-8 text-lg md:text-xl font-medium text-ink/70 max-w-2xl">
+                <p className="mt-8 text-lg md:text-xl font-medium text-white/70 max-w-2xl">
                   {HOME_ABOUT_SECTION.body}
                 </p>
                 <div className="mt-10">
                   <Magnetic>
                     <Link
                       href={HOME_ABOUT_SECTION.moreLinkHref}
-                      className="mag inline-block rounded-full bg-ink text-white font-semibold px-8 py-4"
+                      className="mag inline-block rounded-full bg-white text-ink font-semibold px-8 py-4"
                     >
                       {HOME_ABOUT_SECTION.moreLinkLabel}
                     </Link>
@@ -321,9 +337,9 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-24 md:py-36">
+        <section id="faq" className="bg-paper py-20 md:py-28">
           <div className="wrap">
-            <div className="paper bg-paper text-ink rounded-4xl md:rounded-[3rem] p-7 md:p-12 grid lg:grid-cols-[.8fr_1.2fr] gap-12">
+            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
               <h2 className="h2 split reveal">
                 <Words text={HOME_FAQ_SECTION.heading} />
               </h2>
@@ -332,10 +348,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA */}
+        {/* FINAL CTA */}
         <section
           id="contact"
-          className="paper relative bg-lime text-ink rounded-4xl md:rounded-[3rem] py-24 md:py-40 overflow-hidden"
+          className={`relative ${theme.cta.bg} ${theme.cta.fg} rounded-4xl md:rounded-[3rem] py-20 md:py-28 overflow-hidden`}
         >
           <Image
             id="ctaknot"
@@ -371,7 +387,7 @@ export default function Home() {
             </div>
             {contactChannels.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                <span className="text-ink/60">{PREFER_CHAT_LABEL}</span>
+                <span className="text-ink">{PREFER_CHAT_LABEL}</span>
                 {contactChannels.map((channel) => (
                   <a
                     key={channel.id}

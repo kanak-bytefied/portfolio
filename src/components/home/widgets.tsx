@@ -2,9 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  SiN8N,
+  SiNextdotjs,
+  SiReact,
+  SiTailwindcss,
+  SiClaude,
+  SiZapier,
+} from "react-icons/si";
+import type { IconType } from "react-icons";
 import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
-import { SERVICES, SERVICE_SHOT } from "@/data/services";
+import { SERVICES } from "@/data/services";
 import { isCalm } from "@/lib/scroll";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- Double marquee (scroll-velocity reactive) ---------------- */
 export function Marquees() {
@@ -561,70 +574,77 @@ export function ChartBlock() {
   );
 }
 
-/* ---------------- Services cards (image-led) ---------------- */
-// Each service is represented by a real project screen (SERVICE_SHOT in data/services).
+/* ---------------- Home services (compact cards) ---------------- */
+const SERVICE_ICONS: Record<string, IconType> = {
+  automation: SiN8N,
+  saas: SiNextdotjs,
+  fullstack: SiReact,
+  websites: SiTailwindcss,
+  chatbot: SiClaude,
+  integration: SiZapier,
+} as const;
 
 export function ServiceCards() {
+  const scope = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isCalm() || !scope.current) return;
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".svc-card");
+      if (cards.length)
+        gsap.from(cards, {
+          y: 24,
+          autoAlpha: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.08,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
+        });
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+
   return (
-  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  {SERVICES.map((s, i) => (
-  <Link
-  key={s.id}
-  href={`/services#${s.id}`}
-  aria-label={`${s.name} — see full service`}
-  className="pop group relative block overflow-hidden rounded-[1.25rem] border border-white/10 bg-panel shadow-xl shadow-black/25 transition-[translate,rotate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50 focus-visible:ring-2 focus-visible:ring-lime"
-  >
-  <div
-  className="relative h-32 overflow-hidden"
-  style={{ background: s.color }}
-  >
-  {/* eslint-disable-next-line @next/next/no-img-element */}
-  <img
-  src={`/work/${SERVICE_SHOT[s.id] ?? "flowdesk"}.webp`}
-  alt={`${s.name} example screen`}
-  loading="lazy"
-  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-  />
-  <span
-  aria-hidden="true"
-  className="absolute inset-0 opacity-25 mix-blend-multiply"
-  style={{ background: s.color }}
-  />
-  <span
-  className="absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
-  style={{ background: s.color, color: s.fg }}
-  >
-  {s.short}
-  </span>
-  <span className="absolute bottom-2 right-3 rounded-full bg-ink/70 px-2 py-0.5 font-display text-xs font-bold text-white backdrop-blur-sm">
-  {String(i + 1).padStart(2, "0")}
-  </span>
-  </div>
-  <div className="p-4 md:p-5">
-  <h3 className="font-display text-lg font-extrabold tracking-tight">
-  {s.name}
-  </h3>
-  <div className="mt-2 flex flex-wrap gap-1.5">
-  {s.tags.slice(0, 3).map((t) => (
-  <span
-  key={t}
-  className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] text-white/70"
-  >
-  {t}
-  </span>
-  ))}
-  </div>
-  <div className="mt-3 flex items-center justify-between">
-  <span className="text-xs text-white/55">
-  {s.weeks}-week build
-  </span>
-  <span className="inline-flex items-center gap-1 font-semibold text-lime text-sm transition-transform duration-300 group-hover:translate-x-1">
-  See details <span aria-hidden="true">→</span>
-  </span>
-  </div>
-  </div>
-  </Link>
-  ))}
-  </div>
+    <div ref={scope} className="grid gap-6 md:grid-cols-3">
+      {SERVICES.map((s) => {
+        const Icon = SERVICE_ICONS[s.id];
+        return (
+          <article
+            key={s.id}
+            className="svc-card flex flex-col gap-4 rounded-xl border border-ink/20 bg-white p-6 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-lime"
+          >
+            <div className="flex shrink-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                <Icon size={20} aria-hidden="true" />
+              </div>
+            </div>
+            <h3 className="font-display font-bold text-xl tracking-tight text-ink">
+              {s.name}
+            </h3>
+            <p className="text-base text-ink leading-relaxed line-clamp-2">
+              {s.blurb}
+            </p>
+            <div className="mt-auto flex items-center gap-2">
+              <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-semibold text-ink">
+                {s.weeks} week{s.weeks === 1 ? "" : "s"}
+              </span>
+            </div>
+            <Link
+              href={`/services#${s.id}`}
+              className="mt-auto inline-flex items-center gap-1 font-semibold text-lime text-sm transition-transform duration-300 hover:translate-x-1"
+            >
+              See details <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+        );
+      })}
+    </div>
   );
 }

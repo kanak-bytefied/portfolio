@@ -8,6 +8,7 @@ import { SiFiverr, SiUpwork } from "react-icons/si";
 type BrandIconType = typeof SiFiverr;
 import { PLATFORM_PROOF, STATS, hasRealValue } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
+import { SECTION_THEME } from "@/components/home/sectionTheme";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,7 @@ export default function TrustStrip() {
     <section
       id="trust"
       ref={ref}
-      className="py-16 md:py-20 bg-ink border-y border-white/10"
+      className={`${SECTION_THEME.trust.bg} border-y border-white/10 py-20 md:py-28`}
       aria-labelledby="trust-heading"
     >
       <div className="wrap">
