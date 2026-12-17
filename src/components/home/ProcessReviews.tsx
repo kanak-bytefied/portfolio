@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -9,6 +11,7 @@ import {
   REVIEWS,
   REVIEWS_SECTION,
 } from "@/data/home";
+import { PLATFORM_PROOF } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 
@@ -96,35 +99,35 @@ export function ProcessPin() {
 /* ------- Reviews grid (static, featured only, simple reveal) ------- */
 export function ReviewsGrid() {
   const gridRef = useRef<HTMLDivElement>(null);
+  const fiverr = PLATFORM_PROOF.find((p) => p.name === "Fiverr");
   // Featured reviews only; fall back to the first 6 when none are flagged.
   const featured = REVIEWS.filter((r) => r.featured);
   const shown = (featured.length ? featured : REVIEWS).slice(0, 6);
-
-  // Uniform dark cards; the first card is highlighted with a lime ring.
-  const highlighted = (i: number) => i === 0;
 
   // Simple reveal on enter only. Guarded by isCalm() so
   // prefers-reduced-motion users see static cards.
   useEffect(() => {
     if (isCalm() || !gridRef.current) return;
-    const cards = gridRef.current.querySelectorAll<HTMLElement>("figure");
-    if (!cards.length) return;
-    const tween = gsap.from(cards, {
-      y: 24,
-      autoAlpha: 0,
-      duration: 0.6,
-      ease: "power2.out",
-      stagger: 0.08,
-      clearProps: "transform,opacity,visibility",
-      scrollTrigger: { trigger: gridRef.current, start: "top 85%", once: true },
-    });
+    const node = gridRef.current;
+    const ctx = gsap.context(() => {
+      const cards = node.querySelectorAll<HTMLElement>("figure");
+      if (cards.length)
+        gsap.from(cards, {
+          y: 24,
+          autoAlpha: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.08,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: node, start: "top 85%", once: true },
+        });
+    }, gridRef);
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return () => {
       window.removeEventListener("load", onLoad);
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      ctx.revert();
     };
   }, []);
 
@@ -134,64 +137,104 @@ export function ReviewsGrid() {
       className={`${SECTION_THEME.testimonials.bg} py-20 md:py-28 overflow-hidden`}
     >
       <div className="wrap">
-        <div className="mb-14">
-          <h2 className="h2 split reveal">{REVIEWS_SECTION.heading}</h2>
-          <p className="mt-4 text-white/60 text-lg max-w-md">
-            {REVIEWS_SECTION.intro}
-          </p>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
+          <div>
+            <h2 className="h2 split reveal">
+              {REVIEWS_SECTION.heading}
+            </h2>
+            <p className="mt-4 text-lg text-white max-w-md">
+              {REVIEWS_SECTION.subtext}
+            </p>
+          </div>
+          <Link
+            href={fiverr?.profileUrl ?? "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+          >
+            Read more reviews <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div
           ref={gridRef}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {shown.map((review, i) => (
-            <figure
-              key={review.quote}
-              className={`relative overflow-hidden rounded-4xl border border-white/10 bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20 ${highlighted(i) ? "ring-2 ring-lime" : ""}`}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute -top-3 right-5 font-display text-8xl leading-none opacity-15 select-none"
+          {shown.map((review, i) => {
+            const isFirst = i === 0;
+            const initials = review.author
+              .split(" ")
+              .map((n) => n[0])
+              .join("")
+              .toUpperCase()
+              .slice(0, 2);
+            return (
+              <figure
+                key={review.quote}
+                className={`relative overflow-hidden rounded-4xl border ${isFirst ? "border-lime" : "border-white/10"} bg-panel text-white p-8 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
               >
-                &ldquo;
-              </span>
-              <div
-                className={`relative flex gap-1 text-xl ${highlighted(i) ? "text-lime" : ""}`}
-                role="img"
-                aria-label={`${review.rating} out of 5`}
-              >
-                {Array.from({ length: review.rating }).map((_, si) => (
-                  <span key={si} aria-hidden="true">
-                    ★
-                  </span>
-                ))}
-              </div>
-              <blockquote className="relative font-display font-bold text-xl md:text-2xl leading-snug flex-1">
-                {review.quote}
-              </blockquote>
-              {review.screenshotUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={review.screenshotUrl}
-                  alt={`Review screenshot${
-                    review.company ? ` from ${review.company}` : ""
-                  }`}
-                  loading="lazy"
-                  className="relative w-full rounded-2xl"
-                />
-              )}
-              <figcaption className="relative">
-                <span className="block font-semibold">{review.author}</span>
-                <span className="block opacity-70 text-sm">{review.role}</span>
-                {review.company && (
-                  <span className="block opacity-70 text-sm">
-                    {review.company}
-                  </span>
+                <div
+                  className="flex gap-1 text-xl text-lime"
+                  role="img"
+                  aria-label={`${review.rating} out of 5`}
+                >
+                  {Array.from({ length: review.rating }).map((_, si) => (
+                    <span key={si} aria-hidden="true">
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <blockquote className="relative font-display font-bold text-[17px] leading-snug text-white flex-1">
+                  {review.quote}
+                </blockquote>
+                <div className="mt-auto flex items-center gap-3">
+                  {review.avatarUrl ? (
+                    <Image
+                      src={review.avatarUrl}
+                      alt={review.author}
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-white font-medium text-[13px]">
+                      {initials}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex flex-col">
+                    <span className="block font-semibold text-[15px] text-white">
+                      {review.author}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="block text-sm text-white">
+                        {review.role}
+                      </span>
+                      {review.company && (
+                        <span className="block text-sm text-white">
+                          {review.company}
+                        </span>
+                      )}
+                    </div>
+                    {review.source && (
+                      <span className="ml-auto block text-sm font-medium text-lime">
+                        {review.source}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {review.screenshotUrl && (
+                  <Link
+                    href={review.screenshotUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-lime"
+                  >
+                    View review <span aria-hidden="true">→</span>
+                  </Link>
                 )}
-              </figcaption>
-            </figure>
-          ))}
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

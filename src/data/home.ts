@@ -147,7 +147,8 @@ export const PROCESS_STEPS: Array<[string, string, string]> = [
 
 export const REVIEWS_SECTION = {
   heading: "What clients say after launch",
-  intro: "Real client reviews after launch — featured reviews below.",
+  subtext:
+    "Real client reviews after launch — featured reviews below.",
 } as const;
 
 export interface Review {
@@ -156,9 +157,11 @@ export interface Review {
   role: string;
   rating: number;
   featured?: boolean;
+  company?: string;
+  source?: string;
+  avatarUrl?: string;
   // Optional proof fields — only rendered when present. Leave undefined
   // until real client company / screenshot values exist.
-  company?: string;
   screenshotUrl?: string;
 }
 
