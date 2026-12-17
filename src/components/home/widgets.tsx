@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Words } from "@/components/motion/anim";
 import {
   SiN8N,
   SiNextdotjs,
@@ -13,8 +14,15 @@ import {
   SiZapier,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { CHART_DATA, CHART_YEARS, MARQUEE_WORDS } from "@/data/home";
-import { SERVICES } from "@/data/services";
+import {
+  CHART_DATA,
+  CHART_YEARS,
+  ENGAGEMENT_MODELS_SECTION,
+  MARQUEE_WORDS,
+} from "@/data/home";
+import { MODELS, SERVICES } from "@/data/services";
+import { CONTACT_CHANNELS, SITE } from "@/data/site";
+import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { isCalm } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -646,5 +654,105 @@ export function ServiceCards() {
         );
       })}
     </div>
+  );
+}
+
+/* ---------------- Home engagement models (static cards) ---------------- */
+export function EngagementModels() {
+  const scope = useRef<HTMLDivElement>(null);
+  const emailChannel = CONTACT_CHANNELS.find((c) => c.id === "email");
+  const email = emailChannel?.value ?? SITE.email;
+
+  useEffect(() => {
+    if (isCalm() || !scope.current) return;
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".engagement-card");
+      if (cards.length)
+        gsap.from(cards, {
+          y: 24,
+          autoAlpha: 0,
+          duration: 0.6,
+          ease: "power2.out",
+          stagger: 0.1,
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
+        });
+    }, scope);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      id="engagement"
+      ref={scope}
+      className={`${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-20 md:py-28`}
+    >
+      <div className="wrap">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-14">
+          <div>
+            <h2 className="h2 split reveal max-w-4xl">
+              <Words text={ENGAGEMENT_MODELS_SECTION.heading} />
+            </h2>
+            <p className="mt-4 text-lg text-body max-w-xl">
+              {ENGAGEMENT_MODELS_SECTION.subtext}
+            </p>
+          </div>
+          <Link
+            href="/services#models"
+            className="inline-block rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-ink"
+          >
+            Compare in detail <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {MODELS.map((m) => (
+            <article
+              key={m.id}
+              className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-lime" : "border-white/10"} p-8 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
+                m.badge ? "hover:border-lime" : "hover:border-white/30"
+              }`}
+            >
+              {m.badge && (
+                <span
+                  className="mb-6 inline-flex items-center rounded-full border border-lime bg-ink text-lime px-3 py-1 text-sm font-semibold uppercase tracking-tight"
+                >
+                  {m.badge}
+                </span>
+              )}
+              <h3 className="font-display font-bold text-[24px] text-white">
+                {m.name}
+              </h3>
+              <p className="mt-4 text-lg text-body leading-relaxed">
+                {m.sub}
+              </p>
+              <ul className="mt-6 flex-1 space-y-3">
+                {m.points.map((p) => (
+                  <li key={p} className="flex gap-2">
+                    <span className="shrink-0 text-lime">✓</span>
+                    <span className="text-[15px] leading-relaxed text-body">
+                      {p}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`mailto:${email}?subject=${encodeURIComponent(
+                  `Project enquiry: ${m.name}`,
+                )}`}
+                className="mt-auto inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                Start this
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

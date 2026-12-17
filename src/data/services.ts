@@ -148,12 +148,15 @@ export const EXTRAS: Array<[string, number]> = [
 ];
 
 export const MODELS: Array<{
+  id: string;
   name: string;
   sub: string;
   points: string[];
   cls: string;
+  badge?: string;
 }> = [
   {
+    id: "fixed-project",
     name: "Fixed project",
     sub: "One clear outcome",
     points: [
@@ -164,6 +167,7 @@ export const MODELS: Array<{
     cls: "bg-panel",
   },
   {
+    id: "monthly-partner",
     name: "Monthly partner",
     sub: "Ongoing build and automation",
     points: [
@@ -172,8 +176,10 @@ export const MODELS: Array<{
       "Pause or stop any month",
     ],
     cls: "bg-violet",
+    badge: "Ongoing work",
   },
   {
+    id: "one-week-sprint",
     name: "One-week sprint",
     sub: "Test an idea quickly",
     points: [

@@ -99,6 +99,12 @@ export const COMPARISON_SECTION = {
   subtext: "Suman compared with a typical freelancer and an agency.",
 } as const;
 
+export const ENGAGEMENT_MODELS_SECTION = {
+  heading: "How we can work together",
+  subtext:
+    "A fixed project with a set scope, a monthly partner for ongoing work, or a one-week sprint to test an idea.",
+} as const;
+
 export const PROCESS_SECTION = {
   heading: "How I build",
   subtext: "Fixed scope up front, live previews at every step.",
