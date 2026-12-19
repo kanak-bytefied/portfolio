@@ -540,9 +540,7 @@ export const TRACK_STATS = [
 ] as const;
 
 export const TRACK_TRUSTED_LABEL =
-  "Trusted by teams in the US, Europe and Australia";
-
-export const TRACK_LOGOS = [
+  "Trusted by teams in the US, Europe and Australia";export const TRACK_LOGOS = [
   "6885ee08f5f493b2bb9e7f1e_Logo_medease_mono.svg",
   "6885ee4528e1e50ce73cec96_Logo_3asafeer_mono.svg",
   "6885ee66114ee66a929deac9_Logo_affine_mono.svg",
@@ -615,3 +613,82 @@ export const TRACK_LOGOS = [
   "6a687e7c689a211b67f30e84_Logo_Nurvia_mono.svg",
   "6a8412eab002f467b8ae3609_Logo_Tatlist_ mono.svg",
 ] as const;
+
+export const WORK_REVIEWS = [
+  {
+    q: "We used to answer leads the next morning. Now every form gets a reply in seconds, and booked calls went up by a third in the first month.",
+    n: "Daniel R.",
+    r: "Founder",
+    c: "Northwind Realty",
+    s: "Upwork",
+  },
+  {
+    q: "Our support agent handles most order questions on its own and hands the tricky ones to us. Replies went from hours to minutes.",
+    n: "Priya S.",
+    r: "Head of Support",
+    c: "Lumen Home",
+    s: "Fiverr",
+  },
+  {
+    q: "He rebuilt our checkout in two weeks. Mobile sales are up and the site finally feels fast.",
+    n: "Marco B.",
+    r: "E-commerce manager",
+    c: "Kinetik Gear",
+    s: "Upwork",
+  },
+  {
+    q: "Clear weekly updates, no surprises on the invoice, and a dashboard that does in seconds what took me a day.",
+    n: "Hannah L.",
+    r: "COO",
+    c: "Brightpath Finance",
+    s: "Upwork",
+  },
+  {
+    q: "He connected our CRM, Stripe and Slack so nothing slips through. It just runs in the background.",
+    n: "Omar K.",
+    r: "Operations lead",
+    c: "Halcyon Studio",
+    s: "Fiverr",
+  },
+  {
+    q: "Our third project together. Fast replies, clean code, and he tells you when an idea will not work.",
+    n: "Sarah M.",
+    r: "Product owner",
+    c: "Acme Labs",
+    s: "Fiverr",
+  },
+  {
+    q: "The audit alone paid for itself. We fixed the top three issues and our pages now load twice as fast.",
+    n: "Lena V.",
+    r: "Marketing lead",
+    c: "Fernway",
+    s: "Upwork",
+  },
+  {
+    q: "Our booking flow used to break every month. Since the rebuild it has run without a single outage.",
+    n: "James T.",
+    r: "Owner",
+    c: "Arcadia Travel",
+    s: "Fiverr",
+  },
+  {
+    q: "He turned a messy spreadsheet process into a small internal app our whole team actually likes using.",
+    n: "Aisha N.",
+    r: "Operations manager",
+    c: "Nimbus HR",
+    s: "Upwork",
+  },
+  {
+    q: "Quick to understand the business side, not just the code. It felt like having a technical co-founder.",
+    n: "Tom W.",
+    r: "Founder",
+    c: "Orbitly",
+    s: "Fiverr",
+  },
+] as const;
+
+export const REVIEW_FOOTNOTE =
+  "Placeholder reviews for this prototype. Hover a card to pause.";
+
+export const REVIEW_PAUSE_LABEL = "Pause reviews";
+export const REVIEW_PLAY_LABEL = "Play reviews";

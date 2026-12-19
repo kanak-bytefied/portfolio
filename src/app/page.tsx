@@ -11,7 +11,8 @@ import { ServiceCards, EngagementModels, TechTools } from "@/components/home/wid
 import TrackRecord from "@/components/home/TrackRecord";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
-import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
+import { ProcessPin } from "@/components/home/ProcessReviews";
+import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import HeroTerminal from "@/components/home/HeroTerminal";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
@@ -164,7 +165,7 @@ export default function Home() {
         <WorkShowcase />
 
         {/* TESTIMONIALS (REVIEWS) */}
-        <ReviewsGrid />
+        <ClientReviews />
 
         {/* SMARTER DESIGN, SUPERCHARGED BY AI */}
         <SmarterAI />

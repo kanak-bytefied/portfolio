@@ -64,6 +64,31 @@ body {
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
+.tex {
+  position: relative;
+  isolation: isolate;
+}
+.tex::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 35%,
+    #000 25%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 35%,
+    #000 25%,
+    transparent 78%
+  );
+}
 /* Hero top rhythm, taken from the home hero. Its first element starts at
    7rem; the "Open for new projects" badge is 34px tall with a 1.5rem
    bottom margin, which puts the home heading at 170px. Heroes without that
@@ -461,6 +486,9 @@ button:hover .roll span {
     transform: translateX(calc(-50% - var(--gap) / 2));
   }
 }
+.mq.off .mq-track {
+  animation-play-state: paused;
+}
 @keyframes mqR {
   from {
     transform: translateX(calc(-50% - var(--gap) / 2));
@@ -582,6 +610,12 @@ button:hover .roll span {
   content: "\201C";
 }
 .wsec .wq::after {
+  content: "\201D";
+}
+.revsec .rq::before {
+  content: "\201C";
+}
+.revsec .rq::after {
   content: "\201D";
 }
 .wsec .wtab {
