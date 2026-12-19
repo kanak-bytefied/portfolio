@@ -1,0 +1,2 @@
+STEP 01 done: src/app/globals.css, src/app/page.tsx, src/components/home/ProcessReviews.tsx, src/components/home/SectionHeader.tsx, src/components/home/WorkSection.tsx, src/components/home/widgets.tsx, src/components/services/widgets.tsx
+STEP 02 done: src/app/globals.css, src/app/page.tsx, src/components/home/SectionEyebrow.tsx, src/components/home/SectionHeader.tsx, src/components/home/ProcessReviews.tsx, src/components/home/widgets.tsx, src/data/home.ts

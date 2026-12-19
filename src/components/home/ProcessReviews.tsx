@@ -73,8 +73,6 @@ export function ProcessPin() {
           ref={gridRef}
           className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6"
         >
-          {/* Desktop: thin connector line aligned to the number circle centers */}
-          <div className="hidden md:block absolute inset-x-0 top-8 h-px bg-ink/20" />
           {PROCESS_STEPS.map(([n, w, d], i) => (
             <article
               key={n}
