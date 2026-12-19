@@ -439,9 +439,40 @@ button:hover .roll span {
     transform: rotate(360deg);
   }
 }
+.mq {
+  --gap: 16px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+@keyframes mq {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+@keyframes mqR {
+  to {
+    transform: translateX(calc(50% + var(--gap) / 2));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
+  }
+  .mq {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
