@@ -462,8 +462,11 @@ button:hover .roll span {
   }
 }
 @keyframes mqR {
+  from {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
   to {
-    transform: translateX(calc(50% + var(--gap) / 2));
+    transform: translateX(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
