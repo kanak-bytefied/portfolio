@@ -722,17 +722,8 @@ export function EngagementModels() {
           {MODELS.map((m) => (
             <article
               key={m.id}
-                className={`engagement-card flex h-full flex-col rounded-3xl bg-panel border ${m.badge ? "border-accent" : "border-white/10"} p-5 pt-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 ${
-                m.badge ? "hover:border-accent" : "hover:border-white/30"
-              }`}
+              className="engagement-card flex h-full flex-col rounded-3xl bg-panel border border-white/10 p-5 pt-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-white/30"
             >
-              {m.badge && (
-                <span
-                  className="mb-6 inline-flex w-fit self-start items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-[13px] font-semibold uppercase tracking-tight"
-                >
-                  {m.badge}
-                </span>
-              )}
               <h3 className="font-display font-bold text-[24px] text-white">
                 {m.name}
               </h3>

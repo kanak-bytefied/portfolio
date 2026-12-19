@@ -190,11 +190,6 @@ export default function HeroTerminal() {
                   {scenario.result.summary}
                 </span>
               </div>
-              <div className="mt-3">
-                <span className="inline-flex items-center rounded-full border border-accent/40 px-3 py-0.5 text-[14px] leading-5 text-accent">
-                  {scenario.result.metric}
-                </span>
-              </div>
             </div>
           )}
         </div>

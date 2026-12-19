@@ -58,15 +58,6 @@ export default function HeroPipeline() {
           <span className="text-sm font-medium tracking-[0.06em] text-white">
             {HERO_PIPELINE.title}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-sm font-medium text-white">
-            <span className="relative flex h-2 w-2 items-center justify-center">
-              {enabled && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden" />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            {HERO_PIPELINE.status}
-          </span>
         </div>
 
         <div className="relative mt-6">

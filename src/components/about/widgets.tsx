@@ -57,13 +57,6 @@ export function Portrait() {
             className="absolute inset-0 bg-linear-to-t from-ink via-ink/25 to-transparent"
             aria-hidden="true"
           />
-          <span className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/50 px-3.5 py-1.5 text-xs font-semibold backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-accent animate-ping" />
-              <span className="relative h-2 w-2 rounded-full bg-accent" />
-            </span>
-            Open for new projects
-          </span>
           <span
             className="absolute top-5 right-5 font-display text-2xl text-accent"
             aria-hidden="true"

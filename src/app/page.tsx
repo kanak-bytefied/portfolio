@@ -13,7 +13,6 @@ import WorkSection from "@/components/home/WorkSection";
 import SmarterAI from "@/components/home/SmarterAI";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
-import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 import HeroTerminal from "@/components/home/HeroTerminal";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
@@ -21,7 +20,6 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
-  HERO_STATUS,
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
   SERVICES_SECTION,
@@ -95,13 +93,6 @@ export default function Home() {
           <div className="wrap relative z-10 w-full">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-                <div className="mb-4 inline-flex h-9 items-center gap-2 rounded-full border border-white/15 px-3 text-sm font-medium text-white md:mb-6 md:h-auto md:px-4 md:py-2">
-                  <span className="relative flex h-2 w-2 items-center justify-center">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                  </span>
-                  {HERO_STATUS}
-                </div>
                 {/* Sizes fitted so the longest line ("software that", 7.93em wide
                     measured) stays within the left column at every lg breakpoint;
                     nowrap on each line additionally prevents mid-phrase wraps
@@ -284,10 +275,6 @@ export default function Home() {
                 />
               </figure>
               <div>
-                <SectionEyebrow
-                  index={HOME_ABOUT_SECTION.index}
-                  label={HOME_ABOUT_SECTION.eyebrow}
-                />
                 <h2 className="h2 split reveal">
                   <Words text={HOME_ABOUT_SECTION.heading} />
                 </h2>
@@ -317,11 +304,6 @@ export default function Home() {
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
               <div>
-                <SectionEyebrow
-                  index={HOME_FAQ_SECTION.index}
-                  label={HOME_FAQ_SECTION.eyebrow}
-                  theme="paper"
-                />
                 <h2 className="h2 split reveal">
                   <Words text={HOME_FAQ_SECTION.heading} />
                 </h2>

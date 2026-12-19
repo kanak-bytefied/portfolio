@@ -16,7 +16,6 @@ import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { ArrowIcon, StarIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/home/SectionHeader";
-import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,11 +59,6 @@ export function ProcessPin() {
       className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} py-14 md:py-28 overflow-hidden`}
     >
       <div className="wrap">
-        <SectionEyebrow
-          index={PROCESS_SECTION.index}
-          label={PROCESS_SECTION.eyebrow}
-          theme="paper"
-        />
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <p className="mt-4 text-ink text-lg max-w-xl">
           {PROCESS_SECTION.subtext}
@@ -73,7 +67,7 @@ export function ProcessPin() {
           ref={gridRef}
           className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6"
         >
-          {PROCESS_STEPS.map(([n, w, d], i) => (
+          {PROCESS_STEPS.map(([n,, d], i) => (
             <article
               key={n}
               className="step relative flex flex-col gap-3 rounded-xl border border-ink/20 p-4 text-ink"
@@ -82,9 +76,6 @@ export function ProcessPin() {
                 <div className="col-start-1 row-start-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-[15px] md:order-1">
                   {i + 1}
                 </div>
-                <span className="col-span-2 row-start-2 justify-self-start rounded-full border border-ink/30 px-3 py-1 text-xs font-medium text-ink md:order-2">
-                  {w}
-                </span>
                 <h3 className="col-start-2 row-start-1 font-display font-bold text-lg text-ink tracking-tight md:order-3">
                   {n}
                 </h3>

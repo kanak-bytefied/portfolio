@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Words } from "@/components/motion/anim";
 import { ArrowIcon } from "@/components/icons";
-import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 
 interface SectionHeaderProps {
   heading: string;
@@ -22,8 +21,6 @@ export function SectionHeader({
   subtext,
   linkHref,
   linkLabel,
-  index,
-  eyebrow,
   target,
   rel,
   theme = "ink",
@@ -32,7 +29,6 @@ export function SectionHeader({
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
       <div>
-        <SectionEyebrow index={index} label={eyebrow} theme={theme} />
         <h2 className="h2 split reveal">
           <Words text={heading} />
         </h2>
