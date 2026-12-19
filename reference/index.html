@@ -1,0 +1,4676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suman · Developer portfolio</title>
+    <meta
+      name="claude:search"
+      content="Home page prototype of a developer portfolio for a full-stack and automation engineer. Dark ink and light paper sections alternate, with an orange signal pulse running through an animated lead pipeline in the hero. Visitors browse selected work tabs with animated product mockups, two-row scrolling marquees of client logos and reviews, screenshot-style service cards, a step-by-step process with tool tiles, a periodic-table style tech stack, FAQ and a contact composer. Similar to a premium freelancer or agency landing page."
+    />
+    <meta
+      name="description"
+      content="Full-stack developer and automation engineer. I turn slow manual work into AI-powered products your team never has to touch."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      /* Motion flag before first paint. Reduced motion = everything static in its final state. */
+      (function () {
+        var d = document.documentElement;
+        var rm =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.classList.add(rm ? "rm" : "motion");
+        /* Safety net: if the main script never starts, show everything. */
+        setTimeout(function () {
+          if (!window.__ready) {
+            d.classList.remove("motion");
+            d.classList.add("rm");
+          }
+        }, 3000);
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: "#FE7B1C",
+              "brand-ink": "#B34700",
+              ink: "#030719",
+              paper: "#F7F5F2",
+              panel: "#0F1218",
+              "muted-dark": "#A9B0BC",
+              "muted-paper": "#3D4640",
+            },
+            fontFamily: {
+              display: [
+                '"Plus Jakarta Sans"',
+                "Sora",
+                "system-ui",
+                "sans-serif",
+              ],
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "sans-serif",
+              ],
+            },
+            maxWidth: { wrap: "1280px" },
+            borderRadius: { card: "24px", box: "32px" },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --brand: #fe7b1c;
+        --brand-ink: #b34700;
+        --ink: #030719;
+        --paper: #f7f5f2;
+        --panel: #0f1218;
+        --muted-dark: #a9b0bc;
+        --muted-paper: #3d4640;
+        --hair-d: rgba(255, 255, 255, 0.08);
+        --hair-p: rgba(3, 7, 25, 0.1);
+        --eo: cubic-bezier(0.16, 1, 0.3, 1);
+        --expo: cubic-bezier(0.19, 1, 0.22, 1);
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 84px;
+        -webkit-text-size-adjust: 100%;
+      }
+      html.motion {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: #fff;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 1280px;
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+      @media (min-width: 768px) {
+        .wrap {
+          padding-inline: 40px;
+        }
+      }
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Focus: orange on ink, orange-ink on paper, ink on the orange CTA */
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 3px;
+      }
+      .on-paper :focus-visible {
+        outline-color: var(--brand-ink);
+      }
+      .on-brand :focus-visible {
+        outline-color: var(--ink);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Sections */
+      .sec-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .sec-paper {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .tex {
+        position: relative;
+        isolation: isolate;
+      }
+      .tex::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 75% 65% at 50% 35%,
+          #000 25%,
+          transparent 78%
+        );
+        mask-image: radial-gradient(
+          ellipse 75% 65% at 50% 35%,
+          #000 25%,
+          transparent 78%
+        );
+      }
+
+      /* Type */
+      .h-display {
+        font-family: "Plus Jakarta Sans", Sora, system-ui, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .h1 {
+        font-size: clamp(2.75rem, 6.4vw, 6rem);
+        line-height: 1.02;
+      }
+      .h2 {
+        font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+        line-height: 1.04;
+      }
+
+      /* Buttons (double class beats Tailwind preflight on <button>) */
+      .btn.btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .btn.btn-sm {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 15px;
+      }
+      .btn.btn-brand {
+        background: var(--brand);
+        color: var(--ink);
+      }
+      .btn.btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn.btn-ghost-d {
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #fff;
+        background: transparent;
+      }
+      .btn.btn-ghost-p {
+        border: 1px solid rgba(3, 7, 25, 0.22);
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn.btn-ghost-i {
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn .arr {
+        transition: transform 0.25s ease;
+      }
+      @media (hover: hover) {
+        .btn.btn:hover {
+          transform: translateY(-2px);
+        }
+        .btn.btn-brand:hover {
+          background: #ff8c3a;
+          box-shadow: 0 10px 30px -12px rgba(254, 123, 28, 0.7);
+        }
+        .btn.btn-ink:hover {
+          background: #111735;
+        }
+        .btn.btn-ghost-d:hover {
+          border-color: rgba(255, 255, 255, 0.55);
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .btn.btn-ghost-p:hover,
+        .btn.btn-ghost-i:hover {
+          border-color: var(--ink);
+          background: rgba(3, 7, 25, 0.04);
+        }
+        .btn:hover .arr,
+        a:hover > .arr {
+          transform: translateX(4px);
+        }
+      }
+      .tlink {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .tlink .arr {
+        transition: transform 0.25s ease;
+      }
+
+      /* Two card types only */
+      .card-d {
+        background: var(--panel);
+        border: 1px solid var(--hair-d);
+        border-radius: 24px;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .card-l {
+        background: #fff;
+        border: 1px solid var(--hair-p);
+        border-radius: 24px;
+        box-shadow:
+          0 1px 2px rgba(3, 7, 25, 0.04),
+          0 12px 32px -18px rgba(3, 7, 25, 0.18);
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        color: var(--ink);
+      }
+      @media (hover: hover) {
+        .card-d.lift:hover {
+          border-color: rgba(255, 255, 255, 0.25);
+          transform: translateY(-4px);
+        }
+        .card-l.lift:hover {
+          border-color: var(--brand);
+          transform: translateY(-4px);
+        }
+      }
+
+      /* Chips */
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .chip-p {
+        background: #fff;
+        border: 1px solid var(--hair-p);
+        color: var(--ink);
+      }
+      .chip-d {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--hair-d);
+        color: #fff;
+      }
+
+      /* Pulse dot */
+      .pdot {
+        position: relative;
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+        flex: none;
+      }
+      .motion .pdot {
+        animation: pulseDot 2.2s ease-out infinite;
+      }
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 rgba(254, 123, 28, 0.55);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 8px rgba(254, 123, 28, 0);
+        }
+      }
+
+      /* Reveal (once) */
+      .motion .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s var(--eo),
+          transform 0.6s var(--eo);
+        transition-delay: var(--d, 0ms);
+      }
+      .motion .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .rise {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.1em;
+        margin-bottom: -0.1em;
+      }
+      .rise > span {
+        display: block;
+      }
+      .motion .rise.rh > span {
+        transform: translateY(108%);
+        transition: transform 0.7s var(--expo);
+        transition-delay: var(--d, 0ms);
+      }
+      .motion .rise.rh.in > span {
+        transform: none;
+      }
+      /* Hero: on load, no JS wait (LCP = H1) */
+      .motion .hl > span {
+        animation: rise 0.7s var(--expo) both;
+        animation-delay: calc(var(--i) * 110ms);
+      }
+      .motion .hin {
+        animation: fadeUp 0.6s var(--eo) both;
+        animation-delay: var(--d, 0ms);
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(108%);
+        }
+        to {
+          transform: none;
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(3, 7, 25, 0.82);
+        -webkit-backdrop-filter: saturate(140%) blur(12px);
+        backdrop-filter: saturate(140%) blur(12px);
+        border-bottom: 1px solid var(--hair-d);
+      }
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--muted-dark);
+        transition:
+          color 0.25s ease,
+          background-color 0.25s ease;
+      }
+      .nav-link:hover {
+        color: #fff;
+      }
+      .nav-link[aria-current="page"] {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .mnav {
+        display: none;
+      }
+      .mnav.open {
+        display: block;
+      }
+      .mnav a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 56px;
+        border-bottom: 1px solid var(--hair-d);
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      /* Hero pipeline card */
+      .glow-bg {
+        position: absolute;
+        pointer-events: none;
+        z-index: -1;
+        width: 680px;
+        height: 680px;
+        border-radius: 50%;
+        background: radial-gradient(
+          closest-side,
+          rgba(254, 123, 28, 0.2),
+          rgba(254, 123, 28, 0.06) 55%,
+          transparent
+        );
+      }
+      .pcard {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 28px;
+      }
+      .plist {
+        position: relative;
+      }
+      .pline {
+        position: absolute;
+        left: 34.5px;
+        top: 33px;
+        bottom: 33px;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .ppulse {
+        position: absolute;
+        left: 31.5px;
+        top: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow:
+          0 0 0 4px rgba(254, 123, 28, 0.18),
+          0 0 14px rgba(254, 123, 28, 0.9);
+        z-index: 3;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        will-change: transform;
+      }
+      .pnode {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--hair-d);
+        border-radius: 18px;
+        background: var(--panel);
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .pnode + .pnode {
+        margin-top: 12px;
+      }
+      .pico {
+        position: relative;
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0b0e14;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted-dark);
+        transition:
+          border-color 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .pico > * {
+        grid-area: 1 / 1;
+        transition: opacity 0.25s ease;
+      }
+      .pico .n {
+        opacity: 1;
+      }
+      .pico .a,
+      .pico .c {
+        opacity: 0;
+      }
+      .pico .a {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+      }
+      .pico .c {
+        color: var(--brand);
+      }
+      .pnode[data-state="active"] {
+        border-color: var(--brand);
+        box-shadow:
+          0 0 0 4px rgba(254, 123, 28, 0.1),
+          0 0 32px -6px rgba(254, 123, 28, 0.45);
+      }
+      .pnode[data-state="active"] .pico {
+        border-color: var(--brand);
+      }
+      .pnode[data-state="active"] .pico .n {
+        opacity: 0;
+      }
+      .pnode[data-state="active"] .pico .a {
+        opacity: 1;
+      }
+      .motion .pnode[data-state="active"] .pico .a {
+        animation: pulseDot 1s ease-out infinite;
+      }
+      .pnode[data-state="done"] {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .pnode[data-state="done"] .pico {
+        border-color: rgba(254, 123, 28, 0.45);
+        background: rgba(254, 123, 28, 0.08);
+      }
+      .pnode[data-state="done"] .pico .n {
+        opacity: 0;
+      }
+      .pnode[data-state="done"] .pico .c {
+        opacity: 1;
+      }
+      .ptitle {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+      }
+      .pstat {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--muted-dark);
+        min-height: 20px;
+      }
+      .pstat .w {
+        display: inline;
+      }
+      .pstat .l {
+        display: none;
+      }
+      .pnode[data-state="active"] .pstat .w,
+      .pnode[data-state="done"] .pstat .w {
+        display: none;
+      }
+      .pnode[data-state="active"] .pstat .l,
+      .pnode[data-state="done"] .pstat .l {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .pnode[data-state="active"] .pstat .l {
+        color: #ffd3b0;
+      }
+      .motion .pnode[data-state="active"] .pstat .l {
+        animation: typing 0.55s steps(20, end) both;
+      }
+      @keyframes typing {
+        from {
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+
+      /* Mobile mini pipeline */
+      .mini {
+        display: flex;
+        align-items: center;
+        height: 56px;
+        padding: 0 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .mchip {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 36px;
+        padding: 0 7px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-d);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted-dark);
+        white-space: nowrap;
+        transition:
+          border-color 0.3s ease,
+          color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .mchip svg {
+        width: 11px;
+        height: 11px;
+        display: none;
+        color: var(--brand);
+      }
+      .mchip[data-state="active"] {
+        border-color: var(--brand);
+        color: #fff;
+        box-shadow: 0 0 18px -4px rgba(254, 123, 28, 0.6);
+      }
+      .mchip[data-state="done"] {
+        color: #fff;
+        border-color: rgba(254, 123, 28, 0.35);
+      }
+      .mchip[data-state="done"] svg {
+        display: block;
+      }
+      @media (max-width: 374px) {
+        .mchip[data-state="done"] svg {
+          display: none;
+        }
+      }
+      .mlink {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 6px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .mlink::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow: 0 0 10px rgba(254, 123, 28, 0.9);
+        opacity: 0;
+      }
+      .motion .mlink.go::after {
+        animation: slideDot 0.32s linear both;
+      }
+      @keyframes slideDot {
+        from {
+          left: 0;
+          opacity: 1;
+        }
+        to {
+          left: calc(100% - 7px);
+          opacity: 1;
+        }
+      }
+
+      /* Marquee (decorative motion: pauses on hover, focus, button, offscreen; static under reduced motion) */
+      .mq {
+        position: relative;
+        overflow: hidden;
+        --gap: 16px;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 7%,
+          #000 93%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 7%,
+          #000 93%,
+          transparent
+        );
+      }
+      .mq-track {
+        display: flex;
+        gap: var(--gap);
+        width: max-content;
+      }
+      .mq-track + .mq-track {
+        margin-top: var(--gap);
+      }
+      .mq-list {
+        display: flex;
+        gap: var(--gap);
+        flex: none;
+        align-items: stretch;
+      }
+      .motion .mq-track {
+        animation: mq var(--dur, 48s) linear infinite;
+      }
+      .motion .mq-track.rev {
+        animation-direction: reverse;
+      }
+      .mq:hover .mq-track,
+      .mq:focus-within .mq-track,
+      .mq.paused .mq-track,
+      .mq.off .mq-track {
+        animation-play-state: paused;
+      }
+      @keyframes mq {
+        to {
+          transform: translateX(calc(-50% - var(--gap) / 2));
+        }
+      }
+      .rm .mq {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .rm .mq-track {
+        width: auto;
+        padding-inline: 20px;
+        justify-content: center;
+      }
+      .rm .mq-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        flex: 1 1 auto;
+      }
+      .rm .mq-list[aria-hidden="true"] {
+        display: none;
+      }
+      .rm .mq-toggle {
+        display: none !important;
+      }
+      .mq-toggle.mq-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.25s ease;
+      }
+      .mq-toggle:hover {
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+      .logo-tile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 64px;
+        padding: 0 24px 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-d);
+        background: rgba(255, 255, 255, 0.02);
+        white-space: nowrap;
+        font-size: 19px;
+        color: var(--muted-dark);
+        transition:
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .logo-tile .lm {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #2a303c;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 800;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+      .logo-tile:hover {
+        color: var(--c);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .logo-tile:hover .lm {
+        background: var(--c);
+        color: var(--ink);
+      }
+      .rcard {
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        white-space: normal;
+      }
+      @media (min-width: 768px) {
+        .rcard {
+          width: 380px;
+          padding: 28px;
+        }
+      }
+      .rm .rcard {
+        width: min(380px, 100%);
+      }
+
+      /* Trust */
+      .stats > div {
+        padding: 22px 18px;
+      }
+      .stats > div:nth-child(odd) {
+        border-right: 1px solid var(--hair-d);
+      }
+      .stats > div:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--hair-d);
+      }
+      @media (min-width: 768px) {
+        .stats > div {
+          padding: 32px 28px;
+          border-bottom: 0 !important;
+        }
+        .stats > div:not(:last-child) {
+          border-right: 1px solid var(--hair-d);
+        }
+      }
+      .wm {
+        color: var(--muted-dark);
+        transition: color 0.25s ease;
+      }
+      .wm:hover {
+        color: var(--c, #fff);
+      }
+
+      /* Work: tabs + stage */
+      .wtabs .wtab {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 4px 16px;
+        width: 100%;
+        text-align: left;
+        padding: 18px 20px;
+        border-radius: 20px;
+        border: 1px solid transparent;
+        background: transparent;
+        cursor: pointer;
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          transform 0.25s ease;
+      }
+      .wtabs .wtab:hover {
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .wtabs .wtab[aria-selected="true"] {
+        background: #fff;
+        border-color: var(--brand);
+        box-shadow: 0 12px 32px -18px rgba(3, 7, 25, 0.22);
+      }
+      .wtab .nm {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      .wtab .mt {
+        font-size: 14px;
+        color: var(--muted-paper);
+        grid-column: 1;
+      }
+      .wtab .rs {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--brand-ink);
+      }
+      .wstage {
+        display: grid;
+      }
+      .wpanel {
+        grid-area: 1 / 1;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          visibility 0s linear 0.3s;
+      }
+      .wpanel.on {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease;
+      }
+
+      /* Browser frame + mocks */
+      .frame {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        overflow: hidden;
+        color: #fff;
+      }
+      .frame-bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--hair-d);
+      }
+      .frame-bar > span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        flex: none;
+      }
+      .frame-url {
+        margin-left: 10px;
+        flex: 1;
+        min-width: 0;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 14px;
+        color: var(--muted-dark);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .mock {
+        padding: 22px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      @media (min-width: 768px) {
+        .mock {
+          padding: 28px 32px;
+        }
+      }
+      .ml {
+        font-size: 14px;
+        color: var(--muted-dark);
+      }
+      .mtag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #ffd3b0;
+        background: rgba(254, 123, 28, 0.1);
+        border: 1px solid rgba(254, 123, 28, 0.3);
+        white-space: nowrap;
+      }
+      .bub {
+        max-width: 86%;
+        padding: 12px 14px;
+        border-radius: 16px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .bub-in {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--hair-d);
+        border-bottom-left-radius: 6px;
+      }
+      .bub-ai {
+        background: rgba(254, 123, 28, 0.1);
+        border: 1px solid rgba(254, 123, 28, 0.35);
+        border-bottom-right-radius: 6px;
+      }
+      .c-typing {
+        position: absolute;
+        right: 0;
+        top: 0;
+        display: flex;
+        gap: 5px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--hair-d);
+        opacity: 0;
+      }
+      .c-typing i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted-dark);
+      }
+      .c-ok {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 14px;
+        color: #fff;
+      }
+      .c-ok svg {
+        color: var(--brand);
+        flex: none;
+      }
+      .run .c-in {
+        animation: fadeUp 0.4s var(--eo) both;
+      }
+      .run .c-typing {
+        animation: typingShow 1s linear 0.45s both;
+      }
+      .run .c-typing i {
+        animation: blink 0.6s ease-in-out 3 alternate;
+      }
+      .run .c-typing i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .run .c-typing i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .run .c-reply {
+        animation: fadeUp 0.45s var(--eo) 1.45s both;
+      }
+      .run .c-ok {
+        animation: fadeUp 0.4s var(--eo) 2s both;
+      }
+      @keyframes typingShow {
+        0% {
+          opacity: 0;
+        }
+        15%,
+        85% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes blink {
+        from {
+          opacity: 0.35;
+          transform: translateY(0);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(-3px);
+        }
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 140px;
+      }
+      .bar {
+        flex: 1;
+        min-width: 0;
+        border-radius: 6px 6px 2px 2px;
+        background: rgba(255, 255, 255, 0.16);
+        transform-origin: bottom;
+      }
+      .bar.hi {
+        background: var(--brand);
+      }
+      .run .bar {
+        animation: grow 0.8s var(--eo) both;
+        animation-delay: calc(var(--i) * 60ms);
+      }
+      @keyframes grow {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: none;
+        }
+      }
+      .s-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--hair-d);
+      }
+      .s-item + .s-item {
+        margin-top: 8px;
+      }
+      .sw {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .run .s-item {
+        animation: slideIn 0.5s var(--eo) both;
+        animation-delay: calc(var(--i) * 140ms);
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(28px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .s-pay {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .run .s-pay {
+        animation: payPulse 0.7s ease-out 1.5s 2;
+      }
+      @keyframes payPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(254, 123, 28, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0 14px rgba(254, 123, 28, 0);
+        }
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 6px;
+      }
+      .f-node {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--brand);
+        background: rgba(254, 123, 28, 0.1);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 0 20px -8px rgba(254, 123, 28, 0.7);
+      }
+      .f-node .fd {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand);
+      }
+      .f-arr {
+        color: rgba(255, 255, 255, 0.35);
+        display: inline-flex;
+      }
+      .run .f-node {
+        animation: light 0.35s ease-out both;
+        animation-delay: calc(var(--i) * 340ms + 150ms);
+      }
+      @keyframes light {
+        from {
+          border-color: rgba(255, 255, 255, 0.12);
+          background: transparent;
+          color: #a9b0bc;
+          box-shadow: none;
+        }
+      }
+      .run .f-done {
+        animation: fadeUp 0.4s var(--eo) 1.95s both;
+      }
+      .f-log {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--muted-dark);
+      }
+
+      /* Testimonials */
+
+      /* Services */
+      .noscroll {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .noscroll::-webkit-scrollbar {
+        display: none;
+      }
+      .svc .go {
+        transition:
+          transform 0.25s ease,
+          color 0.25s ease;
+      }
+      @media (hover: hover) {
+        .svc:hover .go {
+          transform: translateX(4px);
+          color: var(--brand-ink);
+        }
+      }
+      .svis {
+        position: relative;
+        height: 188px;
+        border-radius: 18px;
+        overflow: hidden;
+        padding: 18px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background:
+          radial-gradient(
+            120% 90% at 100% 0%,
+            rgba(254, 123, 28, 0.2),
+            transparent 55%
+          ),
+          var(--panel);
+      }
+      .svis .bub {
+        font-size: 14px;
+        padding: 8px 12px;
+        max-width: 86%;
+      }
+      .run .sv-a {
+        animation: fadeUp 0.45s var(--eo) both;
+        animation-delay: calc(var(--i) * 200ms);
+      }
+      .f-node.sm {
+        height: 36px;
+        padding: 0 11px;
+      }
+      .api-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--hair-d);
+        font-size: 14px;
+      }
+      .api-row + .api-row {
+        margin-top: 6px;
+      }
+      .api-row .m {
+        width: 40px;
+        flex: none;
+        font-weight: 700;
+        color: var(--brand);
+      }
+      .api-row .p {
+        flex: 1;
+        min-width: 0;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .api-row .ok {
+        flex: none;
+        color: #ffd3b0;
+        font-weight: 600;
+      }
+      .up {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 44px;
+      }
+      .up .bar {
+        border-radius: 3px;
+      }
+
+      /* Process */
+      .proc-box {
+        position: relative;
+        background: #fff;
+        border: 1px solid var(--hair-p);
+        border-radius: 32px;
+        box-shadow: 0 40px 80px -50px rgba(3, 7, 25, 0.3);
+        overflow: hidden;
+      }
+      .proc-line {
+        position: absolute;
+        left: 31px;
+        top: 0;
+        height: 0;
+        width: 2px;
+        background: var(--hair-p);
+      }
+      .proc-fill {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(var(--brand), var(--brand-ink));
+        transform-origin: top;
+        transform: scaleY(var(--p, 0));
+      }
+      .pstep {
+        position: relative;
+        display: grid;
+        gap: 14px;
+        padding: 28px 20px 28px 64px;
+        border-top: 1px solid var(--hair-p);
+        transition: background-color 0.3s ease;
+      }
+      .pstep:first-child {
+        border-top: 0;
+      }
+      @media (hover: hover) {
+        .pstep:hover {
+          background: #fcfaf7;
+        }
+      }
+      .pnod {
+        position: absolute;
+        left: 20px;
+        top: 33px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid rgba(3, 7, 25, 0.22);
+        z-index: 1;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .pnod::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(3, 7, 25, 0.22);
+        transition: background-color 0.3s ease;
+      }
+      .pstep.passed .pnod {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 6px rgba(254, 123, 28, 0.15);
+      }
+      .pstep.passed .pnod::after {
+        background: var(--brand);
+      }
+      .pnum {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 44px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(3, 7, 25, 0.3);
+        transition:
+          color 0.4s ease,
+          -webkit-text-stroke-color 0.4s ease;
+      }
+      .pstep.passed .pnum {
+        color: var(--brand-ink);
+        -webkit-text-stroke-color: var(--brand-ink);
+      }
+      .plabel {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted-paper);
+      }
+      .tpill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 12px 0 4px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-p);
+        background: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .tpill .s {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--gt);
+        color: var(--gs);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+      }
+      @media (min-width: 768px) {
+        .pstep {
+          padding: 36px 36px 36px 96px;
+        }
+        .pnod {
+          left: 36px;
+          top: 44px;
+        }
+        .proc-line {
+          left: 47px;
+        }
+        .pnum {
+          font-size: 56px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .pstep {
+          grid-template-columns: 112px minmax(0, 1.15fr) minmax(0, 1fr);
+          gap: 40px;
+          align-items: start;
+        }
+      }
+
+      /* Stack tiles */
+      .tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 122px;
+        padding: 12px 12px 14px;
+        border-radius: 18px;
+        background: var(--gt);
+        border: 1px solid transparent;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .tile::after {
+        content: "";
+        position: absolute;
+        right: 12px;
+        top: 14px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gc);
+      }
+      .t-i {
+        font-size: 14px;
+        color: var(--muted-paper);
+        line-height: 1;
+      }
+      .t-sym {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--gs);
+      }
+      .t-name {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--ink);
+      }
+      @media (hover: hover) {
+        .tile:hover {
+          transform: translateY(-4px);
+          border-color: var(--gc);
+          box-shadow: 0 16px 32px -20px var(--gc);
+        }
+      }
+      #stack-grid[data-hl="fe"] .tile[data-g="fe"],
+      #stack-grid[data-hl="be"] .tile[data-g="be"],
+      #stack-grid[data-hl="ai"] .tile[data-g="ai"],
+      #stack-grid[data-hl="bz"] .tile[data-g="bz"] {
+        transform: translateY(-4px);
+        border-color: var(--gc);
+        box-shadow: 0 16px 32px -20px var(--gc);
+      }
+      .lgd.lgd {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--hair-p);
+        background: #fff;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.25s ease;
+      }
+      .lgd .d {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .lgd[aria-pressed="true"],
+      .lgd:hover {
+        border-color: var(--ink);
+      }
+
+      /* Engagement */
+      .spot {
+        position: relative;
+        overflow: hidden;
+      }
+      .spot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(
+          380px circle at var(--x, 50%) var(--y, 0%),
+          rgba(254, 123, 28, 0.14),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .spot:hover::before {
+        opacity: 1;
+      }
+      .spot > * {
+        position: relative;
+      }
+      @property --ga {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      .feat {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(var(--panel), var(--panel)) padding-box,
+          conic-gradient(
+              from var(--ga),
+              rgba(254, 123, 28, 0.18),
+              rgba(254, 123, 28, 0.95) 10%,
+              rgba(254, 123, 28, 0.18) 22%,
+              rgba(255, 255, 255, 0.1) 50%,
+              rgba(254, 123, 28, 0.18) 80%
+            )
+            border-box;
+      }
+      .motion .feat {
+        animation: spinGlow 6s linear infinite;
+      }
+      @keyframes spinGlow {
+        to {
+          --ga: 360deg;
+        }
+      }
+      .bul li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .bul svg {
+        flex: none;
+        margin-top: 4px;
+        color: var(--brand);
+      }
+
+      /* FAQ */
+      .faq-q.faq-q {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: 16px;
+        min-height: 64px;
+        padding: 20px 0;
+        text-align: left;
+        background: transparent;
+        cursor: pointer;
+      }
+      .faq-n {
+        flex: none;
+        width: 32px;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--muted-paper);
+        padding-top: 2px;
+        transition: color 0.25s ease;
+      }
+      .faq-i.open .faq-n {
+        color: var(--brand-ink);
+      }
+      .faq-pm {
+        flex: none;
+        position: relative;
+        width: 28px;
+        height: 28px;
+        margin-left: auto;
+        border-radius: 50%;
+        border: 1px solid var(--hair-p);
+      }
+      .faq-pm::before,
+      .faq-pm::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 11px;
+        height: 1.5px;
+        background: var(--ink);
+        transform: translate(-50%, -50%);
+        transition: transform 0.25s ease;
+      }
+      .faq-pm::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      .faq-i.open .faq-pm::after {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      .faq-a {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease;
+      }
+      .faq-a > div {
+        overflow: hidden;
+        visibility: hidden;
+        transition: visibility 0s linear 0.3s;
+      }
+      .faq-i.open .faq-a {
+        grid-template-rows: 1fr;
+      }
+      .faq-i.open .faq-a > div {
+        visibility: visible;
+        transition: none;
+      }
+
+      /* CTA composer */
+      .tchip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(3, 7, 25, 0.18);
+        background: #fff;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+        user-select: none;
+      }
+      .tchip:hover {
+        border-color: var(--ink);
+      }
+      input:checked + .tchip {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      input:focus-visible + .tchip {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .tarea {
+        width: 100%;
+        min-height: 104px;
+        resize: vertical;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(3, 7, 25, 0.18);
+        background: #fff;
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.5;
+        color-scheme: light;
+      }
+      .tarea::placeholder {
+        color: #5b635e;
+      }
+      .tarea:focus {
+        border-color: var(--ink);
+      }
+
+      /* Footer */
+      .flink {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--muted-dark);
+        font-size: 15px;
+        transition: color 0.25s ease;
+      }
+      .flink:hover {
+        color: #fff;
+      }
+
+      /* Reduced motion: final states, nothing hidden */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-ink"
+      >Skip to content</a
+    >
+
+    <!-- ============ NAVBAR (reusable) ============ -->
+    <header class="nav" id="top">
+      <div class="wrap flex h-16 items-center justify-between gap-4">
+        <a
+          href="#top"
+          class="inline-flex min-h-[44px] items-center gap-2 font-display text-[22px] font-extrabold tracking-tight text-white"
+          aria-label="Suman, home"
+        >
+          Suman<span
+            class="mt-2 inline-block h-2 w-2 rounded-full bg-brand"
+            aria-hidden="true"
+          ></span>
+        </a>
+        <nav aria-label="Main" class="hidden lg:block">
+          <ul class="flex items-center gap-1">
+            <li>
+              <a class="nav-link" href="#top" aria-current="page">Home</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#" data-page="services.html"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#" data-page="projects.html"
+                >Projects</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#" data-page="case-studies.html"
+                >Case Studies</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#" data-page="about.html">About</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="#contact" class="btn btn-brand btn-sm hidden sm:inline-flex"
+            >Start a project</a
+          >
+          <button
+            type="button"
+            id="navBtn"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[.12] text-white lg:hidden"
+            aria-expanded="false"
+            aria-controls="mnav"
+            aria-label="Open menu"
+          >
+            <svg
+              class="ic-open"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg
+              class="ic-close hidden"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mnav" class="mnav border-t border-white/[.08] bg-ink lg:hidden">
+        <nav aria-label="Mobile" class="wrap pb-6 pt-2">
+          <a href="#top" aria-current="page"
+            >Home <span class="pdot" aria-hidden="true"></span
+          ></a>
+          <a href="#" data-page="services.html">Services</a>
+          <a href="#" data-page="projects.html">Projects</a>
+          <a href="#" data-page="case-studies.html">Case Studies</a>
+          <a href="#" data-page="about.html">About</a>
+          <a
+            href="#contact"
+            class="btn btn-brand mt-6 w-full !border-0 !text-[16px]"
+            >Start a project</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ 5.1 HERO ============ -->
+      <section class="sec-ink tex overflow-hidden" aria-labelledby="hero-h">
+        <div class="wrap relative pb-8 pt-10 md:pt-16 lg:pb-24 lg:pt-20">
+          <div
+            class="glow-bg hidden lg:block"
+            style="right: -120px; top: -60px"
+            aria-hidden="true"
+          ></div>
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p
+                class="hin inline-flex min-h-[36px] items-center gap-2.5 rounded-full border border-white/[.12] bg-white/[.03] px-4 text-[14px] font-medium text-white"
+                style="--d: 0ms"
+              >
+                <span class="pdot" aria-hidden="true"></span>Open for new
+                projects
+              </p>
+              <h1 id="hero-h" class="h-display h1 mt-5 text-white md:mt-7">
+                <span class="rise hl" style="--i: 0"
+                  ><span>I build systems</span></span
+                >
+                <span class="rise hl" style="--i: 1"
+                  ><span class="text-brand">that work</span></span
+                >
+                <span class="rise hl" style="--i: 2"
+                  ><span>on their own.</span></span
+                >
+              </h1>
+              <p
+                class="hin mt-5 max-w-[560px] text-[17px] leading-relaxed text-muted-dark md:mt-7 md:text-[18px]"
+                style="--d: 250ms"
+              >
+                Full-stack developer and automation engineer. I turn slow manual
+                work into AI-powered products your team never has to touch.
+              </p>
+              <div
+                class="hin mt-6 flex flex-wrap gap-3 md:mt-8"
+                style="--d: 330ms"
+              >
+                <a href="#work" class="btn btn-brand"
+                  >See my work
+                  <svg
+                    class="arr"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
+                <a href="#contact" class="btn btn-ghost-d">Start a project</a>
+              </div>
+
+              <!-- Mobile mini pipeline -->
+              <div class="hin mt-5 lg:hidden" style="--d: 400ms">
+                <div
+                  class="mini"
+                  id="mini"
+                  role="img"
+                  aria-label="Lead pipeline: form, AI read, scored 92, saved to CRM, reply sent"
+                >
+                  <span class="mchip" data-state="done"
+                    ><svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg
+                    >Form</span
+                  >
+                  <span class="mlink"></span>
+                  <span class="mchip" data-state="done"
+                    ><svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg
+                    >AI</span
+                  >
+                  <span class="mlink"></span>
+                  <span class="mchip" data-state="done"
+                    ><svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg
+                    >92</span
+                  >
+                  <span class="mlink"></span>
+                  <span class="mchip" data-state="done"
+                    ><svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg
+                    >CRM</span
+                  >
+                  <span class="mlink"></span>
+                  <span class="mchip" data-state="done"
+                    ><svg
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 6.2l2.3 2.3 4.7-5" /></svg
+                    >Reply</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="hin mt-6 flex items-center gap-4 md:mt-9"
+                style="--d: 420ms"
+              >
+                <div class="flex -space-x-3" aria-hidden="true">
+                  <span
+                    class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-[#1D2433] text-[14px] font-semibold text-white"
+                    >DR</span
+                  >
+                  <span
+                    class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-[#2A2F45] text-[14px] font-semibold text-white"
+                    >PS</span
+                  >
+                  <span
+                    class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-brand text-[14px] font-semibold text-ink"
+                    >MB</span
+                  >
+                </div>
+                <p class="text-[15px] leading-snug text-muted-dark">
+                  <span
+                    class="inline-flex items-center gap-1 font-semibold text-white"
+                    ><svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="#FE7B1C"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"
+                      /></svg
+                    >5.0 rating</span
+                  >
+                  <span aria-hidden="true"> · </span>780+ projects delivered
+                </p>
+              </div>
+            </div>
+
+            <!-- Desktop pipeline card -->
+            <div class="hidden lg:col-span-5 lg:block">
+              <div
+                class="hin pcard relative p-5 xl:p-6"
+                style="--d: 200ms"
+                id="pipe"
+              >
+                <div class="mb-5 flex items-center justify-between px-1">
+                  <p class="text-[15px] font-medium text-white">
+                    lead-pipeline
+                  </p>
+                  <span
+                    class="inline-flex items-center gap-2 rounded-full border border-white/[.10] px-3 py-1 text-[14px] font-medium text-white"
+                    ><span class="pdot" aria-hidden="true"></span>Live</span
+                  >
+                </div>
+                <div class="plist" id="plist">
+                  <span class="pline" aria-hidden="true"></span>
+                  <span class="ppulse" id="ppulse" aria-hidden="true"></span>
+                  <ol aria-label="Lead pipeline steps">
+                    <li class="pnode" data-state="done">
+                      <span class="pico" aria-hidden="true"
+                        ><span class="n">1</span><span class="a"></span
+                        ><svg
+                          class="c"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ></span>
+                      <div class="min-w-0">
+                        <p class="ptitle">Form submitted</p>
+                        <p class="pstat">
+                          <span class="w">Waiting</span
+                          ><span class="l">New lead: demo request</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="pnode" data-state="done">
+                      <span class="pico" aria-hidden="true"
+                        ><span class="n">2</span><span class="a"></span
+                        ><svg
+                          class="c"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ></span>
+                      <div class="min-w-0">
+                        <p class="ptitle">AI read it</p>
+                        <p class="pstat">
+                          <span class="w">Waiting</span
+                          ><span class="l">Intent: wants a quote</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="pnode" data-state="done">
+                      <span class="pico" aria-hidden="true"
+                        ><span class="n">3</span><span class="a"></span
+                        ><svg
+                          class="c"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ></span>
+                      <div class="min-w-0">
+                        <p class="ptitle">Scored 92/100</p>
+                        <p class="pstat">
+                          <span class="w">Waiting</span
+                          ><span class="l">High fit, budget matches</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="pnode" data-state="done">
+                      <span class="pico" aria-hidden="true"
+                        ><span class="n">4</span><span class="a"></span
+                        ><svg
+                          class="c"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ></span>
+                      <div class="min-w-0">
+                        <p class="ptitle">Saved to CRM</p>
+                        <p class="pstat">
+                          <span class="w">Waiting</span
+                          ><span class="l">Deal created, owner set</span>
+                        </p>
+                      </div>
+                    </li>
+                    <li class="pnode" data-state="done">
+                      <span class="pico" aria-hidden="true"
+                        ><span class="n">5</span><span class="a"></span
+                        ><svg
+                          class="c"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                      ></span>
+                      <div class="min-w-0">
+                        <p class="ptitle">Reply sent, team told</p>
+                        <p class="pstat">
+                          <span class="w">Waiting</span
+                          ><span class="l">Email out, Slack ping</span>
+                        </p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                <p
+                  class="mt-5 border-t border-white/[.08] px-1 pt-4 text-[15px] text-muted-dark"
+                >
+                  Handled in
+                  <span class="tnum font-semibold text-brand"
+                    ><span id="psec">4.2</span> s</span
+                  >. No human touched it.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.2 TRUST ============ -->
+      <section class="sec-ink pb-16 md:pb-28" aria-label="Track record">
+        <div class="wrap">
+          <div
+            class="rv overflow-hidden rounded-[28px] border border-white/[.08] bg-panel"
+          >
+            <dl class="stats grid grid-cols-2 md:grid-cols-4">
+              <div>
+                <dt class="sr-only">Projects delivered</dt>
+                <dd
+                  class="h-display tnum text-[46px] leading-none text-brand md:text-[56px]"
+                  data-count="780"
+                  data-suf="+"
+                >
+                  780+
+                </dd>
+                <dd class="mt-2 text-[15px] text-muted-dark">
+                  Projects delivered
+                </dd>
+              </div>
+              <div>
+                <dt class="sr-only">Years experience</dt>
+                <dd
+                  class="h-display tnum text-[46px] leading-none text-brand md:text-[56px]"
+                  data-count="6"
+                  data-suf="+"
+                >
+                  6+
+                </dd>
+                <dd class="mt-2 text-[15px] text-muted-dark">
+                  Years experience
+                </dd>
+              </div>
+              <div>
+                <dt class="sr-only">Average rating</dt>
+                <dd
+                  class="h-display tnum text-[46px] leading-none text-brand md:text-[56px]"
+                  data-count="5"
+                  data-dec="1"
+                >
+                  5.0
+                </dd>
+                <dd class="mt-2 text-[15px] text-muted-dark">Average rating</dd>
+              </div>
+              <div>
+                <dt class="sr-only">Repeat clients</dt>
+                <dd
+                  class="h-display tnum text-[46px] leading-none text-brand md:text-[56px]"
+                  data-count="98"
+                  data-suf="%"
+                >
+                  98%
+                </dd>
+                <dd class="mt-2 text-[15px] text-muted-dark">Repeat clients</dd>
+              </div>
+            </dl>
+            <div class="grid border-t border-white/[.08] md:grid-cols-2">
+              <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 md:px-7 md:py-5"
+              >
+                <span
+                  class="grid h-10 w-10 place-items-center rounded-full bg-[#1DBF73] font-display text-[15px] font-extrabold text-ink"
+                  aria-hidden="true"
+                  >fi</span
+                >
+                <p class="text-[15px] text-white">
+                  <span class="font-semibold">Fiverr</span>
+                  <span class="text-muted-dark">· 5.0 ★ · 500+ jobs</span>
+                </p>
+                <a href="#" class="tlink ml-auto text-white"
+                  >View profile <span class="arr" aria-hidden="true">→</span
+                  ><span class="sr-only"> on Fiverr</span></a
+                >
+              </div>
+              <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[.08] px-5 py-4 md:border-l md:border-t-0 md:px-7 md:py-5"
+              >
+                <span
+                  class="grid h-10 w-10 place-items-center rounded-full bg-[#14A800] font-display text-[15px] font-extrabold text-white"
+                  aria-hidden="true"
+                  >Up</span
+                >
+                <p class="text-[15px] text-white">
+                  <span class="font-semibold">Upwork</span>
+                  <span class="text-muted-dark">· 5.0 ★ · 280+ jobs</span>
+                </p>
+                <a href="#" class="tlink ml-auto text-white"
+                  >View profile <span class="arr" aria-hidden="true">→</span
+                  ><span class="sr-only"> on Upwork</span></a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="rv mt-10 md:mt-14" style="--d: 80ms">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="text-[15px] font-medium text-muted-dark">
+                Trusted by teams in the US, Europe and Australia
+              </p>
+              <button
+                type="button"
+                class="mq-toggle"
+                data-mq="logos"
+                aria-pressed="false"
+              >
+                <svg
+                  class="i-pause"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" /></svg
+                ><svg
+                  class="i-play hidden"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M7 5l12 7-12 7z" /></svg
+                ><span>Pause logos</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          id="logos"
+          class="mq mt-6"
+          role="region"
+          aria-label="Client logos (placeholders)"
+        >
+          <div class="mq-track" style="--dur: 46s"></div>
+          <div class="mq-track rev" style="--dur: 52s"></div>
+        </div>
+      </section>
+
+      <!-- ============ 5.3 SELECTED WORK ============ -->
+      <section
+        id="work"
+        class="sec-paper on-paper py-16 md:py-28"
+        aria-labelledby="work-h"
+      >
+        <div class="wrap">
+          <div
+            class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          >
+            <div class="max-w-[760px]">
+              <h2 id="work-h" class="h-display h2 rise rh">
+                <span>Products that already run on their own.</span>
+              </h2>
+              <p class="rv mt-4 max-w-[560px] text-[17px] text-muted-paper">
+                Four recent builds. Pick one to see how it works and what it
+                changed.
+              </p>
+            </div>
+            <a
+              href="#"
+              data-page="projects.html"
+              class="tlink rv shrink-0 text-muted-paper hover:text-ink"
+              >View all projects
+              <span class="arr" aria-hidden="true">→</span></a
+            >
+          </div>
+
+          <!-- Desktop tabs -->
+          <div class="mt-10 hidden gap-8 lg:grid lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <div
+                class="wtabs rv flex flex-col gap-2"
+                role="tablist"
+                aria-label="Projects"
+                aria-orientation="vertical"
+                id="wtabs"
+              ></div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="wstage rv" id="wstage" style="--d: 80ms"></div>
+            </div>
+          </div>
+
+          <!-- Mobile cards -->
+          <div class="mt-8 grid gap-5 lg:hidden" id="wmobile"></div>
+        </div>
+      </section>
+
+      <!-- ============ 5.4 TESTIMONIALS ============ -->
+      <section
+        class="sec-ink tex overflow-hidden py-16 md:py-28"
+        aria-labelledby="rev-h"
+      >
+        <div class="wrap">
+          <div
+            class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          >
+            <div class="max-w-[720px]">
+              <h2 id="rev-h" class="h-display h2 rise rh">
+                <span>What clients say after launch.</span>
+              </h2>
+              <p class="rv mt-4 max-w-[520px] text-[17px] text-muted-dark">
+                Short notes from founders and teams once their projects went
+                live.
+              </p>
+            </div>
+            <div class="rv flex flex-wrap gap-3">
+              <span
+                class="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/[.10] bg-panel px-4 text-[15px]"
+                ><span
+                  class="grid h-7 w-7 place-items-center rounded-full bg-[#1DBF73] text-[14px] font-extrabold text-ink"
+                  aria-hidden="true"
+                  >fi</span
+                ><span class="font-semibold text-white">5.0</span
+                ><span class="text-muted-dark">on Fiverr</span></span
+              >
+              <span
+                class="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/[.10] bg-panel px-4 text-[15px]"
+                ><span
+                  class="grid h-7 w-7 place-items-center rounded-full bg-[#14A800] text-[14px] font-extrabold text-white"
+                  aria-hidden="true"
+                  >Up</span
+                ><span class="font-semibold text-white">5.0</span
+                ><span class="text-muted-dark">on Upwork</span></span
+              >
+            </div>
+          </div>
+        </div>
+        <div
+          id="revmq"
+          class="mq mt-10 md:mt-14"
+          role="region"
+          aria-label="Client reviews"
+          style="--gap: 20px"
+        >
+          <div class="mq-track" style="--dur: 95s"></div>
+          <div class="mq-track rev" style="--dur: 110s"></div>
+        </div>
+        <div
+          class="wrap mt-6 flex flex-wrap items-center justify-between gap-3"
+        >
+          <p class="text-[14px] text-muted-dark">
+            Placeholder reviews for this prototype. Hover a card to pause.
+          </p>
+          <button
+            type="button"
+            class="mq-toggle"
+            data-mq="revmq"
+            aria-pressed="false"
+          >
+            <svg
+              class="i-pause"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" /></svg
+            ><svg
+              class="i-play hidden"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M7 5l12 7-12 7z" /></svg
+            ><span>Pause reviews</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ 5.5 SERVICES ============ -->
+      <section
+        class="sec-paper on-paper overflow-hidden py-16 md:py-28"
+        aria-labelledby="svc-h"
+      >
+        <div class="wrap">
+          <div
+            class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          >
+            <div class="max-w-[720px]">
+              <h2 id="svc-h" class="h-display h2 rise rh">
+                <span>What I can build for you.</span>
+              </h2>
+              <p class="rv mt-4 max-w-[560px] text-[17px] text-muted-paper">
+                Six things I build most. Each one ships with a fixed scope, a
+                clear timeline and a person you can message.
+              </p>
+            </div>
+            <a
+              href="#"
+              data-page="services.html"
+              class="tlink rv shrink-0 text-muted-paper hover:text-ink"
+              >All services <span class="arr" aria-hidden="true">→</span></a
+            >
+          </div>
+          <p class="mt-6 text-[14px] font-medium text-muted-paper md:hidden">
+            Swipe to see all six →
+          </p>
+
+          <div
+            class="noscroll -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 [scroll-padding-inline:20px] md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+            data-stagger
+          >
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <div class="sv-a bub bub-in text-white" style="--i: 0">
+                  Can I move to the Pro plan?
+                </div>
+                <div
+                  class="sv-a bub bub-ai mt-2 self-end text-white"
+                  style="--i: 1"
+                >
+                  Done. You're on Pro from today.
+                </div>
+                <p
+                  class="sv-a mt-2 inline-flex items-center gap-1.5 self-end text-[14px] text-[#FFD3B0]"
+                  style="--i: 2"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Approved by a person
+                </p>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    AI Agents
+                  </h3>
+                  <span class="chip chip-p !bg-paper">2–4 weeks</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Agents that read, decide and act inside your tools, with a
+                  person approving what matters.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">
+                  Support agents · Sales assistants · Ops copilots
+                </p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <div class="flex items-end justify-between gap-3">
+                  <div>
+                    <p class="ml">Monthly revenue</p>
+                    <p
+                      class="tnum mt-1 font-display text-[28px] font-extrabold leading-none"
+                    >
+                      $48.2k
+                    </p>
+                  </div>
+                  <span class="mtag">+18%</span>
+                </div>
+                <div class="bars mt-4" style="height: 76px">
+                  <span class="bar" style="--i: 0; height: 38%"></span
+                  ><span class="bar" style="--i: 1; height: 52%"></span
+                  ><span class="bar" style="--i: 2; height: 45%"></span
+                  ><span class="bar" style="--i: 3; height: 61%"></span
+                  ><span class="bar" style="--i: 4; height: 57%"></span
+                  ><span class="bar" style="--i: 5; height: 72%"></span
+                  ><span class="bar" style="--i: 6; height: 84%"></span
+                  ><span class="bar hi" style="--i: 7; height: 100%"></span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    SaaS Development
+                  </h3>
+                  <span class="chip chip-p !bg-paper">6–10 weeks</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Web apps from first login to billing, built on Next.js,
+                  Postgres and Stripe.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">
+                  MVPs · Dashboards · Billing and roles
+                </p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <div
+                  class="rounded-xl border border-white/[.10] bg-white/[.03] p-3"
+                >
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-white/20"></span
+                    ><span class="h-2 w-2 rounded-full bg-white/20"></span
+                    ><span class="h-2 w-2 rounded-full bg-white/20"></span
+                    ><span class="ml-2 h-2 flex-1 rounded bg-white/10"></span>
+                  </div>
+                  <div
+                    class="sv-a mt-3 h-3 w-3/4 rounded bg-white/80"
+                    style="--i: 0"
+                  ></div>
+                  <div
+                    class="sv-a mt-2 h-3 w-1/2 rounded bg-white/30"
+                    style="--i: 1"
+                  ></div>
+                  <div class="sv-a mt-3 flex gap-2" style="--i: 2">
+                    <span class="h-6 w-20 rounded-full bg-brand"></span
+                    ><span
+                      class="h-6 w-16 rounded-full border border-white/25"
+                    ></span>
+                  </div>
+                </div>
+                <div
+                  class="sv-a mt-3 flex items-center justify-between"
+                  style="--i: 3"
+                >
+                  <span class="ml">Mobile speed</span
+                  ><span class="mtag">98 / 100</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    Websites &amp; shops
+                  </h3>
+                  <span class="chip chip-p !bg-paper">1–3 weeks</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Fast sites and online shops that turn visitors into buyers.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">
+                  Next.js · Shopify · WordPress
+                </p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <p class="ml">New order received</p>
+                <div class="flow mt-3">
+                  <span class="f-node sm" style="--i: 0"
+                    ><span class="fd"></span>Shop</span
+                  ><span class="f-node sm" style="--i: 1"
+                    ><span class="fd"></span>Invoice</span
+                  ><span class="f-node sm" style="--i: 2"
+                    ><span class="fd"></span>CRM</span
+                  ><span class="f-node sm" style="--i: 3"
+                    ><span class="fd"></span>Slack</span
+                  >
+                </div>
+                <p class="sv-a mt-3 text-[14px] text-[#FFD3B0]" style="--i: 5">
+                  4 apps updated, no one lifted a finger
+                </p>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    Automation
+                  </h3>
+                  <span class="chip chip-p !bg-paper">1–2 weeks</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Connect your apps so orders, leads and reports move on their
+                  own.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">n8n · Make · Zapier</p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <div class="sv-a api-row" style="--i: 0">
+                  <span class="m">POST</span
+                  ><span class="p">/webhooks/stripe</span
+                  ><span class="ok">200</span>
+                </div>
+                <div class="sv-a api-row" style="--i: 1">
+                  <span class="m">GET</span><span class="p">/api/orders</span
+                  ><span class="ok">200</span>
+                </div>
+                <div class="sv-a api-row" style="--i: 2">
+                  <span class="m">PUT</span><span class="p">/crm/contacts</span
+                  ><span class="ok">200</span>
+                </div>
+                <p class="sv-a ml mt-2" style="--i: 3">
+                  3 apps in sync · 41 ms average
+                </p>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    API Integrations
+                  </h3>
+                  <span class="chip chip-p !bg-paper">1–2 weeks</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Make your CRM, payments and tools share the same data.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">
+                  CRMs · Payments · Webhooks
+                </p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-page="services.html"
+              class="svc card-l lift rv flex w-[84vw] max-w-[340px] flex-none snap-start flex-col p-2 md:w-auto md:max-w-none"
+              data-play
+            >
+              <div class="svis" aria-hidden="true">
+                <div class="flex items-end justify-between gap-3">
+                  <div>
+                    <p class="ml">Uptime, last 30 days</p>
+                    <p
+                      class="tnum mt-1 font-display text-[28px] font-extrabold leading-none"
+                    >
+                      99.98%
+                    </p>
+                  </div>
+                  <span class="mtag">Backups daily</span>
+                </div>
+                <div class="up mt-4" id="upbars"></div>
+              </div>
+              <div class="flex flex-1 flex-col p-4 md:p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display text-[24px] font-bold tracking-tight">
+                    Maintenance
+                  </h3>
+                  <span class="chip chip-p !bg-paper">Monthly</span>
+                </div>
+                <p class="mt-2 text-[16px] text-muted-paper">
+                  Updates, fixes and new features every month, with a short
+                  report.
+                </p>
+                <p class="mt-3 text-[15px] font-medium">
+                  Uptime · Security · Small features
+                </p>
+                <span
+                  class="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold"
+                  >Explore <span aria-hidden="true">→</span></span
+                >
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.6 WHY ME ============ -->
+      <section class="sec-ink tex py-16 md:py-28" aria-labelledby="why-h">
+        <div class="wrap">
+          <div class="max-w-[760px]">
+            <h2 id="why-h" class="h-display h2 rise rh">
+              <span>Why teams hire me instead of an agency.</span>
+            </h2>
+          </div>
+          <div
+            class="mt-6 grid gap-10 md:mt-10 md:grid-cols-3 md:gap-8"
+            data-stagger
+          >
+            <div class="rv border-t border-white/[.10] pt-6">
+              <p class="font-display text-[15px] font-bold text-brand">01</p>
+              <p class="mt-4 text-[15px] font-medium text-muted-dark">
+                Slow replies cost deals
+              </p>
+              <p
+                class="mt-2 font-display text-[26px] font-bold leading-[1.2] tracking-tight text-white md:text-[28px]"
+              >
+                Every lead gets an answer in seconds, day or night.
+              </p>
+            </div>
+            <div class="rv border-t border-white/[.10] pt-6">
+              <p class="font-display text-[15px] font-bold text-brand">02</p>
+              <p class="mt-4 text-[15px] font-medium text-muted-dark">
+                Tools that don't talk
+              </p>
+              <p
+                class="mt-2 font-display text-[26px] font-bold leading-[1.2] tracking-tight text-white md:text-[28px]"
+              >
+                One connected system instead of five disconnected apps.
+              </p>
+            </div>
+            <div class="rv border-t border-white/[.10] pt-6">
+              <p class="font-display text-[15px] font-bold text-brand">03</p>
+              <p class="mt-4 text-[15px] font-medium text-muted-dark">
+                Agencies that disappear
+              </p>
+              <p
+                class="mt-2 font-display text-[26px] font-bold leading-[1.2] tracking-tight text-white md:text-[28px]"
+              >
+                One developer, direct chat, fixed scope, clear weekly updates.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.7 PROCESS ============ -->
+      <section
+        class="sec-paper on-paper py-16 md:py-28"
+        aria-labelledby="proc-h"
+      >
+        <div class="wrap">
+          <div
+            class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+          >
+            <div class="max-w-[720px]">
+              <h2 id="proc-h" class="h-display h2 rise rh">
+                <span>From first call to a system that runs.</span>
+              </h2>
+              <p class="rv mt-4 max-w-[560px] text-[17px] text-muted-paper">
+                Five clear steps. You always know what happens this week, which
+                tools I use and what you get.
+              </p>
+            </div>
+            <dl class="rv grid grid-cols-3 gap-2 sm:gap-3 lg:w-[480px]">
+              <div
+                class="rounded-2xl border border-ink/10 bg-white px-3 py-3 sm:px-4"
+              >
+                <dt class="text-[14px] text-muted-paper">Typical build</dt>
+                <dd
+                  class="mt-1 font-display text-[19px] font-bold sm:text-[21px]"
+                >
+                  6–8 weeks
+                </dd>
+              </div>
+              <div
+                class="rounded-2xl border border-ink/10 bg-white px-3 py-3 sm:px-4"
+              >
+                <dt class="text-[14px] text-muted-paper">Pricing</dt>
+                <dd
+                  class="mt-1 font-display text-[19px] font-bold sm:text-[21px]"
+                >
+                  Fixed
+                </dd>
+              </div>
+              <div
+                class="rounded-2xl border border-ink/10 bg-white px-3 py-3 sm:px-4"
+              >
+                <dt class="text-[14px] text-muted-paper">Demos</dt>
+                <dd
+                  class="mt-1 font-display text-[19px] font-bold sm:text-[21px]"
+                >
+                  Weekly
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="proc-box rv mt-8 md:mt-10" id="proc">
+            <span class="proc-line" aria-hidden="true"
+              ><span class="proc-fill"></span
+            ></span>
+            <ol id="proc-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.8 ENGAGEMENT ============ -->
+      <section class="sec-ink tex py-16 md:py-28" aria-labelledby="eng-h">
+        <div class="wrap">
+          <div class="max-w-[760px]">
+            <h2 id="eng-h" class="h-display h2 rise rh">
+              <span>Pick how we work together.</span>
+            </h2>
+          </div>
+          <div class="mt-6 grid gap-5 md:mt-10 lg:grid-cols-3" data-stagger>
+            <article class="spot card-d lift rv flex flex-col p-6 md:p-8">
+              <p
+                class="text-[14px] font-semibold uppercase tracking-[.14em] text-muted-dark"
+              >
+                One-off build
+              </p>
+              <h3
+                class="mt-3 font-display text-[24px] font-bold tracking-tight text-white"
+              >
+                Project
+              </h3>
+              <p class="mt-3 text-[16px] text-white">
+                A finished product or automation, delivered on a fixed scope and
+                price.
+              </p>
+              <p class="mt-4 text-[15px] text-muted-dark">
+                <span class="font-semibold text-white">Best for:</span> a clear
+                idea with a deadline.
+              </p>
+              <ul
+                class="bul mt-6 grid gap-3 border-t border-white/[.08] pt-6 text-[15px] text-white"
+              >
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Fixed price before we start
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >A demo link every week
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >30 days of fixes after launch
+                </li>
+              </ul>
+              <div class="mt-auto pt-6">
+                <a href="#contact" class="btn btn-ghost-d w-full"
+                  >Start a project</a
+                >
+              </div>
+            </article>
+            <article class="spot card-d feat rv flex flex-col p-6 md:p-8">
+              <div class="flex items-center justify-between gap-3">
+                <p
+                  class="text-[14px] font-semibold uppercase tracking-[.14em] text-muted-dark"
+                >
+                  Ongoing partner
+                </p>
+                <span
+                  class="rounded-full bg-brand px-3 py-1 text-[14px] font-semibold text-ink"
+                  >Most chosen</span
+                >
+              </div>
+              <h3
+                class="mt-3 font-display text-[24px] font-bold tracking-tight text-white"
+              >
+                Monthly
+              </h3>
+              <p class="mt-3 text-[16px] text-white">
+                A developer on call who keeps improving your product every
+                month.
+              </p>
+              <p class="mt-4 text-[15px] text-muted-dark">
+                <span class="font-semibold text-white">Best for:</span> growing
+                teams with a steady list of ideas.
+              </p>
+              <ul
+                class="bul mt-6 grid gap-3 border-t border-white/[.08] pt-6 text-[15px] text-white"
+              >
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Set hours each month
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Replies within one working day
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Monthly report of what shipped
+                </li>
+              </ul>
+              <div class="mt-auto pt-6">
+                <a href="#contact" class="btn btn-brand w-full">Book a call</a>
+              </div>
+            </article>
+            <article class="spot card-d lift rv flex flex-col p-6 md:p-8">
+              <p
+                class="text-[14px] font-semibold uppercase tracking-[.14em] text-muted-dark"
+              >
+                Fixed-price review
+              </p>
+              <h3
+                class="mt-3 font-display text-[24px] font-bold tracking-tight text-white"
+              >
+                Audit
+              </h3>
+              <p class="mt-3 text-[16px] text-white">
+                A clear report on what slows your site, app or workflows, and
+                what to fix first.
+              </p>
+              <p class="mt-4 text-[15px] text-muted-dark">
+                <span class="font-semibold text-white">Best for:</span> teams
+                unsure where to start.
+              </p>
+              <ul
+                class="bul mt-6 grid gap-3 border-t border-white/[.08] pt-6 text-[15px] text-white"
+              >
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >Speed, code and workflow review
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >A ranked list of fixes
+                </li>
+                <li>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                  >45-minute walkthrough call
+                </li>
+              </ul>
+              <div class="mt-auto pt-6">
+                <a href="#contact" class="btn btn-ghost-d w-full"
+                  >Request an audit</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.9 STACK ============ -->
+      <section
+        class="sec-paper on-paper py-16 md:py-28"
+        aria-labelledby="stack-h"
+      >
+        <div class="wrap">
+          <div
+            class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+          >
+            <div class="max-w-[720px]">
+              <h2 id="stack-h" class="h-display h2 rise rh">
+                <span>Tools I build with every day.</span>
+              </h2>
+              <p class="rv mt-4 max-w-[560px] text-[17px] text-muted-paper">
+                Proven, well-supported tools, so your product is easy to hand
+                over and grow. Pick a group to see it.
+              </p>
+            </div>
+            <div
+              class="rv flex flex-wrap gap-2"
+              id="stack-legend"
+              role="group"
+              aria-label="Highlight a group"
+            ></div>
+          </div>
+          <ul
+            id="stack-grid"
+            class="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 md:mt-10 md:grid-cols-5 lg:grid-cols-10"
+            aria-label="Tech stack"
+            data-stagger
+          ></ul>
+        </div>
+      </section>
+
+      <!-- ============ 5.10 ABOUT ============ -->
+      <section class="sec-ink tex py-16 md:py-28" aria-labelledby="about-h">
+        <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div
+            class="rv relative mx-auto w-full max-w-[460px] lg:col-span-5 lg:max-w-none"
+          >
+            <div class="aspect-[4/5] rounded-[40px] bg-brand p-3 md:p-4">
+              <div
+                class="relative grid h-full place-items-center overflow-hidden rounded-[30px] bg-[#FFE3CC]"
+                role="img"
+                aria-label="Portrait placeholder"
+              >
+                <svg
+                  viewBox="0 0 200 240"
+                  class="absolute bottom-0 h-[86%] w-auto text-ink"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="100" cy="78" r="44" />
+                  <path d="M14 240c4-58 40-94 86-94s82 36 86 94z" />
+                </svg>
+                <span
+                  class="absolute left-5 top-4 font-display text-[64px] font-extrabold leading-none text-ink/20"
+                  aria-hidden="true"
+                  >S</span
+                >
+              </div>
+            </div>
+            <div
+              class="absolute right-3 top-6 rounded-2xl border border-white/[.10] bg-panel px-4 py-3 shadow-xl md:-right-4"
+            >
+              <p
+                class="font-display text-[24px] font-extrabold leading-none text-brand"
+              >
+                6+
+              </p>
+              <p class="mt-1 text-[14px] text-white">years building</p>
+            </div>
+            <div
+              class="absolute bottom-6 left-3 rounded-2xl border border-white/[.10] bg-panel px-4 py-3 shadow-xl md:-left-4"
+            >
+              <p
+                class="font-display text-[24px] font-extrabold leading-none text-brand"
+              >
+                780+
+              </p>
+              <p class="mt-1 text-[14px] text-white">projects shipped</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <h2 id="about-h" class="h-display h2 rise rh">
+              <span>A developer who thinks like an operator.</span>
+            </h2>
+            <p
+              class="rv mt-5 max-w-[620px] text-[17px] leading-relaxed text-muted-dark md:text-[18px]"
+            >
+              I'm Suman, a full-stack developer and automation engineer. I help
+              founders and teams in the US, Europe and Australia replace manual
+              work with systems that run on their own. You talk to me directly,
+              from the first call to launch day.
+            </p>
+            <ol class="mt-8 border-t border-white/[.08]" data-stagger>
+              <li
+                class="rv grid gap-1 border-b border-white/[.08] py-5 sm:grid-cols-[140px_1fr] sm:gap-6"
+              >
+                <p class="tnum text-[15px] font-semibold text-brand">
+                  2025–2026
+                </p>
+                <div>
+                  <p class="font-display text-[19px] font-bold text-white">
+                    Automation &amp; AI engineer
+                  </p>
+                  <p class="mt-1 text-[16px] text-muted-dark">
+                    AI agents and automations that take repeat work off teams.
+                  </p>
+                </div>
+              </li>
+              <li
+                class="rv grid gap-1 border-b border-white/[.08] py-5 sm:grid-cols-[140px_1fr] sm:gap-6"
+              >
+                <p class="tnum text-[15px] font-semibold text-brand">
+                  2023–2025
+                </p>
+                <div>
+                  <p class="font-display text-[19px] font-bold text-white">
+                    Full-stack developer
+                  </p>
+                  <p class="mt-1 text-[16px] text-muted-dark">
+                    Custom SaaS apps and dashboards with Next.js, Laravel and
+                    Postgres.
+                  </p>
+                </div>
+              </li>
+              <li
+                class="rv grid gap-1 border-b border-white/[.08] py-5 sm:grid-cols-[140px_1fr] sm:gap-6"
+              >
+                <p class="tnum text-[15px] font-semibold text-brand">
+                  2021–2023
+                </p>
+                <div>
+                  <p class="font-display text-[19px] font-bold text-white">
+                    Freelance web developer
+                  </p>
+                  <p class="mt-1 text-[16px] text-muted-dark">
+                    Websites and online shops for small businesses on Fiverr and
+                    direct.
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <a href="#" data-page="about.html" class="btn btn-ghost-d rv mt-8"
+              >More about me <span class="arr" aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.11 FAQ ============ -->
+      <section
+        class="sec-paper on-paper py-16 md:py-28"
+        aria-labelledby="faq-h"
+      >
+        <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <h2 id="faq-h" class="h-display h2 rise rh">
+              <span>Questions, answered.</span>
+            </h2>
+            <p class="rv mt-4 max-w-[420px] text-[17px] text-muted-paper">
+              Short answers to what clients ask before we start.
+            </p>
+            <a
+              href="mailto:hello@example.com"
+              class="tlink rv mt-4 text-brand-ink"
+              >Still unsure? Email me
+              <span class="arr" aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="lg:col-span-7">
+            <div class="rv border-t border-ink/10" id="faq"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5.12 FINAL CTA ============ -->
+      <section
+        id="contact"
+        class="on-brand bg-brand py-16 text-ink md:py-28"
+        aria-labelledby="cta-h"
+      >
+        <div class="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6 lg:pt-4">
+            <h2 id="cta-h" class="h-display h2 rise rh">
+              <span>Let's build something that runs itself.</span>
+            </h2>
+            <p
+              class="rv mt-5 max-w-[520px] text-[18px] leading-relaxed text-ink"
+            >
+              Tell me what slows your team down. I'll reply with a clear plan
+              and a fixed price.
+            </p>
+            <div class="rv mt-8 flex flex-wrap gap-3">
+              <a href="#composer" class="btn btn-ink"
+                >Start a project
+                <span class="arr" aria-hidden="true">→</span></a
+              >
+              <a href="#work" class="btn btn-ghost-i">See my work</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <form
+              id="composer"
+              class="rv rounded-[28px] bg-white p-6 shadow-[0_30px_60px_-30px_rgba(3,7,25,.45)] md:p-8"
+              style="--d: 80ms"
+              novalidate
+            >
+              <h3
+                class="font-display text-[22px] font-bold tracking-tight text-ink"
+              >
+                Start with a question
+              </h3>
+              <fieldset class="mt-5">
+                <legend class="text-[15px] font-semibold text-ink">
+                  What do you need?
+                </legend>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <label
+                    ><input
+                      class="sr-only"
+                      type="radio"
+                      name="topic"
+                      id="tp1"
+                      value="Automate my business"
+                      checked
+                    /><span class="tchip">Automate my business</span></label
+                  >
+                  <label
+                    ><input
+                      class="sr-only"
+                      type="radio"
+                      name="topic"
+                      id="tp2"
+                      value="Build a SaaS"
+                    /><span class="tchip">Build a SaaS</span></label
+                  >
+                  <label
+                    ><input
+                      class="sr-only"
+                      type="radio"
+                      name="topic"
+                      id="tp3"
+                      value="New website"
+                    /><span class="tchip">New website</span></label
+                  >
+                  <label
+                    ><input
+                      class="sr-only"
+                      type="radio"
+                      name="topic"
+                      id="tp4"
+                      value="AI chatbot"
+                    /><span class="tchip">AI chatbot</span></label
+                  >
+                </div>
+              </fieldset>
+              <label
+                for="cta-msg"
+                class="mt-5 block text-[15px] font-semibold text-ink"
+                >Anything else?
+                <span class="font-normal text-muted-paper"
+                  >(optional)</span
+                ></label
+              >
+              <textarea
+                id="cta-msg"
+                class="tarea mt-2"
+                placeholder="A few lines about your project, tools and timeline"
+              ></textarea>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a
+                  id="cta-send"
+                  href="mailto:hello@example.com"
+                  class="btn btn-brand"
+                  >Send <span class="arr" aria-hidden="true">→</span></a
+                >
+                <p class="text-[14px] text-muted-paper">
+                  Opens your email app. Or write to hello@example.com
+                </p>
+              </div>
+              <ul
+                class="mt-6 grid gap-1 border-t border-ink/10 pt-4 sm:grid-cols-3"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-medium text-ink"
+                    ><span
+                      class="grid h-8 w-8 place-items-center rounded-full bg-[#25D366] text-ink"
+                      aria-hidden="true"
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z"
+                        /></svg></span
+                    >WhatsApp</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-medium text-ink"
+                    ><span
+                      class="grid h-8 w-8 place-items-center rounded-full bg-[#1DBF73] text-[14px] font-extrabold text-ink"
+                      aria-hidden="true"
+                      >fi</span
+                    >Fiverr</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="inline-flex min-h-[44px] items-center gap-2.5 text-[15px] font-medium text-ink"
+                    ><span
+                      class="grid h-8 w-8 place-items-center rounded-full bg-[#14A800] text-[14px] font-extrabold text-white"
+                      aria-hidden="true"
+                      >Up</span
+                    >Upwork</a
+                  >
+                </li>
+              </ul>
+              <p
+                class="mt-3 inline-flex items-center gap-2 text-[14px] text-muted-paper"
+              >
+                <span class="pdot" aria-hidden="true"></span>Usually replies
+                within 24h
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER (reusable) ============ -->
+    <footer class="sec-ink overflow-hidden border-t border-white/[.08]">
+      <div class="wrap pt-14 md:pt-20 pb-4">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <a
+              href="#top"
+              class="inline-flex min-h-[44px] items-center gap-2 font-display text-[22px] font-extrabold tracking-tight text-white"
+              >Suman<span
+                class="mt-2 inline-block h-2 w-2 rounded-full bg-brand"
+                aria-hidden="true"
+              ></span
+            ></a>
+            <p
+              class="mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/[.10] px-4 py-2 text-[15px] text-white"
+            >
+              <span class="pdot" aria-hidden="true"></span>Available for new
+              projects
+            </p>
+            <p class="mt-4 max-w-[380px] text-[15px] text-muted-dark">
+              Full-stack developer and automation engineer building systems that
+              work on their own.
+            </p>
+          </div>
+          <nav class="md:col-span-3" aria-label="Footer pages">
+            <p
+              class="text-[14px] font-semibold uppercase tracking-[.14em] text-white"
+            >
+              Pages
+            </p>
+            <ul class="mt-3 grid">
+              <li><a class="flink" href="#top">Home</a></li>
+              <li>
+                <a class="flink" href="#" data-page="services.html">Services</a>
+              </li>
+              <li>
+                <a class="flink" href="#" data-page="projects.html">Projects</a>
+              </li>
+              <li>
+                <a class="flink" href="#" data-page="case-studies.html"
+                  >Case Studies</a
+                >
+              </li>
+              <li>
+                <a class="flink" href="#" data-page="about.html">About</a>
+              </li>
+            </ul>
+          </nav>
+          <nav class="md:col-span-3" aria-label="Contact">
+            <p
+              class="text-[14px] font-semibold uppercase tracking-[.14em] text-white"
+            >
+              Contact
+            </p>
+            <ul class="mt-3 grid">
+              <li>
+                <a class="flink" href="mailto:hello@example.com"
+                  >hello@example.com</a
+                >
+              </li>
+              <li><a class="flink" href="#">WhatsApp</a></li>
+              <li><a class="flink" href="#">Fiverr</a></li>
+              <li><a class="flink" href="#">Upwork</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div
+          class="mt-12 flex flex-col gap-2 border-t border-white/[.08] py-6 text-[14px] text-muted-dark sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p>© 2026 Suman. All rights reserved.</p>
+          <p>Built with care in Rajshahi, Bangladesh.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const RM = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const $ = (s, c = document) => c.querySelector(s);
+        const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+        /* ---------- Data ---------- */
+        const CHECK =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        const ARROW =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+        const MOCKS = {
+          chat: () => `
+      <div class="mock">
+        <div class="mb-4 flex items-center justify-between gap-3"><p class="text-[15px] font-semibold text-white">Support inbox</p><span class="mtag"><span class="pdot"></span>AI agent on</span></div>
+        <div class="c-in bub bub-in text-white">Hi, where is my order #4821? It was meant to arrive Monday.</div>
+        <div class="relative mt-3 flex justify-end">
+          <div class="c-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="c-reply bub bub-ai text-white">It shipped today with UPS and arrives Thursday. Here is your tracking link.</div>
+        </div>
+        <p class="c-ok mt-3">${CHECK}Approved by a person · sent in 38 s</p>
+      </div>`,
+          chart: () => `
+      <div class="mock">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div><p class="ml">Revenue this month</p><p class="tnum mt-1 font-display text-[34px] font-extrabold leading-none text-white" data-count="48200" data-pre="$" data-manual>$48,200</p></div>
+          <span class="mtag">+18% vs last month</span>
+        </div>
+        <div class="bars mt-6">${[38, 52, 45, 61, 57, 70, 82, 100].map((h, i) => `<span class="bar${i === 7 ? " hi" : ""}" style="--i:${i};height:${h}%"></span>`).join("")}</div>
+        <p class="ml mt-4">Synced from Stripe, bank and CRM</p>
+      </div>`,
+          shop: () => `
+      <div class="mock">
+        <p class="text-[15px] font-semibold text-white">Your cart</p>
+        <ul class="mt-3">
+          ${[
+            ["Linen throw", "#E8C9A8", "68.00"],
+            ["Ceramic mug set", "#A9C5D9", "54.00"],
+            ["Oak serving tray", "#C9A27A", "64.00"],
+          ]
+            .map(
+              (it, i) => `
+          <li class="s-item" style="--i:${i}"><span class="sw" style="background:${it[1]}"></span><span class="min-w-0 flex-1"><span class="block text-[15px] text-white">${it[0]}</span><span class="block ml">Qty 1</span></span><span class="tnum text-[15px] text-white">$${it[2]}</span></li>`,
+            )
+            .join("")}
+        </ul>
+        <div class="mt-4 flex items-center justify-between border-t border-white/[.08] pt-3"><span class="ml">Total</span><span class="tnum font-display text-[22px] font-extrabold text-white" data-count="186" data-dec="2" data-pre="$" data-manual>$186.00</span></div>
+        <div class="s-pay mt-3">Pay $186.00</div>
+      </div>`,
+          flow: () => `
+      <div class="mock">
+        <p class="ml">New lead from the website form</p>
+        <div class="flow mt-4">${["Form", "AI read", "Score 92", "CRM", "Reply"].map((n, i) => `${i ? `<span class="f-arr">${ARROW}</span>` : ""}<span class="f-node" style="--i:${i}"><span class="fd"></span>${n}</span>`).join("")}</div>
+        <div class="f-done mt-6 rounded-2xl border border-white/[.08] bg-white/[.03] p-4">
+          <p class="text-[15px] font-semibold text-white">Lead answered in <span class="text-brand">4.2 s</span></p>
+          <div class="f-log mt-2"><span>09:14:02 · Form received</span><span>09:14:04 · Deal created in HubSpot</span><span>09:14:06 · Reply sent, sales pinged</span></div>
+        </div>
+      </div>`,
+        };
+
+        const PROJECTS = [
+          {
+            name: "AI Support Agent",
+            cat: "AI agent",
+            year: "2025",
+            mock: "chat",
+            url: "support.lumenhome.co",
+            ind: "E-commerce",
+            time: "5 weeks",
+            scope: "AI agent + inbox",
+            result: {
+              n: 72,
+              suf: "%",
+              label: "tickets resolved automatically",
+            },
+            short: "72%",
+            problem:
+              "A growing home store answered 300 support emails a day by hand. Replies took hours and the team was stuck on the same five questions.",
+            stack: ["OpenAI", "Node.js", "Zendesk API", "PostgreSQL"],
+            quote: "Our team only handles the tricky tickets now.",
+            by: "Head of Support, Lumen Home",
+          },
+          {
+            name: "Finance SaaS Dashboard",
+            cat: "SaaS",
+            year: "2025",
+            mock: "chart",
+            url: "app.brightpath.finance",
+            ind: "Fintech",
+            time: "9 weeks",
+            scope: "SaaS + Stripe data",
+            result: { n: 3, suf: "×", label: "faster monthly reporting" },
+            short: "3×",
+            problem:
+              "The founders rebuilt the same revenue report in spreadsheets every week, pulling numbers from Stripe, the bank and the CRM.",
+            stack: ["Next.js", "Supabase", "Stripe API", "Tailwind"],
+            quote: "What took me a day now takes one click.",
+            by: "COO, Brightpath Finance",
+          },
+          {
+            name: "Online Shop",
+            cat: "E-commerce",
+            year: "2024",
+            mock: "shop",
+            url: "shop.kinetikgear.com",
+            ind: "Sports retail",
+            time: "3 weeks",
+            scope: "Checkout rebuild",
+            result: { n: 41, pre: "+", suf: "%", label: "checkout conversion" },
+            short: "+41%",
+            problem:
+              "Buyers dropped off at a slow, five-step checkout on mobile. Most visits came from phones.",
+            stack: ["Shopify", "Liquid", "Klaviyo", "GA4"],
+            quote: "The site finally feels fast on a phone.",
+            by: "E-commerce manager, Kinetik Gear",
+          },
+          {
+            name: "Lead Automation",
+            cat: "Automation",
+            year: "2026",
+            mock: "flow",
+            url: "flows.northwindrealty.com",
+            ind: "Real estate",
+            time: "2 weeks",
+            scope: "Lead routing + AI",
+            result: {
+              n: 4.2,
+              dec: 1,
+              suf: " s",
+              label: "average lead response",
+            },
+            short: "4.2 s",
+            problem:
+              "Inbound leads waited half a day for a first reply, and the hottest ones went cold before sales called.",
+            stack: ["n8n", "OpenAI", "HubSpot", "Slack"],
+            quote: "Every lead hears from us before they close the tab.",
+            by: "Founder, Northwind Realty",
+          },
+        ];
+
+        const REVIEWS = [
+          {
+            q: "We used to answer leads the next morning. Now every form gets a reply in seconds, and booked calls went up by a third in the first month.",
+            n: "Daniel R.",
+            r: "Founder",
+            c: "Northwind Realty",
+            s: "Upwork",
+          },
+          {
+            q: "Our support agent handles most order questions on its own and hands the tricky ones to us. Replies went from hours to minutes.",
+            n: "Priya S.",
+            r: "Head of Support",
+            c: "Lumen Home",
+            s: "Fiverr",
+          },
+          {
+            q: "He rebuilt our checkout in two weeks. Mobile sales are up and the site finally feels fast.",
+            n: "Marco B.",
+            r: "E-commerce manager",
+            c: "Kinetik Gear",
+            s: "Upwork",
+          },
+          {
+            q: "Clear weekly updates, no surprises on the invoice, and a dashboard that does in seconds what took me a day.",
+            n: "Hannah L.",
+            r: "COO",
+            c: "Brightpath Finance",
+            s: "Upwork",
+          },
+          {
+            q: "He connected our CRM, Stripe and Slack so nothing slips through. It just runs in the background.",
+            n: "Omar K.",
+            r: "Operations lead",
+            c: "Halcyon Studio",
+            s: "Fiverr",
+          },
+          {
+            q: "Our third project together. Fast replies, clean code, and he tells you when an idea will not work.",
+            n: "Sarah M.",
+            r: "Product owner",
+            c: "Acme Labs",
+            s: "Fiverr",
+          },
+          {
+            q: "The audit alone paid for itself. We fixed the top three issues and our pages now load twice as fast.",
+            n: "Lena V.",
+            r: "Marketing lead",
+            c: "Fernway",
+            s: "Upwork",
+          },
+          {
+            q: "Our booking flow used to break every month. Since the rebuild it has run without a single outage.",
+            n: "James T.",
+            r: "Owner",
+            c: "Arcadia Travel",
+            s: "Fiverr",
+          },
+          {
+            q: "He turned a messy spreadsheet process into a small internal app our whole team actually likes using.",
+            n: "Aisha N.",
+            r: "Operations manager",
+            c: "Nimbus HR",
+            s: "Upwork",
+          },
+          {
+            q: "Quick to understand the business side, not just the code. It felt like having a technical co-founder.",
+            n: "Tom W.",
+            r: "Founder",
+            c: "Orbitly",
+            s: "Fiverr",
+          },
+        ];
+
+        const PARTNERS = [
+          [
+            "Northwind",
+            "N",
+            "font-display font-extrabold tracking-tight",
+            "#FFFFFF",
+          ],
+          ["LUMEN", "L", "font-semibold tracking-[.2em]", "#FFC58F"],
+          ["Kinetik", "K", "font-display font-bold italic", "#9AD8FF"],
+          ["halcyon", "h", "font-medium tracking-tight", "#B9F0C8"],
+          ["Brightpath", "B", "font-display font-extrabold", "#FE7B1C"],
+          ["ACME LABS", "A", "font-semibold tracking-wide", "#D6C8FF"],
+          ["Vertex Health", "V", "font-display font-bold", "#8FE3D8"],
+          ["Orbitly", "O", "font-semibold", "#FFD98A"],
+          ["Fernway", "F", "font-display font-extrabold italic", "#B9F0C8"],
+          ["MONOLITH", "M", "font-bold tracking-[.24em]", "#FFFFFF"],
+          ["Cobalt & Co", "C", "font-display font-bold", "#9AB8FF"],
+          ["saltmarsh", "s", "font-medium", "#A7E3FF"],
+          [
+            "Pixelforge",
+            "P",
+            "font-display font-extrabold tracking-tight",
+            "#FFB3C7",
+          ],
+          ["Arcadia Travel", "A", "font-semibold", "#FFC58F"],
+          ["Nimbus HR", "N", "font-display font-bold", "#D6C8FF"],
+          ["TIDEWATER", "T", "font-semibold tracking-[.16em]", "#8FE3D8"],
+        ];
+
+        /* Tool tiles: [symbol, name, group] — groups: fe, be, ai, bz */
+        const GROUPS = {
+          fe: { name: "Frontend", gt: "#E8EFFF", gc: "#3B5BDB", gs: "#1E3A8A" },
+          be: {
+            name: "Backend & data",
+            gt: "#E6F5EC",
+            gc: "#2F9E5B",
+            gs: "#14532D",
+          },
+          ai: {
+            name: "AI & automation",
+            gt: "#FFEFE2",
+            gc: "#FE7B1C",
+            gs: "#B34700",
+          },
+          bz: {
+            name: "Business tools",
+            gt: "#EFEAFF",
+            gc: "#7C5CE0",
+            gs: "#4C1D95",
+          },
+        };
+        const TOOLS = {
+          re: ["Re", "React", "fe"],
+          nx: ["Nx", "Next.js", "fe"],
+          ts: ["Ts", "TypeScript", "fe"],
+          tw: ["Tw", "Tailwind", "fe"],
+          sh: ["Sh", "Shopify", "fe"],
+          no: ["No", "Node.js", "be"],
+          la: ["La", "Laravel", "be"],
+          pg: ["Pg", "PostgreSQL", "be"],
+          sb: ["Sb", "Supabase", "be"],
+          fb: ["Fb", "Firebase", "be"],
+          oa: ["Oa", "OpenAI", "ai"],
+          cl: ["Cl", "Claude", "ai"],
+          lc: ["Lc", "LangChain", "ai"],
+          n8: ["N8", "n8n", "ai"],
+          mk: ["Mk", "Make", "ai"],
+          st: ["St", "Stripe", "bz"],
+          hs: ["Hs", "HubSpot", "bz"],
+          za: ["Za", "Zapier", "bz"],
+          sl: ["Sl", "Slack", "bz"],
+          gw: ["Gw", "Workspace", "bz"],
+          nt: ["Nt", "Notion", "bz"],
+          lo: ["Lo", "Loom", "bz"],
+          fg: ["Fg", "Figma", "fe"],
+          sk: ["Sk", "Storybook", "fe"],
+          vc: ["Vc", "Vercel", "be"],
+          se: ["Se", "Sentry", "be"],
+        };
+        const STACK = [
+          "re",
+          "nx",
+          "ts",
+          "tw",
+          "sh",
+          "no",
+          "la",
+          "pg",
+          "sb",
+          "fb",
+          "oa",
+          "cl",
+          "lc",
+          "n8",
+          "mk",
+          "st",
+          "hs",
+          "za",
+          "sl",
+          "gw",
+        ];
+
+        const STEPS = [
+          {
+            t: "Discover",
+            w: "Week 1",
+            d: "We talk through your goals, your tools and the work that eats your week. I map what to automate first and what can wait.",
+            tools: ["nt", "lo", "sl"],
+            get: "a written scope with a fixed price.",
+          },
+          {
+            t: "Design",
+            w: "Week 1–2",
+            d: "I sketch the screens and the flow of data, so you can see how it works before any code is written.",
+            tools: ["fg", "sk", "nt"],
+            get: "clickable wireframes and a system map.",
+          },
+          {
+            t: "Build",
+            w: "Week 2–5",
+            d: "I build in short cycles and share a working preview every week, so you can test real features early.",
+            tools: ["nx", "no", "pg"],
+            get: "a weekly demo link and a short update.",
+          },
+          {
+            t: "Automate",
+            w: "Week 4–6",
+            d: "I connect your apps, add the AI steps and set alerts, so the system runs without anyone pushing it.",
+            tools: ["n8", "oa", "za"],
+            get: "live automations with logs you can read.",
+          },
+          {
+            t: "Launch & support",
+            w: "Week 6+",
+            d: "We go live together. I show your team how it works and stay on hand for fixes and new ideas.",
+            tools: ["vc", "se", "sl"],
+            get: "launch, handover docs and 30 days of support.",
+          },
+        ];
+
+        const FAQS = [
+          [
+            "How long does a project take?",
+            "Most websites take 1 to 3 weeks, automations 1 to 2 weeks and SaaS products 6 to 10 weeks. You get a clear timeline in the written scope before we start.",
+          ],
+          [
+            "How do you price your work?",
+            "Each project gets a fixed price based on a written scope, so you know the cost upfront. Ongoing work is a monthly plan with set hours.",
+          ],
+          [
+            "Who owns the code?",
+            "You do. Once the project is paid, the code, accounts and designs are yours. I hand everything over with clear docs.",
+          ],
+          [
+            "What happens after launch?",
+            "Every build includes 30 days of free fixes. After that you can move to a monthly plan, or message me when you need something.",
+          ],
+          [
+            "How do we communicate?",
+            "Directly with me, no account managers. We use Slack, WhatsApp or email, with a short update every week and a call when it helps.",
+          ],
+          [
+            "Which tools do you work with?",
+            "React, Next.js, Node, Laravel and Postgres for products. n8n, Make, Zapier and OpenAI for automation. Shopify and WordPress for shops and sites. If your team already uses a tool, I work with it.",
+          ],
+        ];
+
+        /* ---------- Formatting + count-up ---------- */
+        function fmt(el, v) {
+          const dec = +(el.dataset.dec || 0);
+          const num = v.toLocaleString("en-US", {
+            minimumFractionDigits: dec,
+            maximumFractionDigits: dec,
+          });
+          el.textContent =
+            (el.dataset.pre || "") + num + (el.dataset.suf || "");
+        }
+        function countUp(el, dur) {
+          const to = parseFloat(el.dataset.count);
+          if (RM) {
+            fmt(el, to);
+            return;
+          }
+          const t0 = performance.now();
+          const d = dur || 1400;
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / d);
+            fmt(el, to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          fmt(el, 0);
+          requestAnimationFrame(step);
+        }
+
+        /* ---------- Render: work ---------- */
+        const frame = (p) =>
+          `<div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span><p class="frame-url">${p.url}</p></div><div class="frame-body">${MOCKS[p.mock]()}</div></div>`;
+        const resultAttrs = (r) =>
+          `data-count="${r.n}" data-manual${r.pre ? ` data-pre="${r.pre}"` : ""}${r.suf ? ` data-suf="${r.suf}"` : ""}${r.dec ? ` data-dec="${r.dec}"` : ""}`;
+        const resultText = (r) =>
+          (r.pre || "") + r.n.toFixed(r.dec || 0) + (r.suf || "");
+
+        $("#wtabs").innerHTML = PROJECTS.map(
+          (p, i) => `
+    <button type="button" class="wtab" role="tab" id="wt-${i}" aria-controls="wp-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
+      <span class="nm">${p.name}</span>
+      <span class="rs tnum">${p.short}</span>
+      <span class="mt">${p.cat} · ${p.year}</span>
+    </button>`,
+        ).join("");
+
+        const resultSpan = (r, cls) =>
+          `<p class="tnum h-display ${cls} text-brand-ink" ${resultAttrs(r)}>${resultText(r)}</p>`;
+        const stackRow = (p) =>
+          `<div class="flex flex-wrap items-center gap-x-4 gap-y-2"><p class="plabel w-14 flex-none">Stack</p><ul class="flex flex-wrap gap-2" aria-label="Stack">${p.stack.map((s) => `<li class="chip chip-p">${s}</li>`).join("")}</ul></div>`;
+        const btnRow = (p) =>
+          `<div class="flex flex-wrap gap-3"><a href="#" class="btn btn-ghost-p btn-sm">Live project <span aria-hidden="true">↗</span><span class="sr-only"> for ${p.name}</span></a><a href="#" data-page="case-study.html" class="btn btn-ink btn-sm">Read case study <span class="arr" aria-hidden="true">→</span></a></div>`;
+        const metaRow = (p) =>
+          `<dl class="grid grid-cols-3 overflow-hidden rounded-2xl border border-ink/10 bg-white">${[
+            ["Industry", p.ind],
+            ["Timeline", p.time],
+            ["Scope", p.scope],
+          ]
+            .map(
+              (m, i) =>
+                `<div class="px-3 py-3 sm:px-4${i ? " border-l border-ink/10" : ""}"><dt class="text-[14px] text-muted-paper">${m[0]}</dt><dd class="mt-0.5 text-[15px] font-semibold leading-snug text-ink">${m[1]}</dd></div>`,
+            )
+            .join("")}</dl>`;
+
+        $("#wstage").innerHTML = PROJECTS.map(
+          (p, i) => `
+    <div class="wpanel${i === 0 ? " on" : ""}" role="tabpanel" id="wp-${i}" aria-labelledby="wt-${i}" tabindex="0">
+      ${frame(p)}
+      <div class="mt-5">${metaRow(p)}</div>
+      <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          ${resultSpan(p.result, "text-[80px] leading-[.95]")}
+          <p class="mt-2 text-[16px] font-medium text-ink">${p.result.label}</p>
+        </div>
+        <div>
+          <p class="plabel">The problem</p>
+          <p class="mt-2 text-[16px] text-ink">${p.problem}</p>
+          <blockquote class="mt-4 border-l-2 border-brand pl-4 text-[16px] italic text-ink">“${p.quote}”<span class="mt-1 block text-[14px] not-italic text-muted-paper">${p.by}</span></blockquote>
+        </div>
+      </div>
+      <div class="mt-6 border-t border-ink/10 pt-5">${stackRow(p)}</div>
+      <div class="mt-4 border-t border-ink/10 pt-4">${btnRow(p)}</div>
+    </div>`,
+        ).join("");
+
+        $("#wmobile").innerHTML = PROJECTS.map(
+          (p) => `
+    <article class="card-l rv p-3">
+      <div class="wmock">${frame(p)}</div>
+      <div class="px-2 pb-2 pt-5">
+        <div class="flex items-baseline justify-between gap-3">
+          <h3 class="font-display text-[22px] font-bold tracking-tight">${p.name}</h3>
+          <p class="shrink-0 text-[14px] text-muted-paper">${p.cat} · ${p.year}</p>
+        </div>
+        <div class="mt-4">${metaRow(p)}</div>
+        <p class="tnum h-display mt-4 text-[64px] leading-none text-brand-ink" data-count="${p.result.n}"${p.result.pre ? ` data-pre="${p.result.pre}"` : ""}${p.result.suf ? ` data-suf="${p.result.suf}"` : ""}${p.result.dec ? ` data-dec="${p.result.dec}"` : ""}>${resultText(p.result)}</p>
+        <p class="mt-1 text-[16px] font-medium">${p.result.label}</p>
+        <p class="mt-3 text-[16px] text-muted-paper">${p.problem}</p>
+        <div class="mt-5 border-t border-ink/10 pt-4">${stackRow(p)}</div>
+        <div class="mt-4 border-t border-ink/10 pt-4">${btnRow(p)}</div>
+      </div>
+    </article>`,
+        ).join("");
+
+        /* ---------- Render: marquees ---------- */
+        const fillTrack = (track, items, label) => {
+          track.innerHTML = `<ul class="mq-list" aria-label="${label}">${items}</ul><ul class="mq-list" aria-hidden="true">${items}</ul>`;
+        };
+        const logoItem = (p) =>
+          `<li class="logo-tile" style="--c:${p[3]}"><span class="lm" aria-hidden="true">${p[1]}</span><span class="${p[2]}">${p[0]}</span></li>`;
+        const lt = $$("#logos .mq-track");
+        fillTrack(
+          lt[0],
+          PARTNERS.slice(0, 8).map(logoItem).join(""),
+          "Client logos, row 1",
+        );
+        fillTrack(
+          lt[1],
+          PARTNERS.slice(8).map(logoItem).join(""),
+          "Client logos, row 2",
+        );
+
+        const QUOTE =
+          '<svg width="26" height="26" viewBox="0 0 24 24" fill="#FE7B1C" aria-hidden="true"><path d="M4 18v-5.5C4 8.4 6.3 6 10 5.5v2.6C8.1 8.6 7.3 9.8 7.2 11.5H10V18H4zm10 0v-5.5c0-4.1 2.3-6.5 6-7v2.6c-1.9.5-2.7 1.7-2.8 3.4H20V18h-6z"/></svg>';
+        const STARS =
+          '<span class="inline-flex gap-0.5" role="img" aria-label="5 out of 5 stars">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="#FE7B1C" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>'.repeat(
+            5,
+          ) +
+          "</span>";
+        const revItem = (r) => `
+    <li class="rcard card-d lift">
+      <div class="flex items-center justify-between gap-3">${QUOTE}${STARS}</div>
+      <blockquote class="mt-4 text-[16px] leading-relaxed text-white">“${r.q}”</blockquote>
+      <div class="mt-auto flex items-center gap-3 pt-6">
+        <span class="grid h-11 w-11 flex-none place-items-center rounded-full bg-white/[.08] text-[14px] font-semibold text-white" aria-hidden="true">${r.n
+          .split(" ")
+          .map((w) => w[0])
+          .join("")}</span>
+        <span class="min-w-0 flex-1"><span class="block text-[15px] font-semibold text-white">${r.n}</span><span class="block text-[14px] text-muted-dark">${r.r}, ${r.c}</span></span>
+        <span class="chip chip-d flex-none">${r.s}</span>
+      </div>
+    </li>`;
+        const rt = $$("#revmq .mq-track");
+        fillTrack(
+          rt[0],
+          REVIEWS.slice(0, 5).map(revItem).join(""),
+          "Reviews, row 1",
+        );
+        fillTrack(
+          rt[1],
+          REVIEWS.slice(5).map(revItem).join(""),
+          "Reviews, row 2",
+        );
+
+        /* ---------- Render: process ---------- */
+        const tpill = (k) => {
+          const t = TOOLS[k],
+            g = GROUPS[t[2]];
+          return `<li class="tpill" style="--gt:${g.gt};--gs:${g.gs}"><span class="s" aria-hidden="true">${t[0]}</span>${t[1]}</li>`;
+        };
+        $("#proc-list").innerHTML = STEPS.map(
+          (s, i) => `
+    <li class="pstep">
+      <span class="pnod" aria-hidden="true"></span>
+      <p class="pnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</p>
+      <div>
+        <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-[24px] font-bold tracking-tight md:text-[28px]"><span class="sr-only">Step ${i + 1}: </span>${s.t}</h3><span class="chip chip-p !bg-paper">${s.w}</span></div>
+        <p class="mt-2 max-w-[480px] text-[16px] text-muted-paper">${s.d}</p>
+      </div>
+      <div>
+        <p class="plabel">Tools</p>
+        <ul class="mt-2 flex flex-wrap gap-2">${s.tools.map(tpill).join("")}</ul>
+        <p class="mt-4 flex items-start gap-2 text-[15px] text-ink"><svg class="mt-1 flex-none text-brand-ink" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="font-semibold">You get:</span> ${s.get}</span></p>
+      </div>
+    </li>`,
+        ).join("");
+
+        /* ---------- Render: stack tiles ---------- */
+        $("#stack-legend").innerHTML = Object.entries(GROUPS)
+          .map(
+            ([k, g]) =>
+              `<button type="button" class="lgd" data-g="${k}" aria-pressed="false"><span class="d" style="background:${g.gc}" aria-hidden="true"></span>${g.name}</button>`,
+          )
+          .join("");
+        $("#stack-grid").innerHTML = STACK.map((k, i) => {
+          const t = TOOLS[k],
+            g = GROUPS[t[2]];
+          return `
+    <li class="tile rv" data-g="${t[2]}" style="--gt:${g.gt};--gc:${g.gc};--gs:${g.gs}">
+      <span class="t-i tnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <span class="t-sym" aria-hidden="true">${t[0]}</span>
+      <span class="t-name">${t[1]}<span class="sr-only">, ${g.name}</span></span>
+    </li>`;
+        }).join("");
+
+        $("#upbars").innerHTML = Array.from(
+          { length: 30 },
+          (_, i) =>
+            `<span class="bar${i === 19 ? "" : " hi"}" style="--i:${Math.floor(i / 2)};height:${i === 19 ? 55 : 100}%"></span>`,
+        ).join("");
+
+        /* ---------- Render: FAQ ---------- */
+        $("#faq").innerHTML = FAQS.map(
+          (f, i) => `
+    <div class="faq-i border-b border-ink/10${i === 0 ? " open" : ""}">
+      <h3><button type="button" class="faq-q" id="fq-${i}" aria-expanded="${i === 0}" aria-controls="fa-${i}">
+        <span class="faq-n tnum">${String(i + 1).padStart(2, "0")}</span>
+        <span class="flex-1 font-display text-[19px] font-bold leading-snug tracking-tight text-ink md:text-[20px]">${f[0]}</span>
+        <span class="faq-pm" aria-hidden="true"></span>
+      </button></h3>
+      <div class="faq-a" id="fa-${i}" role="region" aria-labelledby="fq-${i}"><div><p class="pb-6 pl-12 pr-10 text-[16px] leading-relaxed text-muted-paper">${f[1]}</p></div></div>
+    </div>`,
+        ).join("");
+
+        /* ---------- Placeholder links (pages built later) ---------- */
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest('a[href="#"]');
+          if (a) e.preventDefault();
+        });
+
+        /* ---------- Mobile nav ---------- */
+        const navBtn = $("#navBtn"),
+          mnav = $("#mnav");
+        const setNav = (open) => {
+          navBtn.setAttribute("aria-expanded", String(open));
+          navBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          mnav.classList.toggle("open", open);
+          $(".ic-open", navBtn).classList.toggle("hidden", open);
+          $(".ic-close", navBtn).classList.toggle("hidden", !open);
+        };
+        navBtn.addEventListener("click", () =>
+          setNav(navBtn.getAttribute("aria-expanded") !== "true"),
+        );
+        $$("a", mnav).forEach((a) =>
+          a.addEventListener("click", () => setNav(false)),
+        );
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && mnav.classList.contains("open")) {
+            setNav(false);
+            navBtn.focus();
+          }
+        });
+        window
+          .matchMedia("(min-width: 1024px)")
+          .addEventListener("change", (m) => {
+            if (m.matches) setNav(false);
+          });
+
+        /* ---------- Reveal + count-up (once) ---------- */
+        $$("[data-stagger]").forEach((g) =>
+          $$(":scope > .rv", g).forEach((el, i) =>
+            el.style.setProperty("--d", Math.min(i * 80, 480) + "ms"),
+          ),
+        );
+        const counters = $$("[data-count]:not([data-manual])");
+        if (!RM && "IntersectionObserver" in window) {
+          const revealIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (!en.isIntersecting) return;
+                const el = en.target;
+                el.classList.add("in");
+                if (el.classList.contains("rv")) {
+                  el.addEventListener(
+                    "transitionend",
+                    () => {
+                      el.classList.remove("rv", "in");
+                      el.style.removeProperty("--d");
+                    },
+                    { once: true },
+                  );
+                }
+                if (el.hasAttribute("data-play")) playOnce(el);
+                revealIO.unobserve(el);
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+          );
+          $$(".rv, .rise.rh").forEach((el) => revealIO.observe(el));
+
+          counters.forEach((el) => fmt(el, 0));
+          const countIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (en.isIntersecting) {
+                  countUp(en.target);
+                  countIO.unobserve(en.target);
+                }
+              });
+            },
+            { threshold: 0.6 },
+          );
+          counters.forEach((el) => countIO.observe(el));
+        }
+        window.__ready = true;
+
+        /* Replayable micro-animation helper */
+        function playOnce(root) {
+          if (RM) return;
+          root.classList.remove("run");
+          void root.offsetWidth;
+          root.classList.add("run");
+        }
+        $$("[data-play]").forEach((el) =>
+          el.addEventListener("mouseenter", () => playOnce(el)),
+        );
+
+        /* ---------- Hero pipeline ---------- */
+        const nodes = $$("#plist .pnode");
+        const minis = $$("#mini .mchip");
+        const links = $$("#mini .mlink");
+        const pulse = $("#ppulse");
+        const psec = $("#psec");
+        const STEP = 0.9,
+          N = 5,
+          RUN = STEP * N,
+          HOLD = 1.8,
+          GAP = 0.5,
+          CYCLE = RUN + HOLD + GAP,
+          ACT = 0.62;
+        let centers = [];
+        const measure = () => {
+          const list = $("#plist");
+          if (!list || !list.offsetParent) {
+            centers = [];
+            return;
+          }
+          centers = nodes.map((n) => {
+            const ic = $(".pico", n);
+            return n.offsetTop + ic.offsetTop + ic.offsetHeight / 2 - 3.5;
+          });
+        };
+        const setState = (i, s) => {
+          if (nodes[i] && nodes[i].dataset.state !== s)
+            nodes[i].dataset.state = s;
+          if (minis[i] && minis[i].dataset.state !== s)
+            minis[i].dataset.state = s;
+        };
+        const ease = (x) =>
+          x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        let lastLink = -1;
+        function renderPipe(t) {
+          if (t >= RUN + HOLD) {
+            for (let i = 0; i < N; i++) setState(i, "idle");
+            pulse.style.opacity = "0";
+            psec.textContent = "0.0";
+            return;
+          }
+          const k = t < RUN ? Math.floor(t / STEP) : N;
+          const u = t < RUN ? (t - k * STEP) / STEP : 1;
+          for (let i = 0; i < N; i++)
+            setState(
+              i,
+              i < k ? "done" : i === k ? (u < ACT ? "active" : "done") : "idle",
+            );
+          // pulse dot on the connector
+          if (centers.length) {
+            let y;
+            if (k >= N) y = centers[N - 1];
+            else if (u < ACT || k === N - 1) y = centers[k];
+            else
+              y =
+                centers[k] +
+                (centers[k + 1] - centers[k]) * ease((u - ACT) / (1 - ACT));
+            pulse.style.transform = `translateY(${y}px)`;
+            pulse.style.opacity = k >= N ? "0" : "1";
+          }
+          // mini ribbon pulse
+          const li = k < N - 1 && u >= ACT ? k : -1;
+          if (li !== lastLink) {
+            links.forEach((l, j) => l.classList.toggle("go", j === li));
+            lastLink = li;
+          }
+          psec.textContent = (Math.min(t / RUN, 1) * 4.2).toFixed(1);
+        }
+        if (RM) {
+          for (let i = 0; i < N; i++) setState(i, "done");
+          psec.textContent = "4.2";
+        } else {
+          let t = 0,
+            last = null,
+            inView = false,
+            raf = 0;
+          const loop = (now) => {
+            if (last !== null)
+              t = (t + Math.min(0.1, (now - last) / 1000)) % CYCLE;
+            last = now;
+            renderPipe(t);
+            raf = requestAnimationFrame(loop);
+          };
+          const sync = () => {
+            const run = inView && !document.hidden;
+            if (run && !raf) {
+              last = null;
+              raf = requestAnimationFrame(loop);
+            }
+            if (!run && raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+            }
+          };
+          for (let i = 0; i < N; i++) setState(i, "idle");
+          psec.textContent = "0.0";
+          measure();
+          window.addEventListener("resize", measure, { passive: true });
+          if (document.fonts && document.fonts.ready)
+            document.fonts.ready.then(measure);
+          const heroIO = new IntersectionObserver(
+            (en) => {
+              inView = en[0].isIntersecting;
+              if (inView) measure();
+              sync();
+            },
+            { threshold: 0.15 },
+          );
+          heroIO.observe($("#hero-h").closest("section"));
+          document.addEventListener("visibilitychange", sync);
+        }
+
+        /* ---------- Work tabs ---------- */
+        const tabs = $$('#wtabs [role="tab"]');
+        const panels = $$("#wstage .wpanel");
+        let cur = 0;
+        function runPanel(i) {
+          const p = panels[i];
+          playOnce($(".mock", p));
+          $$("[data-count]", p).forEach((el) => countUp(el, 1300));
+        }
+        function activate(i, focus) {
+          if (i === cur) {
+            if (focus) tabs[i].focus();
+            return;
+          }
+          tabs.forEach((t, j) => {
+            t.setAttribute("aria-selected", String(j === i));
+            t.tabIndex = j === i ? 0 : -1;
+          });
+          panels.forEach((p, j) => p.classList.toggle("on", j === i));
+          cur = i;
+          if (focus) tabs[i].focus();
+          runPanel(i);
+        }
+        tabs.forEach((t, i) => {
+          t.addEventListener("click", () => activate(i));
+          t.addEventListener("focus", () => activate(i));
+          t.addEventListener("mouseenter", () => activate(i));
+          t.addEventListener("keydown", (e) => {
+            const k = e.key;
+            let n = null;
+            if (k === "ArrowDown" || k === "ArrowRight")
+              n = (i + 1) % tabs.length;
+            else if (k === "ArrowUp" || k === "ArrowLeft")
+              n = (i - 1 + tabs.length) % tabs.length;
+            else if (k === "Home") n = 0;
+            else if (k === "End") n = tabs.length - 1;
+            if (n !== null) {
+              e.preventDefault();
+              activate(n, true);
+            }
+          });
+        });
+        if (!RM && "IntersectionObserver" in window) {
+          const stageIO = new IntersectionObserver(
+            (en) => {
+              if (en[0].isIntersecting) {
+                runPanel(cur);
+                stageIO.disconnect();
+              }
+            },
+            { threshold: 0.35 },
+          );
+          stageIO.observe($("#wstage"));
+
+          const mobIO = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (!en.isIntersecting) return;
+                playOnce($(".mock", en.target));
+                $$("[data-count]", en.target).forEach((el) =>
+                  countUp(el, 1300),
+                );
+                mobIO.unobserve(en.target);
+              });
+            },
+            { threshold: 0.45 },
+          );
+          $$("#wmobile .wmock").forEach((el) => mobIO.observe(el));
+        }
+
+        /* ---------- Process line scrub (line + node state only) ---------- */
+        const proc = $("#proc");
+        const pline = $(".proc-line", proc);
+        const steps = $$(".pstep", proc);
+        let lineTop = 0,
+          lineLen = 1,
+          nodeYs = [];
+        const measureProc = () => {
+          const ys = steps.map((s) => {
+            const n = $(".pnod", s);
+            return s.offsetTop + n.offsetTop + n.offsetHeight / 2;
+          });
+          lineTop = ys[0];
+          lineLen = Math.max(1, ys[ys.length - 1] - ys[0]);
+          nodeYs = ys.map((y) => y - lineTop);
+          pline.style.top = lineTop + "px";
+          pline.style.height = lineLen + "px";
+        };
+        let ticking = false;
+        function scrub() {
+          ticking = false;
+          const r = proc.getBoundingClientRect();
+          const fill = Math.max(
+            0,
+            Math.min(lineLen, window.innerHeight * 0.62 - r.top - lineTop),
+          );
+          proc.style.setProperty("--p", (fill / lineLen).toFixed(4));
+          const raw = window.innerHeight * 0.62 - r.top - lineTop;
+          steps.forEach((s, i) =>
+            s.classList.toggle("passed", raw >= nodeYs[i] - 1),
+          );
+        }
+        measureProc();
+        if (document.fonts && document.fonts.ready)
+          document.fonts.ready.then(() => {
+            measureProc();
+            if (!RM) scrub();
+          });
+        if (RM) {
+          proc.style.setProperty("--p", "1");
+          steps.forEach((s) => s.classList.add("passed"));
+          window.addEventListener("resize", measureProc, { passive: true });
+        } else {
+          const onScroll = () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(scrub);
+            }
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener(
+            "resize",
+            () => {
+              measureProc();
+              onScroll();
+            },
+            { passive: true },
+          );
+          scrub();
+        }
+
+        /* ---------- Marquees: pause button + pause offscreen ---------- */
+        $$(".mq-toggle").forEach((b) =>
+          b.addEventListener("click", () => {
+            const mq = document.getElementById(b.dataset.mq);
+            const paused = b.getAttribute("aria-pressed") !== "true";
+            b.setAttribute("aria-pressed", String(paused));
+            mq.classList.toggle("paused", paused);
+            $(".i-pause", b).classList.toggle("hidden", paused);
+            $(".i-play", b).classList.toggle("hidden", !paused);
+            const lbl = $("span", b);
+            lbl.textContent = lbl.textContent.replace(
+              paused ? "Pause" : "Play",
+              paused ? "Play" : "Pause",
+            );
+          }),
+        );
+        if ("IntersectionObserver" in window) {
+          const mqIO = new IntersectionObserver((entries) =>
+            entries.forEach((en) =>
+              en.target.classList.toggle("off", !en.isIntersecting),
+            ),
+          );
+          $$(".mq").forEach((m) => mqIO.observe(m));
+        }
+
+        /* ---------- Stack legend highlight ---------- */
+        const sgrid = $("#stack-grid");
+        const legend = $$("#stack-legend .lgd");
+        let pinned = "";
+        const showGroup = (g) => {
+          if (g) sgrid.dataset.hl = g;
+          else delete sgrid.dataset.hl;
+        };
+        legend.forEach((b) => {
+          b.addEventListener("mouseenter", () => showGroup(b.dataset.g));
+          b.addEventListener("mouseleave", () => showGroup(pinned));
+          b.addEventListener("click", () => {
+            pinned = pinned === b.dataset.g ? "" : b.dataset.g;
+            legend.forEach((x) =>
+              x.setAttribute("aria-pressed", String(x.dataset.g === pinned)),
+            );
+            showGroup(pinned);
+          });
+        });
+
+        /* ---------- Engagement spotlight ---------- */
+        $$(".spot").forEach((c) =>
+          c.addEventListener("mousemove", (e) => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty("--x", e.clientX - r.left + "px");
+            c.style.setProperty("--y", e.clientY - r.top + "px");
+          }),
+        );
+
+        /* ---------- FAQ accordion ---------- */
+        $$(".faq-q").forEach((b) =>
+          b.addEventListener("click", () => {
+            const item = b.closest(".faq-i");
+            const open = b.getAttribute("aria-expanded") !== "true";
+            b.setAttribute("aria-expanded", String(open));
+            item.classList.toggle("open", open);
+          }),
+        );
+
+        /* ---------- CTA composer → mailto ---------- */
+        const form = $("#composer"),
+          send = $("#cta-send"),
+          msg = $("#cta-msg");
+        const buildMail = () => {
+          const topic =
+            (form.querySelector('input[name="topic"]:checked') || {}).value ||
+            "Project question";
+          const body =
+            (msg.value.trim() ? msg.value.trim() + "\n\n" : "") +
+            "Sent from your portfolio site.";
+          send.href =
+            "mailto:hello@example.com?subject=" +
+            encodeURIComponent(topic) +
+            "&body=" +
+            encodeURIComponent(body);
+        };
+        form.addEventListener("change", buildMail);
+        form.addEventListener("input", buildMail);
+        form.addEventListener("submit", (e) => e.preventDefault());
+        buildMail();
+      }
+    </script>
+    <script type="module">
+      const h = self.claude?.hot,
+        $ = (i) => document.getElementById(i),
+        v = (e) => (/checkbox|radio/.test(e.type) ? e.checked : e.value),
+        was = {},
+        t = {},
+        L = new Promise((r) => addEventListener("DOMContentLoaded", r)).then(
+          () =>
+            document.querySelectorAll("input,textarea,select").forEach((e) => {
+              if (
+                /^[cr]|-o/.test(e.type) ||
+                !/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(
+                  [
+                    "",
+                    e.type,
+                    e.id,
+                    e.name,
+                    e.autocomplete,
+                    e.ariaLabel,
+                    e.placeholder,
+                    e.labels?.[0]?.textContent,
+                    "",
+                  ]
+                    .join()
+                    .replace(/[A-Z]+/g, (c) => " " + c),
+                )
+              )
+                was[e.id] = v(e);
+            }),
+        );
+      let n = 0;
+      for (const x of ["keydown", "pointerdown"])
+        addEventListener(x, (e) => e.isTrusted && (n = 0), true);
+      addEventListener(
+        "input",
+        (e) => {
+          t[e.target.id] = 1;
+          h?.snapshot(() => ({
+            _: Object.keys(t)
+              .filter((i) => i in was && $(i))
+              .map((i) => [i, was[i], v($(i))]),
+            n: n + 1,
+          }));
+        },
+        true,
+      );
+      h?.ready(async (d) => {
+        await L;
+        if ((n = d.n | 0) < 9)
+          d._?.forEach(([i, a, b]) => {
+            const e = $(i),
+              c = e && v(e);
+            if (e && was[i] === a && c !== b)
+              if (b === !!b) e.click();
+              else if (((e.value = b), e.value !== b)) e.value = c;
+              else
+                for (const x of ["input", "change"])
+                  e.dispatchEvent(new Event(x, { bubbles: true }));
+          });
+      });
+    </script>
+  </body>
+</html>
