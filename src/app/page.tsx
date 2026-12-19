@@ -13,11 +13,13 @@ import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { SectionEyebrow } from "@/components/home/SectionEyebrow";
+import HeroPipeline from "@/components/home/HeroPipeline";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
+  HERO_STATUS,
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
   SERVICES_SECTION,
@@ -82,92 +84,80 @@ export default function Home() {
         {/* HERO */}
         <section
           id="hero"
-          className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden md:min-h-svh pt-[5.5rem] md:pt-[7rem] pb-8 md:pb-16`}
+          className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden pt-[5.5rem] pb-8 md:min-h-svh md:justify-center md:pt-[7rem] md:pb-16`}
         >
           <div
             className="bg-grid pointer-events-none absolute inset-0 z-0"
             aria-hidden="true"
           />
-          <div
-            className="orb"
-            style={{
-              top: "-12%",
-              left: "-8%",
-              width: "42vw",
-              height: "42vw",
-              background: "radial-gradient(circle at 40% 40%, var(--color-accent), transparent 55%)",
-              maxWidth: 520,
-              maxHeight: 520,
-            }}
-            aria-hidden="true"
-          />
-          <div
-            className="orb"
-            style={{
-              top: "24%",
-              right: "-12%",
-              width: "34vw",
-              height: "34vw",
-              background: "radial-gradient(circle at 55% 50%, var(--color-accent-soft), transparent 55%)",
-              maxWidth: 420,
-              maxHeight: 420,
-              animationDelay: "-2s",
-            }}
-            aria-hidden="true"
-          />
-          <div className="wrap relative z-10 w-full text-center flex flex-col items-center">
-            {/* Sizes fitted so the longest line ("software that", 7.93em wide
-                measured) stays within .wrap at every breakpoint; nowrap on
-                each line additionally prevents mid-phrase wraps (e.g. during
-                font swap) from splitting the heading into 4+ visual lines. */}
-            <h1
-              className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem] flex flex-col items-center"
-              id="htitle"
-            >
-              <span className="block whitespace-nowrap">
-                <Words text="I build" />
-              </span>
-              <span className="block whitespace-nowrap text-accent">
-                <Words text="software that" />
-              </span>
-              <span className="block whitespace-nowrap">
-                <Words text="works alone" />
-              </span>
-            </h1>
-            <div className="hfade mt-8 text-center">
-              <p className="text-lg md:text-xl text-body max-w-xl mx-auto">
-                I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone whitespace-nowrap">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
-              </p>
-              <div className="mt-8 grid grid-cols-2 gap-3 min-w-0">
-                <Magnetic>
-                  <a
-                    href="#work"
-                    className="mag inline-block w-full min-h-[44px] rounded-full bg-accent text-ink font-semibold px-7 py-4 text-center"
-                  >
-                    See selected work
-                  </a>
-                </Magnetic>
-                <Magnetic>
-                  <a
-                    href="#contact"
-                    className="mag inline-block w-full min-h-[44px] rounded-full border border-white/25 px-7 py-4 text-center"
-                  >
-                    Start a project
-                  </a>
-                </Magnetic>
+          <div className="wrap relative z-10 w-full">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
+              <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white">
+                  <span className="relative flex h-2 w-2 items-center justify-center">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                  {HERO_STATUS}
+                </div>
+                {/* Sizes fitted so the longest line ("software that", 7.93em wide
+                    measured) stays within the left column at every lg breakpoint;
+                    nowrap on each line additionally prevents mid-phrase wraps
+                    (e.g. during font swap) from splitting the heading into 4+
+                    visual lines. */}
+                <h1
+                  className="split flex flex-col items-center font-display text-[10vw] font-extrabold uppercase leading-[.86] tracking-[-.045em] md:text-[10.4vw] lg:items-start lg:text-[clamp(2.5rem,5vw,4.75rem)]"
+                  id="htitle"
+                >
+                  <span className="block whitespace-nowrap">
+                    <Words text="I build" />
+                  </span>
+                  <span className="block whitespace-nowrap text-accent">
+                    <Words text="software that" />
+                  </span>
+                  <span className="block whitespace-nowrap">
+                    <Words text="works alone" />
+                  </span>
+                </h1>
+                <div className="hfade mt-8 w-full text-center lg:text-left">
+                  <p className="mx-auto max-w-xl text-lg text-body md:text-xl lg:mx-0">
+                    I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone whitespace-nowrap">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
+                  </p>
+                  <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 lg:flex lg:flex-wrap lg:items-center lg:justify-start">
+                    <Magnetic>
+                      <a
+                        href="#work"
+                        className="mag inline-block min-h-[44px] w-full rounded-full bg-accent px-7 py-4 text-center font-semibold text-ink lg:w-auto"
+                      >
+                        See selected work
+                      </a>
+                    </Magnetic>
+                    <Magnetic>
+                      <a
+                        href="#contact"
+                        className="mag inline-block min-h-[44px] w-full rounded-full border border-white/25 px-7 py-4 text-center lg:w-auto"
+                      >
+                        Start a project
+                      </a>
+                    </Magnetic>
+                  </div>
+                </div>
+                <div className="hfade mt-4 flex min-w-0 items-center gap-3 text-left">
+                  <Image
+                    src={HERO_PROOF.avatarSrc}
+                    alt={HERO_PROOF.name}
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-accent"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-medium text-[15px] text-white">{HERO_PROOF.name}</p>
+                    <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="hfade mt-4 flex min-w-0 items-center gap-3 text-left">
-              <Image
-                src={HERO_PROOF.avatarSrc}
-                alt={HERO_PROOF.name}
-                width={44}
-                height={44}
-                className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-accent"
-              />
-              <div className="min-w-0">
-                <p className="font-medium text-[15px] text-white">{HERO_PROOF.name}</p>
-                <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
+              <div className="hidden lg:col-span-5 lg:block">
+                <HeroPipeline />
               </div>
             </div>
           </div>

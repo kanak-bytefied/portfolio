@@ -1,3 +1,43 @@
+export const HERO_STATUS = "Open for new projects";
+
+export const HERO_PIPELINE = {
+  title: "lead-pipeline",
+  status: "Live",
+  steps: [
+    {
+      id: "form",
+      label: "Form submitted",
+      detail: "A visitor asks about a booking system.",
+    },
+    {
+      id: "read",
+      label: "AI read it",
+      detail: "Request summarised, intent: new project.",
+    },
+    {
+      id: "score",
+      label: "Lead scored",
+      detail: "92 of 100. Budget and timing fit.",
+    },
+    {
+      id: "crm",
+      label: "Saved to CRM",
+      detail: "Contact and deal created in HubSpot.",
+    },
+    {
+      id: "reply",
+      label: "Reply sent",
+      detail: "Time slot emailed, team told on Slack.",
+    },
+  ],
+  footer: {
+    prefix: "Handled in",
+    value: 4.2,
+    unit: "s",
+    suffix: "No human touched it.",
+  },
+} as const;
+
 export const WORK_SECTION = {
   index: "01",
   eyebrow: "Selected work",
