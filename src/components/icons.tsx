@@ -1,9 +1,13 @@
-import { LuArrowRight } from "react-icons/lu";
+import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import { LuCheck, LuX } from "react-icons/lu";
 
 export function ArrowIcon({ className = "" }: { className?: string }) {
   return <LuArrowRight className={className} aria-hidden="true" />;
+}
+
+export function ArrowUpRightIcon({ className = "" }: { className?: string }) {
+  return <LuArrowUpRight className={className} aria-hidden="true" />;
 }
 
 export function StarIcon({ className = "" }: { className?: string }) {

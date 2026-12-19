@@ -141,6 +141,117 @@ export const WORK_SECTION = {
   disclaimer: "Demo projects and numbers. Swap in your real work.",
 } as const;
 
+export const WORK_SHOWCASE_SECTION = {
+  heading: "Products that already run on their own.",
+  subtext:
+    "Four recent builds. Pick one to see how it works and what it changed.",
+} as const;
+
+export interface WorkProductResult {
+  n: number;
+  pre?: string;
+  suf?: string;
+  dec?: number;
+  label: string;
+}
+
+export interface WorkProduct {
+  name: string;
+  cat: string;
+  year: string;
+  mock: "chat" | "chart" | "shop" | "flow";
+  url: string;
+  ind: string;
+  time: string;
+  scope: string;
+  result: WorkProductResult;
+  short: string;
+  problem: string;
+  stack: string[];
+  quote: string;
+  by: string;
+}
+
+export const WORK_PRODUCTS: WorkProduct[] = [
+  {
+    name: "AI Support Agent",
+    cat: "AI agent",
+    year: "2025",
+    mock: "chat",
+    url: "support.lumenhome.co",
+    ind: "E-commerce",
+    time: "5 weeks",
+    scope: "AI agent + inbox",
+    result: {
+      n: 72,
+      suf: "%",
+      label: "tickets resolved automatically",
+    },
+    short: "72%",
+    problem:
+      "A growing home store answered 300 support emails a day by hand. Replies took hours and the team was stuck on the same five questions.",
+    stack: ["OpenAI", "Node.js", "Zendesk API", "PostgreSQL"],
+    quote: "Our team only handles the tricky tickets now.",
+    by: "Head of Support, Lumen Home",
+  },
+  {
+    name: "Finance SaaS Dashboard",
+    cat: "SaaS",
+    year: "2025",
+    mock: "chart",
+    url: "app.brightpath.finance",
+    ind: "Fintech",
+    time: "9 weeks",
+    scope: "SaaS + Stripe data",
+    result: { n: 3, suf: "×", label: "faster monthly reporting" },
+    short: "3×",
+    problem:
+      "The founders rebuilt the same revenue report in spreadsheets every week, pulling numbers from Stripe, the bank and the CRM.",
+    stack: ["Next.js", "Supabase", "Stripe API", "Tailwind"],
+    quote: "What took me a day now takes one click.",
+    by: "COO, Brightpath Finance",
+  },
+  {
+    name: "Online Shop",
+    cat: "E-commerce",
+    year: "2024",
+    mock: "shop",
+    url: "shop.kinetikgear.com",
+    ind: "Sports retail",
+    time: "3 weeks",
+    scope: "Checkout rebuild",
+    result: { n: 41, pre: "+", suf: "%", label: "checkout conversion" },
+    short: "+41%",
+    problem:
+      "Buyers dropped off at a slow, five-step checkout on mobile. Most visits came from phones.",
+    stack: ["Shopify", "Liquid", "Klaviyo", "GA4"],
+    quote: "The site finally feels fast on a phone.",
+    by: "E-commerce manager, Kinetik Gear",
+  },
+  {
+    name: "Lead Automation",
+    cat: "Automation",
+    year: "2026",
+    mock: "flow",
+    url: "flows.northwindrealty.com",
+    ind: "Real estate",
+    time: "2 weeks",
+    scope: "Lead routing + AI",
+    result: {
+      n: 4.2,
+      dec: 1,
+      suf: " s",
+      label: "average lead response",
+    },
+    short: "4.2 s",
+    problem:
+      "Inbound leads waited half a day for a first reply, and the hottest ones went cold before sales called.",
+    stack: ["n8n", "OpenAI", "HubSpot", "Slack"],
+    quote: "Every lead hears from us before they close the tab.",
+    by: "Founder, Northwind Realty",
+  },
+];
+
 export const HOME_FAQ_SECTION = {
   index: "09",
   eyebrow: "FAQ",

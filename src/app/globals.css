@@ -479,3 +479,116 @@ button:hover .roll span {
     mask-image: none;
   }
 }
+
+/* Work showcase port (reference section 5.3): keyframes + stacking panels */
+@keyframes w-fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes w-typingShow {
+  0% { opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes w-blink {
+  from { opacity: 0.35; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes w-grow {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes w-slideIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes w-payPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.6); }
+  100% { box-shadow: 0 0 0 14px rgba(255, 122, 26, 0); }
+}
+@keyframes w-light {
+  from {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #a9b0bc;
+    box-shadow: none;
+  }
+}
+@keyframes w-pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(255, 122, 26, 0); }
+}
+.wsec {
+  --w-eo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wsec .wstage {
+  display: grid;
+}
+.wsec .wpanel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.wsec .wpanel.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+.wsec .run .c-in { animation: w-fadeUp 0.4s var(--w-eo) both; }
+.wsec .run .c-typing { animation: w-typingShow 1s linear 0.45s both; }
+.wsec .run .c-typing i { animation: w-blink 0.6s ease-in-out 3 alternate; }
+.wsec .run .c-typing i:nth-child(2) { animation-delay: 0.15s; }
+.wsec .run .c-typing i:nth-child(3) { animation-delay: 0.3s; }
+.wsec .run .c-reply { animation: w-fadeUp 0.45s var(--w-eo) 1.45s both; }
+.wsec .run .c-ok { animation: w-fadeUp 0.4s var(--w-eo) 2s both; }
+.wsec .run .bar { animation: w-grow 0.8s var(--w-eo) both; animation-delay: calc(var(--i) * 60ms); }
+.wsec .run .s-item { animation: w-slideIn 0.5s var(--w-eo) both; animation-delay: calc(var(--i) * 140ms); }
+.wsec .run .s-pay { animation: w-payPulse 0.7s ease-out 1.5s 2; }
+.wsec .run .f-node { animation: w-light 0.35s ease-out both; animation-delay: calc(var(--i) * 340ms + 150ms); }
+.wsec .run .f-done { animation: w-fadeUp 0.4s var(--w-eo) 1.95s both; }
+.wsec .pdot { animation: w-pulseDot 2.2s ease-out infinite; }
+.wsec .arr { transition: transform 0.25s ease; }
+@media (hover: hover) {
+  .wsec a:hover > .arr,
+  .wsec .btn:hover .arr {
+    transform: translateX(4px);
+  }
+  .wsec .btn:hover {
+    transform: translateY(-2px);
+  }
+  .wsec .btn.btn-ink:hover {
+    background: #111735;
+  }
+  .wsec .btn.btn-ghost-p:hover,
+  .wsec .btn.btn-ghost-i:hover {
+    border-color: var(--color-ink);
+    background: rgba(3, 7, 25, 0.04);
+  }
+  .wsec .btn.btn-ghost-d:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+.wsec .btn {
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.wsec .wq::before {
+  content: "\201C";
+}
+.wsec .wq::after {
+  content: "\201D";
+}
+.wsec .wtab {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.on-paper :focus-visible { outline-color: var(--color-accent-ink); }

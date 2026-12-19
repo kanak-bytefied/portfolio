@@ -9,7 +9,7 @@ import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { ServiceCards, EngagementModels, TechTools } from "@/components/home/widgets";
 import TrackRecord from "@/components/home/TrackRecord";
-import WorkSection from "@/components/home/WorkSection";
+import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
@@ -26,7 +26,6 @@ import {
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
-  WORK_SECTION,
 } from "@/data/home";
 import { FAQ } from "@/data/services";
 import {
@@ -162,23 +161,7 @@ export default function Home() {
         <TrackRecord />
 
         {/* SELECTED WORK */}
-        <section
-          id="work"
-          className={`${theme.work.bg} ${theme.work.fg} py-14 md:py-28`}
-        >
-          <div className="wrap">
-            <SectionHeader
-              heading={WORK_SECTION.heading}
-              subtext={WORK_SECTION.intro}
-              linkHref={WORK_SECTION.linkHref}
-              linkLabel={WORK_SECTION.linkLabel}
-              index={WORK_SECTION.index}
-              eyebrow={WORK_SECTION.eyebrow}
-              theme="paper"
-            />
-            <WorkSection />
-          </div>
-        </section>
+        <WorkShowcase />
 
         {/* TESTIMONIALS (REVIEWS) */}
         <ReviewsGrid />
