@@ -99,6 +99,34 @@ export const HERO_TERMINAL_UI = {
   ariaPrefix: "Example automation run",
 } as const;
 
+export const SMARTER_AI_SECTION = {
+  heading: "Smarter Design, Supercharged by AI",
+  subtext:
+    "From wireframes to launch, we blend AI tools with strategy to deliver faster, sharper, and data-led design results.",
+  steps: [
+    {
+      title: "Discover & Strategy",
+      produces: ["Discovery Report", "User Personas", "Content Hierarchy"],
+    },
+    {
+      title: "Design",
+      produces: ["Visual Direction", "UI Screens", "Design System"],
+    },
+    {
+      title: "Build",
+      produces: ["Codebase", "CMS Integration", "Component Docs"],
+    },
+    {
+      title: "Optimise",
+      produces: ["CRO Recommendations", "A/B Test Plan", "Launch Report"],
+    },
+  ],
+  cta: {
+    label: "Explore AI Capabilities",
+    href: "/services",
+  },
+} as const;
+
 export const WORK_SECTION = {
   index: "01",
   eyebrow: "Selected work",

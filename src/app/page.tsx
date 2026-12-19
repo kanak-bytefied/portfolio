@@ -10,6 +10,7 @@ import { Magnetic } from "@/components/motion/FloatArt";
 import { ServiceCards, EngagementModels, TechTools } from "@/components/home/widgets";
 import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
+import SmarterAI from "@/components/home/SmarterAI";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { SectionEyebrow } from "@/components/home/SectionEyebrow";
@@ -122,7 +123,7 @@ export default function Home() {
                 </h1>
                 <div className="hfade mt-5 w-full text-center md:mt-8 lg:text-left">
                   <p className="mx-auto max-w-sm text-base leading-relaxed text-body md:max-w-xl md:text-xl md:leading-7 lg:mx-0">
-                    I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone whitespace-nowrap">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
+                    I&apos;m Suman, a developer for AI automation, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
                   </p>
                   <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:mt-8 md:flex md:justify-center lg:flex lg:flex-wrap lg:items-center lg:justify-start">
                     <Magnetic>
@@ -165,6 +166,7 @@ export default function Home() {
           </div>
         </section>
 
+
         {/* TRUST STRIP */}
         <TrustStrip />
 
@@ -189,6 +191,9 @@ export default function Home() {
 
         {/* TESTIMONIALS (REVIEWS) */}
         <ReviewsGrid />
+
+        {/* SMARTER DESIGN, SUPERCHARGED BY AI */}
+        <SmarterAI />
 
         {/* SERVICES */}
         <section

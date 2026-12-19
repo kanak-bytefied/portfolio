@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Anton, Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import {
+  Anton,
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  Outfit,
+  Red_Hat_Display,
+} from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Header from "@/components/chrome/Header";
@@ -35,6 +41,18 @@ const anton = Anton({
   weight: ["400"],
 });
 
+const redhat = Red_Hat_Display({
+  subsets: ["latin"],
+  variable: "--font-redhat",
+  weight: ["400", "500", "600", "700"],
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: hasRealValue(SITE_URL) ? new URL(SITE_URL) : undefined,
   title: SITE_TITLE,
@@ -59,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${anton.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${anton.variable} ${redhat.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ToastProvider>

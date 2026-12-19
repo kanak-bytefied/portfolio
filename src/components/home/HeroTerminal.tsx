@@ -160,7 +160,7 @@ export default function HeroTerminal() {
                       className="inline-block h-3 w-3 shrink-0 animate-[term-spin_0.8s_linear_infinite] rounded-full border-2 border-accent/20 border-t-accent"
                     />
                   ) : line.status === "ok" ? (
-                    <span className="rounded bg-accent/15 px-2 py-0 text-[14px] leading-5 text-accent">
+                    <span className="rounded px-2 py-0 text-[14px] leading-5 text-accent">
                       {HERO_TERMINAL_UI.ok}
                     </span>
                   ) : (
