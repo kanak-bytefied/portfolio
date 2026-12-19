@@ -14,6 +14,7 @@ import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 import HeroPipeline from "@/components/home/HeroPipeline";
+import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
@@ -84,7 +85,7 @@ export default function Home() {
         {/* HERO */}
         <section
           id="hero"
-          className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden pt-[5.5rem] pb-8 md:min-h-svh md:justify-center md:pt-[7rem] md:pb-16`}
+          className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden pt-[5rem] pb-0 md:min-h-svh md:justify-center md:pt-[7rem] md:pb-16`}
         >
           <div
             className="bg-grid pointer-events-none absolute inset-0 z-0"
@@ -93,7 +94,7 @@ export default function Home() {
           <div className="wrap relative z-10 w-full">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white">
+                <div className="mb-4 inline-flex h-9 items-center gap-2 rounded-full border border-white/15 px-3 text-sm font-medium text-white md:mb-6 md:h-auto md:px-4 md:py-2">
                   <span className="relative flex h-2 w-2 items-center justify-center">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -119,15 +120,15 @@ export default function Home() {
                     <Words text="works alone" />
                   </span>
                 </h1>
-                <div className="hfade mt-8 w-full text-center lg:text-left">
-                  <p className="mx-auto max-w-xl text-lg text-body md:text-xl lg:mx-0">
+                <div className="hfade mt-5 w-full text-center md:mt-8 lg:text-left">
+                  <p className="mx-auto max-w-sm text-base leading-relaxed text-body md:max-w-xl md:text-xl md:leading-7 lg:mx-0">
                     I&apos;m <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone">Suman</span>, a developer for <span className="bg-accent text-ink px-2 py-0.5 rounded decoration-clone whitespace-nowrap">AI automation</span>, full stack web apps and SaaS, working with founders and growing teams. Tell me the problem and I&apos;ll build the system.
                   </p>
-                  <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 lg:flex lg:flex-wrap lg:items-center lg:justify-start">
+                  <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:mt-8 md:flex md:justify-center lg:flex lg:flex-wrap lg:items-center lg:justify-start">
                     <Magnetic>
                       <a
                         href="#work"
-                        className="mag inline-block min-h-[44px] w-full rounded-full bg-accent px-7 py-4 text-center font-semibold text-ink lg:w-auto"
+                        className="mag flex h-12 items-center justify-center rounded-full bg-accent px-4 text-[15px] font-semibold whitespace-nowrap text-ink md:px-7 lg:inline-block lg:h-auto lg:min-h-[44px] lg:w-auto lg:px-7 lg:py-4 lg:text-center lg:text-base lg:whitespace-normal"
                       >
                         See selected work
                       </a>
@@ -135,14 +136,14 @@ export default function Home() {
                     <Magnetic>
                       <a
                         href="#contact"
-                        className="mag inline-block min-h-[44px] w-full rounded-full border border-white/25 px-7 py-4 text-center lg:w-auto"
+                        className="mag flex h-12 items-center justify-center rounded-full border border-white/25 bg-transparent px-4 text-[15px] font-semibold whitespace-nowrap text-white md:px-7 lg:inline-block lg:h-auto lg:min-h-[44px] lg:w-auto lg:px-7 lg:py-4 lg:text-center lg:text-base lg:font-normal lg:whitespace-normal lg:text-body"
                       >
                         Start a project
                       </a>
                     </Magnetic>
                   </div>
                 </div>
-                <div className="hfade mt-4 flex min-w-0 items-center gap-3 text-left">
+                <div className="hfade mt-5 flex min-w-0 items-center gap-3 pr-14 text-left md:mt-4 md:pr-0">
                   <Image
                     src={HERO_PROOF.avatarSrc}
                     alt={HERO_PROOF.name}
@@ -152,9 +153,10 @@ export default function Home() {
                   />
                   <div className="min-w-0">
                     <p className="font-medium text-[15px] text-white">{HERO_PROOF.name}</p>
-                    <p className="text-sm text-body">{HERO_PROOF.roleLine}</p>
+                    <p className="line-clamp-2 text-sm text-body md:line-clamp-none">{HERO_PROOF.roleLine}</p>
                   </div>
                 </div>
+                <HeroPipelineRibbon />
               </div>
               <div className="hidden lg:col-span-5 lg:block">
                 <HeroPipeline />
