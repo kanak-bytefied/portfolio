@@ -11,6 +11,7 @@ interface SectionHeaderProps {
   linkLabel: string;
   target?: string;
   rel?: string;
+  theme?: "ink" | "paper";
 }
 
 export function SectionHeader({
@@ -20,14 +21,18 @@ export function SectionHeader({
   linkLabel,
   target,
   rel,
+  theme = "ink",
 }: SectionHeaderProps) {
+  const isPaper = theme === "paper";
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
       <div>
         <h2 className="h2 split reveal">
           <Words text={heading} />
         </h2>
-        <p className="mt-4 text-lg text-body max-w-xl">
+        <p
+          className={`mt-4 text-lg max-w-xl ${isPaper ? "text-body-paper" : "text-body"}`}
+        >
           {subtext}
         </p>
       </div>
@@ -35,7 +40,9 @@ export function SectionHeader({
         href={linkHref}
         target={target}
         rel={rel}
-        className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[15px] text-body whitespace-nowrap hover:underline transition-colors"
+        className={`inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold whitespace-nowrap hover:underline transition-colors ${
+          isPaper ? "text-ink" : "text-body"
+        }`}
       >
         {linkLabel} <ArrowIcon className="h-4 w-4 shrink-0" />
       </Link>

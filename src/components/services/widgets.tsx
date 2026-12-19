@@ -543,7 +543,7 @@ export function FaqList({
             style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
           >
             <div className="min-h-0 overflow-hidden">
-              <p className="pb-6 text-body text-[15px]">{a}</p>
+              <p className="pb-6 text-body-paper text-[15px]">{a}</p>
             </div>
           </div>
         </div>

@@ -49,6 +49,13 @@ body {
     padding-right: 40px;
   }
 }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
 /* Hero top rhythm, taken from the home hero. Its first element starts at
    7rem; the "Open for new projects" badge is 34px tall with a 1.5rem
    bottom margin, which puts the home heading at 170px. Heroes without that

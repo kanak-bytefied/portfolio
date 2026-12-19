@@ -722,7 +722,7 @@ export function EngagementModels() {
             >
               {m.badge && (
                 <span
-                  className="mb-6 inline-flex items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-[13px] font-semibold uppercase tracking-tight"
+                  className="mb-6 inline-flex w-fit self-start items-center rounded-full border border-accent bg-ink text-accent px-3 py-1 text-[13px] font-semibold uppercase tracking-tight"
                 >
                   {m.badge}
                 </span>
@@ -743,14 +743,16 @@ export function EngagementModels() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={`mailto:${email}?subject=${encodeURIComponent(
-                  `Project enquiry: ${m.name}`,
-                )}`}
-                className="mt-auto mt-[20px] inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
-              >
-                Start this
-              </a>
+              <div className="mt-auto pt-6">
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(
+                    `Project enquiry: ${m.name}`,
+                  )}`}
+                  className="inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
+                >
+                  Start this
+                </a>
+              </div>
             </article>
           ))}
         </div>
@@ -820,6 +822,7 @@ export function TechTools() {
             subtext={TECH_TOOLS_SECTION.subtext}
             linkHref={TECH_TOOLS_SECTION.linkHref}
             linkLabel={TECH_TOOLS_SECTION.linkLabel}
+            theme="paper"
           />
           <div className="flex flex-wrap justify-center gap-2" role="list" aria-label="Tools and technologies">
           {TOOLBOX.map((t) => {

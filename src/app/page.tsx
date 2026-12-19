@@ -182,6 +182,7 @@ export default function Home() {
               subtext={WORK_SECTION.intro}
               linkHref={WORK_SECTION.linkHref}
               linkLabel={WORK_SECTION.linkLabel}
+              theme="paper"
             />
             <WorkSection />
           </div>
@@ -201,6 +202,7 @@ export default function Home() {
               subtext={SERVICES_SECTION.subtext}
               linkHref={SERVICES_SECTION.linkHref}
               linkLabel={SERVICES_SECTION.linkLabel}
+              theme="paper"
             />
             <ServiceCards />
           </div>

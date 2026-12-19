@@ -67,29 +67,25 @@ export function ProcessPin() {
           ref={gridRef}
           className="mt-8 relative grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6"
         >
-          {/* Desktop: thin connector line behind the row of cards */}
-          <div className="hidden md:block absolute inset-x-0 top-1/2 h-[1px] bg-ink/20 -z-10" />
-          {/* Mobile: connector line on the left */}
-          <div className="block md:hidden absolute left-[16px] inset-y-0 w-[1px] bg-ink/20 -z-10" />
+          {/* Desktop: thin connector line aligned to the number circle centers */}
+          <div className="hidden md:block absolute inset-x-0 top-8 h-px bg-ink/20" />
           {PROCESS_STEPS.map(([n, w, d], i) => (
             <article
               key={n}
-              className={`step relative flex flex-col gap-2 ${i > 0 ? "mt-5" : ""} rounded-xl border border-ink/20 text-ink p-4 pl-10`}
+              className="step relative flex flex-col gap-3 rounded-xl border border-ink/20 p-4 text-ink"
             >
-              <div className="absolute left-[16px] top-1/2 -translate-y-1/2 z-10 flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-[15px]">
-                {i + 1}
-              </div>
-              <div className="mt-1 flex items-start gap-3">
-                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-xs font-medium text-ink">
+              <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 md:flex md:flex-col md:items-start md:gap-3">
+                <div className="col-start-1 row-start-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-accent font-display font-bold text-[15px] md:order-1">
+                  {i + 1}
+                </div>
+                <span className="col-span-2 row-start-2 justify-self-start rounded-full border border-ink/30 px-3 py-1 text-xs font-medium text-ink md:order-2">
                   {w}
                 </span>
+                <h3 className="col-start-2 row-start-1 font-display font-bold text-lg text-ink tracking-tight md:order-3">
+                  {n}
+                </h3>
               </div>
-              <h3 className="font-display font-bold text-lg text-ink tracking-tight">
-                {n}
-              </h3>
-              <p className="text-[15px] leading-relaxed line-clamp-2 text-ink">
-                {d}
-              </p>
+              <p className="text-[15px] leading-relaxed text-ink">{d}</p>
             </article>
           ))}
         </div>
@@ -172,7 +168,7 @@ export function ReviewsGrid() {
 
           <div
             ref={gridRef}
-            className="flex flex-nowrap gap-3 overflow-x-auto scroll-snap-x snap-mandatory -mb-1 pb-8 scrollbar-hide"
+            className="flex flex-nowrap gap-3 overflow-x-auto snap-x snap-mandatory -mb-1 pb-8 scrollbar-hide md:mb-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0 md:snap-none"
           >
           {shown.map((review, i) => {
             const isFirst = i === 0;
@@ -185,7 +181,7 @@ export function ReviewsGrid() {
             return (
               <figure
                 key={review.quote}
-                className={`relative overflow-hidden shrink-0 snap-start min-w-[85vw] rounded-4xl border ${isFirst ? "border-accent" : "border-white/10"} bg-panel text-white p-6 md:p-10 flex flex-col gap-4 shadow-xl shadow-black/20`}
+                className={`relative flex h-full w-[85vw] max-w-[340px] shrink-0 snap-start flex-col gap-4 rounded-4xl border p-6 text-white shadow-xl shadow-black/20 md:w-auto md:max-w-none md:shrink md:p-10 ${isFirst ? "border-accent" : "border-white/10"} bg-panel`}
               >
                 <div
                   className="flex gap-1 text-xl text-accent"
@@ -196,7 +192,7 @@ export function ReviewsGrid() {
                     <StarIcon key={si} className="h-5 w-5" />
                   ))}
                 </div>
-                <blockquote className="relative font-display font-bold text-[17px] leading-snug text-white flex-1">
+                <blockquote className="relative flex-1 whitespace-normal break-words font-display font-bold text-[17px] leading-snug text-white">
                   {review.quote}
                 </blockquote>
                 <div className="mt-auto flex items-center gap-3">
@@ -248,10 +244,11 @@ export function ReviewsGrid() {
             );
           })}
         </div>
-        <div className="mt-2 flex justify-center gap-1.5">
+        <div className="mt-2 flex justify-center gap-1.5 md:hidden">
           {shown.map((_, i) => (
             <button
               key={i}
+              type="button"
               aria-label={`Review ${i + 1}`}
               aria-current={activeIndex === i ? "true" : undefined}
               className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${

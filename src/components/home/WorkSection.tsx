@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -160,6 +160,62 @@ export function CaseModal({
   );
 }
 
+function WorkPreview({ kind }: { kind: CaseStudy["mockKind"] }) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const fitRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    const fit = fitRef.current;
+    if (!frame || !fit) return;
+    const measure = () => {
+      const mock = fit.firstElementChild as HTMLElement | null;
+      if (!mock) return;
+      const naturalWidth = mock.offsetWidth;
+      const naturalHeight = mock.offsetHeight;
+      if (!naturalWidth || !naturalHeight) return;
+      const styles = getComputedStyle(frame);
+      const padX =
+        parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+      const availableWidth = frame.clientWidth - padX - 24;
+      const availableHeight = frame.clientHeight - 24;
+      setScale(
+        Math.min(
+          1,
+          availableWidth / naturalWidth,
+          availableHeight / naturalHeight,
+        ),
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    observer.observe(fit);
+    const mock = fit.firstElementChild;
+    if (mock) observer.observe(mock);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => observer.disconnect();
+  }, [kind]);
+
+  return (
+    <div
+      ref={frameRef}
+      className="view flex h-[180px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 px-4 sm:h-[200px] lg:h-[220px]"
+    >
+      <div className="flex w-full max-w-sm justify-center">
+        <div
+          ref={fitRef}
+          className="flex w-full origin-center justify-center"
+          style={{ transform: `scale(${scale})` }}
+        >
+          <Mock kind={kind} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function WorkSection() {
   const scope = useRef<HTMLDivElement>(null);
 
@@ -197,15 +253,7 @@ export default function WorkSection() {
             key={w.slug}
             className="scard flex flex-col gap-5 rounded-4xl border border-white/10 bg-panel p-5 text-white shadow-xl shadow-black/20 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-white/30 md:p-6"
           >
-            <div className="view flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6 max-h-[150px]">
-              <span className="flex w-full justify-center">
-                {/* Mock art has fixed internal heights; scale it to fit
-                    the 16/9 frame at each breakpoint without clipping. */}
-                <span className="block origin-center scale-90 sm:scale-95 lg:scale-75 xl:scale-100">
-                  <Mock kind={w.mockKind} />
-                </span>
-              </span>
-            </div>
+            <WorkPreview kind={w.mockKind} />
             <div className="flex flex-1 flex-col gap-4">
               <div>
                 <p className="text-sm text-body">
@@ -259,7 +307,7 @@ export default function WorkSection() {
           </article>
         ))}
       </div>
-      <p className="text-sm text-ink/50 mt-4">{WORK_SECTION.disclaimer}</p>
+      <p className="mt-4 text-sm text-body-paper">{WORK_SECTION.disclaimer}</p>
     </div>
   );
 }
