@@ -38,6 +38,67 @@ export const HERO_PIPELINE = {
   },
 } as const;
 
+export const HERO_TERMINAL = {
+  host: "suman@automation",
+  scenarios: [
+    {
+      id: "lead",
+      tab: "lead-pipeline",
+      command: "run lead-pipeline --trigger form.submit",
+      lines: [
+        { step: "form.submit", text: "New lead: booking system for a clinic", ms: 500, status: "ok" },
+        { step: "ai.read", text: "intent=new_project  budget=8-12k  timeline=6w", ms: 900, status: "ok" },
+        { step: "ai.score", text: "92/100  qualified", ms: 700, status: "ok" },
+        { step: "crm.upsert", text: "HubSpot deal 4821 created", ms: 800, status: "ok" },
+        { step: "email.send", text: "Reply sent, slot offered: Tue 10:00", ms: 700, status: "ok" },
+        { step: "slack.notify", text: "#sales notified with a summary", ms: 600, status: "ok" },
+      ],
+      result: { seconds: 4.2, summary: "6 steps done. 0 humans involved.", metric: "First response under 1 min" },
+    },
+    {
+      id: "support",
+      tab: "support-triage",
+      command: "run support-triage --trigger email.in",
+      lines: [
+        { step: "email.in", text: "I want a refund for order 1042", ms: 400, status: "ok" },
+        { step: "ai.classify", text: "topic=refund  urgency=medium", ms: 600, status: "ok" },
+        { step: "docs.search", text: "refund policy, 2 articles matched", ms: 700, status: "ok" },
+        { step: "ai.draft", text: "reply drafted  confidence=0.81", ms: 900, status: "ok" },
+        { step: "review.gate", text: "risky topic, waiting for a person to approve", ms: 500, status: "wait" },
+      ],
+      result: { seconds: 3.1, summary: "Draft ready. A person approves before it is sent.", metric: "70% of replies drafted by AI" },
+    },
+    {
+      id: "invoice",
+      tab: "invoice-reader",
+      command: "run invoice-reader --trigger mail.in",
+      lines: [
+        { step: "mail.in", text: "invoice_2217.pdf  supplier: Nordic Parts", ms: 500, status: "ok" },
+        { step: "ai.extract", text: "total=EUR 1,284.00  due=2027-01-15", ms: 1200, status: "ok" },
+        { step: "po.match", text: "matched purchase order PO-5530", ms: 900, status: "ok" },
+        { step: "check.fields", text: "all fields valid", ms: 800, status: "ok" },
+        { step: "books.post", text: "posted to accounting", ms: 600, status: "ok" },
+      ],
+      result: { seconds: 4.0, summary: "5 steps done. 0 humans involved.", metric: "4.2 s per invoice" },
+    },
+  ],
+} as const;
+
+export const HERO_TERMINAL_UI = {
+  hostSuffix: ":~",
+  prompt: "$",
+  replay: "Replay",
+  stepsSuffix: "steps",
+  donePrefix: "done in",
+  secondsSuffix: "s",
+  offsetPrefix: "+",
+  elapsedSuffix: "s",
+  ok: "OK",
+  wait: "WAIT",
+  tabsLabel: "Automation examples",
+  ariaPrefix: "Example automation run",
+} as const;
+
 export const WORK_SECTION = {
   index: "01",
   eyebrow: "Selected work",

@@ -13,7 +13,7 @@ import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { SectionEyebrow } from "@/components/home/SectionEyebrow";
-import HeroPipeline from "@/components/home/HeroPipeline";
+import HeroTerminal from "@/components/home/HeroTerminal";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
@@ -159,7 +159,7 @@ export default function Home() {
                 <HeroPipelineRibbon />
               </div>
               <div className="hidden lg:col-span-5 lg:block">
-                <HeroPipeline />
+                <HeroTerminal />
               </div>
             </div>
           </div>
