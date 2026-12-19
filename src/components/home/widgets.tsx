@@ -703,14 +703,20 @@ export function EngagementModels() {
     <section
       id="engagement"
       ref={scope}
-      className={`${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-14 md:py-28`}
+      className={`relative ${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-14 md:py-28`}
     >
-      <div className="wrap">
+      <div
+        className="bg-grid pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+      />
+      <div className="wrap relative z-10">
           <SectionHeader
             heading={ENGAGEMENT_MODELS_SECTION.heading}
             subtext={ENGAGEMENT_MODELS_SECTION.subtext}
             linkHref={ENGAGEMENT_MODELS_SECTION.linkHref}
             linkLabel={ENGAGEMENT_MODELS_SECTION.linkLabel}
+            index={ENGAGEMENT_MODELS_SECTION.index}
+            eyebrow={ENGAGEMENT_MODELS_SECTION.eyebrow}
           />
           <div className="grid md:grid-cols-3 gap-6">
           {MODELS.map((m) => (
@@ -822,6 +828,8 @@ export function TechTools() {
             subtext={TECH_TOOLS_SECTION.subtext}
             linkHref={TECH_TOOLS_SECTION.linkHref}
             linkLabel={TECH_TOOLS_SECTION.linkLabel}
+            index={TECH_TOOLS_SECTION.index}
+            eyebrow={TECH_TOOLS_SECTION.eyebrow}
             theme="paper"
           />
           <div className="flex flex-wrap justify-center gap-2" role="list" aria-label="Tools and technologies">

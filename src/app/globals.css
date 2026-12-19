@@ -56,6 +56,14 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
 /* Hero top rhythm, taken from the home hero. Its first element starts at
    7rem; the "Open for new projects" badge is 34px tall with a 1.5rem
    bottom margin, which puts the home heading at 170px. Heroes without that
@@ -70,9 +78,9 @@ body {
 .h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   /* Solid bright on dark sections (body color is muted grey by design). */
   color: var(--color-paper);

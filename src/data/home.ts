@@ -1,4 +1,6 @@
 export const WORK_SECTION = {
+  index: "01",
+  eyebrow: "Selected work",
   heading: "Selected work, with the story behind it",
   intro:
     "Four builds. Each card shows the problem, result and stack — open a case study for the full story.",
@@ -11,10 +13,14 @@ export const WORK_SECTION = {
 } as const;
 
 export const HOME_FAQ_SECTION = {
+  index: "09",
+  eyebrow: "FAQ",
   heading: "FAQ",
 } as const;
 
 export const HOME_ABOUT_SECTION = {
+  index: "08",
+  eyebrow: "About",
   heading: "A developer who thinks like your operations team",
   body: "I design, code and deploy the whole thing: the website people see, the product behind the login and the automations that run at 3 a.m. One person who owns it from first call to launch day.",
   portraitSrc: "/images/suman.webp",
@@ -74,6 +80,8 @@ export const COMPARISON: Array<[string, string, string, string]> = [
 ];
 
 export const SERVICES_SECTION = {
+  index: "03",
+  eyebrow: "Services",
   heading: "My Services",
   subtext:
     "Six ways I can help — pick a card to see the full details.",
@@ -82,6 +90,8 @@ export const SERVICES_SECTION = {
 } as const;
 
 export const WHY_CLIENTS_SWITCH_SECTION = {
+  index: "04",
+  eyebrow: "Why me",
   heading: "Why clients switch to me",
   subtext:
     "One builder who owns it from first call to launch — no hand-offs, no surprises.",
@@ -113,6 +123,8 @@ export const COMPARISON_SECTION = {
 } as const;
 
 export const ENGAGEMENT_MODELS_SECTION = {
+  index: "06",
+  eyebrow: "Working together",
   heading: "How we can work together",
   subtext:
     "A fixed project with a set scope, a monthly partner for ongoing work, or a one-week sprint to test an idea.",
@@ -121,11 +133,15 @@ export const ENGAGEMENT_MODELS_SECTION = {
 } as const;
 
 export const PROCESS_SECTION = {
+  index: "05",
+  eyebrow: "Process",
   heading: "How I build",
   subtext: "Fixed scope up front, live previews at every step.",
 } as const;
 
 export const TECH_TOOLS_SECTION = {
+  index: "07",
+  eyebrow: "Stack",
   heading: "Tools I build with",
   subtext: "The stack behind every project — chosen for speed, reliability and long-term maintainability.",
   linkLabel: "Full toolbox →",
@@ -161,6 +177,8 @@ export const PROCESS_STEPS: Array<[string, string, string]> = [
 ];
 
 export const REVIEWS_SECTION = {
+  index: "02",
+  eyebrow: "Client reviews",
   heading: "What clients say after launch",
   subtext:
     "Real client reviews after launch — featured reviews below.",

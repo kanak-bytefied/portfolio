@@ -12,6 +12,7 @@ import TrustStrip from "@/components/home/TrustStrip";
 import WorkSection from "@/components/home/WorkSection";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
+import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import { FaqList } from "@/components/services/widgets";
@@ -84,6 +85,10 @@ export default function Home() {
           className={`${theme.hero.bg} relative flex flex-col justify-start overflow-hidden md:min-h-svh pt-[5.5rem] md:pt-[7rem] pb-8 md:pb-16`}
         >
           <div
+            className="bg-grid pointer-events-none absolute inset-0 z-0"
+            aria-hidden="true"
+          />
+          <div
             className="orb"
             style={{
               top: "-12%",
@@ -110,7 +115,7 @@ export default function Home() {
             }}
             aria-hidden="true"
           />
-          <div className="wrap relative w-full text-center flex flex-col items-center">
+          <div className="wrap relative z-10 w-full text-center flex flex-col items-center">
             {/* Sizes fitted so the longest line ("software that", 7.93em wide
                 measured) stays within .wrap at every breakpoint; nowrap on
                 each line additionally prevents mid-phrase wraps (e.g. during
@@ -174,7 +179,7 @@ export default function Home() {
         {/* SELECTED WORK */}
         <section
           id="work"
-          className={`${theme.work.bg} ${theme.work.fg} rounded-4xl md:rounded-[3rem] py-14 md:py-28`}
+          className={`${theme.work.bg} ${theme.work.fg} py-14 md:py-28`}
         >
           <div className="wrap">
             <SectionHeader
@@ -182,6 +187,8 @@ export default function Home() {
               subtext={WORK_SECTION.intro}
               linkHref={WORK_SECTION.linkHref}
               linkLabel={WORK_SECTION.linkLabel}
+              index={WORK_SECTION.index}
+              eyebrow={WORK_SECTION.eyebrow}
               theme="paper"
             />
             <WorkSection />
@@ -202,6 +209,8 @@ export default function Home() {
               subtext={SERVICES_SECTION.subtext}
               linkHref={SERVICES_SECTION.linkHref}
               linkLabel={SERVICES_SECTION.linkLabel}
+              index={SERVICES_SECTION.index}
+              eyebrow={SERVICES_SECTION.eyebrow}
               theme="paper"
             />
             <ServiceCards />
@@ -211,14 +220,20 @@ export default function Home() {
         {/* WHY CLIENTS SWITCH */}
         <section
           id="why"
-          className={`${theme.whyMe.bg} ${theme.whyMe.fg} py-14 md:py-28`}
+          className={`relative ${theme.whyMe.bg} ${theme.whyMe.fg} py-14 md:py-28`}
         >
-          <div className="wrap">
+          <div
+            className="bg-grid pointer-events-none absolute inset-0 z-0"
+            aria-hidden="true"
+          />
+          <div className="wrap relative z-10">
             <SectionHeader
               heading={WHY_CLIENTS_SWITCH_SECTION.heading}
               subtext={WHY_CLIENTS_SWITCH_SECTION.subtext}
               linkHref={WHY_CLIENTS_SWITCH_SECTION.linkHref}
               linkLabel={WHY_CLIENTS_SWITCH_SECTION.linkLabel}
+              index={WHY_CLIENTS_SWITCH_SECTION.index}
+              eyebrow={WHY_CLIENTS_SWITCH_SECTION.eyebrow}
             />
             <div className="grid md:grid-cols-3 gap-6">
               {WHY_CLIENTS_SWITCH.map((item, i) => (
@@ -257,7 +272,7 @@ export default function Home() {
         {/* ABOUT */}
         <section
           id="about"
-          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden rounded-4xl md:rounded-[3rem] py-14 md:py-28`}
+          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden py-14 md:py-28`}
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
@@ -272,6 +287,10 @@ export default function Home() {
                 />
               </figure>
               <div>
+                <SectionEyebrow
+                  index={HOME_ABOUT_SECTION.index}
+                  label={HOME_ABOUT_SECTION.eyebrow}
+                />
                 <h2 className="h2 split reveal">
                   <Words text={HOME_ABOUT_SECTION.heading} />
                 </h2>
@@ -300,9 +319,16 @@ export default function Home() {
         >
           <div className="wrap">
             <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
-              <h2 className="h2 split reveal">
-                <Words text={HOME_FAQ_SECTION.heading} />
-              </h2>
+              <div>
+                <SectionEyebrow
+                  index={HOME_FAQ_SECTION.index}
+                  label={HOME_FAQ_SECTION.eyebrow}
+                  theme="paper"
+                />
+                <h2 className="h2 split reveal">
+                  <Words text={HOME_FAQ_SECTION.heading} />
+                </h2>
+              </div>
               <FaqList items={homeFaq} />
             </div>
           </div>
@@ -311,7 +337,7 @@ export default function Home() {
         {/* FINAL CTA */}
         <section
           id="contact"
-          className={`relative ${theme.cta.bg} ${theme.cta.fg} rounded-4xl md:rounded-[3rem] py-14 md:py-28 overflow-hidden`}
+          className={`relative ${theme.cta.bg} ${theme.cta.fg} py-14 md:py-28 overflow-hidden`}
         >
           <div className="wrap relative max-w-[720px] mx-auto">
             <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em] text-left">

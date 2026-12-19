@@ -16,6 +16,7 @@ import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { ArrowIcon, StarIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/home/SectionHeader";
+import { SectionEyebrow } from "@/components/home/SectionEyebrow";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,9 +57,14 @@ export function ProcessPin() {
     <section
       id="process"
       ref={section}
-      className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} rounded-4xl md:rounded-[3rem] overflow-hidden`}
+      className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} py-14 md:py-28 overflow-hidden`}
     >
-      <div className="wrap py-14 md:py-28">
+      <div className="wrap">
+        <SectionEyebrow
+          index={PROCESS_SECTION.index}
+          label={PROCESS_SECTION.eyebrow}
+          theme="paper"
+        />
         <h2 className="h2 split reveal">{PROCESS_SECTION.heading}</h2>
         <p className="mt-4 text-ink text-lg max-w-xl">
           {PROCESS_SECTION.subtext}
@@ -162,6 +168,8 @@ export function ReviewsGrid() {
             subtext={REVIEWS_SECTION.subtext}
             linkHref={fiverr?.profileUrl ?? "#"}
             linkLabel={REVIEWS_SECTION.linkLabel}
+            index={REVIEWS_SECTION.index}
+            eyebrow={REVIEWS_SECTION.eyebrow}
             target="_blank"
             rel="noopener noreferrer"
           />
