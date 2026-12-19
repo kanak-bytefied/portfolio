@@ -8,7 +8,7 @@ import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { ServiceCards, EngagementModels, TechTools } from "@/components/home/widgets";
-import TrustStrip from "@/components/home/TrustStrip";
+import TrackRecord from "@/components/home/TrackRecord";
 import WorkSection from "@/components/home/WorkSection";
 import SmarterAI from "@/components/home/SmarterAI";
 import { ProcessPin, ReviewsGrid } from "@/components/home/ProcessReviews";
@@ -167,8 +167,8 @@ export default function Home() {
         </section>
 
 
-        {/* TRUST STRIP */}
-        <TrustStrip />
+        {/* TRACK RECORD */}
+        <TrackRecord />
 
         {/* SELECTED WORK */}
         <section

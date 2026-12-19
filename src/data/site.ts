@@ -53,14 +53,14 @@ export const STATS = [
 const FIVERR_PROOF = {
   name: "Fiverr",
   rating: "5.0",
-  jobsCompleted: "120+",
+  jobsCompleted: "500+",
   profileUrl: "https://www.fiverr.com",
 } as const;
 
 const UPWORK_PROOF = {
   name: "Upwork",
   rating: "5.0",
-  jobsCompleted: "90+",
+  jobsCompleted: "280+",
   profileUrl: "https://www.upwork.com",
 } as const;
 

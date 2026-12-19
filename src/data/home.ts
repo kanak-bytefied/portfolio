@@ -420,3 +420,10 @@ export const REVIEWS: Review[] = [
     rating: 5,
   },
 ];
+
+export const TRACK_STATS = [
+  { label: "Projects delivered", value: 780, suffix: "+", tail: "" },
+  { label: "Years experience", value: 6, suffix: "+", tail: "" },
+  { label: "Average rating", value: 5, suffix: "", tail: ".0" },
+  { label: "Repeat clients", value: 98, suffix: "%", tail: "" },
+] as const;
