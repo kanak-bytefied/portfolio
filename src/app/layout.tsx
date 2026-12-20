@@ -4,6 +4,7 @@ import {
   Bricolage_Grotesque,
   Instrument_Sans,
   Outfit,
+  Playfair_Display,
   Red_Hat_Display,
 } from "next/font/google";
 import "./globals.css";
@@ -53,6 +54,13 @@ const outfit = Outfit({
   weight: ["400", "500", "600", "700"],
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["400", "600", "700"],
+  style: ["italic"],
+});
+
 export const metadata: Metadata = {
   metadataBase: hasRealValue(SITE_URL) ? new URL(SITE_URL) : undefined,
   title: SITE_TITLE,
@@ -77,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${anton.variable} ${redhat.variable} ${outfit.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${anton.variable} ${redhat.variable} ${outfit.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ToastProvider>

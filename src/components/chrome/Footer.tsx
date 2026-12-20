@@ -176,7 +176,6 @@ function NewsletterForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    console.log("FT submit", email);
     event.preventDefault();
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
     setStatus(valid ? "success" : "error");
@@ -194,13 +193,12 @@ function NewsletterForm() {
         required
         value={email}
         onChange={(event) => {
-          console.log("FT change", event.target.value);
           setEmail(event.target.value);
           if (status !== "idle") setStatus("idle");
         }}
         aria-label="Email address"
       />
-      <button className="dmf-submit" type="submit" aria-label="Subscribe" onClick={() => console.log("FT click")}>
+      <button className="dmf-submit" type="submit" aria-label="Subscribe">
         <Image
           src="/footer/button-star.avif"
           alt=""

@@ -1,9 +1,4 @@
 ﻿import type { CSSProperties } from "react";
-import {
-  SiFiverr,
-  SiUpwork,
-  SiWhatsapp,
-} from "react-icons/si";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
@@ -14,12 +9,12 @@ import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { ProcessSection } from "@/components/home/ProcessSection";
+import ContactCta from "@/components/home/ContactCta";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import HeroPipeline from "@/components/home/HeroPipeline";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
-import CopyEmailButton from "@/components/CopyEmailButton";
 import Button from "@/components/Button";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
@@ -32,9 +27,7 @@ import {
 } from "@/data/home";
 import { FAQ } from "@/data/services";
 import {
-  CONTACT_CHANNELS,
   HERO_PROOF,
-  PREFER_CHAT_LABEL,
   hasRealValue,
   SITE,
   SITE_DESCRIPTION,
@@ -43,11 +36,6 @@ import {
 } from "@/data/site";
 
 export default function Home() {
-  const chatIcons: Record<string, typeof SiWhatsapp> = {
-    whatsapp: SiWhatsapp,
-    fiverr: SiFiverr,
-    upwork: SiUpwork,
-  };
   const socials = SOCIAL_LINKS.filter((l) => hasRealValue(l.href)).map(
     (l) => l.href,
   );
@@ -71,9 +59,6 @@ export default function Home() {
     ],
   };
   const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
-  const contactChannels = CONTACT_CHANNELS.filter(
-    (channel) => channel.id !== "email" && hasRealValue(channel.href),
-  );
   const theme = SECTION_THEME;
   return (
     <PageMotion>
@@ -286,61 +271,7 @@ export default function Home() {
         </section>
 
         {/* FINAL CTA */}
-        <section
-          id="contact"
-          className={`relative ${theme.cta.bg} ${theme.cta.fg} py-14 md:py-28 overflow-hidden`}
-        >
-          <div className="wrap relative max-w-[720px] mx-auto">
-            <h2 className="split reveal font-display font-extrabold uppercase text-[14vw] md:text-[9vw] xl:text-[8.5rem] leading-[.88] tracking-[-.04em] text-left">
-              <span className="block">
-                <Words text="Got an idea? Let's ship it." />
-              </span>
-            </h2>
-            <p className="mt-8 text-xl max-w-lg text-left">
-              Tell me what eats your time or what you want to sell. You get a
-              plan and a quote within two working days.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4 items-center">
-              <Magnetic>
-                <Button
-                  variant="dark"
-                  href={`mailto:${SITE.email}`}
-                  className="mag"
-                >
-                  Start a project
-                </Button>
-              </Magnetic>
-              <Magnetic>
-                <CopyEmailButton />
-              </Magnetic>
-            </div>
-            {contactChannels.length > 0 && (
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
-                <span className="text-ink font-semibold text-[16px] whitespace-nowrap">
-                  {PREFER_CHAT_LABEL}
-                </span>
-                {contactChannels.map((channel) => {
-                  const Icon = chatIcons[channel.id];
-                  const showIcon = channel.id !== "fiverr";
-                  return (
-                    <a
-                      key={channel.id}
-                      href={channel.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 min-h-[44px] font-bold text-ink text-[16px] whitespace-nowrap hover:underline transition-colors"
-                    >
-                      {showIcon && Icon && (
-                        <Icon size={20} aria-hidden="true" className="shrink-0 text-ink" />
-                      )}
-                      <span className="text-[16px]">{channel.label}</span>
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </section>
+        <ContactCta />
       </main>
     </PageMotion>
   );
