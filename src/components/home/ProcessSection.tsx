@@ -82,7 +82,10 @@ export function ProcessSection() {
     const line = lineRef.current;
     if (!section || !proc || !line) return;
 
-    /* Reveal: add .in to .rv and .rh elements on enter (mirrors reference) */
+    /* Reveal: heading shows immediately; .rv cards reveal on enter (mirrors reference) */
+    const rh = section.querySelector<HTMLElement>(".rh");
+    if (rh) rh.classList.add("in");
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -92,13 +95,9 @@ export function ProcessSection() {
           }
         });
       },
-      { threshold: 0.1 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    section.querySelectorAll(".rv, .rh").forEach((el) => io.observe(el));
-    const heading = section.querySelector<HTMLElement>(".rh > span");
-    if (heading) {
-      heading.classList.add("in");
-    }
+    section.querySelectorAll<HTMLElement>(".rv").forEach((el) => io.observe(el));
 
     const measure = () => {
       const steps = stepEls.current.filter(Boolean) as HTMLElement[];
