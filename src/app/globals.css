@@ -263,13 +263,6 @@ button:hover .roll span {
 .pov .w {
   opacity: 1;
 }
-.rcard {
-  position: absolute;
-  inset: 0;
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
 .scard {
   will-change: transform;
 }
@@ -617,6 +610,127 @@ button:hover .roll span {
 }
 .revsec .rq::after {
   content: "\201D";
+}
+/* Client reviews port (reference section 5.4): marquee, cards, chips, pause toggle.
+   Marquee pauses on hover, focus, the toggle button, or offscreen; under
+   reduced motion it becomes a static wrapped grid (prototype .rm layout). */
+.revsec .mq {
+  position: relative;
+  overflow: hidden;
+}
+.revsec .mq-track {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+}
+.revsec .mq-track + .mq-track {
+  margin-top: var(--gap);
+}
+.revsec .mq-list {
+  display: flex;
+  gap: var(--gap);
+  flex: none;
+  align-items: stretch;
+}
+.revsec .mq-track {
+  animation: mq var(--dur, 48s) linear infinite;
+}
+.revsec .mq-track.rev {
+  animation-direction: reverse;
+}
+.revsec .mq:hover .mq-track,
+.revsec .mq:focus-within .mq-track,
+.revsec .mq.paused .mq-track,
+.revsec .mq.off .mq-track {
+  animation-play-state: paused;
+}
+.revsec .mq-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+.revsec .mq-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.revsec .rcard {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  white-space: normal;
+}
+@media (min-width: 768px) {
+  .revsec .rcard {
+    width: 380px;
+    padding: 28px;
+  }
+}
+.revsec .card-d {
+  background: var(--color-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .revsec .card-d.lift:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-4px);
+  }
+}
+.revsec .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.revsec .chip-d {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revsec .mq {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .revsec .mq-track {
+    width: auto;
+    padding-inline: 20px;
+    justify-content: center;
+    animation: none;
+  }
+  .revsec .mq-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1 1 auto;
+  }
+  .revsec .mq-list[aria-hidden="true"] {
+    display: none;
+  }
+  .revsec .mq-toggle {
+    display: none !important;
+  }
+  .revsec .rcard {
+    width: min(380px, 100%);
+  }
 }
 .wsec .wtab {
   transition:

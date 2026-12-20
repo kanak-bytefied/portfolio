@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PLATFORM_PROOF, hasRealValue } from "@/data/site";
-import { WORK_REVIEWS, REVIEW_FOOTNOTE } from "@/data/home";
+import {
+  WORK_REVIEWS,
+  REVIEW_FOOTNOTE,
+  REVIEW_PAUSE_LABEL,
+  REVIEW_PLAY_LABEL,
+} from "@/data/home";
 import { useReveal } from "@/components/motion/useReveal";
 import { Words } from "@/components/motion/anim";
 
@@ -29,7 +34,7 @@ function revItem(r: (typeof WORK_REVIEWS)[number]) {
     .map((w) => w[0])
     .join("");
   return (
-    <li key={r.q} className="rcard card-d lift flex w-[300px] flex-col whitespace-normal rounded-[24px] border border-white/[.08] bg-panel p-6 text-white transition-colors transition-transform duration-250 md:w-[380px] md:p-7 hover:border-white/25 hover:-translate-y-1">
+    <li key={r.q} className="rcard card-d lift">
       <div className="flex items-center justify-between gap-3">
         {QUOTE_SVG}
         <span className="inline-flex gap-0.5" role="img" aria-label="5 out of 5 stars">
@@ -47,9 +52,7 @@ function revItem(r: (typeof WORK_REVIEWS)[number]) {
           <span className="block text-[15px] font-semibold text-white">{r.n}</span>
           <span className="block text-[14px] text-body">{`${r.r}, ${r.c}`}</span>
         </span>
-        <span className="chip chip-d flex-none inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/[.08] bg-white/[.04] px-3 py-1 text-[14px] font-medium leading-[1.2] text-white">
-          {r.s}
-        </span>
+        <span className="chip chip-d flex-none">{r.s}</span>
       </div>
     </li>
   );
@@ -58,6 +61,7 @@ function revItem(r: (typeof WORK_REVIEWS)[number]) {
 export default function ClientReviews() {
   const scopeRef = useRef<HTMLDivElement>(null);
   const mqRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
   useReveal(scopeRef, ".rvx");
 
   useEffect(() => {
@@ -69,9 +73,6 @@ export default function ClientReviews() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
-  const trackBase =
-    "mq-track flex w-max gap-[var(--gap)] group-hover/mqwrap:[animation-play-state:paused]";
 
   return (
     <section className="revsec tex bg-ink text-white overflow-hidden py-16 md:py-28" aria-labelledby="rev-h">
@@ -101,26 +102,56 @@ export default function ClientReviews() {
           </div>
         </div>
       </div>
-      <div id="revmq" ref={mqRef} className="mq group/mqwrap mt-10 md:mt-14 relative overflow-hidden" role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
-        <div className={`${trackBase} animate-[mq_95s_linear_infinite]`}>
-          <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Reviews, row 1">
+      <div id="revmq" ref={mqRef} className={`mq mt-10 md:mt-14${paused ? " paused" : ""}`} role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
+        <div className="mq-track" style={{ "--dur": "95s" } as React.CSSProperties}>
+          <ul className="mq-list" aria-label="Reviews, row 1">
             {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
           </ul>
-          <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-hidden="true">
+          <ul className="mq-list" aria-hidden="true">
             {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
           </ul>
         </div>
-        <div className={`${trackBase} mt-[var(--gap)] animate-[mqR_110s_linear_infinite]`}>
-          <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Reviews, row 2">
+        <div className="mq-track rev" style={{ "--dur": "110s" } as React.CSSProperties}>
+          <ul className="mq-list" aria-label="Reviews, row 2">
             {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
           </ul>
-          <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-hidden="true">
+          <ul className="mq-list" aria-hidden="true">
             {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
           </ul>
         </div>
       </div>
-      <div className="wrap mt-6 flex flex-wrap items-center justify-start gap-3">
+      <div className="wrap mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[14px] text-body">{REVIEW_FOOTNOTE}</p>
+        <button
+          type="button"
+          className="mq-toggle"
+          data-mq="revmq"
+          aria-pressed={paused}
+          onClick={() => setPaused((p) => !p)}
+        >
+          <svg
+            className={`i-pause${paused ? " hidden" : ""}`}
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+          <svg
+            className={`i-play${paused ? "" : " hidden"}`}
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M7 5l12 7-12 7z" />
+          </svg>
+          <span>{paused ? REVIEW_PLAY_LABEL : REVIEW_PAUSE_LABEL}</span>
+        </button>
       </div>
     </section>
   );
