@@ -100,25 +100,17 @@ export default function TrustStrip() {
                       </span>
                     </div>
                     <div className="md:mt-6 flex items-center gap-3 md:gap-6">
-                      <div className="flex-1 flex items-center gap-2">
-                        <FaStar className="h-5 w-5 text-accent md:h-5.5 md:w-5.5" aria-hidden="true" />
-                        <div>
-                          <span className="font-display text-3xl font-extrabold tabular-nums md:text-[44px]">
-                            {platform.rating}
-                          </span>
-                          <span className="block mt-1 text-sm text-body-paper md:text-[14px]">
-                            rating
-                          </span>
+                      <div className="flex-1 flex flex-col gap-2">
+                        <div className="flex items-center gap-2">
+                          <FaStar className="h-5 w-5 text-accent md:h-5.5 md:w-5.5" aria-hidden="true" />
+                          <span className="font-display text-3xl font-extrabold tabular-nums md:text-[44px]">{platform.rating}</span>
                         </div>
+                        <span className="block text-sm text-body-paper md:text-[14px]">rating</span>
                       </div>
                       <div className="w-px bg-ink/15 h-5 md:h-6" />
-                      <div className="flex-1 flex items-center gap-2">
-                        <div className="font-display text-3xl font-extrabold tabular-nums md:text-[44px]">
-                          {platform.jobsCompleted}
-                        </div>
-                        <span className="block mt-1 text-sm text-body-paper md:text-[14px]">
-                          jobs completed
-                        </span>
+                      <div className="flex-1 flex flex-col gap-2">
+                        <span className="font-display text-3xl font-extrabold tabular-nums md:text-[44px]">{platform.jobsCompleted}</span>
+                        <span className="block text-sm text-body-paper md:text-[14px]">jobs completed</span>
                       </div>
                     </div>
                     <div className="md:mt-6 border-t pt-4 md:pt-4 flex items-center justify-between">

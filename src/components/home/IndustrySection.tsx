@@ -1,91 +1,59 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import {
   INDUSTRY_SECTION,
   INDUSTRY_CARDS,
   type IndustryCard,
 } from "@/data/home";
-import { useReveal } from "@/components/motion/useReveal";
-import { ArrowIcon } from "@/components/icons";
+import { ArrowIcon, MergeArrowIcon } from "@/components/icons";
 
 const CARD_VARIANTS: Record<
   IndustryCard["variant"],
-  { bg: string; top: string; zIndex: number }
+  { bg: string }
 > = {
-  "is-yellow": { bg: "bg-[#bae5ff]", top: "3.75rem", zIndex: 3 },
-  "is-blue": { bg: "bg-[#e1ffb9]", top: "7.25rem", zIndex: 4 },
-  "is-green": { bg: "bg-[#ffcd51]", top: "10.75rem", zIndex: 5 },
-  "is-red": { bg: "bg-[#ffb4b3]", top: "14.25rem", zIndex: 7 },
-  "is-last": { bg: "bg-[#a4dcff]", top: "0rem", zIndex: 7 },
+  "is-yellow": { bg: "bg-[#bae5ff]" },
+  "is-blue": { bg: "bg-[#e1ffb9]" },
+  "is-green": { bg: "bg-[#ffcd51]" },
+  "is-red": { bg: "bg-[#ffb4b3]" },
+  "is-last": { bg: "bg-[#a4dcff]" },
 };
 
-function IndustryCardItem({ card }: { card: IndustryCard }) {
-  const variant = CARD_VARIANTS[card.variant];
+function AuthorPill({ card, className = "" }: { card: IndustryCard; className?: string }) {
   return (
-    <a
-      href={card.href}
-      className={`isrv group static md:relative flex flex-col gap-6 overflow-visible rounded-[1rem] p-[1.25rem] pl-[2.5rem] md:flex-row md:items-stretch ${variant.bg}`}
-      style={{ top: variant.top, zIndex: variant.zIndex }}
-    >
-      <div className="flex flex-1 flex-col gap-4">
-        <div>
-          <h3 className="font-display text-[20px] font-bold tracking-tight">
-            <em>{card.industry}</em>
-          </h3>
-          <h4 className="mt-1 text-[18px] font-semibold leading-snug">
-            {card.title}
-          </h4>
-          <p className="mt-2 text-[15px] leading-relaxed text-body">
-            {card.description}
-          </p>
-        </div>
-        <dl className="mt-1 grid grid-cols-2 gap-x-6 gap-y-2">
-          {card.stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="text-[13px] text-body">{stat.label}</dt>
-              <dd className="mt-0.5 text-[15px] font-semibold leading-snug">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <img
-        src={card.imageSrc}
-        alt={card.imageAlt}
-        loading="lazy"
-        className="h-44 w-full shrink-0 rounded-[0.75rem] object-cover md:w-1/2"
-      />
-      <div className="flex shrink-0 items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2 rounded-[0.5rem] bg-white px-4 py-2">
+      <div className="flex min-w-0 items-center gap-2">
         <img
           src={card.avatarSrc}
           alt={card.avatarAlt}
           loading="lazy"
-          className="h-10 w-10 rounded-full object-cover"
+          className="h-12 w-12 shrink-0 rounded-full object-cover"
         />
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold">{card.authorName}</p>
-          <p className="text-[14px] text-body">{card.authorRole}</p>
+          <p className="truncate text-[15px] font-semibold text-ink">
+            {card.authorName}
+          </p>
+          <p className="truncate text-[14px] text-body-paper/70">
+            {card.authorRole}
+          </p>
         </div>
-        <ArrowIcon className="h-5 w-5" />
       </div>
-    </a>
+      <MergeArrowIcon
+        size={20}
+        className="shrink-0 text-[#592db5] transition-transform duration-300 group-hover:translate-x-1"
+      />
+    </div>
   );
 }
 
 export default function IndustrySection() {
-  const scopeRef = useRef<HTMLDivElement>(null);
-  useReveal(scopeRef, ".isrv");
-
   return (
     <section
       id="industry"
       aria-labelledby="industry-h"
       className="on-paper wsec bg-paper text-ink py-16 md:py-28"
     >
-      <div className="wrap" ref={scopeRef}>
+      <div className="wrap">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[720px]">
             <p className="isrv text-[14px] font-semibold uppercase tracking-[0.12em] text-body-paper">
@@ -93,6 +61,7 @@ export default function IndustrySection() {
             </p>
             <h2 id="industry-h" className="h2 split reveal">
               <span className="block">Proven Success in</span>
+              <br />
               <span className="block">
                 <em>Every Industry</em>
               </span>
@@ -106,10 +75,53 @@ export default function IndustrySection() {
             <ArrowIcon className="h-4 w-4" />
           </Link>
         </div>
-        <div className="isrv mt-10 flex flex-col gap-6">
-          {INDUSTRY_CARDS.map((card) => (
-            <IndustryCardItem key={card.href} card={card} />
-          ))}
+        <div className="mt-10 flex flex-col gap-8 md:flex-row md:flex-wrap md:gap-x-8 md:gap-y-16">
+          {INDUSTRY_CARDS.map((card) => {
+            const variant = CARD_VARIANTS[card.variant];
+            return (
+              <a
+                key={card.href}
+                href={card.href}
+                className={`group relative flex flex-col gap-[1.875rem] overflow-visible rounded-[1rem] p-5 text-left min-[992px]:flex-row min-[992px]:items-stretch min-[992px]:gap-[3.75rem] min-[992px]:py-5 min-[992px]:pl-10 min-[992px]:pr-5 ${variant.bg}`}
+              >
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div>
+                    <h3 className="font-display text-[20px] font-bold leading-[1.2] tracking-tight text-ink">
+                      <em>{card.industry}</em>
+                    </h3>
+                    <h4 className="mb-4 mt-4 font-display text-[24px] font-bold leading-[1.2] tracking-tight text-ink">
+                      {card.title}
+                    </h4>
+                    <p className="text-[15px] leading-relaxed text-body-paper/80">
+                      {card.description}
+                    </p>
+                    <dl className="mt-[2.375rem] grid grid-cols-2 gap-x-4 gap-y-2 py-[0.625rem]">
+                      {card.stats.map((stat) => (
+                        <div key={stat.label}>
+                          <dt className="text-[14px] leading-[1.5] text-body-paper/70">
+                            {stat.label}
+                          </dt>
+                          <dd className="mt-0.5 font-display text-[20px] font-bold leading-[1.2] text-ink">
+                            {stat.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <AuthorPill card={card} className="mt-4 hidden min-[992px]:flex" />
+                  </div>
+                </div>
+                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[0.75rem] min-[992px]:aspect-auto min-[992px]:w-auto min-[992px]:flex-1 min-[992px]:self-stretch">
+                  <img
+                    src={card.imageSrc}
+                    alt={card.imageAlt}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <AuthorPill card={card} className="flex min-[992px]:hidden" />
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
