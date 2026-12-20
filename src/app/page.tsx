@@ -12,7 +12,7 @@ import TrackRecord from "@/components/home/TrackRecord";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
-import { ProcessPin } from "@/components/home/ProcessReviews";
+import { ProcessSection } from "@/components/home/ProcessSection";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import HeroTerminal from "@/components/home/HeroTerminal";
@@ -215,7 +215,7 @@ export default function Home() {
         </section>
 
         {/* PROCESS */}
-        <ProcessPin />
+        <ProcessSection />
 
         {/* ENGAGEMENT MODELS */}
         <EngagementModels />
