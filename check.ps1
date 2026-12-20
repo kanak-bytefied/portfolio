@@ -1,1 +1,0 @@
-$f = "E:/bytefied/portfolio/.next/server/app/index.html"; $h = [System.IO.File]::ReadAllText($f); foreach ($k in @("Industry Wins","Proven Success in","Every Industry","Products that already run on their own.",">FMCG<","Sophie Lindqvist","See All Projects","Brand Identity Design That Tells Stories")) { if ($h.Contains($k)) { "FOUND: $k" } else { "MISSING: $k" } }
