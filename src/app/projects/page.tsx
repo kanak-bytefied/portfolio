@@ -3,7 +3,7 @@ import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { Wall, ProjectsBody, NextSteps } from "@/components/projects/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
-import { ArrowIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { art, SITE } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — Projects" };
@@ -48,12 +48,9 @@ export default function ProjectsPage() {
               Twelve builds across AI automation, SaaS, web apps and websites.
             </p>
             <Magnetic className="hfade mt-8">
-              <a
-                href="#all"
-                className="mag group inline-flex items-center gap-2.5 rounded-full bg-accent text-ink font-semibold px-8 py-4 shadow-xl shadow-black/25"
-              >
-                Browse all projects <ArrowIcon />
-              </a>
+              <Button href="#all" className="mag">
+                Browse all projects
+              </Button>
             </Magnetic>
           </div>
         </section>
@@ -90,12 +87,9 @@ export default function ProjectsPage() {
             <NextSteps />
             <div className="mt-12 flex flex-wrap items-center gap-5">
               <Magnetic>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="mag inline-block rounded-full bg-accent text-ink font-semibold px-10 py-6 text-lg"
-                >
+                <Button href={`mailto:${SITE.email}`} className="mag">
                   Start a project
-                </a>
+                </Button>
               </Magnetic>
               <p className="text-white/60">
                 Replies within two working days. Fixed quote before any code

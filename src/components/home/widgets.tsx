@@ -33,6 +33,7 @@ import { CONTACT_CHANNELS, SITE } from "@/data/site";
 import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import { CheckIcon, CrossIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { isCalm } from "@/lib/scroll";
 
@@ -665,14 +666,16 @@ export function EngagementModels() {
                 ))}
               </ul>
               <div className="mt-auto pt-6">
-                <a
+                <Button
+                  variant="ghost"
+                  size="sm"
                   href={`mailto:${email}?subject=${encodeURIComponent(
                     `Project enquiry: ${m.name}`,
                   )}`}
-                  className="inline-block rounded-full border border-white/25 px-7 py-3 font-semibold text-sm text-white transition-colors hover:bg-white hover:text-ink"
+                  className="text-white"
                 >
                   Start this
-                </a>
+                </Button>
               </div>
             </article>
           ))}

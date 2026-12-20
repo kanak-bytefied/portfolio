@@ -1,12 +1,12 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HOME_WORK, type CaseStudy } from "@/data/cases";
 import { WORK_SECTION } from "@/data/home";
 import Mock from "@/components/Mock";
+import Button from "@/components/Button";
 import { isCalm, startScroll, stopScroll } from "@/lib/scroll";
 import { useToast } from "@/components/chrome/Toast";
 
@@ -145,13 +145,13 @@ export function CaseModal({
               </div>
             )}
             <div className="pb-16 mt-10">
-              <Link
+              <Button
+                variant="dark"
                 href={`/case-study/${item.slug}`}
                 onClick={onClose}
-                className="inline-block rounded-full bg-ink text-white font-semibold px-8 py-4"
               >
                 Read full case study
-              </Link>
+              </Button>
             </div>
           </div>
         )}
@@ -285,23 +285,25 @@ export default function WorkSection() {
                   </span>
                 ))}
               </div>
-              <div className="mt-auto flex gap-3 pt-2">
+              <div className="mt-auto flex flex-wrap gap-3 pt-2">
                 {w.liveUrl && (
-                  <a
+                  <Button
+                    size="sm"
                     href={w.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block min-h-[44px] rounded-full bg-accent px-6 py-3 font-semibold text-ink"
                   >
                     {WORK_SECTION.liveProjectLabel}
-                  </a>
+                  </Button>
                 )}
-                <Link
+                <Button
+                  variant="ghost"
+                  size="sm"
                   href={`/case-study/${w.slug}`}
-                  className="inline-block min-h-[44px] rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60"
+                  className="text-white"
                 >
                   {WORK_SECTION.readCaseStudyLabel}
-                </Link>
+                </Button>
               </div>
             </div>
           </article>

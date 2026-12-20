@@ -3,7 +3,6 @@
   SiUpwork,
   SiWhatsapp,
 } from "react-icons/si";
-import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
@@ -19,6 +18,7 @@ import HeroTerminal from "@/components/home/HeroTerminal";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
+import Button from "@/components/Button";
 import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
@@ -118,20 +118,23 @@ export default function Home() {
                   </p>
                   <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:mt-8 md:flex md:justify-center lg:flex lg:flex-wrap lg:items-center lg:justify-start">
                     <Magnetic>
-                      <a
+                      <Button
                         href="#work"
-                        className="mag flex h-12 items-center justify-center rounded-full bg-accent px-4 text-[15px] font-semibold whitespace-nowrap text-ink md:px-7 lg:inline-block lg:h-auto lg:min-h-[44px] lg:w-auto lg:px-7 lg:py-4 lg:text-center lg:text-base lg:whitespace-normal"
+                        className="mag max-md:min-h-12 max-md:px-4 max-md:text-[15px]"
+                        arrowClassName="max-md:hidden"
                       >
                         See selected work
-                      </a>
+                      </Button>
                     </Magnetic>
                     <Magnetic>
-                      <a
+                      <Button
+                        variant="ghost"
                         href="#contact"
-                        className="mag flex h-12 items-center justify-center rounded-full border border-white/25 bg-transparent px-4 text-[15px] font-semibold whitespace-nowrap text-white md:px-7 lg:inline-block lg:h-auto lg:min-h-[44px] lg:w-auto lg:px-7 lg:py-4 lg:text-center lg:text-base lg:font-normal lg:whitespace-normal lg:text-body"
+                        className="mag text-white max-md:min-h-12 max-md:px-4 max-md:text-[15px]"
+                        arrowClassName="max-md:hidden"
                       >
                         Start a project
-                      </a>
+                      </Button>
                     </Magnetic>
                   </div>
                 </div>
@@ -249,12 +252,13 @@ export default function Home() {
                 </p>
                 <div className="mt-10">
                   <Magnetic>
-                    <Link
+                    <Button
+                      variant="light"
                       href={HOME_ABOUT_SECTION.moreLinkHref}
-                      className="mag inline-block rounded-full bg-white text-ink font-semibold px-8 py-4"
+                      className="mag"
                     >
                       {HOME_ABOUT_SECTION.moreLinkLabel}
-                    </Link>
+                    </Button>
                   </Magnetic>
                 </div>
               </div>
@@ -296,12 +300,13 @@ export default function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4 items-center">
               <Magnetic>
-                <a
+                <Button
+                  variant="dark"
                   href={`mailto:${SITE.email}`}
-                  className="mag inline-block rounded-full bg-ink text-white font-semibold px-10 py-6 text-lg"
+                  className="mag"
                 >
                   Start a project
-                </a>
+                </Button>
               </Magnetic>
               <Magnetic>
                 <CopyEmailButton />

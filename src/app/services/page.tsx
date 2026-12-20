@@ -15,6 +15,7 @@ import { art, SITE } from "@/data/site";
 import { COMPARISON, COMPARISON_SECTION } from "@/data/home";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
 import { CheckIcon, CrossIcon } from "@/components/icons";
+import Button from "@/components/Button";
 
 export const metadata: Metadata = { title: "SUMAN — Services" };
 
@@ -94,20 +95,18 @@ export default function ServicesPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Magnetic>
-                  <a
-                    href="#list"
-                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-7 py-4"
-                  >
+                  <Button href="#list" className="mag">
                     Explore services
-                  </a>
+                  </Button>
                 </Magnetic>
                 <Magnetic>
-                  <a
+                  <Button
+                    variant="ghost"
                     href="#estimate"
-                    className="mag inline-block rounded-full border border-white/25 px-7 py-4"
+                    className="mag text-white"
                   >
                     Plan my project
-                  </a>
+                  </Button>
                 </Magnetic>
               </div>
             </div>
@@ -318,12 +317,9 @@ export default function ServicesPage() {
               building and what is not.
             </p>
             <Magnetic>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="mag inline-block mt-10 rounded-full bg-accent text-ink font-semibold px-10 py-6 text-lg"
-              >
+              <Button href={`mailto:${SITE.email}`} className="mag mt-10">
                 Tell me the problem
-              </a>
+              </Button>
             </Magnetic>
           </div>
         </section>

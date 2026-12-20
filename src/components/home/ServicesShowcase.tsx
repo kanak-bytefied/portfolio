@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Words } from "@/components/motion/anim";
 import { useReveal } from "@/components/motion/useReveal";
 import { isCalm } from "@/lib/scroll";
+import { MergeArrowIcon } from "@/components/icons";
 import {
   SERVICES_SHOWCASE_SECTION,
   SERVICES_SHOWCASE_CARDS,
@@ -279,8 +280,8 @@ export default function ServicesShowcase() {
                 </div>
                 <p className="mt-2 text-[16px] text-body-paper">{card.blurb}</p>
                 <p className="mt-3 text-[15px] font-medium">{card.tags}</p>
-                <span className="go mt-auto inline-flex items-center gap-2 pt-5 text-[15px] font-semibold">
-                  Explore <span aria-hidden="true">→</span>
+                <span className="go mt-auto inline-flex items-center gap-2 pt-5 text-base font-bold tracking-[0.02em] text-accent-ink [font-family:var(--font-outfit)]">
+                  Explore <MergeArrowIcon size={20} />
                 </span>
               </div>
             </Link>

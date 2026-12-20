@@ -4,6 +4,7 @@ import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
 import { CaseList } from "@/components/case/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
 import { art } from "@/data/site";
+import Button from "@/components/Button";
 
 export const metadata: Metadata = { title: "SUMAN — Case studies" };
 
@@ -62,12 +63,9 @@ export default function CaseStudyIndexPage() {
               built and what changed.
             </p>
             <Magnetic className="hfade mt-8">
-              <a
-                href="#list"
-                className="mag inline-block rounded-full bg-accent text-ink font-semibold px-8 py-4"
-              >
+              <Button href="#list" className="mag">
                 Read the case studies
-              </a>
+              </Button>
             </Magnetic>
           </div>
         </section>

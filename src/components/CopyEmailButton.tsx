@@ -2,6 +2,7 @@
 
 import { SITE } from "@/data/site";
 import { useToast } from "@/components/chrome/Toast";
+import Button from "@/components/Button";
 
 export default function CopyEmailButton({
   label = "Copy email",
@@ -10,8 +11,9 @@ export default function CopyEmailButton({
 }) {
   const toast = useToast();
   return (
-    <button
-      className="mag rounded-full border-2 border-ink font-semibold px-8 py-5"
+    <Button
+      variant="ghost"
+      className="mag text-ink"
       onClick={() =>
         navigator.clipboard?.writeText(SITE.email).then(
           () => toast("Email copied"),
@@ -20,6 +22,6 @@ export default function CopyEmailButton({
       }
     >
       {label}
-    </button>
+    </Button>
   );
 }

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { NAV_LINKS, SOCIAL_LINKS, hasRealValue } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { Magnetic } from "../motion/FloatArt";
+import Button from "@/components/Button";
 
 const SERVICE_ICONS: Record<string, ReactNode> = {
   automation: (
@@ -268,20 +269,15 @@ export default function Header() {
                                 ))}
                               </ul>
                               <div className="mt-5 border-t border-ink/10 pt-4">
-                                <Link
+                                <Button
+                                  variant="text"
                                   href="/services"
                                   tabIndex={svcOpen ? 0 : -1}
                                   onClick={() => setSvcOpen(false)}
-                                  className="group inline-flex min-h-11 items-center gap-4.5 text-sm font-semibold text-accent-soft hover:underline"
+                                  className="text-accent-ink"
                                 >
                                   View all services
-                                  <span
-                                    aria-hidden="true"
-                                    className="inline-flex transition-transform duration-300 group-hover:translate-x-1"
-                                  >
-                                    <ArrowRight className="h-4.5 w-4.5" />
-                                  </span>
-                                </Link>
+                                </Button>
                               </div>
                             </div>
                             <aside
@@ -320,20 +316,15 @@ export default function Header() {
                                 <span className="mt-3 block text-xs font-semibold uppercase tracking-wide text-accent">
                                   {activeService.weeks}-week build
                                 </span>
-                                <Link
+                                <Button
+                                  variant="text"
                                   href={`/services#${activeService.id}`}
                                   tabIndex={svcOpen ? 0 : -1}
                                   onClick={() => setSvcOpen(false)}
-                                  className="group mt-5 inline-flex min-h-12 items-center gap-4 text-sm font-semibold text-white hover:text-paper"
+                                  className="mt-5 text-white"
                                 >
                                   See Details
-                                  <span
-                                    aria-hidden="true"
-                                    className="inline-flex transition-transform duration-300 group-hover:translate-x-1"
-                                  >
-                                    <ArrowRight className="h-4.75 w-4.75" />
-                                  </span>
-                                </Link>
+                                </Button>
                               </div>
                               <Link
                                 href="/#contact"
@@ -377,12 +368,9 @@ export default function Header() {
                 </nav>
               )}
               <Magnetic>
-                <Link
-                  href="/#contact"
-                  className="mag inline-block rounded-full bg-accent text-ink font-semibold px-5 py-2.5 text-sm"
-                >
+                <Button href="/#contact" size="sm" className="mag">
                   Let&apos;s talk
-                </Link>
+                </Button>
               </Magnetic>
             </div>
           </nav>

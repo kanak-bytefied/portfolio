@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -14,7 +13,8 @@ import {
 import { PLATFORM_PROOF } from "@/data/site";
 import { isCalm } from "@/lib/scroll";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
-import { ArrowIcon, StarIcon } from "@/components/icons";
+import { StarIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { SectionHeader } from "@/components/home/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -228,14 +228,15 @@ export function ReviewsGrid() {
                   </div>
                 </div>
                 {review.screenshotUrl && (
-                  <Link
+                  <Button
+                    variant="text"
                     href={review.screenshotUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-white transition-colors hover:text-accent"
+                    className="text-white"
                   >
-                    View review <ArrowIcon />
-                  </Link>
+                    View review
+                  </Button>
                 )}
               </figure>
             );

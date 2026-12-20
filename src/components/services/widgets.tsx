@@ -9,6 +9,7 @@ import {
 import { EXTRAS, FAQ, FLOW_SIM, SERVICES } from "@/data/services";
 import { SITE } from "@/data/site";
 import { ArrowIcon, CheckIcon, CrossIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { isCalm } from "@/lib/scroll";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { Words } from "@/components/motion/anim";
@@ -389,18 +390,14 @@ export function ModelCard({
           style={{ transform: "translateZ(20px)" }}
         >
           <Magnetic className="w-full">
-            <a
+            <Button
+              variant="ghost"
+              size="sm"
               href={`mailto:${SITE.email}?subject=${encodeURIComponent(name)}`}
-              className="mag group/cta block rounded-full border border-current py-3 text-center font-semibold"
+              className="mag w-full text-white"
             >
-              Ask about this{" "}
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1"
-              >
-                <ArrowIcon />
-              </span>
-            </a>
+              Ask about this
+            </Button>
           </Magnetic>
         </div>
       </div>
@@ -492,13 +489,9 @@ export function Estimator() {
           ))}
         </ul>
         <Magnetic className="w-full">
-          <a
-            id="send"
-            href={mailto}
-            className="mag mt-8 block text-center rounded-full bg-accent text-ink font-semibold px-8 py-4"
-          >
+          <Button id="send" href={mailto} className="mag mt-8 w-full">
             Email me this plan
-          </a>
+          </Button>
         </Magnetic>
         <p className="mt-4 text-sm text-white/50">
           A guide only. The fixed quote comes after our first call.

@@ -8,6 +8,7 @@ import FloatArt from "@/components/motion/FloatArt";
 import { BeforeAfter, CaseFx, ChapterNav } from "@/components/case/widgets";
 import { CASES, getCase } from "@/data/cases";
 import { art, shot, SITE } from "@/data/site";
+import Button from "@/components/Button";
 
 export function generateStaticParams() {
   return CASES.map((c) => ({ slug: c.slug }));
@@ -278,9 +279,11 @@ async function CaseStudyContent({
               />
             </div>
           </Link>
-          <div className="wrap pb-8 flex justify-between gap-4 text-sm">
+          <div className="wrap pb-8 flex flex-wrap items-center justify-between gap-4 text-sm">
             <Link href={`/case-study/${prev.slug}`}>Previous: {prev.name}</Link>
-            <a href={`mailto:${SITE.email}`}>Start a project like this</a>
+            <Button variant="dark" size="sm" href={`mailto:${SITE.email}`}>
+              Start a project like this
+            </Button>
           </div>
         </section>
       </main>

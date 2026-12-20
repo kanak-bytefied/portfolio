@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowIcon, ArrowUpRightIcon, CheckIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { useReveal } from "@/components/motion/useReveal";
 import { isCalm } from "@/lib/scroll";
 import { WORK_PRODUCTS, WORK_SECTION, WORK_SHOWCASE_SECTION } from "@/data/home";
@@ -262,25 +263,27 @@ function stackRow(p: WorkProduct) {
 function btnRow(p: WorkProduct) {
   return (
     <div className="flex flex-wrap gap-3">
-      <a
+      <Button
+        variant="ghost"
+        size="sm"
         href="#"
-        className="btn btn-ghost-p btn-sm inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/[.22] bg-transparent px-[18px] text-[15px] font-semibold leading-none text-ink no-underline"
+        arrow={false}
+        className="text-ink"
         aria-label={`Live project for ${p.name}`}
       >
         {WORK_SECTION.liveProjectLabel}{" "}
         <ArrowUpRightIcon className="h-[14px] w-[14px]" aria-hidden="true" />
         <span className="sr-only"> for {p.name}</span>
-      </a>
-      <a
+      </Button>
+      <Button
+        variant="dark"
+        size="sm"
         href="#"
-        className="btn btn-ink btn-sm inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-[18px] text-[15px] font-semibold leading-none text-white"
         aria-label={`Read case study for ${p.name}`}
       >
         {WORK_SECTION.readCaseStudyLabel}{" "}
-        <span className="arr" aria-hidden="true">
-          <ArrowIcon className="h-[14px] w-[14px]" />
-        </span>
-      </a>
+        <span className="sr-only"> for {p.name}</span>
+      </Button>
     </div>
   );
 }

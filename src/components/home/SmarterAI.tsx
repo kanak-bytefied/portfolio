@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Words } from "@/components/motion/anim";
+import Button from "@/components/Button";
 import { useReveal } from "@/components/motion/useReveal";
 import { SMARTER_AI_SECTION } from "@/data/home";
 
@@ -252,13 +253,7 @@ export default function SmarterAI() {
               </div>
             </div>
             <div className="aline-center flex justify-center">
-              <a
-                href={cta.href}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-ink transition-colors hover:bg-accent-soft"
-              >
-                {cta.label}
-                <span aria-hidden="true">→</span>
-              </a>
+              <Button href={cta.href}>{cta.label}</Button>
             </div>
           </div>
         </div>

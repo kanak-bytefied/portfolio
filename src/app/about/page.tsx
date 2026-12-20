@@ -8,7 +8,7 @@ import {
   Principles,
 } from "@/components/about/widgets";
 import { HeroTitleDriftFx } from "@/components/home/LoaderFx";
-import { ArrowIcon } from "@/components/icons";
+import Button from "@/components/Button";
 import { art, SITE, STATS } from "@/data/site";
 
 export const metadata: Metadata = { title: "SUMAN — About" };
@@ -50,20 +50,18 @@ export default function AboutPage() {
               </p>
               <div className="hfade mt-8 flex flex-wrap gap-3">
                 <Magnetic>
-                  <a
-                    href="#journey"
-                    className="mag inline-block rounded-full bg-accent text-ink font-semibold px-8 py-4"
-                  >
+                  <Button href="#journey" className="mag">
                     Read my journey
-                  </a>
+                  </Button>
                 </Magnetic>
                 <Magnetic>
-                  <a
+                  <Button
+                    variant="ghost"
                     href={`mailto:${SITE.email}`}
-                    className="mag inline-block rounded-full border border-white/25 px-8 py-4"
+                    className="mag text-white"
                   >
                     Say hello
-                  </a>
+                  </Button>
                 </Magnetic>
               </div>
             </div>
@@ -147,12 +145,12 @@ export default function AboutPage() {
                   me long before launch day.
                 </p>
                 <Magnetic>
-                  <a
+                  <Button
                     href={`mailto:${SITE.email}`}
-                    className="mag mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-ink"
+                    className="mag mt-8"
                   >
-                    Work with me <ArrowIcon />
-                  </a>
+                    Work with me
+                  </Button>
                 </Magnetic>
               </div>
               <Principles />
@@ -179,12 +177,13 @@ export default function AboutPage() {
               <Words text="Let's build something" />
             </h2>
             <Magnetic>
-              <a
+              <Button
+                variant="dark"
                 href={`mailto:${SITE.email}`}
-                className="mag inline-block mt-10 rounded-full bg-ink text-white font-semibold px-10 py-6 text-lg"
+                className="mag mt-10"
               >
                 Start a conversation
-              </a>
+              </Button>
             </Magnetic>
           </div>
         </section>

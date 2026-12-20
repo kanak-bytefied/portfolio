@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { PLATFORM_PROOF, hasRealValue } from "@/data/site";
 import { TRACK_LOGOS, TRACK_STATS, TRACK_TRUSTED_LABEL } from "@/data/home";
 import { useReveal } from "@/components/motion/useReveal";
-import { ArrowIcon, StarIcon } from "@/components/icons";
+import { StarIcon } from "@/components/icons";
+import Button from "@/components/Button";
 
 const PLATFORM_BRAND: Record<
   string,
@@ -88,16 +89,16 @@ export default function TrackRecord() {
                         {platform.jobsCompleted} jobs
                       </span>
                     </p>
-                    <a
+                    <Button
+                      variant="text"
                       href={platform.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Suman on ${platform.name}, opens in a new tab`}
-                      className="tlink group ml-auto inline-flex min-h-11 items-center gap-1.5 font-semibold text-[15px] text-white"
+                      className="ml-auto text-white"
                     >
-                      View profile{" "}
-                      <ArrowIcon className="arr h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </a>
+                      View profile
+                    </Button>
                   </div>
                 );
               },
