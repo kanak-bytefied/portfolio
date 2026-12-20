@@ -96,22 +96,24 @@ export default function ClientReviews() {
           </div>
         </div>
       </div>
-      <div id="revmq" ref={mqRef} className="mq mt-10 md:mt-14" role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
-        <div className="mq-track" style={{ "--dur": "95s" } as React.CSSProperties}>
-          <ul className="mq-list" aria-label="Reviews, row 1">
-            {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
-          </ul>
-          <ul className="mq-list" aria-hidden="true">
-            {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
-          </ul>
-        </div>
-        <div className="mq-track rev" style={{ "--dur": "110s" } as React.CSSProperties}>
-          <ul className="mq-list" aria-label="Reviews, row 2">
-            {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
-          </ul>
-          <ul className="mq-list" aria-hidden="true">
-            {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
-          </ul>
+      <div className="wrap mt-10 md:mt-14">
+        <div id="revmq" ref={mqRef} className="mq" role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
+          <div className="mq-track" style={{ "--dur": "95s" } as React.CSSProperties}>
+            <ul className="mq-list" aria-label="Reviews, row 1">
+              {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
+            </ul>
+            <ul className="mq-list" aria-hidden="true">
+              {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
+            </ul>
+          </div>
+          <div className="mq-track rev" style={{ "--dur": "110s" } as React.CSSProperties}>
+            <ul className="mq-list" aria-label="Reviews, row 2">
+              {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
+            </ul>
+            <ul className="mq-list" aria-hidden="true">
+              {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
