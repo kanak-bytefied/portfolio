@@ -7,10 +7,11 @@ import Link from "next/link";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
-import { ServiceCards, EngagementModels, TechTools } from "@/components/home/widgets";
+import { EngagementModels, TechTools } from "@/components/home/widgets";
 import TrackRecord from "@/components/home/TrackRecord";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
+import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { ProcessPin } from "@/components/home/ProcessReviews";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
@@ -23,7 +24,6 @@ import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
-  SERVICES_SECTION,
   HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
@@ -171,23 +171,7 @@ export default function Home() {
         <SmarterAI />
 
         {/* SERVICES */}
-        <section
-          id="services"
-          className={`${theme.services.bg} ${theme.services.fg} py-14 md:py-28`}
-        >
-          <div className="wrap">
-            <SectionHeader
-              heading={SERVICES_SECTION.heading}
-              subtext={SERVICES_SECTION.subtext}
-              linkHref={SERVICES_SECTION.linkHref}
-              linkLabel={SERVICES_SECTION.linkLabel}
-              index={SERVICES_SECTION.index}
-              eyebrow={SERVICES_SECTION.eyebrow}
-              theme="paper"
-            />
-            <ServiceCards />
-          </div>
-        </section>
+        <ServicesShowcase />
 
         {/* WHY CLIENTS SWITCH */}
         <section

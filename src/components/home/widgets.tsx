@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -20,7 +19,6 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiWordpress,
-  SiZapier,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 import {
@@ -30,7 +28,7 @@ import {
   MARQUEE_WORDS,
   TECH_TOOLS_SECTION,
 } from "@/data/home";
-import { MODELS, SERVICES } from "@/data/services";
+import { MODELS } from "@/data/services";
 import { CONTACT_CHANNELS, SITE } from "@/data/site";
 import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
@@ -591,80 +589,6 @@ export function ChartBlock() {
           </span>
         ))}
       </div>
-    </div>
-  );
-}
-
-/* ---------------- Home services (compact cards) ---------------- */
-const SERVICE_ICONS: Record<string, IconType> = {
-  automation: SiN8N,
-  saas: SiNextdotjs,
-  fullstack: SiReact,
-  websites: SiTailwindcss,
-  chatbot: SiClaude,
-  integration: SiZapier,
-} as const;
-
-export function ServiceCards() {
-  const scope = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isCalm() || !scope.current) return;
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".svc-card");
-      if (cards.length)
-        gsap.from(cards, {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.08,
-          clearProps: "transform,opacity,visibility",
-          scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
-        });
-    }, scope);
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    return () => {
-      window.removeEventListener("load", onLoad);
-      ctx.revert();
-    };
-  }, []);
-
-  return (
-    <div ref={scope} className="grid gap-4 grid-cols-2 md:grid-cols-3">
-      {SERVICES.map((s) => {
-        const Icon = SERVICE_ICONS[s.id];
-        return (
-          <Link
-            key={s.id}
-            href={`/services#${s.id}`}
-            className="block"
-          >
-            <article
-              className="svc-card flex flex-col gap-3 min-h-[140px] rounded-xl border border-ink/20 bg-white p-4 shadow-sm transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-accent"
-            >
-              <div className="flex shrink-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
-                  <Icon size={20} aria-hidden="true" />
-                </div>
-              </div>
-              <h3 className="font-display font-bold text-[16px] tracking-tight text-ink line-clamp-2">
-                {s.name}
-              </h3>
-              <p className="hidden md:block text-base text-ink leading-relaxed line-clamp-2">
-                {s.blurb}
-              </p>
-              <div className="mt-auto flex items-center gap-2">
-                <span className="shrink-0 rounded-full border border-ink/30 px-3 py-1 text-sm font-semibold text-ink">
-                  {s.weeks} week{s.weeks === 1 ? "" : "s"}
-                </span>
-              </div>
-            </article>
-          </Link>
-        );
-      })}
     </div>
   );
 }

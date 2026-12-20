@@ -319,15 +319,88 @@ export const COMPARISON: Array<[string, string, string, string]> = [
   ["Free fixes after launch", "30 days", "Varies", "Paid retainer"],
 ];
 
-export const SERVICES_SECTION = {
-  index: "03",
-  eyebrow: "Services",
-  heading: "My Services",
+export const SERVICES_SHOWCASE_SECTION = {
+  heading: "What I can build for you.",
   subtext:
-    "Six ways I can help — pick a card to see the full details.",
+    "Six things I build most. Each one ships with a fixed scope, a clear timeline and a person you can message.",
   linkLabel: "All services",
   linkHref: "/services",
 } as const;
+
+export type ServicesShowcaseVisual =
+  | "chat"
+  | "chart"
+  | "browser"
+  | "flow"
+  | "api"
+  | "uptime";
+
+export interface ServicesShowcaseCard {
+  visual: ServicesShowcaseVisual;
+  title: string;
+  time: string;
+  blurb: string;
+  tags: string;
+  metricLabel?: string;
+  metricValue?: string;
+  metricTag?: string;
+  bars?: number[];
+}
+
+/** Home services cards (reference section 5.5), one animated visual per card. */
+export const SERVICES_SHOWCASE_CARDS: ServicesShowcaseCard[] = [
+  {
+    visual: "chat",
+    title: "AI Agents",
+    time: "2–4 weeks",
+    blurb:
+      "Agents that read, decide and act inside your tools, with a person approving what matters.",
+    tags: "Support agents · Sales assistants · Ops copilots",
+  },
+  {
+    visual: "chart",
+    title: "SaaS Development",
+    time: "6–10 weeks",
+    blurb:
+      "Web apps from first login to billing, built on Next.js, Postgres and Stripe.",
+    tags: "MVPs · Dashboards · Billing and roles",
+    metricLabel: "Monthly revenue",
+    metricValue: "$48.2k",
+    metricTag: "+18%",
+    bars: [38, 52, 45, 61, 57, 72, 84, 100],
+  },
+  {
+    visual: "browser",
+    title: "Websites & shops",
+    time: "1–3 weeks",
+    blurb: "Fast sites and online shops that turn visitors into buyers.",
+    tags: "Next.js · Shopify · WordPress",
+  },
+  {
+    visual: "flow",
+    title: "Automation",
+    time: "1–2 weeks",
+    blurb: "Connect your apps so orders, leads and reports move on their own.",
+    tags: "n8n · Make · Zapier",
+  },
+  {
+    visual: "api",
+    title: "API Integrations",
+    time: "1–2 weeks",
+    blurb: "Make your CRM, payments and tools share the same data.",
+    tags: "CRMs · Payments · Webhooks",
+  },
+  {
+    visual: "uptime",
+    title: "Maintenance",
+    time: "Monthly",
+    blurb: "Updates, fixes and new features every month, with a short report.",
+    tags: "Uptime · Security · Small features",
+    metricLabel: "Uptime, last 30 days",
+    metricValue: "99.98%",
+    metricTag: "Backups daily",
+  },
+];
 
 export const WHY_CLIENTS_SWITCH_SECTION = {
   index: "04",

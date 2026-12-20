@@ -711,6 +711,259 @@ button:hover .roll span {
     width: min(380px, 100%);
   }
 }
+/* Services showcase port (reference section 5.5): cards, visuals, staged
+   micro-animations replayed via .run (in view / hover), prototype data-play. */
+.svcsec .card-l {
+  background: #fff;
+  border: 1px solid rgb(3 7 25 / 0.1);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgb(3 7 25 / 0.04),
+    0 12px 32px -18px rgb(3 7 25 / 0.18);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  color: var(--color-ink);
+}
+@media (hover: hover) {
+  .svcsec .card-l.lift:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+  }
+}
+.svcsec .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.svcsec .chip-p {
+  background: var(--color-paper);
+  border: 1px solid rgb(3 7 25 / 0.1);
+  color: var(--color-ink);
+}
+.svcsec .tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.svcsec .tlink .arr {
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) {
+  .svcsec .tlink:hover .arr {
+    transform: translateX(4px);
+  }
+}
+.svcsec .noscroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.svcsec .noscroll::-webkit-scrollbar {
+  display: none;
+}
+.svcsec .svc .go {
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+@media (hover: hover) {
+  .svcsec .svc:hover .go {
+    transform: translateX(4px);
+    color: var(--color-accent-ink);
+  }
+}
+.svcsec .svis {
+  position: relative;
+  height: 188px;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      rgb(255 122 26 / 0.2),
+      transparent 55%
+    ),
+    var(--color-panel);
+}
+.svcsec .ml {
+  font-size: 14px;
+  color: var(--color-body);
+}
+.svcsec .mtag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffd3b0;
+  background: rgb(255 122 26 / 0.1);
+  border: 1px solid rgb(255 122 26 / 0.3);
+  white-space: nowrap;
+}
+.svcsec .bub {
+  max-width: 86%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.svcsec .bub-in {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-bottom-left-radius: 6px;
+}
+.svcsec .bub-ai {
+  background: rgb(255 122 26 / 0.1);
+  border: 1px solid rgb(255 122 26 / 0.35);
+  border-bottom-right-radius: 6px;
+}
+.svcsec .svis .bub {
+  font-size: 14px;
+  padding: 8px 12px;
+  max-width: 86%;
+}
+.svcsec .bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 140px;
+}
+.svcsec .bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px 6px 2px 2px;
+  background: rgb(255 255 255 / 0.16);
+  transform-origin: bottom;
+}
+.svcsec .bar.hi {
+  background: var(--color-accent);
+}
+.svcsec .up {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 44px;
+}
+.svcsec .up .bar {
+  border-radius: 3px;
+}
+.svcsec .flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 6px;
+}
+.svcsec .f-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  background: rgb(255 122 26 / 0.1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 20px -8px rgb(255 122 26 / 0.7);
+}
+.svcsec .f-node .fd {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.svcsec .f-node.sm {
+  height: 36px;
+  padding: 0 11px;
+}
+.svcsec .api-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  font-size: 14px;
+}
+.svcsec .api-row + .api-row {
+  margin-top: 6px;
+}
+.svcsec .api-row .m {
+  width: 40px;
+  flex: none;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.svcsec .api-row .p {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  white-space: nowrap;
+}
+.svcsec .api-row .ok {
+  flex: none;
+  color: #ffd3b0;
+  font-weight: 600;
+}
+.svcsec .run .sv-a {
+  animation: svc-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+.svcsec .run .bar {
+  animation: svc-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.svcsec .run .f-node {
+  animation: svc-light 0.35s ease-out both;
+  animation-delay: calc(var(--i, 0) * 340ms + 150ms);
+}
+@keyframes svc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes svc-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes svc-light {
+  from {
+    border-color: rgb(255 255 255 / 0.12);
+    background: transparent;
+    color: #a9b0bc;
+    box-shadow: none;
+  }
+}
 .wsec .wtab {
   transition:
     background-color 0.25s ease,
