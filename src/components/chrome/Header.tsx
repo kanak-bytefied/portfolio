@@ -137,7 +137,7 @@ export default function Header() {
         style={{ transform: hidden && !svcOpen ? "translateY(-120%)" : "" }}
       >
         <div className="wrap relative">
-          <nav className="flex items-center justify-between rounded-full bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-3">
+          <nav className="flex items-center justify-between rounded-2xl bg-ink/70 backdrop-blur-xl border border-white/10 pl-6 pr-2 py-3">
             <Link
               href="/"
               className="flex shrink-0 items-center"

@@ -67,7 +67,12 @@ export default function FloatArt({
   );
 }
 
-/** Magnetic hover wrapper for buttons/links (fine pointers, non-calm only). */
+/**
+ * Plain inline-block wrapper around buttons/links. This used to apply a
+ * magnetic hover effect (the button drifted toward the pointer); that
+ * movement was removed by request. The span is kept so call-site classes
+ * (w-full, hfade, mt-*) and layouts are unaffected.
+ */
 export function Magnetic({
   children,
   className = "",
@@ -75,32 +80,5 @@ export function Magnetic({
   children: React.ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (
-      !el ||
-      isCalm() ||
-      !window.matchMedia("(hover:hover) and (pointer:fine)").matches
-    )
-      return;
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.25}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`;
-    };
-    const leave = () => {
-      el.style.translate = "";
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-  return (
-    <span ref={ref} className={`inline-block ${className}`}>
-      {children}
-    </span>
-  );
+  return <span className={`inline-block ${className}`}>{children}</span>;
 }

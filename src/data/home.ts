@@ -757,3 +757,127 @@ export const WORK_REVIEWS = [
     s: "Fiverr",
   },
 ] as const;
+
+export const INDUSTRY_SECTION = {
+  eyebrow: "Industry Wins",
+  ctaLabel: "See All Projects",
+  ctaHref: "/projects",
+} as const;
+
+export interface IndustryStat {
+  label: string;
+  value: string;
+}
+
+export interface IndustryCard {
+  industry: string;
+  title: string;
+  description: string;
+  stats: IndustryStat[];
+  authorName: string;
+  authorRole: string;
+  href: string;
+  imageSrc: string;
+  imageAlt: string;
+  avatarSrc: string;
+  avatarAlt: string;
+}
+
+export const INDUSTRY_CARDS: IndustryCard[] = [
+  {
+    industry: "FMCG",
+    title: "Brand Identity Design That Tells Stories",
+    description:
+      "A playful identity system gave every flavor its own lovable personality while keeping the entire candy family instantly recognizable together.",
+    stats: [
+      { label: "Scope", value: "Branding" },
+      { label: "Duration", value: "3 Months" },
+    ],
+    authorName: "Sophie Lindqvist",
+    authorRole: "Gummiz CMO",
+    href: "https://www.designmonks.co/projects/gummiz-playful-visual-identity-packaging-design",
+    imageSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f02449bb12a8ad34b80_Frame%2040.avif",
+    imageAlt: "Kids holding Gummiz snack packs under blue sky, brand design project",
+    avatarSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901b1076f2856e0e1b1bcc_Photo%20(1).avif",
+    avatarAlt: "Smiling client headshot on light blue background",
+  },
+  {
+    industry: "FinTech",
+    title: "The Friendlier Side of Finance",
+    description:
+      "Built to simplify personal finance, the finance app combines saving, investing, and global transfers into one clear and intuitive experience.",
+    stats: [
+      { label: "Scope", value: "Mobile App Design" },
+      { label: "Duration", value: "6 Months" },
+    ],
+    authorName: "Kunle Adetayo",
+    authorRole: "Plenty Pay CEO",
+    href: "https://www.designmonks.co/projects/plenty-pay-redefining-smart-personal-finance",
+    imageSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f6f76f2856e0e1e75fc_Frame%2010%20(1).avif",
+    imageAlt: "Banking mobile app on phone held over grass and flowers",
+    avatarSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f8b10f1e6a383ad0492_Photo%20(2).avif",
+    avatarAlt: "Client headshot in pink shirt and tie",
+  },
+  {
+    industry: "EdTech",
+    title: "Learning Platform That Never Feels Heavy",
+    description:
+      "A smarter learning platform brings live classes, recorded lessons, and personalized learning together in one engaging experience.",
+    stats: [
+      { label: "Scope", value: "Web App Design" },
+      { label: "Duration", value: "4 Months" },
+    ],
+    authorName: "Golam Rabby",
+    authorRole: "Founder, Skillophy",
+    href: "https://www.designmonks.co/projects/skillophy-smarter-learning-experience",
+    imageSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90203a4b741df3dceae3d7_Frame%2010%20(2).avif",
+    imageAlt:
+      "Education platform website on tablet with Explore Endless Education Anytime headline",
+    avatarSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90200c23295da30745eb4d_Photo%20(3).avif",
+    avatarAlt: "Smiling client headshot in orange shirt",
+  },
+  {
+    industry: "Booking Platform",
+    title: "A Travel Platform That Books Smiles",
+    description:
+      "Everything travelers need comes together in one platform that simply makes trip planning, booking, & personalized recommendations feel effortless.",
+    stats: [
+      { label: "Scope", value: "Web App Design" },
+      { label: "Duration", value: "3 Months" },
+    ],
+    authorName: "Shuvo Al Faruque",
+    authorRole: "Triply CEO",
+    href: "https://www.designmonks.co/projects/triply-plan-book-travel",
+    imageSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90219b76f2856e0e2041b2_Frame%2010%20(3).avif",
+    imageAlt: "Travel booking website on tablet held at the beach",
+    avatarSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a9020d8a125a68a5367f9b2_Photo%20(4).avif",
+    avatarAlt: "Client headshot wearing glasses and red shirt",
+  },
+  {
+    industry: "Fitness",
+    title: "A Smarter Way to Sweat",
+    description:
+      "Finding the right gym, booking classes, and tracking fitness goals now feel like one smooth journey instead of separate everyday tasks.",
+    stats: [
+      { label: "Revenue", value: "Mobile App Design" },
+      { label: "Saving", value: "4 Months" },
+    ],
+    authorName: "Daniel Wight",
+    authorRole: "Fitmate CEO",
+    href: "https://www.designmonks.co/projects/enhancing-fitness-for-australians",
+    imageSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90225dcda440349cdb40ec_Frame%2010%20(4).avif",
+    imageAlt: "Fitmate fitness app shown on phone held in hands",
+    avatarSrc:
+      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90221c00855778cbf47c3a_Photo%20(5).avif",
+    avatarAlt: "Client headshot in black cap and t-shirt",
+  },
+];
