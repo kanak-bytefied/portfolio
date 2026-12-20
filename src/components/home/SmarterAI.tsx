@@ -33,6 +33,16 @@ const ROW_RIGHT = [
   "marquee2-10.avif",
 ];
 
+/* Connector paths over tree-lines.avif (3900x538 space): centre stem curves
+   out along the horizontal bar (r=70 junction fillets), then curves down
+   each drop (r=60 fillets) above the cards. */
+const TREE_PATHS = [
+  "M1965 10 V214 A70 70 0 0 1 1895 284 H86 A60 60 0 0 0 26 344 V522",
+  "M1965 10 V214 A70 70 0 0 1 1895 284 H1360 A60 60 0 0 0 1300 344 V522",
+  "M1965 10 V214 A70 70 0 0 0 2035 284 H2540 A60 60 0 0 1 2600 344 V522",
+  "M1965 10 V214 A70 70 0 0 0 2035 284 H3814 A60 60 0 0 1 3873 344 V522",
+];
+
 const BRANDS: Record<string, string[]> = {
   "Discover & Strategy": ["brand-claude.avif", "brand-miro.avif", "brand-openai.avif"],
   Design: [
@@ -78,7 +88,46 @@ export default function SmarterAI() {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
         }
-        @media (prefers-reduced-motion: reduce) { .smarter-ai [dm-marquee] { animation: none; } }
+        .smarter-ai .tree-flow-glow,
+        .smarter-ai .tree-flow-core {
+          fill: none;
+          stroke-linecap: round;
+          stroke-dasharray: 110 390;
+          animation: tree-flow-dash 3s linear infinite;
+        }
+        .smarter-ai .tree-flow-glow {
+          stroke: var(--color-accent);
+          stroke-width: 22;
+          opacity: 0.5;
+        }
+        .smarter-ai .tree-flow-core {
+          stroke: var(--color-accent-soft);
+          stroke-width: 8;
+          opacity: 0.95;
+        }
+        @keyframes tree-flow-dash {
+          to { stroke-dashoffset: -500; }
+        }
+        /* Card border glows softly as each flow packet hits (~89% of the 3s cycle). */
+        .smarter-ai .smarter-card {
+          animation: tree-card-border-glow 3s linear infinite;
+        }
+        @keyframes tree-card-border-glow {
+          0%, 78%, 100% {
+            border-color: var(--color-border);
+            box-shadow: 0 0 0 0 rgb(255 122 26 / 0);
+          }
+          89% {
+            border-color: rgb(255 122 26 / 0.65);
+            box-shadow: 0 0 14px 0 rgb(255 122 26 / 0.18);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .smarter-ai [dm-marquee] { animation: none; }
+          .smarter-ai .tree-flow-glow,
+          .smarter-ai .tree-flow-core { animation: none; opacity: 0; }
+          .smarter-ai .smarter-card { animation: none; }
+        }
       `}</style>
 
       <div
@@ -144,7 +193,22 @@ export default function SmarterAI() {
                 </div>
               </div>
               <div className="smarter-tree flex items-center justify-center max-[991px]:hidden">
-                <img src={IMG + "tree-lines.avif"} alt="" className="smarter-tree-line relative z-[4] mb-[-6px] w-[960px] max-w-full" />
+                <div className="relative z-[4] mb-[-6px] w-[960px] max-w-full">
+                  <img src={IMG + "tree-lines.avif"} alt="" className="smarter-tree-line block w-full" />
+                  <svg
+                    className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+                    viewBox="0 0 3900 538"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    {TREE_PATHS.map((d) => (
+                      <path key={d} d={d} pathLength={1000} className="tree-flow-glow" />
+                    ))}
+                    {TREE_PATHS.map((d) => (
+                      <path key={d} d={d} pathLength={1000} className="tree-flow-core" />
+                    ))}
+                  </svg>
+                </div>
               </div>
               <div ref={scope} className="smarter-items grid grid-cols-4 gap-6 max-[991px]:grid-cols-2 max-[991px]:gap-4 max-[767px]:grid-cols-1">
                 {steps.map((step) => (
