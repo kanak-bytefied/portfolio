@@ -686,9 +686,3 @@ export const WORK_REVIEWS = [
     s: "Fiverr",
   },
 ] as const;
-
-export const REVIEW_FOOTNOTE =
-  "Placeholder reviews for this prototype. Hover a card to pause.";
-
-export const REVIEW_PAUSE_LABEL = "Pause reviews";
-export const REVIEW_PLAY_LABEL = "Play reviews";

@@ -611,9 +611,9 @@ button:hover .roll span {
 .revsec .rq::after {
   content: "\201D";
 }
-/* Client reviews port (reference section 5.4): marquee, cards, chips, pause toggle.
-   Marquee pauses on hover, focus, the toggle button, or offscreen; under
-   reduced motion it becomes a static wrapped grid (prototype .rm layout). */
+/* Client reviews port (reference section 5.4): marquee, cards, chips.
+   Each marquee row pauses independently on hover/focus (or both when
+   offscreen); under reduced motion it becomes a static wrapped grid. */
 .revsec .mq {
   position: relative;
   overflow: hidden;
@@ -638,29 +638,11 @@ button:hover .roll span {
 .revsec .mq-track.rev {
   animation-direction: reverse;
 }
-.revsec .mq:hover .mq-track,
-.revsec .mq:focus-within .mq-track,
-.revsec .mq.paused .mq-track,
+/* Each row pauses independently on hover/focus; the other row keeps moving. */
+.revsec .mq-track:hover,
+.revsec .mq-track:focus-within,
 .revsec .mq.off .mq-track {
   animation-play-state: paused;
-}
-.revsec .mq-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: transparent;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.25s ease;
-}
-.revsec .mq-toggle:hover {
-  border-color: rgba(255, 255, 255, 0.5);
 }
 .revsec .rcard {
   width: 300px;
@@ -724,9 +706,6 @@ button:hover .roll span {
   }
   .revsec .mq-list[aria-hidden="true"] {
     display: none;
-  }
-  .revsec .mq-toggle {
-    display: none !important;
   }
   .revsec .rcard {
     width: min(380px, 100%);

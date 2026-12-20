@@ -1,13 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { PLATFORM_PROOF, hasRealValue } from "@/data/site";
-import {
-  WORK_REVIEWS,
-  REVIEW_FOOTNOTE,
-  REVIEW_PAUSE_LABEL,
-  REVIEW_PLAY_LABEL,
-} from "@/data/home";
+import { WORK_REVIEWS } from "@/data/home";
 import { useReveal } from "@/components/motion/useReveal";
 import { Words } from "@/components/motion/anim";
 
@@ -61,7 +56,6 @@ function revItem(r: (typeof WORK_REVIEWS)[number]) {
 export default function ClientReviews() {
   const scopeRef = useRef<HTMLDivElement>(null);
   const mqRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
   useReveal(scopeRef, ".rvx");
 
   useEffect(() => {
@@ -102,7 +96,7 @@ export default function ClientReviews() {
           </div>
         </div>
       </div>
-      <div id="revmq" ref={mqRef} className={`mq mt-10 md:mt-14${paused ? " paused" : ""}`} role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
+      <div id="revmq" ref={mqRef} className="mq mt-10 md:mt-14" role="region" aria-label="Client reviews" style={{ "--gap": "20px" } as React.CSSProperties}>
         <div className="mq-track" style={{ "--dur": "95s" } as React.CSSProperties}>
           <ul className="mq-list" aria-label="Reviews, row 1">
             {WORK_REVIEWS.slice(0, 5).map((r) => revItem(r))}
@@ -119,39 +113,6 @@ export default function ClientReviews() {
             {WORK_REVIEWS.slice(5).map((r) => revItem(r))}
           </ul>
         </div>
-      </div>
-      <div className="wrap mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[14px] text-body">{REVIEW_FOOTNOTE}</p>
-        <button
-          type="button"
-          className="mq-toggle"
-          data-mq="revmq"
-          aria-pressed={paused}
-          onClick={() => setPaused((p) => !p)}
-        >
-          <svg
-            className={`i-pause${paused ? " hidden" : ""}`}
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <rect x="6" y="5" width="4" height="14" rx="1" />
-            <rect x="14" y="5" width="4" height="14" rx="1" />
-          </svg>
-          <svg
-            className={`i-play${paused ? "" : " hidden"}`}
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M7 5l12 7-12 7z" />
-          </svg>
-          <span>{paused ? REVIEW_PLAY_LABEL : REVIEW_PAUSE_LABEL}</span>
-        </button>
       </div>
     </section>
   );
