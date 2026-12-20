@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROCESS_SECTION } from "@/data/home";
-import { SECTION_THEME } from "@/components/home/sectionTheme";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const TOOLS: Record<string, { s: string; n: string; g: "fe" | "be" | "ai" | "bz" }> = {
   nt: { s: "Nt", n: "Notion", g: "bz" },
@@ -86,61 +81,77 @@ export function ProcessSection() {
     const proc = procRef.current;
     const line = lineRef.current;
     if (!section || !proc || !line) return;
-    const ctx = gsap.context(() => {
-      const measure = () => {
-        const steps = stepEls.current.filter(Boolean) as HTMLElement[];
-        const ys = steps.map((s) => {
-          const n = s.querySelector<HTMLElement>(".pnod");
-          if (!n) return 0;
-          return s.offsetTop + n.offsetTop + n.offsetHeight / 2;
-        });
-        if (!ys.length) return;
-        const lineTop = ys[0];
-        const lineLen = Math.max(1, ys[ys.length - 1] - ys[0]);
-        line.style.top = `${lineTop}px`;
-        line.style.height = `${lineLen}px`;
-        stepEls.current = steps.map((s) => s);
-      };
-      measure();
-      const onLoad = () => measure();
-      window.addEventListener("load", onLoad);
-      document.fonts?.ready.then(onLoad);
 
-      const scrub = () => {
-        const r = proc.getBoundingClientRect();
-        const lineTop = parseFloat(line.style.top || "0");
-        const lineLen = parseFloat(line.style.height || "1");
-        const fill = Math.max(
-          0,
-          Math.min(lineLen, window.innerHeight * 0.62 - r.top - lineTop),
-        );
-        proc.style.setProperty("--p", (fill / lineLen).toFixed(4));
-        const raw = window.innerHeight * 0.62 - r.top - lineTop;
-        stepEls.current.forEach((s) => {
-          if (!s) return;
-          const n = s.querySelector<HTMLElement>(".pnod");
-          if (!n) return;
-          const ny = s.offsetTop + n.offsetTop + n.offsetHeight / 2 - lineTop;
-          s.classList.toggle("passed", raw >= ny - 1);
+    /* Reveal: add .in to .rv and .rh elements on enter (mirrors reference) */
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
         });
-      };
-      let ticking = false;
-      const onScroll = () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(() => {
-            scrub();
-            ticking = false;
-          });
-        }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      scrub();
-    }, sectionRef);
+      },
+      { threshold: 0.1 },
+    );
+    section.querySelectorAll(".rv, .rh").forEach((el) => io.observe(el));
+    const heading = section.querySelector<HTMLElement>(".rh > span");
+    if (heading) {
+      heading.classList.add("in");
+    }
+
+    const measure = () => {
+      const steps = stepEls.current.filter(Boolean) as HTMLElement[];
+      const ys = steps.map((s) => {
+        const n = s.querySelector<HTMLElement>(".pnod");
+        if (!n) return 0;
+        return s.offsetTop + n.offsetTop + n.offsetHeight / 2;
+      });
+      if (!ys.length) return;
+      const lineTop = ys[0];
+      const lineLen = Math.max(1, ys[ys.length - 1] - ys[0]);
+      line.style.top = `${lineTop}px`;
+      line.style.height = `${lineLen}px`;
+    };
+    measure();
+    const onLoad = () => measure();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(onLoad);
+
+    const scrub = () => {
+      const r = proc.getBoundingClientRect();
+      const lineTop = parseFloat(line.style.top || "0");
+      const lineLen = parseFloat(line.style.height || "1");
+      const fill = Math.max(
+        0,
+        Math.min(lineLen, window.innerHeight * 0.62 - r.top - lineTop),
+      );
+      proc.style.setProperty("--p", (fill / lineLen).toFixed(4));
+      const raw = window.innerHeight * 0.62 - r.top - lineTop;
+      stepEls.current.forEach((s) => {
+        if (!s) return;
+        const n = s.querySelector<HTMLElement>(".pnod");
+        if (!n) return;
+        const ny = s.offsetTop + n.offsetTop + n.offsetHeight / 2 - lineTop;
+        s.classList.toggle("passed", raw >= ny - 1);
+      });
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          scrub();
+          ticking = false;
+        });
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    scrub();
     return () => {
-      ctx.revert();
-      window.removeEventListener("load", () => {});
-      window.removeEventListener("scroll", () => {});
+      io.disconnect();
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -148,21 +159,21 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className={`relative ${SECTION_THEME.process.bg} ${SECTION_THEME.process.fg} py-16 md:py-28 overflow-hidden`}
+      className="sec-paper on-paper py-16 md:py-28"
       aria-labelledby="proc-h"
     >
       <div className="wrap">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[720px]">
-            <h2 id="proc-h" className="h2 split reveal">
+            <h2 id="proc-h" className="h-display h2 rise rh">
               <span>{PROCESS_SECTION.heading}</span>
             </h2>
-            <p className="mt-4 max-w-[560px] text-[17px] text-muted-paper">
+            <p className="rv mt-4 max-w-[560px] text-[17px] text-muted-paper">
               Five clear steps. You always know what happens this week, which
               tools I use and what you get.
             </p>
           </div>
-          <dl className="grid grid-cols-3 gap-2 sm:gap-3 lg:w-[480px]">
+          <dl className="rv grid grid-cols-3 gap-2 sm:gap-3 lg:w-[480px]">
             <div className="rounded-2xl border border-ink/10 bg-white px-3 py-3 sm:px-4">
               <dt className="text-[14px] text-muted-paper">Typical build</dt>
               <dd className="mt-1 font-display text-[19px] font-bold sm:text-[21px]">
@@ -183,7 +194,7 @@ export function ProcessSection() {
             </div>
           </dl>
         </div>
-        <div className="proc-box mt-8 md:mt-10" id="proc" ref={procRef}>
+        <div className="proc-box rv mt-8 md:mt-10" id="proc" ref={procRef}>
           <span className="proc-line" aria-hidden="true" ref={lineRef}>
             <span className="proc-fill"></span>
           </span>

@@ -1097,3 +1097,39 @@ button:hover .roll span {
   border: 1px solid rgb(3 7 25 / 0.1);
   color: var(--color-ink);
 }
+/* Reference page type/reveal classes ported for exact process parity */
+.sec-paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.rise > span {
+  display: block;
+}
+.rh > span {
+  transform: translateY(108%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rh.in > span {
+  transform: none;
+}
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
