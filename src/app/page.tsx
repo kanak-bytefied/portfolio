@@ -186,8 +186,6 @@ export default function Home() {
             <SectionHeader
               heading={WHY_CLIENTS_SWITCH_SECTION.heading}
               subtext={WHY_CLIENTS_SWITCH_SECTION.subtext}
-              linkHref={WHY_CLIENTS_SWITCH_SECTION.linkHref}
-              linkLabel={WHY_CLIENTS_SWITCH_SECTION.linkLabel}
               index={WHY_CLIENTS_SWITCH_SECTION.index}
               eyebrow={WHY_CLIENTS_SWITCH_SECTION.eyebrow}
             />

@@ -408,8 +408,6 @@ export const WHY_CLIENTS_SWITCH_SECTION = {
   heading: "Why clients switch to me",
   subtext:
     "One builder who owns it from first call to launch — no hand-offs, no surprises.",
-  linkLabel: "How I work",
-  linkHref: "/services#compare",
 } as const;
 
 export const WHY_CLIENTS_SWITCH: Array<{ label: string; answer: string }> = [

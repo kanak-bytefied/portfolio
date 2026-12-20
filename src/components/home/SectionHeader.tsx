@@ -7,8 +7,8 @@ import { ArrowIcon } from "@/components/icons";
 interface SectionHeaderProps {
   heading: string;
   subtext: string;
-  linkHref: string;
-  linkLabel: string;
+  linkHref?: string;
+  linkLabel?: string;
   index: string;
   eyebrow: string;
   target?: string;
@@ -38,16 +38,18 @@ export function SectionHeader({
           {subtext}
         </p>
       </div>
-      <Link
-        href={linkHref}
-        target={target}
-        rel={rel}
-        className={`inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold whitespace-nowrap hover:underline transition-colors ${
-          isPaper ? "text-ink" : "text-body"
-        }`}
-      >
-        {linkLabel} <ArrowIcon className="h-4 w-4 shrink-0" />
-      </Link>
+      {linkHref && linkLabel ? (
+        <Link
+          href={linkHref}
+          target={target}
+          rel={rel}
+          className={`inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold whitespace-nowrap hover:underline transition-colors ${
+            isPaper ? "text-ink" : "text-body"
+          }`}
+        >
+          {linkLabel} <ArrowIcon className="h-4 w-4 shrink-0" />
+        </Link>
+      ) : null}
     </div>
   );
 }
