@@ -1283,3 +1283,219 @@ button:hover .roll span {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+/* Hero heading + lead-pipeline card, ported from reference/index.html
+   (prototype .h1 typography, line-rise reveal, pipeline states) using
+   this project's color tokens. */
+.h1 {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl > span {
+    animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  .pipe-dot {
+    animation: pipePulseDot 2.2s ease-out infinite;
+  }
+  .pnode[data-state="active"] .pico .a {
+    animation: pipePulseDot 1s ease-out infinite;
+  }
+  .pnode[data-state="active"] .pstat .l {
+    animation: pipeTyping 0.55s steps(20, end) both;
+  }
+}
+@keyframes heroRise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pipePulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 122 26 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(255 122 26 / 0);
+  }
+}
+@keyframes pipeTyping {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.pipe-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex: none;
+}
+.glow-bg {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 122 26 / 0.2),
+    rgb(255 122 26 / 0.06) 55%,
+    transparent
+  );
+}
+.pcard {
+  background: var(--color-panel);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 28px;
+}
+.plist {
+  position: relative;
+}
+.pline {
+  position: absolute;
+  left: 34.5px;
+  top: 33px;
+  bottom: 33px;
+  width: 1px;
+  background: rgb(255 255 255 / 0.1);
+}
+.ppulse {
+  position: absolute;
+  left: 31.5px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow:
+    0 0 0 4px rgb(255 122 26 / 0.18),
+    0 0 14px rgb(255 122 26 / 0.9);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+.pnode {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 18px;
+  background: var(--color-panel);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+.pnode + .pnode {
+  margin-top: 12px;
+}
+.pico {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: #0b0e14;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-body);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+.pico > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.25s ease;
+}
+.pico .n {
+  opacity: 1;
+}
+.pico .a,
+.pico .c {
+  opacity: 0;
+}
+.pico .a {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.pico .c {
+  color: var(--color-accent);
+}
+.pnode[data-state="active"] {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 4px rgb(255 122 26 / 0.1),
+    0 0 32px -6px rgb(255 122 26 / 0.45);
+}
+.pnode[data-state="active"] .pico {
+  border-color: var(--color-accent);
+}
+.pnode[data-state="active"] .pico .n {
+  opacity: 0;
+}
+.pnode[data-state="active"] .pico .a {
+  opacity: 1;
+}
+.pnode[data-state="done"] {
+  border-color: rgb(255 255 255 / 0.12);
+}
+.pnode[data-state="done"] .pico {
+  border-color: rgb(255 122 26 / 0.45);
+  background: rgb(255 122 26 / 0.08);
+}
+.pnode[data-state="done"] .pico .n {
+  opacity: 0;
+}
+.pnode[data-state="done"] .pico .c {
+  opacity: 1;
+}
+.ptitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+.pstat {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-body);
+  min-height: 20px;
+}
+.pstat .w {
+  display: inline;
+}
+.pstat .l {
+  display: none;
+}
+.pnode[data-state="active"] .pstat .w,
+.pnode[data-state="done"] .pstat .w {
+  display: none;
+}
+.pnode[data-state="active"] .pstat .l,
+.pnode[data-state="done"] .pstat .l {
+  display: inline-block;
+  white-space: nowrap;
+}
+.pnode[data-state="active"] .pstat .l {
+  color: #ffd3b0;
+}

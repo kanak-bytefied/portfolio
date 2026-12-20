@@ -1,131 +1,199 @@
 "use client";
 
-import { useRef } from "react";
-import type { IconType } from "react-icons";
-import {
-  LuCheck,
-  LuDatabase,
-  LuGauge,
-  LuInbox,
-  LuSend,
-  LuSparkles,
-} from "react-icons/lu";
+/**
+ * Hero right-column "lead-pipeline" card, ported from the prototype
+ * (reference/index.html #plist): a pulse dot travels the connector line
+ * between step cards while each step cycles idle -> active (typing stat)
+ * -> done (check), and the footer timer counts up to the total. The loop
+ * runs only while the card is on screen; under reduced motion it rests
+ * in the all-done state. Step copy comes from HERO_PIPELINE data.
+ */
+import { useEffect, useRef } from "react";
 import { HERO_PIPELINE } from "@/data/home";
 import { useIsActive } from "@/components/motion/useIsActive";
-import { usePipelineLoop } from "@/components/home/usePipelineLoop";
+import { isCalm } from "@/lib/scroll";
 
-const STEP_ICONS: Record<string, IconType> = {
-  form: LuInbox,
-  read: LuSparkles,
-  score: LuGauge,
-  crm: LuDatabase,
-  reply: LuSend,
-};
+const CHECK_PATH = "M5 12.5l4.5 4.5L19 7.5";
 
 export default function HeroPipeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const enabled = useIsActive(ref);
-  const steps = HERO_PIPELINE.steps;
-  const stepCount = steps.length;
-  const { index } = usePipelineLoop(stepCount, enabled);
-  const { footer } = HERO_PIPELINE;
-  const handled = (
-    (Math.min(index + 1, stepCount) / stepCount) *
-    footer.value
-  ).toFixed(1);
-  const fill = Math.min(Math.max(index + 1, 0), stepCount) / stepCount;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const pulseRef = useRef<HTMLSpanElement>(null);
+  const secRef = useRef<HTMLSpanElement>(null);
+  const nodeRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const enabled = useIsActive(rootRef);
+  const { steps, footer } = HERO_PIPELINE;
+  const totalSec = footer.value;
+
+  useEffect(() => {
+    const list = listRef.current;
+    const pulse = pulseRef.current;
+    const sec = secRef.current;
+    const nodes = nodeRefs.current.filter(
+      (n): n is HTMLLIElement => Boolean(n),
+    );
+    if (!list || !pulse || !sec || !nodes.length) return;
+    const pulseEl: HTMLSpanElement = pulse;
+    const secEl: HTMLSpanElement = sec;
+
+    const setAll = (state: string) => {
+      nodes.forEach((n) => {
+        n.dataset.state = state;
+      });
+    };
+    // Reduced motion: rest in the completed state, no loop.
+    if (isCalm()) {
+      setAll("done");
+      sec.textContent = totalSec.toFixed(1);
+      return;
+    }
+    if (!enabled) return;
+
+    const STEP = 0.9;
+    const N = nodes.length;
+    const RUN = STEP * N;
+    const HOLD = 1.8;
+    const GAP = 0.5;
+    const CYCLE = RUN + HOLD + GAP;
+    const ACT = 0.62;
+
+    let centers: number[] = [];
+    const measure = () => {
+      if (!list.offsetParent) {
+        centers = [];
+        return;
+      }
+      centers = nodes.map((n) => {
+        const ic = n.querySelector<HTMLElement>(".pico");
+        return ic
+          ? n.offsetTop + ic.offsetTop + ic.offsetHeight / 2 - 3.5
+          : 0;
+      });
+    };
+    const setState = (i: number, s: string) => {
+      const node = nodes[i];
+      if (node && node.dataset.state !== s) node.dataset.state = s;
+    };
+    const ease = (x: number) =>
+      x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+    function renderPipe(t: number) {
+      if (t >= RUN + HOLD) {
+        for (let i = 0; i < N; i++) setState(i, "idle");
+        pulseEl.style.opacity = "0";
+        secEl.textContent = "0.0";
+        return;
+      }
+      const k = t < RUN ? Math.floor(t / STEP) : N;
+      const u = t < RUN ? (t - k * STEP) / STEP : 1;
+      for (let i = 0; i < N; i++)
+        setState(
+          i,
+          i < k ? "done" : i === k ? (u < ACT ? "active" : "done") : "idle",
+        );
+      // Pulse dot rides the connector between step centers.
+      if (centers.length) {
+        let y: number;
+        if (k >= N) y = centers[N - 1];
+        else if (u < ACT || k === N - 1) y = centers[k];
+        else
+          y =
+            centers[k] +
+            (centers[k + 1] - centers[k]) * ease((u - ACT) / (1 - ACT));
+        pulseEl.style.transform = `translateY(${y}px)`;
+        pulseEl.style.opacity = k >= N ? "0" : "1";
+      }
+      secEl.textContent = (Math.min(t / RUN, 1) * totalSec).toFixed(1);
+    }
+
+    setAll("idle");
+    sec.textContent = "0.0";
+    measure();
+    const onResize = () => measure();
+    window.addEventListener("resize", onResize, { passive: true });
+    document.fonts?.ready.then(measure).catch(() => undefined);
+
+    let raf = 0;
+    let last: number | null = null;
+    let t = 0;
+    const loop = (now: number) => {
+      if (last !== null) t = (t + Math.min(0.1, (now - last) / 1000)) % CYCLE;
+      last = now;
+      renderPipe(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [enabled, totalSec]);
 
   return (
-    <div
-      ref={ref}
-      role="img"
-      aria-label="Animated example of an automated lead pipeline"
-      className="relative"
-    >
+    <div ref={rootRef} className="relative isolate">
       <div
+        className="glow-bg hidden lg:block"
+        style={{ right: "-120px", top: "-60px" }}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-8 z-0 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgb(255 122 26 / 0.2), transparent 70%)",
-        }}
       />
-      <div
-        aria-hidden="true"
-        className="relative z-10 rounded-[1.75rem] border border-white/10 bg-panel p-6"
-      >
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-sm font-medium tracking-[0.06em] text-white">
+      <div className="pcard relative p-5 xl:p-6">
+        <div className="mb-5 flex items-center justify-between px-1">
+          <p className="text-[15px] font-medium text-white">
             {HERO_PIPELINE.title}
+          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/[.10] px-3 py-1 text-[14px] font-medium text-white">
+            <span className="pipe-dot" aria-hidden="true" />
+            {HERO_PIPELINE.status}
           </span>
         </div>
-
-        <div className="relative mt-6">
-          <div
-            className="absolute inset-y-0 left-5 w-0.5 -translate-x-1/2 bg-white/10"
-            aria-hidden="true"
-          >
-            <div
-              className="relative w-full bg-accent transition-[height] duration-500 ease-out"
-              style={{ height: `${fill * 100}%` }}
-            >
-              {index >= 0 && (
-                <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent" />
-              )}
-            </div>
-          </div>
-          <ol className="relative space-y-2">
-            {steps.map((step, i) => {
-              const state =
-                i < index ? "done" : i === index ? "active" : "idle";
-              const Icon =
-                state === "done" ? LuCheck : STEP_ICONS[step.id] ?? LuInbox;
-              return (
-                <li
-                  key={step.id}
-                  className="flex min-h-16 items-center gap-4"
-                >
-                  <div
-                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-300 ${
-                      state === "active"
-                        ? "border-accent bg-accent text-ink"
-                        : state === "done"
-                          ? "border-accent bg-transparent text-accent"
-                          : "border-white/15 bg-transparent text-body"
-                    }`}
-                    style={
-                      state === "active"
-                        ? { boxShadow: "0 0 0 6px rgb(255 122 26 / 0.15)" }
-                        : undefined
-                    }
+        <div className="plist" ref={listRef}>
+          <span className="pline" aria-hidden="true" />
+          <span className="ppulse" ref={pulseRef} aria-hidden="true" />
+          <ol aria-label="Lead pipeline steps">
+            {steps.map((step, i) => (
+              <li
+                key={step.id}
+                ref={(el) => {
+                  nodeRefs.current[i] = el;
+                }}
+                className="pnode"
+                data-state="done"
+              >
+                <span className="pico" aria-hidden="true">
+                  <span className="n">{i + 1}</span>
+                  <span className="a" />
+                  <svg
+                    className="c"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
-                    <Icon
-                      className="h-[18px] w-[18px]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[16px] font-semibold leading-snug text-white">
-                      {step.label}
-                    </p>
-                    <p className="text-sm leading-snug text-body">
-                      {step.detail}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
+                    <path d={CHECK_PATH} />
+                  </svg>
+                </span>
+                <div className="min-w-0">
+                  <p className="ptitle">{step.label}</p>
+                  <p className="pstat">
+                    <span className="w">Waiting</span>
+                    <span className="l">{step.detail}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
           </ol>
         </div>
-
-        <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-white/10 pt-4 text-sm">
-          <span className="text-body">{footer.prefix}</span>
-          <span className="font-display text-xl font-extrabold leading-none text-white tabular-nums">
-            {handled}
-            <span className="ml-0.5 text-sm font-bold">{footer.unit}</span>
+        <p className="mt-5 border-t border-white/[.08] px-1 pt-4 text-[15px] text-body">
+          {footer.prefix}{" "}
+          <span className="font-semibold text-accent tabular-nums">
+            <span ref={secRef}>{footer.value.toFixed(1)}</span> {footer.unit}
           </span>
-          <span className="text-body">{footer.suffix}</span>
-        </div>
+          . {footer.suffix}
+        </p>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
-﻿import {
+﻿import type { CSSProperties } from "react";
+import {
   SiFiverr,
   SiUpwork,
   SiWhatsapp,
@@ -8,13 +9,14 @@ import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { EngagementModels, TechTools } from "@/components/home/widgets";
 import TrackRecord from "@/components/home/TrackRecord";
+import IndustrySection from "@/components/home/IndustrySection";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
-import HeroTerminal from "@/components/home/HeroTerminal";
+import HeroPipeline from "@/components/home/HeroPipeline";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
 import CopyEmailButton from "@/components/CopyEmailButton";
@@ -93,23 +95,20 @@ export default function Home() {
           <div className="wrap relative z-10 w-full">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-                {/* Sizes fitted so the longest line ("software that", 7.93em wide
-                    measured) stays within the left column at every lg breakpoint;
-                    nowrap on each line additionally prevents mid-phrase wraps
-                    (e.g. during font swap) from splitting the heading into 4+
-                    visual lines. */}
+                {/* Prototype hero heading style (.h-display .h1, sentence case,
+                    staggered line-rise reveal) with this site's own copy. */}
                 <h1
-                  className="split flex flex-col items-center font-display text-[10vw] font-extrabold uppercase leading-[.86] tracking-[-.045em] md:text-[10.4vw] lg:items-start lg:text-[clamp(2.5rem,5vw,4.75rem)]"
+                  className="h-display h1 flex flex-col items-center text-white lg:items-start"
                   id="htitle"
                 >
-                  <span className="block whitespace-nowrap">
-                    <Words text="I build" />
+                  <span className="rise hl" style={{ "--i": 0 } as CSSProperties}>
+                    <span>I build</span>
                   </span>
-                  <span className="block whitespace-nowrap text-accent">
-                    <Words text="software that" />
+                  <span className="rise hl" style={{ "--i": 1 } as CSSProperties}>
+                    <span className="text-accent">software that</span>
                   </span>
-                  <span className="block whitespace-nowrap">
-                    <Words text="works alone" />
+                  <span className="rise hl" style={{ "--i": 2 } as CSSProperties}>
+                    <span>works alone</span>
                   </span>
                 </h1>
                 <div className="hfade mt-5 w-full text-center md:mt-8 lg:text-left">
@@ -154,7 +153,7 @@ export default function Home() {
                 <HeroPipelineRibbon />
               </div>
               <div className="hidden lg:col-span-5 lg:block">
-                <HeroTerminal />
+                <HeroPipeline />
               </div>
             </div>
           </div>
@@ -163,6 +162,9 @@ export default function Home() {
 
         {/* TRACK RECORD */}
         <TrackRecord />
+
+        {/* INDUSTRY WINS / PROVEN SUCCESS */}
+        <IndustrySection />
 
         {/* SELECTED WORK */}
         <WorkShowcase />
