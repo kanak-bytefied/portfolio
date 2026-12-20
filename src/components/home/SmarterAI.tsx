@@ -126,12 +126,7 @@ export default function SmarterAI() {
       <div className="relative px-[5.875rem] py-[6.25rem] max-[991px]:px-8 max-[767px]:px-5 max-[767px]:py-[3.75rem]">
         <div className="smarter-design-row container-main relative z-[5] mx-auto flex max-w-[78.25rem] flex-col gap-[90px] max-[991px]:gap-[56px]">
           <div className="spacer-16 center-aline-pc flex flex-col items-center gap-4 text-center">
-            <div className="section_tag-wapper flex">
-              <div className="section_tag-title font-outfit flex rounded-[1.5rem] border-accent-ink px-3 py-1 text-[1rem] font-normal leading-[150%] text-accent-ink max-[767px]:text-[0.875rem]">
-                AI-Powered Design
-              </div>
-            </div>
-            <h2 className="heading-h2 reveal font-redhat text-[3rem] font-bold leading-[120%] text-paper max-[767px]:text-[1.75rem]">
+            <h2 className="h2 reveal">
               <Words text={before} /> <em className="italic"><Words text={after} /></em>
             </h2>
             <p className="body-l font-outfit max-w-[42rem] text-[1.125rem] font-normal leading-[150%] tracking-[0.0225rem] text-body max-[767px]:text-[1rem]">
@@ -157,11 +152,11 @@ export default function SmarterAI() {
                     <div className="smarter-card h-full rounded-[24px] border-border bg-[url(/images/smarter-ai/card-bg.avif)] bg-cover bg-center bg-no-repeat p-5 max-[991px]:rounded-[16px]">
                       <div className="spacer-32 flex flex-col gap-8">
                         <div className="spacer-24 flex flex-col items-start gap-6">
-                          <h3 className="heading-h5 font-redhat text-[1.5rem] font-bold leading-[120%] text-paper max-[767px]:text-[1.25rem]">
+                          <h3 className="heading-h5 font-display text-[1.5rem] font-bold leading-[120%] text-paper max-[767px]:text-[1.25rem]">
                             {step.title}
                           </h3>
                           <div className="smarter-card-brands flex flex-wrap gap-2">
-                            {(BRANDS[step.title] ?? []).map((b) => (
+                            {(BRANDS[step.title] ?? []).slice(0, 3).map((b) => (
                               <img
                                 key={b}
                                 src={IMG + b}
@@ -175,7 +170,7 @@ export default function SmarterAI() {
                           <p className="body-s smarter-card-procedure-title font-outfit text-[0.875rem] font-normal leading-[150%] text-body">
                             PRODUCES:
                           </p>
-                          <div className="smarter-card-procedures flex flex-wrap items-start justify-start gap-[6px]">
+                          <div className="smarter-card-procedures flex flex-col items-start gap-[6px]">
                             {step.produces.map((item) => (
                               <p
                                 key={item}
@@ -194,23 +189,11 @@ export default function SmarterAI() {
             </div>
             <div className="aline-center flex justify-center">
               <a
-                data-trigger="navbar-gradient"
                 href={cta.href}
-                className="contact-button-wapper-main relative z-[5] flex h-14 flex-col items-center justify-center overflow-hidden rounded-[0.5rem] bg-gradient-to-b from-accent-ink to-accent px-8 text-left no-underline shadow-[inset_0_0.1rem_0.1875rem_#ffffffb8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-semibold text-ink transition-colors hover:bg-accent-soft"
               >
-                <div className="ae-element_item-glow-wrapper pointer-events-off absolute inset-0 flex items-center justify-center">
-                  <div className="ae-element_item-glow absolute inset-[50%_0%_0%_50%] h-20 w-full -translate-y-1/2 bg-[linear-gradient(90deg,#ffffffc9_61%,#fff_75%)] blur-[0.375rem]" />
-                </div>
-                <div className="ae-element_item-background pointer-events-off absolute inset-0 m-[0.0625rem] rounded-[0.75rem] bg-transparent bg-[linear-gradient([var(--color-accent-ink)]/25,var(--color-accent))]" />
-                <div className="ae-element_item-content relative z-[2] text-paper">
-                  <div className="button-primary-inside relative z-[1] flex h-full w-full items-center justify-center gap-2">
-                    <span className="button-primary-text font-outfit text-[1rem] font-bold leading-[120%] tracking-[0.02rem] text-paper">
-                      {cta.label}
-                    </span>
-                    <img src={IMG + "cta-arrow.svg"} alt="" className="button-primary-icon h-6 w-6 max-w-6 object-contain" />
-                  </div>
-                </div>
-                <img src={IMG + "star6.avif"} alt="" width={37} height={37} className="image absolute right-0 top-0" />
+                {cta.label}
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
