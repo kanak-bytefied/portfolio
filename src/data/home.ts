@@ -770,6 +770,7 @@ export interface IndustryStat {
 }
 
 export interface IndustryCard {
+  variant: "is-yellow" | "is-blue" | "is-green" | "is-red" | "is-last";
   industry: string;
   title: string;
   description: string;
@@ -785,6 +786,7 @@ export interface IndustryCard {
 
 export const INDUSTRY_CARDS: IndustryCard[] = [
   {
+    variant: "is-yellow",
     industry: "FMCG",
     title: "Brand Identity Design That Tells Stories",
     description:
@@ -804,6 +806,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     avatarAlt: "Smiling client headshot on light blue background",
   },
   {
+    variant: "is-blue",
     industry: "FinTech",
     title: "The Friendlier Side of Finance",
     description:
@@ -823,6 +826,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     avatarAlt: "Client headshot in pink shirt and tie",
   },
   {
+    variant: "is-green",
     industry: "EdTech",
     title: "Learning Platform That Never Feels Heavy",
     description:
@@ -843,6 +847,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     avatarAlt: "Smiling client headshot in orange shirt",
   },
   {
+    variant: "is-red",
     industry: "Booking Platform",
     title: "A Travel Platform That Books Smiles",
     description:
@@ -862,6 +867,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     avatarAlt: "Client headshot wearing glasses and red shirt",
   },
   {
+    variant: "is-last",
     industry: "Fitness",
     title: "A Smarter Way to Sweat",
     description:

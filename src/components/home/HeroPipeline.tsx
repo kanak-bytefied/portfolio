@@ -9,11 +9,27 @@
  * in the all-done state. Step copy comes from HERO_PIPELINE data.
  */
 import { useEffect, useRef } from "react";
+import {
+  LuDatabase,
+  LuGauge,
+  LuInbox,
+  LuSend,
+  LuSparkles,
+} from "react-icons/lu";
+import type { IconType } from "react-icons";
 import { HERO_PIPELINE } from "@/data/home";
 import { useIsActive } from "@/components/motion/useIsActive";
 import { isCalm } from "@/lib/scroll";
 
 const CHECK_PATH = "M5 12.5l4.5 4.5L19 7.5";
+
+const STEP_ICONS: Record<string, IconType> = {
+  form: LuInbox,
+  read: LuSparkles,
+  score: LuGauge,
+  crm: LuDatabase,
+  reply: LuSend,
+};
 
 export default function HeroPipeline() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,15 +109,16 @@ export default function HeroPipeline() {
         );
       // Pulse dot rides the connector between step centers.
       if (centers.length) {
-        let y: number;
-        if (k >= N) y = centers[N - 1];
-        else if (u < ACT || k === N - 1) y = centers[k];
-        else
-          y =
+        if (k < N - 1 && u >= ACT) {
+          const y =
             centers[k] +
-            (centers[k + 1] - centers[k]) * ease((u - ACT) / (1 - ACT));
-        pulseEl.style.transform = `translateY(${y}px)`;
-        pulseEl.style.opacity = k >= N ? "0" : "1";
+            (centers[k + 1] - centers[k]) *
+              ease((u - ACT) / (1 - ACT));
+          pulseEl.style.transform = `translateY(${y}px)`;
+          pulseEl.style.opacity = "1";
+        } else {
+          pulseEl.style.opacity = "0";
+        }
       }
       secEl.textContent = (Math.min(t / RUN, 1) * totalSec).toFixed(1);
     }
@@ -150,41 +167,45 @@ export default function HeroPipeline() {
           <span className="pline" aria-hidden="true" />
           <span className="ppulse" ref={pulseRef} aria-hidden="true" />
           <ol aria-label="Lead pipeline steps">
-            {steps.map((step, i) => (
-              <li
-                key={step.id}
-                ref={(el) => {
-                  nodeRefs.current[i] = el;
-                }}
-                className="pnode"
-                data-state="done"
-              >
-                <span className="pico" aria-hidden="true">
-                  <span className="n">{i + 1}</span>
-                  <span className="a" />
-                  <svg
-                    className="c"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d={CHECK_PATH} />
-                  </svg>
-                </span>
-                <div className="min-w-0">
-                  <p className="ptitle">{step.label}</p>
-                  <p className="pstat">
-                    <span className="w">Waiting</span>
-                    <span className="l">{step.detail}</span>
-                  </p>
-                </div>
-              </li>
-            ))}
+            {steps.map((step, i) => {
+              const Icon = STEP_ICONS[step.id] ?? LuInbox;
+              return (
+                <li
+                  key={step.id}
+                  ref={(el) => {
+                    nodeRefs.current[i] = el;
+                  }}
+                  className="pnode"
+                  data-state="done"
+                >
+                  <span className="pico" aria-hidden="true">
+                    <span className="n">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <svg
+                      className="c"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={CHECK_PATH} />
+                    </svg>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="ptitle">{step.label}</p>
+                    <p className="pstat">
+                      <span className="w">Waiting</span>
+                      <span className="l">{step.detail}</span>
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
         <p className="mt-5 border-t border-white/[.08] px-1 pt-4 text-[15px] text-body">

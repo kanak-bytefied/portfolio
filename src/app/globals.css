@@ -1299,9 +1299,6 @@ button:hover .roll span {
   .pipe-dot {
     animation: pipePulseDot 2.2s ease-out infinite;
   }
-  .pnode[data-state="active"] .pico .a {
-    animation: pipePulseDot 1s ease-out infinite;
-  }
   .pnode[data-state="active"] .pstat .l {
     animation: pipeTyping 0.55s steps(20, end) both;
   }
@@ -1428,17 +1425,8 @@ button:hover .roll span {
 .pico .n {
   opacity: 1;
 }
-.pico .a,
 .pico .c {
   opacity: 0;
-}
-.pico .a {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-.pico .c {
   color: var(--color-accent);
 }
 .pnode[data-state="active"] {
@@ -1448,13 +1436,13 @@ button:hover .roll span {
     0 0 32px -6px rgb(255 122 26 / 0.45);
 }
 .pnode[data-state="active"] .pico {
+  background: var(--color-accent);
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 6px rgb(255 122 26 / 0.15);
 }
 .pnode[data-state="active"] .pico .n {
-  opacity: 0;
-}
-.pnode[data-state="active"] .pico .a {
   opacity: 1;
+  color: var(--color-ink);
 }
 .pnode[data-state="done"] {
   border-color: rgb(255 255 255 / 0.12);

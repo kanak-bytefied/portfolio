@@ -10,50 +10,66 @@ import {
 import { useReveal } from "@/components/motion/useReveal";
 import { ArrowIcon } from "@/components/icons";
 
+const CARD_VARIANTS: Record<
+  IndustryCard["variant"],
+  { bg: string; top: string; zIndex: number }
+> = {
+  "is-yellow": { bg: "bg-[#bae5ff]", top: "3.75rem", zIndex: 3 },
+  "is-blue": { bg: "bg-[#e1ffb9]", top: "7.25rem", zIndex: 4 },
+  "is-green": { bg: "bg-[#ffcd51]", top: "10.75rem", zIndex: 5 },
+  "is-red": { bg: "bg-[#ffb4b3]", top: "14.25rem", zIndex: 7 },
+  "is-last": { bg: "bg-[#a4dcff]", top: "0rem", zIndex: 7 },
+};
+
 function IndustryCardItem({ card }: { card: IndustryCard }) {
+  const variant = CARD_VARIANTS[card.variant];
   return (
     <a
       href={card.href}
-      className="isrv group flex flex-col overflow-hidden rounded-[24px] border border-ink/10 bg-white text-ink"
+      className={`isrv group static md:relative flex flex-col gap-6 overflow-visible rounded-[1rem] p-[1.25rem] pl-[2.5rem] md:flex-row md:items-stretch ${variant.bg}`}
+      style={{ top: variant.top, zIndex: variant.zIndex }}
     >
-      <img
-        src={card.imageSrc}
-        alt={card.imageAlt}
-        loading="lazy"
-        className="h-44 w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="font-display text-[22px] font-bold tracking-tight">
-          <em>{card.industry}</em>
-        </h3>
-        <h4 className="text-[18px] font-semibold leading-snug">
-          {card.title}
-        </h4>
-        <p className="text-[15px] leading-relaxed text-body">
-          {card.description}
-        </p>
+      <div className="flex flex-1 flex-col gap-4">
+        <div>
+          <h3 className="font-display text-[20px] font-bold tracking-tight">
+            <em>{card.industry}</em>
+          </h3>
+          <h4 className="mt-1 text-[18px] font-semibold leading-snug">
+            {card.title}
+          </h4>
+          <p className="mt-2 text-[15px] leading-relaxed text-body">
+            {card.description}
+          </p>
+        </div>
         <dl className="mt-1 grid grid-cols-2 gap-x-6 gap-y-2">
           {card.stats.map((stat) => (
             <div key={stat.label}>
-              <dt className="text-[14px] text-body">{stat.label}</dt>
-              <dd className="mt-0.5 font-semibold leading-snug">
+              <dt className="text-[13px] text-body">{stat.label}</dt>
+              <dd className="mt-0.5 text-[15px] font-semibold leading-snug">
                 {stat.value}
               </dd>
             </div>
           ))}
         </dl>
-        <div className="mt-auto flex items-center gap-3 border-t border-ink/10 pt-4">
-          <img
-            src={card.avatarSrc}
-            alt={card.avatarAlt}
-            loading="lazy"
-            className="h-10 w-10 shrink-0 rounded-full object-cover"
-          />
-          <div className="min-w-0">
-            <p className="text-[15px] font-semibold">{card.authorName}</p>
-            <p className="text-[14px] text-body">{card.authorRole}</p>
-          </div>
+      </div>
+      <img
+        src={card.imageSrc}
+        alt={card.imageAlt}
+        loading="lazy"
+        className="h-44 w-full shrink-0 rounded-[0.75rem] object-cover md:w-1/2"
+      />
+      <div className="flex shrink-0 items-center gap-3">
+        <img
+          src={card.avatarSrc}
+          alt={card.avatarAlt}
+          loading="lazy"
+          className="h-10 w-10 rounded-full object-cover"
+        />
+        <div className="min-w-0">
+          <p className="text-[15px] font-semibold">{card.authorName}</p>
+          <p className="text-[14px] text-body">{card.authorRole}</p>
         </div>
+        <ArrowIcon className="h-5 w-5" />
       </div>
     </a>
   );
@@ -90,7 +106,7 @@ export default function IndustrySection() {
             <ArrowIcon className="h-4 w-4" />
           </Link>
         </div>
-        <div className="isrv mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="isrv mt-10 flex flex-col gap-6">
           {INDUSTRY_CARDS.map((card) => (
             <IndustryCardItem key={card.href} card={card} />
           ))}
