@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { PROCESS_SECTION } from "@/data/home";
+import { isCalm } from "@/lib/scroll";
 
 const TOOLS: Record<string, { s: string; n: string; g: "fe" | "be" | "ai" | "bz" }> = {
   nt: { s: "Nt", n: "Notion", g: "bz" },
@@ -82,23 +83,26 @@ export function ProcessSection() {
     const line = lineRef.current;
     if (!section || !proc || !line) return;
 
-    /* Reveal: heading shows immediately; .rv cards reveal on enter (mirrors reference) */
-    const rh = section.querySelector<HTMLElement>(".rh");
-    if (rh) rh.classList.add("in");
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+    const calm = isCalm();
+    const revealEls = section.querySelectorAll<HTMLElement>(".rv, .rise.rh");
+    let revealIO: IntersectionObserver | null = null;
+    if (calm || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in"));
+    } else {
+      revealIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
             entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-    );
-    section.querySelectorAll<HTMLElement>(".rv").forEach((el) => io.observe(el));
+            revealIO?.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      );
+      revealEls.forEach((el) => revealIO!.observe(el));
+    }
 
+    let cancelled = false;
     const measure = () => {
       const steps = stepEls.current.filter(Boolean) as HTMLElement[];
       const ys = steps.map((s) => {
@@ -113,20 +117,19 @@ export function ProcessSection() {
       line.style.height = `${lineLen}px`;
     };
     measure();
-    const onLoad = () => measure();
+    const onLoad = () => {
+      if (!cancelled) measure();
+    };
     window.addEventListener("load", onLoad);
     document.fonts?.ready.then(onLoad);
 
     const scrub = () => {
       const r = proc.getBoundingClientRect();
       const lineTop = parseFloat(line.style.top || "0");
-      const lineLen = parseFloat(line.style.height || "1");
-      const fill = Math.max(
-        0,
-        Math.min(lineLen, window.innerHeight * 0.62 - r.top - lineTop),
-      );
-      proc.style.setProperty("--p", (fill / lineLen).toFixed(4));
+      const lineLen = Math.max(1, parseFloat(line.style.height || "1"));
       const raw = window.innerHeight * 0.62 - r.top - lineTop;
+      const fill = Math.max(0, Math.min(lineLen, raw));
+      proc.style.setProperty("--p", (fill / lineLen).toFixed(4));
       stepEls.current.forEach((s) => {
         if (!s) return;
         const n = s.querySelector<HTMLElement>(".pnod");
@@ -135,22 +138,36 @@ export function ProcessSection() {
         s.classList.toggle("passed", raw >= ny - 1);
       });
     };
+
     let ticking = false;
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          scrub();
-          ticking = false;
-        });
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        scrub();
+      });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    scrub();
+    const onResize = () => {
+      measure();
+      if (!calm) onScroll();
+    };
+
+    if (calm) {
+      proc.style.setProperty("--p", "1");
+      stepEls.current.forEach((s) => s?.classList.add("passed"));
+    } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      scrub();
+    }
+    window.addEventListener("resize", onResize, { passive: true });
+
     return () => {
-      io.disconnect();
+      cancelled = true;
+      revealIO?.disconnect();
       window.removeEventListener("load", onLoad);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -213,6 +230,7 @@ export function ProcessSection() {
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <h3 className="font-display text-[24px] font-bold tracking-tight md:text-[28px]">
+                      <span className="sr-only">Step {i + 1}: </span>
                       {step.t}
                     </h3>
                     <span className="chip chip-p !bg-paper">{step.w}</span>
