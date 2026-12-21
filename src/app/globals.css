@@ -39,7 +39,9 @@ body {
 }
 .wrap {
   max-width: 1280px;
-  margin: 0 auto;
+  /* Only center horizontally so vertical margin utilities (mt-*, my-*, …)
+     on .wrap elements aren't overridden by this unlayered rule. */
+  margin-inline: auto;
   padding-left: 20px;
   padding-right: 20px;
 }
@@ -615,6 +617,12 @@ button:hover .roll span {
    Each marquee row pauses independently on hover/focus (or both when
    offscreen); under reduced motion it becomes a static wrapped grid. */
 .revsec .mq {
+  /* Two equal-height rows: a shared grid lets the taller row size both rows
+     so cards in row 1 and row 2 end up the exact same dimensions. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  row-gap: var(--gap);
   position: relative;
   overflow: hidden;
 }
@@ -622,9 +630,6 @@ button:hover .roll span {
   display: flex;
   gap: var(--gap);
   width: max-content;
-}
-.revsec .mq-track + .mq-track {
-  margin-top: var(--gap);
 }
 .revsec .mq-list {
   display: flex;
