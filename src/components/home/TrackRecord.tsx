@@ -114,11 +114,11 @@ export default function TrackRecord() {
         </div>
         <div
           id="logos"
-          className="mq group/mqwrap mt-6 relative overflow-hidden"
+          className="mq mt-6 relative overflow-hidden"
           role="region"
           aria-label="Client logos"
         >
-          <div className="mq-track flex w-max gap-[var(--gap)] animate-[mq_140s_linear_infinite] group-hover/mqwrap:[animation-play-state:paused]">
+          <div className="mq-track flex w-max gap-[var(--gap)] animate-[mq_140s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
             <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Client logos, row 1">
               {TRACK_LOGOS.slice(0, 36).map((f) => logoItem(f))}
             </ul>
@@ -126,7 +126,7 @@ export default function TrackRecord() {
               {TRACK_LOGOS.slice(0, 36).map((f) => logoItem(f))}
             </ul>
           </div>
-          <div className="mq-track flex w-max gap-[var(--gap)] mt-[var(--gap)] animate-[mqR_160s_linear_infinite] group-hover/mqwrap:[animation-play-state:paused]">
+          <div className="mq-track flex w-max gap-[var(--gap)] mt-[var(--gap)] animate-[mqR_160s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
             <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Client logos, row 2">
               {TRACK_LOGOS.slice(36).map((f) => logoItem(f))}
             </ul>
