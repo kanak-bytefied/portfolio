@@ -10,6 +10,7 @@ import SmarterAI from "@/components/home/SmarterAI";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import ContactCta from "@/components/home/ContactCta";
+import CompareSection from "@/components/home/CompareSection";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import HeroPipeline from "@/components/home/HeroPipeline";
@@ -202,6 +203,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Design Monks's alternative comparison */}
+        <CompareSection />
 
         {/* PROCESS */}
         <ProcessSection />

@@ -872,3 +872,78 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     avatarAlt: "Client headshot in black cap and t-shirt",
   },
 ];
+
+export type ComparePlatform =
+  | "monks"
+  | "team"
+  | "agency"
+  | "freelancer"
+  | "tools";
+
+export interface CompareRow {
+  platform: string;
+  description: string;
+  icon: ComparePlatform;
+  /** Speed, Flexibility, Quality, Scalability, Affordability. */
+  features: readonly [boolean, boolean, boolean, boolean, boolean];
+  /** Matches the reference's .text-color-secondary wrapper on all but one row. */
+  mutedDescription: boolean;
+  featured?: boolean;
+}
+
+export const COMPARE_SECTION = {
+  tag: "Why Choose Us",
+  columns: [
+    "Platform",
+    "Speed",
+    "Flexibility",
+    "Quality",
+    "Scalability",
+    "Affordability",
+  ],
+} as const;
+
+/** Copy, feature marks and description tones from the DesignMonks comparison table. */
+export const COMPARE_ROWS: CompareRow[] = [
+  {
+    platform: "Design Monks",
+    description:
+      "Expert-driven & committed to higher quality. Get effective result & full support without hiring in-house employees",
+    icon: "monks",
+    features: [true, true, true, true, true],
+    mutedDescription: true,
+    featured: true,
+  },
+  {
+    platform: "In House Team",
+    description:
+      "A full-time designer may ensure brand consistency, but there’s a risk of limited expertise even though you pay regularly",
+    icon: "team",
+    features: [false, false, false, true, false],
+    mutedDescription: true,
+  },
+  {
+    platform: "Creative Agencies",
+    description:
+      "Agencies offer structured processes but mostly with high costs, long timelines, and less flexibility for your projects",
+    icon: "agency",
+    features: [false, false, true, true, false],
+    mutedDescription: true,
+  },
+  {
+    platform: "Freelancers",
+    description:
+      "Freelancers may provide affordable design services but they mostly lack consistency, reliability, and collaboration",
+    icon: "freelancer",
+    features: [false, true, false, false, true],
+    mutedDescription: false,
+  },
+  {
+    platform: "Self-Service Tools",
+    description:
+      "DIY tools like website builders are budget-friendly, but you can’t expect strategic thinking & originality",
+    icon: "tools",
+    features: [false, false, true, true, false],
+    mutedDescription: true,
+  },
+];

@@ -3206,7 +3206,302 @@ button:hover .roll span {
     align-items: center;
   }
 
-  .isv .ae-element_item-content.z-index-2 {
+.isv .ae-element_item-content.z-index-2 {
     width: 100%;
+  }
+}
+
+/* DesignMonks "Design Monks's Alternative? Think One More Time!" comparison
+   table, ported from reference/www.designmonks.co/index.htm. */
+.dm-compare-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  text-align: center;
+}
+
+.dm-compare-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  color: #d4d4d4;
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 150%;
+}
+
+.dm-compare-title {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-redhat), var(--font-outfit), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.dm-compare-italic {
+  font-family: var(--font-playfair), var(--font-redhat), serif;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.dm-compare-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dm-compare-table::-webkit-scrollbar {
+  display: none;
+}
+
+.dm-compare-headrow,
+.dm-compare-first,
+.dm-compare-sec {
+  display: grid;
+  grid-template-columns: 3.5fr 1fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  min-width: 78.0625rem;
+}
+
+.dm-compare-headrow {
+  margin: 0 1.25rem;
+  padding: 2.5rem;
+}
+
+.dm-compare-head-label {
+  color: #fff;
+  font-family: var(--font-redhat), var(--font-outfit), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 120%;
+}
+
+.dm-compare-head-label--center {
+  text-align: center;
+}
+
+.dm-compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin: 0 1.25rem;
+}
+
+.dm-compare-bg {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 78.25rem;
+  padding: 0.09375rem;
+  border-radius: 2rem;
+  background: linear-gradient(183deg, #ebf8fc, #7fb8ef 30%, #5142f1 62%, #1d1d29);
+}
+
+.dm-compare-first {
+  padding: 1.5rem 2.5rem;
+  border-radius: 2rem;
+  background-color: #0a0a0a;
+  background-image: linear-gradient(
+    202deg,
+    rgba(87, 27, 214, 0.2),
+    rgba(10, 10, 10, 0.2)
+  );
+  box-shadow:
+    0 16px 1.5rem rgba(23, 11, 38, 0.1),
+    inset 0 0.5rem 1.5rem rgba(255, 255, 255, 0.09);
+}
+
+.dm-compare-sec {
+  padding: 0 2.5rem 1.5rem;
+  border-bottom: 1px solid rgba(82, 82, 82, 0.45);
+}
+
+.dm-compare-sec:last-child {
+  border-bottom-style: none;
+}
+
+.dm-compare-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.dm-compare-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.3125rem;
+  height: 5.3125rem;
+  border-radius: 0.625rem;
+  background: #7d40ff;
+}
+
+.dm-compare-icon--blue {
+  background: rgba(9, 117, 251, 0.26);
+}
+
+.dm-compare-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.dm-compare-icon--blue svg {
+  filter: invert(1);
+}
+
+.dm-compare-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.dm-compare-name {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-redhat), var(--font-outfit), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 120%;
+}
+
+.dm-compare-desc {
+  margin: 0;
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 1.125rem;
+  letter-spacing: 0.0225em;
+  line-height: 150%;
+}
+
+.dm-compare-desc--muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.dm-compare-desc--full {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dm-compare-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dm-compare-mark {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.dm-compare-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dm-compare-mark--check {
+  color: #fff;
+}
+
+.dm-compare-mark--cross {
+  color: #ef4444;
+}
+
+.dm-compare-glow {
+  position: absolute;
+  width: clamp(12rem, 24vw, 24rem);
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.dm-compare-glow-right {
+  top: 0;
+  right: 0;
+}
+
+.dm-compare-glow-left {
+  bottom: 0;
+  left: 0;
+}
+
+.dm-compare-top-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.dm-compare-cursor {
+  position: absolute;
+  bottom: 0.1875rem;
+  left: 0.25rem;
+  display: none;
+  width: 6rem;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .dm-compare-table {
+    gap: 0.625rem;
+  }
+
+  .dm-compare-head {
+    gap: 1.5rem;
+  }
+
+  .dm-compare-title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .dm-compare-headrow,
+  .dm-compare-first,
+  .dm-compare-sec {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .dm-compare-headrow {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .dm-compare-icon {
+    display: none;
+  }
+
+  .dm-compare-left {
+    gap: 0;
+  }
+
+  .dm-compare-name {
+    font-size: 1.25rem;
+  }
+
+  .dm-compare-desc {
+    font-size: 1rem;
+  }
+
+  .dm-compare-mark {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .dm-compare-cursor {
+    display: block;
   }
 }
