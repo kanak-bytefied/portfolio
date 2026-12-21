@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { PLATFORM_PROOF, hasRealValue } from "@/data/site";
-import { TRACK_STATS, TRACK_TRUSTED_LABEL } from "@/data/home";
+import { TRACK_LOGOS, TRACK_STATS, TRACK_TRUSTED_LABEL } from "@/data/home";
 import { useReveal } from "@/components/motion/useReveal";
 import { StarIcon } from "@/components/icons";
 import Button from "@/components/Button";
@@ -19,6 +19,24 @@ export default function TrackRecord() {
   const scopeRef = useRef<HTMLDivElement>(null);
   useReveal(scopeRef, ".tr-panel");
   useReveal(scopeRef, ".tr-row");
+
+  const logoItem = (file: string) => {
+    const alt = file
+      .replace(/^.*_Logo_/, "")
+      .replace(/_?\s*mono\.svg$/, "")
+      .replace(/[_\s]+$/, "")
+      .trim();
+    return (
+      <li key={file} className="flex items-center justify-center px-3">
+        <img
+          src={`/partners/${file}`}
+          alt={alt}
+          className="h-14 w-auto grayscale hover:grayscale-0"
+          loading="lazy"
+        />
+      </li>
+    );
+  };
 
   return (
     <section
@@ -93,6 +111,29 @@ export default function TrackRecord() {
           <p className="text-[16px] font-medium text-body text-center">
             {TRACK_TRUSTED_LABEL}
           </p>
+        </div>
+        <div
+          id="logos"
+          className="mq group/mqwrap mt-6 relative overflow-hidden"
+          role="region"
+          aria-label="Client logos"
+        >
+          <div className="mq-track flex w-max gap-[var(--gap)] animate-[mq_140s_linear_infinite] group-hover/mqwrap:[animation-play-state:paused]">
+            <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Client logos, row 1">
+              {TRACK_LOGOS.slice(0, 36).map((f) => logoItem(f))}
+            </ul>
+            <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-hidden="true">
+              {TRACK_LOGOS.slice(0, 36).map((f) => logoItem(f))}
+            </ul>
+          </div>
+          <div className="mq-track flex w-max gap-[var(--gap)] mt-[var(--gap)] animate-[mqR_160s_linear_infinite] group-hover/mqwrap:[animation-play-state:paused]">
+            <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-label="Client logos, row 2">
+              {TRACK_LOGOS.slice(36).map((f) => logoItem(f))}
+            </ul>
+            <ul className="mq-list flex flex-none items-stretch gap-[var(--gap)]" aria-hidden="true">
+              {TRACK_LOGOS.slice(36).map((f) => logoItem(f))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
