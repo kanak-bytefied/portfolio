@@ -44,15 +44,15 @@ export default function TrackRecord() {
       aria-label="Track record"
     >
       <div className="wrap" ref={scopeRef}>
-        <div className="tr-panel overflow-hidden rounded-[28px] border border-white/[.08] bg-panel">
+        <div className="tr-panel mx-auto w-full max-w-4xl overflow-hidden rounded-[28px] border border-white/[.08] bg-panel">
           <dl className="stats grid grid-cols-2 md:grid-cols-4">
             {TRACK_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="border-white/[.08] p-[22px_18px] md:p-[32px_28px] [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b md:[&:not(:last-child)]:border-r md:border-b-0"
+                className="border-white/[.08] p-[22px_18px] text-center md:p-[32px_28px] [&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b md:[&:not(:last-child)]:border-r md:border-b-0"
               >
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display tabular-nums text-[46px] leading-none text-accent md:text-[56px]">
+                <dd className="font-display font-extrabold tabular-nums text-[46px] leading-none text-accent md:text-[56px]">
                   <span data-count={stat.value}>{stat.value}</span>
                   {stat.tail}
                   {stat.suffix}
@@ -61,7 +61,7 @@ export default function TrackRecord() {
               </div>
             ))}
           </dl>
-          <div className="grid border-t border-white/[.08] md:grid-cols-2">
+          <div className="grid border-t border-white/[.08] lg:grid-cols-2">
             {PLATFORM_PROOF.filter((p) => hasRealValue(p.profileUrl)).map(
               (platform, index) => {
                 const brand =
@@ -73,21 +73,21 @@ export default function TrackRecord() {
                 return (
                   <div
                     key={platform.name}
-                    className={`flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 md:px-7 md:py-5 ${rowGap}`}
+                    className={`flex flex-nowrap items-center justify-center gap-x-4 gap-y-2 px-5 py-4 md:px-7 md:py-5 ${rowGap}`}
                   >
                     <span
-                      className={`grid h-10 w-10 place-items-center rounded-full ${brand.bg} font-display text-[15px] font-extrabold ${brand.fg}`}
+                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${brand.bg} font-display text-[15px] font-extrabold ${brand.fg}`}
                       aria-hidden="true"
                     >
                       {brand.letter}
                     </span>
-                    <p className="flex flex-wrap items-center gap-x-1.5 text-[15px] text-white">
+                    <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[15px] text-white">
                       <span className="font-semibold">{platform.name}</span>{" "}
                       <span className="text-body" aria-hidden="true">·</span>{" "}
-                      <span className="text-body tabular-nums">{platform.rating}</span>{" "}
+                      <span className="font-semibold text-body tabular-nums">{platform.rating}</span>{" "}
                       <StarIcon className="h-3 w-3 shrink-0 text-body" />{" "}
                       <span className="text-body" aria-hidden="true">·</span>{" "}
-                      <span className="text-body">
+                      <span className="font-semibold text-body">
                         {platform.jobsCompleted} jobs
                       </span>
                     </p>
@@ -97,7 +97,7 @@ export default function TrackRecord() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Suman on ${platform.name}, opens in a new tab`}
-                      className="ml-auto text-white"
+                      className="shrink-0 text-white"
                     >
                       View profile
                     </Button>
