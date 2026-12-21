@@ -9,7 +9,7 @@
   engagement: { bg: "bg-ink", fg: "text-white" },
   tech: { bg: "bg-paper", fg: "text-ink" },
   faq: { bg: "bg-paper", fg: "text-ink" },
-  cta: { bg: "bg-accent", fg: "text-ink" },
+  cta: { bg: "bg-ink", fg: "text-white" },
 } as const;
 
 export type SectionThemeKey = keyof typeof SECTION_THEME;
