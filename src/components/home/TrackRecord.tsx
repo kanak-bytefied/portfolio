@@ -61,7 +61,7 @@ export default function TrackRecord() {
               </div>
             ))}
           </dl>
-          <div className="grid border-t border-white/[.08] lg:grid-cols-2">
+          <div className="grid border-t border-white/[.08] md:grid-cols-2">
             {PLATFORM_PROOF.filter((p) => hasRealValue(p.profileUrl)).map(
               (platform, index) => {
                 const brand =
@@ -73,24 +73,26 @@ export default function TrackRecord() {
                 return (
                   <div
                     key={platform.name}
-                    className={`flex flex-nowrap items-center justify-center gap-x-4 gap-y-2 px-5 py-4 md:px-7 md:py-5 ${rowGap}`}
+                    className={`flex flex-col items-center gap-3 px-5 py-4 md:px-7 md:py-5 ${rowGap}`}
                   >
-                    <span
-                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${brand.bg} font-display text-[15px] font-extrabold ${brand.fg}`}
-                      aria-hidden="true"
-                    >
-                      {brand.letter}
-                    </span>
-                    <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[15px] text-white">
-                      <span className="font-semibold">{platform.name}</span>{" "}
-                      <span className="text-body" aria-hidden="true">·</span>{" "}
-                      <span className="font-semibold text-body tabular-nums">{platform.rating}</span>{" "}
-                      <StarIcon className="h-3 w-3 shrink-0 text-body" />{" "}
-                      <span className="text-body" aria-hidden="true">·</span>{" "}
-                      <span className="font-semibold text-body">
-                        {platform.jobsCompleted} jobs
+                    <div className="flex shrink-0 items-center gap-x-4">
+                      <span
+                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${brand.bg} font-display text-[15px] font-extrabold ${brand.fg}`}
+                        aria-hidden="true"
+                      >
+                        {brand.letter}
                       </span>
-                    </p>
+                      <p className="flex whitespace-nowrap items-center gap-x-1.5 text-[15px] text-white">
+                        <span className="font-semibold">{platform.name}</span>{" "}
+                        <span className="text-body" aria-hidden="true">·</span>{" "}
+                        <span className="font-semibold text-body tabular-nums">{platform.rating}</span>{" "}
+                        <StarIcon className="h-3 w-3 shrink-0 text-body" />{" "}
+                        <span className="text-body" aria-hidden="true">·</span>{" "}
+                        <span className="font-semibold text-body">
+                          {platform.jobsCompleted} jobs
+                        </span>
+                      </p>
+                    </div>
                     <Button
                       variant="text"
                       href={platform.profileUrl}
