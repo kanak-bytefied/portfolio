@@ -779,6 +779,7 @@ export interface IndustryCard {
   authorRole: string;
   href: string;
   imageSrc: string;
+  imageSrcSet: string;
   imageAlt: string;
   avatarSrc: string;
   avatarAlt: string;
@@ -798,11 +799,10 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     authorName: "Sophie Lindqvist",
     authorRole: "Gummiz CMO",
     href: "https://www.designmonks.co/projects/gummiz-playful-visual-identity-packaging-design",
-    imageSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f02449bb12a8ad34b80_Frame%2040.avif",
+    imageSrc: "/industry/gummiz.avif",
+    imageSrcSet: "/industry/gummiz-500.avif 500w, /industry/gummiz.avif 582w",
     imageAlt: "Kids holding Gummiz snack packs under blue sky, brand design project",
-    avatarSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901b1076f2856e0e1b1bcc_Photo%20(1).avif",
+    avatarSrc: "/industry/sophie.avif",
     avatarAlt: "Smiling client headshot on light blue background",
   },
   {
@@ -818,11 +818,10 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     authorName: "Kunle Adetayo",
     authorRole: "Plenty Pay CEO",
     href: "https://www.designmonks.co/projects/plenty-pay-redefining-smart-personal-finance",
-    imageSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f6f76f2856e0e1e75fc_Frame%2010%20(1).avif",
+    imageSrc: "/industry/plenty-pay.avif",
+    imageSrcSet: "/industry/plenty-pay-500.avif 500w, /industry/plenty-pay.avif 582w",
     imageAlt: "Banking mobile app on phone held over grass and flowers",
-    avatarSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a901f8b10f1e6a383ad0492_Photo%20(2).avif",
+    avatarSrc: "/industry/kunle.avif",
     avatarAlt: "Client headshot in pink shirt and tie",
   },
   {
@@ -838,12 +837,11 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     authorName: "Golam Rabby",
     authorRole: "Founder, Skillophy",
     href: "https://www.designmonks.co/projects/skillophy-smarter-learning-experience",
-    imageSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90203a4b741df3dceae3d7_Frame%2010%20(2).avif",
+    imageSrc: "/industry/skillophy.avif",
+    imageSrcSet: "/industry/skillophy-500.avif 500w, /industry/skillophy.avif 582w",
     imageAlt:
       "Education platform website on tablet with Explore Endless Education Anytime headline",
-    avatarSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90200c23295da30745eb4d_Photo%20(3).avif",
+    avatarSrc: "/industry/golam.avif",
     avatarAlt: "Smiling client headshot in orange shirt",
   },
   {
@@ -859,11 +857,10 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     authorName: "Shuvo Al Faruque",
     authorRole: "Triply CEO",
     href: "https://www.designmonks.co/projects/triply-plan-book-travel",
-    imageSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90219b76f2856e0e2041b2_Frame%2010%20(3).avif",
+    imageSrc: "/industry/triply.avif",
+    imageSrcSet: "/industry/triply-500.avif 500w, /industry/triply.avif 582w",
     imageAlt: "Travel booking website on tablet held at the beach",
-    avatarSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a9020d8a125a68a5367f9b2_Photo%20(4).avif",
+    avatarSrc: "/industry/shuvo.avif",
     avatarAlt: "Client headshot wearing glasses and red shirt",
   },
   {
@@ -879,11 +876,10 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     authorName: "Daniel Wight",
     authorRole: "Fitmate CEO",
     href: "https://www.designmonks.co/projects/enhancing-fitness-for-australians",
-    imageSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90225dcda440349cdb40ec_Frame%2010%20(4).avif",
+    imageSrc: "/industry/fitmate.avif",
+    imageSrcSet: "/industry/fitmate-500.avif 500w, /industry/fitmate.avif 582w",
     imageAlt: "Fitmate fitness app shown on phone held in hands",
-    avatarSrc:
-      "https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6a90221c00855778cbf47c3a_Photo%20(5).avif",
+    avatarSrc: "/industry/daniel.avif",
     avatarAlt: "Client headshot in black cap and t-shirt",
   },
 ];
