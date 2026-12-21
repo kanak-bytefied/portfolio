@@ -436,7 +436,7 @@ export const COMPARISON_SECTION = {
 export const ENGAGEMENT_MODELS_SECTION = {
   index: "06",
   eyebrow: "Working together",
-  heading: "How we can work together",
+  heading: "Pick how we work together.",
   subtext:
     "A fixed project with a set scope, a monthly partner for ongoing work, or a one-week sprint to test an idea.",
   linkLabel: "Compare in detail",

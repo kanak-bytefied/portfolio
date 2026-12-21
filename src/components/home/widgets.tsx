@@ -28,12 +28,9 @@ import {
   MARQUEE_WORDS,
   TECH_TOOLS_SECTION,
 } from "@/data/home";
-import { MODELS } from "@/data/services";
-import { CONTACT_CHANNELS, SITE } from "@/data/site";
 import { TOOLBOX } from "@/data/about";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
-import { CheckIcon, CrossIcon } from "@/components/icons";
-import Button from "@/components/Button";
+import { CrossIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { isCalm } from "@/lib/scroll";
 
@@ -594,33 +591,119 @@ export function ChartBlock() {
   );
 }
 
-/* ---------------- Home engagement models (static cards) ---------------- */
+/* ---------------- Home engagement models (reference 5.8) ---------------- */
+const ENGAGEMENT_CARDS = [
+  {
+    eyebrow: "One-off build",
+    title: "Project",
+    description:
+      "A finished product or automation, delivered on a fixed scope and price.",
+    bestFor: "a clear idea with a deadline.",
+    bullets: [
+      "Fixed price before we start",
+      "A demo link every week",
+      "30 days of fixes after launch",
+    ],
+    cta: "Start a project",
+    featured: false,
+  },
+  {
+    eyebrow: "Ongoing partner",
+    badge: "Most chosen",
+    title: "Monthly",
+    description:
+      "A developer on call who keeps improving your product every month.",
+    bestFor: "growing teams with a steady list of ideas.",
+    bullets: [
+      "Set hours each month",
+      "Replies within one working day",
+      "Monthly report of what shipped",
+    ],
+    cta: "Book a call",
+    featured: true,
+  },
+  {
+    eyebrow: "Fixed-price review",
+    title: "Audit",
+    description:
+      "A clear report on what slows your site, app or workflows, and what to fix first.",
+    bestFor: "teams unsure where to start.",
+    bullets: [
+      "Speed, code and workflow review",
+      "A ranked list of fixes",
+      "45-minute walkthrough call",
+    ],
+    cta: "Request an audit",
+    featured: false,
+  },
+] as const;
+
 export function EngagementModels() {
-  const scope = useRef<HTMLDivElement>(null);
-  const emailChannel = CONTACT_CHANNELS.find((c) => c.id === "email");
-  const email = emailChannel?.value ?? SITE.email;
+  const scope = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (isCalm() || !scope.current) return;
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".engagement-card");
-      if (cards.length)
-        gsap.from(cards, {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger: 0.1,
-          clearProps: "transform,opacity,visibility",
-          scrollTrigger: { trigger: cards[0], start: "top 85%", once: true },
+    const section = scope.current;
+    if (!section) return;
+    const calm = isCalm();
+
+    section
+      .querySelectorAll<HTMLElement>("[data-stagger]")
+      .forEach((group) => {
+        Array.from(group.children).forEach((el, i) => {
+          if (el.classList.contains("rv")) {
+            (el as HTMLElement).style.setProperty(
+              "--d",
+              `${Math.min(i * 80, 480)}ms`,
+            );
+          }
         });
-    }, scope);
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+      });
+
+    const revealEls = section.querySelectorAll<HTMLElement>(
+      ".rv, .rise.rh",
+    );
+    let revealIO: IntersectionObserver | null = null;
+    if (calm || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in"));
+    } else {
+      revealIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target as HTMLElement;
+            el.classList.add("in");
+            if (el.classList.contains("rv")) {
+              el.addEventListener(
+                "transitionend",
+                () => {
+                  el.classList.remove("rv", "in");
+                  el.style.removeProperty("--d");
+                },
+                { once: true },
+              );
+            }
+            revealIO?.unobserve(el);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      );
+      revealEls.forEach((el) => revealIO!.observe(el));
+    }
+
+    const spots = Array.from(section.querySelectorAll<HTMLElement>(".spot"));
+    const onSpotMove = (e: MouseEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - r.left}px`);
+      card.style.setProperty("--y", `${e.clientY - r.top}px`);
+    };
+    spots.forEach((card) => card.addEventListener("mousemove", onSpotMove));
+
     return () => {
-      window.removeEventListener("load", onLoad);
-      ctx.revert();
+      revealIO?.disconnect();
+      spots.forEach((card) =>
+        card.removeEventListener("mousemove", onSpotMove),
+      );
     };
   }, []);
 
@@ -628,54 +711,73 @@ export function EngagementModels() {
     <section
       id="engagement"
       ref={scope}
-      className={`relative ${SECTION_THEME.engagement.bg} ${SECTION_THEME.engagement.fg} py-14 md:py-28`}
+      className="engsec tex py-16 md:py-28"
+      aria-labelledby="eng-h"
     >
-      <div
-        className="bg-grid pointer-events-none absolute inset-0 z-0"
-        aria-hidden="true"
-      />
-      <div className="wrap relative z-10">
-          <SectionHeader
-            heading={ENGAGEMENT_MODELS_SECTION.heading}
-            subtext={ENGAGEMENT_MODELS_SECTION.subtext}
-            linkHref={ENGAGEMENT_MODELS_SECTION.linkHref}
-            linkLabel={ENGAGEMENT_MODELS_SECTION.linkLabel}
-            index={ENGAGEMENT_MODELS_SECTION.index}
-            eyebrow={ENGAGEMENT_MODELS_SECTION.eyebrow}
-          />
-          <div className="grid md:grid-cols-3 gap-6">
-          {MODELS.map((m) => (
+      <div className="wrap">
+        <div className="max-w-[760px]">
+          <h2 id="eng-h" className="h-display h2 rise rh">
+            <span>{ENGAGEMENT_MODELS_SECTION.heading}</span>
+          </h2>
+        </div>
+        <div
+          className="mt-6 grid gap-5 md:mt-10 lg:grid-cols-3"
+          data-stagger
+        >
+          {ENGAGEMENT_CARDS.map((card) => (
             <article
-              key={m.id}
-              className="engagement-card flex h-full flex-col rounded-3xl bg-panel border border-white/10 p-5 pt-4 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-white/30"
+              key={card.title}
+              className={`spot card-d ${card.featured ? "feat" : "lift"} rv flex flex-col p-6 md:p-8`}
             >
-              <h3 className="font-display font-bold text-[24px] text-white">
-                {m.name}
+              {"badge" in card ? (
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[14px] font-semibold uppercase tracking-[.14em] text-muted-dark">
+                    {card.eyebrow}
+                  </p>
+                  <span className="rounded-full bg-brand px-3 py-1 text-[14px] font-semibold text-ink">
+                    {card.badge}
+                  </span>
+                </div>
+              ) : (
+                <p className="text-[14px] font-semibold uppercase tracking-[.14em] text-muted-dark">
+                  {card.eyebrow}
+                </p>
+              )}
+              <h3 className="mt-3 font-display text-[24px] font-bold tracking-tight text-white">
+                {card.title}
               </h3>
-              <p className="mt-4 text-lg text-body leading-relaxed">
-                {m.sub}
+              <p className="mt-3 text-[16px] text-white">{card.description}</p>
+              <p className="mt-4 text-[15px] text-muted-dark">
+                <span className="font-semibold text-white">Best for:</span>{" "}
+                {card.bestFor}
               </p>
-              <ul className="mt-6 flex-1 space-y-2">
-                {m.points.map((p) => (
-                  <li key={p} className="flex gap-2">
-                    <CheckIcon className="shrink-0 h-4 w-4 text-accent" />
-                    <span className="text-[15px] leading-relaxed text-body">
-                      {p}
-                    </span>
+              <ul className="bul mt-6 grid gap-3 border-t border-white/[.08] pt-6 text-[15px] text-white">
+                {card.bullets.map((item) => (
+                  <li key={item}>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                    {item}
                   </li>
                 ))}
               </ul>
               <div className="mt-auto pt-6">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  href={`mailto:${email}?subject=${encodeURIComponent(
-                    `Project enquiry: ${m.name}`,
-                  )}`}
-                  className="text-white"
+                <a
+                  href="#contact"
+                  className={`btn ${card.featured ? "btn-brand" : "btn-ghost-d"} w-full`}
                 >
-                  Start this
-                </Button>
+                  {card.cta}
+                </a>
               </div>
             </article>
           ))}
