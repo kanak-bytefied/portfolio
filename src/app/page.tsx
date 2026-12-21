@@ -4,6 +4,7 @@ import PageMotion, { Words } from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { EngagementModels, TechTools } from "@/components/home/widgets";
 import TrackRecord from "@/components/home/TrackRecord";
+import TrustedByLogos from "@/components/home/TrustedByLogos";
 import IndustrySection from "@/components/home/IndustrySection";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
@@ -148,6 +149,9 @@ export default function Home() {
 
         {/* TRACK RECORD */}
         <TrackRecord />
+
+        {/* TRUSTED BY 200+ (reference: two partner logo marquee rows) */}
+        <TrustedByLogos />
 
         {/* INDUSTRY WINS / PROVEN SUCCESS */}
         <IndustrySection />

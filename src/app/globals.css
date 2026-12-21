@@ -3592,7 +3592,7 @@ button:hover .roll span {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: stretch;
   gap: 1.5rem;
   padding: 1.5rem;
@@ -3631,9 +3631,13 @@ button:hover .roll span {
 
 .ub-flexible-card {
   padding: 1.5rem;
+  height: 392px;
+  justify-content: space-between;
 }
 
 .ub-flexible-header {
+  display: flex;
+  flex-direction: column;
   gap: 26px;
 }
 
@@ -3661,7 +3665,8 @@ button:hover .roll span {
 .ub-flexible-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .ub-flexible-list-item {
@@ -3669,8 +3674,8 @@ button:hover .roll span {
   align-items: center;
   gap: 8px;
   color: #525252;
-  font-size: 0.875rem;
-  line-height: 1.25;
+  font-size: 1rem;
+  line-height: 24px;
 }
 
 .ub-flexible-icon {
@@ -3707,6 +3712,8 @@ button:hover .roll span {
 }
 
 .ub-unlimited-card {
+  gap: 38px;
+  height: 392px;
   background-image: url("/ub-benefits/unlimited-bg.avif");
   background-position: 0 100%;
   background-size: cover;
@@ -3718,6 +3725,8 @@ button:hover .roll span {
 
 .ub-lifetime-card {
   grid-column: 1;
+  gap: 52px;
+  height: 406px;
   background-color: #7d40ff;
   background-image: url("/ub-benefits/lifetime-bg.avif");
   background-position: 0 0;
@@ -3734,6 +3743,7 @@ button:hover .roll span {
 
 .ub-hand-picked-card {
   grid-column: 2;
+  height: 406px;
   background-image: url("/ub-benefits/hand-bg.avif");
   background-position: 0 0;
   background-size: cover;
@@ -3767,7 +3777,7 @@ button:hover .roll span {
 .ub-candidates-items {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
 }
 
 .ub-candidates-item {
@@ -3934,7 +3944,71 @@ button:hover .roll span {
   }
 
   .ub-spacer-56 {
+    gap: 3.5rem;
+  }
+
+  .ub-tag {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-card-desc {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-flexible-list-item {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-hand-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ub-flexible-card,
+  .ub-unlimited-card {
+    height: 392px;
+  }
+
+  .ub-lifetime-card,
+  .ub-hand-picked-card {
+    height: 468px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ub-container {
+    padding-inline: 2rem;
+  }
+
+  .ub-spacer-56 {
     gap: 2rem;
+  }
+
+  .ub-heading {
+    font-size: 1.75rem;
+  }
+
+  .ub-card-title {
+    font-size: 19px;
+    line-height: 19px;
+  }
+
+  .ub-card-desc {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-tag {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-flexible-list-item {
+    font-size: 14px;
+    line-height: 21px;
   }
 
   .ub-choose-row {
@@ -3945,21 +4019,54 @@ button:hover .roll span {
     grid-template-columns: 1fr;
   }
 
+  .ub-lifetime-card,
+  .ub-hand-picked-card {
+    grid-column: auto;
+  }
+
   .ub-hand-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
+  .ub-flexible-card {
+    height: 340px;
+    padding: 16px;
+    gap: 64px;
+  }
+
+  .ub-unlimited-card {
+    height: 380px;
+    padding: 16px;
+    gap: 24px;
+  }
+
   .ub-lifetime-card {
-    grid-column: auto;
+    height: 380px;
+    padding: 16px;
+    gap: 24px;
   }
 
   .ub-hand-picked-card {
-    grid-column: auto;
+    height: 430px;
+    padding: 16px;
+    gap: 64px;
+  }
+
+  .ub-hand-bg {
+    width: 400px;
+    height: 400px;
+    transform: translate(160px, -20px);
+  }
+
+  .ub-pos-2 {
+    width: 30px;
+    height: 30px;
+    transform: translate(-111px, -82px);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 479px) {
   .ub-section {
     padding-top: 3.75rem;
     padding-bottom: 3.75rem;
@@ -3969,8 +4076,48 @@ button:hover .roll span {
     padding-inline: 1.25rem;
   }
 
-  .ub-heading {
-    font-size: 1.75rem;
+  .ub-spacer-56 {
+    gap: 2rem;
+  }
+
+  .ub-card-title {
+    font-size: 19px;
+    line-height: 19px;
+  }
+
+  .ub-card-desc {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-tag {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .ub-flexible-list-item {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ub-flexible-card {
+    height: 340px;
+    gap: 64px;
+  }
+
+  .ub-unlimited-card {
+    height: 340px;
+    gap: 24px;
+  }
+
+  .ub-lifetime-card {
+    height: 300px;
+    gap: 24px;
+  }
+
+  .ub-hand-picked-card {
+    height: 430px;
+    gap: 64px;
   }
 
   .ub-credit-wrap {
@@ -3978,6 +4125,8 @@ button:hover .roll span {
   }
 
   .ub-hand-bg {
-    display: none;
+    width: 400px;
+    height: 400px;
+    transform: translate(246px, 29px);
   }
 }

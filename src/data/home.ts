@@ -674,6 +674,69 @@ export const TRACK_TRUSTED_LABEL =
   "6a8412eab002f467b8ae3609_Logo_Tatlist_ mono.svg",
 ] as const;
 
+export const TRUSTED_BY_SECTION = {
+  heading: "Trusted by 200+ of the world's top brands",
+} as const;
+
+/** Row 1 of the reference logo marquee (left-scrolling, 44 partners). */
+export const TRUSTED_BY_ROW_1 = [
+  "6885efb8de6485b41ef30512_Logo_edvive_mono.svg",
+  "6885f091d389d8df99129c17_Logo_leklub_mono.svg",
+  "6885f0a19297eaa439b36a54_Logo_lendiview_mono.svg",
+  "6885f0d458e5a5df0fbf1790_Logo_likely_mono.svg",
+  "6885f0e8feb06d3d996d79c3_Logo_Memorybox_mono.svg",
+  "6885f10530ade15b8f215893_Logo_onethread_mono.svg",
+  "6885f12d87ea8f930b98389b_Logo_rabfy_mono.svg",
+  "6885f13ec2ad5470f81a0156_Logo_ontik_mono.svg",
+  "6885f14fe135439678c205c4_Logo_ostad_mono.svg",
+  "6885f15d6e8226dcdd42841f_Logo_oter_mono.svg",
+  "6885f18ddddd13f9898fa4a1_Logo_Sift_mono.svg",
+  "6885f19c8b03c8659ce41c98_Logo_skillophy_mono.svg",
+  "6885f1b6efcab4b193f09f5c_Logo_tempo_mono.svg",
+  "6885f1c594a1ec8ca506cd37_Logo_triply_mono.svg",
+  "6885f1e4306e3894a1466064_Logo_ways_mono.svg",
+  "6885f1f680fdbf02fa0eae57_Logo_Y Combinator_mono.svg",
+  "6885f2004933c2b4d513d932_Logo_yenex_mono.svg",
+  "68a091859ea0add1f56a3a99_Logo_zantrik_mono.svg",
+  "6886538a81d84aaf47e5386d_Logo_Addisoft_mono.svg",
+  "6886539e25b283ac0614549d_Logo_Banglashikhi_mono.svg",
+  "688656b4cb56ce5a1e817819_Logo_Relaxy_mono.svg",
+  "68a091c01ddc2dc9b5c6004d_Logo_Backpack_mono.svg",
+  "68a091feeaa832d6e633b930_Logo_Goldman Sachs_mono.svg",
+  "68db9056e42ba9fd6c172833_Logo_Clarity_mono.svg",
+  "68dcdfc38248b93d8a3fe1ed_Logo_Esdiac_mono.svg",
+  "68dcdff13a553e58f8303e64_Logo_Learndojo_mono.svg",
+  "68dce04f1cc66d075bc201c7_Logo_Vocai_mono.svg",
+  "68dce06d6d2fe778ba755c28_Logo_Plentypay_mono.svg",
+  "68deba780a85b7d26245ce16_Logo_Aike_mono.svg",
+  "69720678ee0f40386f6b4992_Logo_Fraus_mono.svg",
+  "697b6e3416493b65e726d165_Logo_Coinpulse_ mono.svg",
+  "699edc572d2132bc29e673b6_Logo_Wefi_ mono.svg",
+  "699edc87359d20b3995f03cc_Logo_FMS_ mono.svg",
+  "69e8da7044354a424b483801_Logo_Salesgo_ mono.svg",
+  "6a2a85c1739fe7aab067997f_Logo_Externalit_ mono.svg",
+  "6a8412eab002f467b8ae3609_Logo_Tatlist_ mono.svg",
+  "688653bf4f47ca91cf09762b_Logo_Sitewise_mono.svg",
+  "688653afacecba76738e739f_Logo_Homerun_mono.svg",
+  "6885f1d2a43bb3fbe72ee40c_Logo_viber_mono.svg",
+  "6885f17caf72390465b4e033_Logo_PF_mono.svg",
+  "6885f16d40ff0915c93957cd_Logo_pepsi_mono.svg",
+  "6a2a85e71b1908e75d278368_Logo_Goodgenes_ mono.svg",
+  "6885f0c4d6d77ef939024a24_Logo_liberatelabs_mono.svg",
+  "6a687e7c689a211b67f30e84_Logo_Nurvia_mono.svg",
+] as const;
+
+/** Row 2 of the reference logo marquee (right-scrolling, 7 partners). */
+export const TRUSTED_BY_ROW_2 = [
+  "6885f07d9c093fad609a26bb_Logo_klasio_mono.svg",
+  "6885ee66114ee66a929deac9_Logo_affine_mono.svg",
+  "6885f1aadb3edb2617313123_Logo_telenor_mono.svg",
+  "6885eece6aa97547b732fdf2_Logo_axiata_mono.svg",
+  "6885f03409370b706fb922c8_Logo_Guardian_mono.svg",
+  "6885ef50dfdca9f9140b8bf1_Logo_crantech_mono.svg",
+  "6885ef82c4a168e60b47911d_Logo_CRE Guard_mono.svg",
+] as const;
+
 export const WORK_REVIEWS = [
   {
     q: "We used to answer leads the next morning. Now every form gets a reply in seconds, and booked calls went up by a third in the first month.",
