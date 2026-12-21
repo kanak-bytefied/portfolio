@@ -50,11 +50,11 @@ export default function ProjectMarquee() {
           {TRUSTED_BY_SECTION.heading}
         </h2>
         <div className="mq mt-8 overflow-hidden md:mt-10">
-          <div className="mq-track flex w-max gap-[var(--gap)] animate-[mq_90s_linear_infinite]">
+          <div className="mq-track flex w-max gap-[var(--gap)] animate-[mq_140s_linear_infinite]">
             {projectRow(PROJECT_MARQUEE_ROW_1, "Project images, row 1", false)}
             {projectRow(PROJECT_MARQUEE_ROW_1, "", true)}
           </div>
-          <div className="mq-track mt-[var(--gap)] flex w-max gap-[var(--gap)] animate-[mqR_40s_linear_infinite]">
+          <div className="mq-track mt-[var(--gap)] flex w-max gap-[var(--gap)] animate-[mqR_100s_linear_infinite]">
             {projectRow(PROJECT_MARQUEE_ROW_2, "Project images, row 2", false)}
             {projectRow(PROJECT_MARQUEE_ROW_2, "", true)}
           </div>
