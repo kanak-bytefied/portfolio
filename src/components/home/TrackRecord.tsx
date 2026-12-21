@@ -81,11 +81,13 @@ export default function TrackRecord() {
                     >
                       {brand.letter}
                     </span>
-                    <p className="text-[15px] text-white">
+                    <p className="flex flex-wrap items-center gap-x-1.5 text-[15px] text-white">
                       <span className="font-semibold">{platform.name}</span>{" "}
+                      <span className="text-body" aria-hidden="true">·</span>{" "}
+                      <span className="text-body tabular-nums">{platform.rating}</span>{" "}
+                      <StarIcon className="h-3 w-3 shrink-0 text-body" />{" "}
+                      <span className="text-body" aria-hidden="true">·</span>{" "}
                       <span className="text-body">
-                        · {platform.rating}{" "}
-                        <StarIcon className="inline h-3 w-3 text-body" /> ·{" "}
                         {platform.jobsCompleted} jobs
                       </span>
                     </p>
