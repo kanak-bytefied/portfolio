@@ -21,7 +21,6 @@ import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
-  HOME_ABOUT_SECTION,
   HOME_FAQ_INDICES,
   HOME_FAQ_SECTION,
 } from "@/data/home";
@@ -212,46 +211,6 @@ export default function Home() {
 
         {/* TECH / TOOLS ROW */}
         <TechTools />
-
-        {/* ABOUT */}
-        <section
-          id="about"
-          className={`${theme.about.bg} ${theme.about.fg} overflow-hidden py-14 md:py-28`}
-        >
-          <div className="wrap">
-            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14 items-start">
-              <figure className="relative m-0 overflow-hidden rounded-[2.5rem] bg-panel ring-1 ring-ink/10">
-                <Image
-                  src={HOME_ABOUT_SECTION.portraitSrc}
-                  alt={HOME_ABOUT_SECTION.portraitAlt}
-                  width={1024}
-                  height={1024}
-                  sizes="(min-width: 1024px) 28rem, 90vw"
-                  className="aspect-[4/3] max-h-[280px] h-full w-full object-cover object-top"
-                />
-              </figure>
-              <div>
-                <h2 className="h2 split reveal">
-                  <Words text={HOME_ABOUT_SECTION.heading} />
-                </h2>
-                <p className="mt-8 text-lg md:text-xl font-medium text-body max-w-2xl">
-                  {HOME_ABOUT_SECTION.body}
-                </p>
-                <div className="mt-10">
-                  <Magnetic>
-                    <Button
-                      variant="light"
-                      href={HOME_ABOUT_SECTION.moreLinkHref}
-                      className="mag"
-                    >
-                      {HOME_ABOUT_SECTION.moreLinkLabel}
-                    </Button>
-                  </Magnetic>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* FAQ */}
         <section

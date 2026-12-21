@@ -8,7 +8,6 @@
   process: { bg: "bg-paper", fg: "text-ink" },
   engagement: { bg: "bg-ink", fg: "text-white" },
   tech: { bg: "bg-paper", fg: "text-ink" },
-  about: { bg: "bg-ink", fg: "text-white" },
   faq: { bg: "bg-paper", fg: "text-ink" },
   cta: { bg: "bg-accent", fg: "text-ink" },
 } as const;
