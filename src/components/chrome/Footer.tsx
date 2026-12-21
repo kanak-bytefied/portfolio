@@ -449,8 +449,6 @@ export default function Footer() {
           sizes="100vw"
         />
       </div>
-
-      <div className="dmf-gaussian" aria-hidden="true" />
     </footer>
   );
 }
