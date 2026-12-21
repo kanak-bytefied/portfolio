@@ -11,6 +11,7 @@ import ServicesShowcase from "@/components/home/ServicesShowcase";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import ContactCta from "@/components/home/ContactCta";
 import CompareSection from "@/components/home/CompareSection";
+import UnmatchedBenefits from "@/components/home/UnmatchedBenefits";
 import ClientReviews from "@/components/home/ClientReviews";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import HeroPipeline from "@/components/home/HeroPipeline";
@@ -162,6 +163,9 @@ export default function Home() {
 
         {/* SERVICES */}
         <ServicesShowcase />
+
+        {/* UNMATCHED BENEFITS */}
+        <UnmatchedBenefits />
 
         {/* WHY CLIENTS SWITCH */}
         <section
