@@ -210,7 +210,7 @@ export default function Header() {
                         <div className="max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain overflow-x-hidden rounded-2xl border border-ink/10 bg-white text-ink shadow-[0_24px_60px_rgba(3,7,25,0.24)]">
                           <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
                             <div className="min-w-0 p-7">
-                              <p className="mb-4 text-xs font-medium leading-normal text-body">
+                              <p className="mb-4 text-xs font-medium leading-normal text-body-paper">
                                 My Services
                               </p>
                               <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0">
@@ -225,16 +225,20 @@ export default function Header() {
                                       onClick={() => setSvcOpen(false)}
                                       onMouseEnter={() => setActiveSvc(i)}
                                       onFocus={() => setActiveSvc(i)}
-                                      className={`group flex min-h-22 items-start gap-3.5 rounded-[10px] px-3 py-4 text-ink transition-colors duration-150 hover:bg-secondary focus-visible:bg-secondary ${activeSvc === i ? "bg-secondary" : ""}`}
+                                      className={`group flex min-h-22 items-start gap-3.5 rounded-[10px] px-3 py-4 transition-colors duration-150 hover:bg-secondary focus-visible:bg-secondary ${activeSvc === i ? "bg-secondary text-paper" : "text-ink"}`}
                                     >
                                       <span
                                         className="flex w-7 shrink-0 items-center justify-center pt-px"
                                         style={{
                                           color:
-                                            s.id === "websites" ||
-                                            s.id === "fullstack"
+                                            activeSvc === i
                                               ? "var(--color-accent-soft)"
-                                              : s.color,
+                                              : s.id === "websites" ||
+                                                  s.id === "fullstack" ||
+                                                  s.id === "automation" ||
+                                                  s.id === "chatbot"
+                                                ? "var(--color-accent-ink)"
+                                                : s.color,
                                         }}
                                       >
                                         <svg
@@ -254,7 +258,9 @@ export default function Header() {
                                         <span className="text-base font-medium leading-[1.4] tracking-[-0.015em]">
                                           {s.name}
                                         </span>
-                                        <span className="line-clamp-2 text-xs font-normal leading-[1.6] text-body">
+                                        <span
+                                          className={`line-clamp-2 text-xs font-normal leading-[1.6] ${activeSvc === i ? "text-body" : "text-body-paper"}`}
+                                        >
                                           {s.blurb}
                                         </span>
                                       </span>
@@ -280,17 +286,12 @@ export default function Header() {
                                 </Button>
                               </div>
                             </div>
-                            <aside
-                              className="hidden min-h-92.5 flex-col justify-between gap-8 p-8 text-white lg:flex"
-                              style={{
-                                 background: `radial-gradient(ellipse at 100% 100%, ${activeService.id === "fullstack" || activeService.id === "websites" ? "rgba(255, 179, 107, 0.5)" : activeService.color}, transparent 75%), var(--color-secondary)`,
-                              }}
-                            >
+                            <aside className="hidden min-h-92.5 flex-col justify-between gap-8 bg-secondary p-8 text-paper lg:flex">
                               <div
                                 key={activeService.id}
                                 className="svc-aside-reveal"
                               >
-                                <span className="mb-7 block text-paper">
+                                <span className="mb-7 block">
                                   <svg
                                     aria-hidden="true"
                                     viewBox="0 0 24 24"
@@ -304,16 +305,16 @@ export default function Header() {
                                     {SERVICE_ICONS[activeService.id]}
                                   </svg>
                                 </span>
-                                <p className="mb-3 text-[11px] leading-normal text-paper">
+                                <p className="mb-3 text-[11px] leading-normal">
                                   How we can help
                                 </p>
                                 <h3 className="m-0 font-display text-[26px] font-normal leading-tight tracking-tight">
                                   {activeService.name}
                                 </h3>
-                                <span className="mt-4 block text-sm leading-[1.7] text-body">
+                                <span className="mt-4 block text-sm leading-[1.7]">
                                   {activeService.headline}
                                 </span>
-                                <span className="mt-3 block text-xs font-semibold uppercase tracking-wide text-accent">
+                                <span className="mt-3 block text-xs font-semibold uppercase tracking-wide">
                                   {activeService.weeks}-week build
                                 </span>
                                 <Button
@@ -321,7 +322,7 @@ export default function Header() {
                                   href={`/services#${activeService.id}`}
                                   tabIndex={svcOpen ? 0 : -1}
                                   onClick={() => setSvcOpen(false)}
-                                  className="mt-5 text-white"
+                                  className="mt-5 text-paper"
                                 >
                                   See Details
                                 </Button>
@@ -330,7 +331,7 @@ export default function Header() {
                                 href="/#contact"
                                 tabIndex={svcOpen ? 0 : -1}
                                 onClick={() => setSvcOpen(false)}
-                                className="group flex min-h-12 items-center justify-between gap-3 border-t border-white/15 py-3 text-xs leading-normal text-body hover:text-white"
+                                className="group flex min-h-12 items-center justify-between gap-3 border-t border-current/15 py-3 text-xs leading-normal hover:opacity-80"
                               >
                                 Discuss your project
                                 <span
@@ -379,5 +380,3 @@ export default function Header() {
     </>
   );
 }
-
-

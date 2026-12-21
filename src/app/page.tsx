@@ -9,6 +9,7 @@ import IndustrySection from "@/components/home/IndustrySection";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import SmarterAI from "@/components/home/SmarterAI";
 import ServicesShowcase from "@/components/home/ServicesShowcase";
+import WhatWeDo from "@/components/home/WhatWeDo";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import ContactCta from "@/components/home/ContactCta";
 import CompareSection from "@/components/home/CompareSection";
@@ -167,6 +168,9 @@ export default function Home() {
 
         {/* SERVICES */}
         <ServicesShowcase />
+
+        {/* WHAT WE DO */}
+        <WhatWeDo />
 
         {/* UNMATCHED BENEFITS */}
         <UnmatchedBenefits />
