@@ -3408,6 +3408,27 @@ button:hover .roll span {
   pointer-events: none;
 }
 
+/* Services hero card rows: same pipeline-row language as the home hero,
+   tightened so six services fit the card height. */
+.shero-list .pnode {
+  padding: 10px 12px;
+  gap: 12px;
+}
+.shero-list .pnode + .pnode {
+  margin-top: 8px;
+}
+.shero-list .pico {
+  width: 36px;
+  height: 36px;
+}
+.shero-list .ptitle {
+  font-size: 15px;
+}
+.shero-list .pstat {
+  font-size: 13px;
+  min-height: 0;
+}
+
 @media (min-width: 992px) and (max-width: 1199px) {
   .dm-compare-head-label {
     font-size: 1rem;

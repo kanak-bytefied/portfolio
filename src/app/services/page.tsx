@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import PageMotion, { Words } from "@/components/motion/anim";
 import FloatArt, { Magnetic } from "@/components/motion/FloatArt";
@@ -10,8 +11,9 @@ import {
   FaqList,
   ModelCard,
 } from "@/components/services/widgets";
+import ServicesHeroCard from "@/components/services/ServicesHeroCard";
 import { MODELS, SERVICES } from "@/data/services";
-import { art, SITE } from "@/data/site";
+import { art, HERO_PROOF, SITE } from "@/data/site";
 import { COMPARISON, COMPARISON_SECTION } from "@/data/home";
 import { ServicesHeroFx } from "@/components/home/LoaderFx";
 import { CheckIcon, CrossIcon } from "@/components/icons";
@@ -26,88 +28,105 @@ export default function ServicesPage() {
       <main id="top">
         <section
           id="hero"
-          className="relative min-h-svh flex flex-col justify-start overflow-hidden hero-top-badge pb-16"
+          className="bg-ink text-white relative flex flex-col justify-start overflow-hidden pt-[5rem] pb-0 md:min-h-svh md:justify-center md:pt-[7rem] md:pb-16"
         >
           <div
-            className="absolute -top-40 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-accent-soft/30 blur-[130px]"
+            className="bg-grid pointer-events-none absolute inset-0 z-0"
             aria-hidden="true"
           />
-          {/* Orbit system sits behind the heading like the home hero knot:
-              the full-width type runs over its left edge instead of being
-              boxed into a grid column (which made the heading wrap/break).
-              Sized with svh as well as vw: the square (and the chips that
-              orbit outside it) can never run past the viewport bottom, even
-              on short laptop windows. */}
-          <div
-            id="systemWrap"
-            className="absolute right-[-18%] top-[12svh] w-[min(88vw,72svh)] md:right-[2%] md:top-[12svh] md:w-[min(44vw,80svh)] max-w-170 opacity-40 md:opacity-90"
-          >
-            <div id="system" className="relative aspect-square w-full">
-              <div className="orbit w-full h-full" aria-hidden="true" />
-              <div className="orbit w-[68%] h-[68%]" aria-hidden="true" />
-              <Image
-                id="core"
-                src={art("gyro")}
-                alt=""
-                aria-hidden="true"
-                width={520}
-                height={520}
-                priority
-                className="absolute inset-[22%] w-[56%]"
-              />
-              <div id="moons">
-                {SERVICES.map((s, i) => (
-                  <a
-                    key={s.id}
-                    href={`#${s.id}`}
-                    className={`moon absolute whitespace-nowrap rounded-full px-3 md:px-4 py-2 text-xs md:text-sm font-semibold ${i % 2 ? "bg-accent text-ink" : "bg-paper text-ink"}`}
-                    style={{
-                      left: `${50 + Math.cos((i / 6) * Math.PI * 2) * 40}%`,
-                      top: `${50 + Math.sin((i / 6) * Math.PI * 2) * 40}%`,
-                      transform: "translate(-50%,-50%)",
-                    }}
+          <div className="wrap relative z-10 w-full">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
+              <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+                <h1
+                  className="h-display h1 flex flex-col items-center text-white lg:items-start"
+                  id="htitle"
+                >
+                  <span
+                    className="rise hl"
+                    style={{ "--i": 0 } as CSSProperties}
                   >
-                    {s.short}
-                  </a>
-                ))}
+                    <span>Services</span>
+                  </span>
+                  <span
+                    className="rise hl"
+                    style={{ "--i": 1 } as CSSProperties}
+                  >
+                    <span className="text-accent">that earn</span>
+                  </span>
+                  <span
+                    className="rise hl"
+                    style={{ "--i": 2 } as CSSProperties}
+                  >
+                    <span>their keep</span>
+                  </span>
+                </h1>
+
+                <div className="hfade mt-5 w-full text-center md:mt-8 lg:text-left">
+                  <p className="mx-auto max-w-sm text-base leading-relaxed text-body md:max-w-xl md:text-xl md:leading-7 lg:mx-0">
+                    Six things I do for founders and teams: automate the
+                    busywork, build the product and put it on a site people
+                    trust.
+                  </p>
+                  <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:mt-8 md:flex md:justify-center lg:flex lg:flex-wrap lg:items-center lg:justify-start">
+                    <Magnetic>
+                      <Button
+                        href="#list"
+                        className="mag max-md:min-h-12 max-md:px-4 max-md:text-[15px]"
+                        arrowClassName="max-md:hidden"
+                      >
+                        Explore services
+                      </Button>
+                    </Magnetic>
+                    <Magnetic>
+                      <Button
+                        variant="ghost"
+                        href="#estimate"
+                        className="mag text-white max-md:min-h-12 max-md:px-4 max-md:text-[15px]"
+                        arrowClassName="max-md:hidden"
+                      >
+                        Plan my project
+                      </Button>
+                    </Magnetic>
+                  </div>
+                </div>
+
+                <div className="hfade mt-5 flex min-w-0 items-center gap-3 pr-14 text-left md:mt-4 md:pr-0">
+                  <Image
+                    src={HERO_PROOF.avatarSrc}
+                    alt={HERO_PROOF.name}
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 shrink-0 rounded-full object-cover object-center ring-2 ring-accent"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-medium text-[15px] text-white">
+                      {HERO_PROOF.name}
+                    </p>
+                    <p className="line-clamp-2 text-sm text-body md:line-clamp-none">
+                      {HERO_PROOF.roleLine}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="hfade mt-5 flex flex-wrap justify-center gap-2 lg:hidden">
+                  {SERVICES.map((s, i) => (
+                    <a
+                      key={s.id}
+                      href={`#${s.id}`}
+                      className={`rounded-full border px-3 py-1.5 text-[13px] font-semibold transition-colors ${
+                        i % 2
+                          ? "border-accent bg-accent text-ink"
+                          : "border-white/15 bg-panel text-white"
+                      }`}
+                    >
+                      {s.short}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="wrap relative w-full">
-            <h1
-              className="split font-display font-extrabold uppercase leading-[.86] tracking-[-.045em] text-[10vw] md:text-[10.4vw] xl:text-[8rem]"
-              id="htitle"
-            >
-              <span className="block whitespace-nowrap">
-                <Words text="Services" />
-              </span>
-              <span className="block whitespace-nowrap text-accent">
-                <Words text="that earn" />
-              </span>
-              <span className="block whitespace-nowrap">
-                <Words text="their keep" />
-              </span>
-            </h1>
-            <div className="hfade mt-8">
-              <p className="text-lg md:text-xl text-white/70 max-w-xl">
-                Six things I do for founders and teams: automate the busywork,
-                build the product and put it on a site people trust.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Magnetic>
-                  <Button href="#list" className="mag">
-                    Explore services
-                  </Button>
-                </Magnetic>
-                <Magnetic>
-                  <Button
-                    variant="ghost"
-                    href="#estimate"
-                    className="mag text-white"
-                  >
-                    Plan my project
-                  </Button>
-                </Magnetic>
+
+              <div className="hidden lg:col-span-5 lg:block">
+                <ServicesHeroCard />
               </div>
             </div>
           </div>

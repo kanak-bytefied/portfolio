@@ -160,44 +160,49 @@ export function ServicesHeroFx() {
       // --- continuous orbit of the service chips (reference ticker) ---
       // Percentage-based radius: the chips render in these same positions
       // server-side, so there is no clump/flash before the ticker starts.
-      let spin = 0;
-      let speed = 1;
-      let hover = false;
-      onEnter = () => {
-        hover = true;
-      };
-      onLeave = () => {
-        hover = false;
-      };
-      moonsEl?.addEventListener("pointerenter", onEnter);
-      moonsEl?.addEventListener("pointerleave", onLeave);
-      tick = (_time: number, dt: number) => {
-        speed += ((hover ? 0 : 1) - speed) * 0.08;
-        const lenis = getLenis();
-        const vel = lenis
-          ? ((lenis as { velocity?: number }).velocity ?? 0)
-          : 0;
-        spin += dt * 0.00018 * speed * (1 + Math.abs(vel) * 0.15);
-        moonsEl?.querySelectorAll<HTMLElement>(".moon").forEach((m, i) => {
-          const a = spin + (i / 6) * Math.PI * 2;
-          const r = i % 2 ? 34 : 45;
-          m.style.left = `${50 + Math.cos(a) * r}%`;
-          m.style.top = `${50 + Math.sin(a) * r}%`;
-        });
-      };
-      gsap.ticker.add(tick);
+      if (moonsEl) {
+        let spin = 0;
+        let speed = 1;
+        let hover = false;
+        onEnter = () => {
+          hover = true;
+        };
+        onLeave = () => {
+          hover = false;
+        };
+        moonsEl.addEventListener("pointerenter", onEnter);
+        moonsEl.addEventListener("pointerleave", onLeave);
+        tick = (_time: number, dt: number) => {
+          speed += ((hover ? 0 : 1) - speed) * 0.08;
+          const lenis = getLenis();
+          const vel = lenis
+            ? ((lenis as { velocity?: number }).velocity ?? 0)
+            : 0;
+          spin += dt * 0.00018 * speed * (1 + Math.abs(vel) * 0.15);
+          moonsEl.querySelectorAll<HTMLElement>(".moon").forEach((m, i) => {
+            const a = spin + (i / 6) * Math.PI * 2;
+            const r = i % 2 ? 34 : 45;
+            m.style.left = `${50 + Math.cos(a) * r}%`;
+            m.style.top = `${50 + Math.sin(a) * r}%`;
+          });
+        };
+        gsap.ticker.add(tick);
+      }
 
       // --- core rotation on scroll (scrub) ---
-      gsap.to("#core", {
-        rotate: 240,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
+      const coreEl = document.getElementById("core");
+      if (coreEl) {
+        gsap.to(coreEl, {
+          rotate: 240,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+      }
 
       // --- hero heading line drift on scroll (same as HomeFx) ---
       // Lines 1 & 3 drift left, line 2 drifts right, scrubbed through the
