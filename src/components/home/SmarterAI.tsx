@@ -92,34 +92,36 @@ export default function SmarterAI() {
         .smarter-ai .tree-flow-core {
           fill: none;
           stroke-linecap: round;
-          stroke-dasharray: 110 390;
-          animation: tree-flow-dash 3s linear infinite;
+          animation: tree-flow-dash 0.9s linear infinite;
         }
         .smarter-ai .tree-flow-glow {
           stroke: var(--color-accent);
-          stroke-width: 22;
-          opacity: 0.5;
+          stroke-width: 14;
+          opacity: 0.3;
+          stroke-dasharray: 14 26;
         }
         .smarter-ai .tree-flow-core {
           stroke: var(--color-accent-soft);
-          stroke-width: 8;
+          stroke-width: 5;
           opacity: 0.95;
+          stroke-dasharray: 2 38;
+          animation-delay: -0.45s;
         }
         @keyframes tree-flow-dash {
-          to { stroke-dashoffset: -500; }
+          to { stroke-dashoffset: -40; }
         }
-        /* Card border glows softly as each flow packet hits (~89% of the 3s cycle). */
+        /* Soft periodic highlight on the cards. */
         .smarter-ai .smarter-card {
-          animation: tree-card-border-glow 3s linear infinite;
+          animation: tree-card-border-glow 4s linear infinite;
         }
         @keyframes tree-card-border-glow {
-          0%, 78%, 100% {
+          0%, 100% {
             border-color: var(--color-border);
             box-shadow: 0 0 0 0 rgb(255 122 26 / 0);
           }
-          89% {
-            border-color: rgb(255 122 26 / 0.65);
-            box-shadow: 0 0 14px 0 rgb(255 122 26 / 0.18);
+          50% {
+            border-color: rgb(255 122 26 / 0.45);
+            box-shadow: 0 0 14px 0 rgb(255 122 26 / 0.14);
           }
         }
         @media (prefers-reduced-motion: reduce) {
