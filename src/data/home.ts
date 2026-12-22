@@ -444,7 +444,7 @@ export const TECH_TOOLS_SECTION = {
   eyebrow: "Stack",
   heading: "Tools I build with",
   subtext: "The stack behind every project — chosen for speed, reliability and long-term maintainability.",
-  linkLabel: "Full toolbox →",
+  linkLabel: "Full toolbox",
   linkHref: "/about#toolbox",
 } as const;
 

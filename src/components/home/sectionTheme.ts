@@ -7,7 +7,7 @@
   whyMe: { bg: "bg-ink", fg: "text-white" },
   process: { bg: "bg-paper", fg: "text-ink" },
   engagement: { bg: "bg-ink", fg: "text-white" },
-  tech: { bg: "bg-paper", fg: "text-ink" },
+  tech: { bg: "bg-accent", fg: "text-ink" },
   faq: { bg: "bg-paper", fg: "text-ink" },
   cta: { bg: "bg-ink", fg: "text-white" },
 } as const;

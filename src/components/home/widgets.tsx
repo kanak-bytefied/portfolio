@@ -850,7 +850,8 @@ export function TechTools() {
             linkLabel={TECH_TOOLS_SECTION.linkLabel}
             index={TECH_TOOLS_SECTION.index}
             eyebrow={TECH_TOOLS_SECTION.eyebrow}
-            theme="paper"
+            theme="accent"
+            linkVariant="text-button"
           />
           <div className="flex flex-wrap justify-center gap-2" role="list" aria-label="Tools and technologies">
           {TOOLBOX.map((t) => {
@@ -860,7 +861,7 @@ export function TechTools() {
             return (
               <span
                 key={t}
-                className="tech-chip flex items-center gap-2 h-9 rounded-full border border-ink/20 bg-white text-ink px-4 text-sm font-medium shrink-0"
+                className="tech-chip flex items-center gap-2 h-9 rounded-full border border-ink/15 bg-white text-ink px-4 text-sm font-medium shrink-0"
                 role="listitem"
               >
                 {Icon ? (
