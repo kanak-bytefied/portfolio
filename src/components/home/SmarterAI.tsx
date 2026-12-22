@@ -71,8 +71,7 @@ export default function SmarterAI() {
   useReveal(scope, ".ai-step", { stagger: 0.08 });
 
   return (
-    <section className="smarter-ai relative z-[1] overflow-clip rounded-[2rem] bg-[url(/images/smarter-ai/section-bg.avif)] bg-top bg-contain text-paper">
-      <div className="ai-section-bg absolute inset-0 bg-ink" aria-hidden="true" />
+    <section className="smarter-ai relative z-[1] overflow-clip rounded-[2rem] bg-black text-paper">
       <style>{`
         .smarter-ai [dm-marquee] {
           animation-name: dm-marquee-slide;
@@ -169,7 +168,7 @@ export default function SmarterAI() {
       </div>
 
       <div className="smarter-overlay absolute left-0 top-0 z-[1] h-[700px] w-full mix-blend-hard-light bg-[radial-gradient(circle,#0000_31%,#000_85%),radial-gradient(circle,#030a1280,#060c1238_82%,#111212)]" aria-hidden="true" />
-      <div className="smarter-overlay-two absolute left-0 top-0 z-[1] h-[700px] w-full mix-blend-hard-light bg-[radial-gradient(circle,#010a1500,#111212),radial-gradient(circle,#030a1200,#111212),radial-gradient(circle,#030a1200,#111212)]" aria-hidden="true" />
+      <div className="smarter-overlay smarter-overlay-two absolute left-0 top-0 z-[1] h-[700px] w-full mix-blend-hard-light bg-[radial-gradient(circle,#010a1500,#111212),radial-gradient(circle,#030a1200,#111212),radial-gradient(circle,#030a1200,#111212)]" aria-hidden="true" />
       <div className="smarter-marquee-overlay absolute left-0 top-0 z-[1] h-[346px] w-[40%] translate-y-[320px] mix-blend-multiply bg-[linear-gradient(var(--color-accent-ink),var(--color-accent-soft))] blur-[222px]" aria-hidden="true" />
       <div className="smarter-marquee-overlay-right absolute right-0 top-0 z-[1] h-[346px] w-[40%] translate-y-[320px] mix-blend-multiply bg-[linear-gradient(var(--color-accent-ink),var(--color-accent-soft))] blur-[222px]" aria-hidden="true" />
 
