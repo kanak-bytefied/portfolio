@@ -173,8 +173,8 @@ export default function SmarterAI() {
       <div className="smarter-marquee-overlay absolute left-0 top-0 z-[1] h-[346px] w-[40%] translate-y-[320px] mix-blend-multiply bg-[linear-gradient(var(--color-accent-ink),var(--color-accent-soft))] blur-[222px]" aria-hidden="true" />
       <div className="smarter-marquee-overlay-right absolute right-0 top-0 z-[1] h-[346px] w-[40%] translate-y-[320px] mix-blend-multiply bg-[linear-gradient(var(--color-accent-ink),var(--color-accent-soft))] blur-[222px]" aria-hidden="true" />
 
-      <div className="relative px-[5.875rem] py-[6.25rem] max-[991px]:px-8 max-[767px]:px-5 max-[767px]:py-[3.75rem]">
-        <div className="smarter-design-row container-main relative z-[5] mx-auto flex max-w-[78.25rem] flex-col gap-[90px] max-[991px]:gap-[56px]">
+      <div className="relative px-10 py-[6.25rem] max-[767px]:px-5 max-[767px]:py-[3.75rem]">
+        <div className="smarter-design-row relative z-[5] mx-auto flex w-full max-w-[75rem] flex-col gap-[90px] max-[991px]:gap-[56px]">
           <div className="spacer-16 center-aline-pc flex flex-col items-center gap-4 text-center">
             <h2 className="h2 reveal">
               <Words text={before} /> <em className="italic"><Words text={after} /></em>

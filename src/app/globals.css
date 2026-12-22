@@ -2671,14 +2671,14 @@ button:hover .roll span {
   position: relative;
   overflow: clip;
   border-radius: 2rem;
-  padding: 6.25rem 5.875rem;
+  padding: 6.25rem 2.5rem;
   background-color: #fafafa;
 }
 
 .isv .container-main {
   z-index: 1;
   width: 100%;
-  max-width: 78.25rem;
+  max-width: 75rem;
   margin-right: auto;
   margin-left: auto;
 }
@@ -3053,7 +3053,7 @@ button:hover .roll span {
 /* ---- Responsive ---- */
 @media (max-width: 991px) {
   .isv.both-side-curve_section {
-    padding: 6.25rem 2rem;
+    padding: 6.25rem 2.5rem;
   }
 
   .isv .section_tag-title {
@@ -3094,6 +3094,8 @@ button:hover .roll span {
 @media (max-width: 767px) {
   .isv.both-side-curve_section {
     border-radius: 1.25rem;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
   }
 
   .isv .spacer-56 {
@@ -3519,9 +3521,9 @@ button:hover .roll span {
 
 .ub-container {
   width: 100%;
-  max-width: 78.25rem;
+  max-width: 80rem;
   margin-inline: auto;
-  padding-inline: 5.875rem;
+  padding-inline: 2.5rem;
 }
 
 .ub-spacer-56 {
@@ -3940,7 +3942,7 @@ button:hover .roll span {
 
 @media (max-width: 991px) {
   .ub-container {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 
   .ub-spacer-56 {
@@ -3980,7 +3982,7 @@ button:hover .roll span {
 
 @media (max-width: 767px) {
   .ub-container {
-    padding-inline: 2rem;
+    padding-inline: 1.25rem;
   }
 
   .ub-spacer-56 {
@@ -4142,7 +4144,7 @@ button:hover .roll span {
   position: relative;
   overflow: clip;
   border-radius: 2rem;
-  padding: 6.25rem 5.875rem;
+  padding: 6.25rem 2.5rem;
   background-color: #0a0a0a;
   color: #333;
   font-family: var(--wwd-body);
@@ -4211,7 +4213,7 @@ button:hover .roll span {
 .wwd .container-main {
   z-index: 1;
   width: 100%;
-  max-width: 78.25rem;
+  max-width: 75rem;
   margin-right: auto;
   margin-left: auto;
 }
@@ -4475,7 +4477,7 @@ button:hover .roll span {
 /* ---- Responsive ---- */
 @media screen and (max-width: 991px) {
   .wwd {
-    padding: 6.25rem 2rem;
+    padding: 6.25rem 2.5rem;
   }
 
   .wwd .body-r {
@@ -4516,6 +4518,8 @@ button:hover .roll span {
 @media screen and (max-width: 767px) {
   .wwd {
     border-radius: 1.25rem;
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
   }
 
   .wwd .spacer-56 {
