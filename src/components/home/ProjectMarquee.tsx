@@ -40,7 +40,7 @@ export default function ProjectMarquee() {
     <section
       id="trusted-by"
       aria-labelledby="trusted-by-h"
-      className="overflow-clip rounded-[2rem] bg-paper text-ink"
+      className="overflow-clip bg-paper text-ink"
     >
       <div className="wrap py-14 md:py-28">
         <h2

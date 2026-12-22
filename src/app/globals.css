@@ -2670,7 +2670,6 @@ button:hover .roll span {
 .isv.both-side-curve_section {
   position: relative;
   overflow: clip;
-  border-radius: 2rem;
   padding: 6.25rem 2.5rem;
   background-color: #fafafa;
 }
@@ -3093,7 +3092,6 @@ button:hover .roll span {
 
 @media (max-width: 767px) {
   .isv.both-side-curve_section {
-    border-radius: 1.25rem;
     padding-right: 1.25rem;
     padding-left: 1.25rem;
   }
