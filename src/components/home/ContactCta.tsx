@@ -63,8 +63,8 @@ export default function ContactCta({ id = "contact" }: { id?: string }) {
       aria-labelledby="cta-h"
     >
       <div className="wrap">
-        <div className="ctasec-shell relative overflow-hidden rounded-[28px] border border-white/10 md:rounded-[40px]">
-          <div className="relative grid gap-10 p-6 md:p-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:p-14">
+        <div className="ctasec-shell relative">
+          <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
             {/* Left: pitch + who you'll work with */}
             <div className="flex min-w-0 flex-col">
               <div>
@@ -115,7 +115,7 @@ export default function ContactCta({ id = "contact" }: { id?: string }) {
                 ))}
               </ul>
 
-              <div className="mt-10 flex flex-col gap-5 rounded-3xl border border-white/10 bg-ink/70 p-5 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
                 <div className="relative shrink-0">
                   <div className="relative h-[160px] w-[160px] overflow-hidden rounded-[22px] bg-linear-to-br from-accent-soft to-accent ring-1 ring-white/20 sm:h-[176px] sm:w-[176px]">
                     <Image
@@ -191,7 +191,7 @@ export default function ContactCta({ id = "contact" }: { id?: string }) {
             {/* Right: project brief form */}
             <form
               ref={formRef}
-              className="ctasec-form flex min-w-0 flex-col rounded-3xl border border-white/10 bg-ink/70 p-5 md:p-8"
+              className="ctasec-form flex min-w-0 flex-col"
               onSubmit={handleSubmit}
             >
               <div className="flex items-baseline justify-between gap-4">
@@ -342,7 +342,7 @@ export default function ContactCta({ id = "contact" }: { id?: string }) {
           </div>
 
           {/* Bottom promise strip */}
-          <div className="ctasec-marquee border-t border-white/10">
+          <div className="ctasec-marquee mt-12 border-t border-white/10 md:mt-16">
             <div className="ctasec-track">
               {[0, 1].map((copy) => (
                 <div
