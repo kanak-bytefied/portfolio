@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 
 const members = [
@@ -139,8 +140,10 @@ export default function UnmatchedBenefits() {
                     </h3>
                     <div className="ub-candidates-items">
                       {members.map((member, index) => (
-                        <div key={member.name}>
-                          {index > 0 && <div className="ub-candidates-divider" />}
+                        <Fragment key={member.name}>
+                          {index > 0 && (
+                            <div className="ub-candidates-divider" />
+                          )}
                           <div className="ub-candidates-item">
                             <div className="ub-candidates-item-header">
                               <Image
@@ -163,7 +166,7 @@ export default function UnmatchedBenefits() {
                               ))}
                             </div>
                           </div>
-                        </div>
+                        </Fragment>
                       ))}
                     </div>
                   </div>

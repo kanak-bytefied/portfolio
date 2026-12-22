@@ -3510,8 +3510,8 @@ button:hover .roll span {
   background-color: #fafafa;
   color: #333;
   font-family: var(--font-outfit), Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   padding-top: 6.25rem;
   padding-bottom: 6.25rem;
   overflow: hidden;
@@ -3534,6 +3534,7 @@ button:hover .roll span {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 1rem;
 }
 
@@ -3592,9 +3593,10 @@ button:hover .roll span {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: stretch;
   gap: 1.5rem;
+  height: 412px;
   padding: 1.5rem;
   border-radius: 1rem;
   background-color: #f4f1ff;
@@ -3602,8 +3604,6 @@ button:hover .roll span {
 }
 
 .ub-card-header {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -3623,6 +3623,7 @@ button:hover .roll span {
   color: #525252;
   font-size: 1rem;
   line-height: 1.5;
+  letter-spacing: 0.0225rem;
 }
 
 .ub-guaranteed-header {
@@ -3638,6 +3639,8 @@ button:hover .roll span {
 .ub-flexible-header {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 26px;
 }
 
@@ -3645,6 +3648,10 @@ button:hover .roll span {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.ub-flexible-title .ub-card-desc {
+  max-width: 288px;
 }
 
 .ub-flexible-items {
@@ -3665,23 +3672,24 @@ button:hover .roll span {
 .ub-flexible-list {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
 }
 
 .ub-flexible-list-item {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 8px;
   color: #525252;
   font-size: 1rem;
   line-height: 24px;
+  letter-spacing: 0.0225rem;
 }
 
 .ub-flexible-icon {
   width: 9px;
   height: 9px;
   flex: none;
+  object-fit: contain;
 }
 
 .ub-rigid-image {
@@ -3713,7 +3721,8 @@ button:hover .roll span {
 
 .ub-unlimited-card {
   gap: 38px;
-  height: 392px;
+  justify-content: flex-start;
+  height: 100%;
   background-image: url("/ub-benefits/unlimited-bg.avif");
   background-position: 0 100%;
   background-size: cover;
@@ -3726,6 +3735,7 @@ button:hover .roll span {
 .ub-lifetime-card {
   grid-column: 1;
   gap: 52px;
+  justify-content: flex-start;
   height: 406px;
   background-color: #7d40ff;
   background-image: url("/ub-benefits/lifetime-bg.avif");
@@ -3743,15 +3753,13 @@ button:hover .roll span {
 
 .ub-hand-picked-card {
   grid-column: 2;
-  height: 406px;
+  height: 100%;
   background-image: url("/ub-benefits/hand-bg.avif");
   background-position: 0 0;
   background-size: cover;
 }
 
 .ub-hand-grid {
-  position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: 274px 1fr;
   gap: 36px;
@@ -3777,7 +3785,7 @@ button:hover .roll span {
 .ub-candidates-items {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
 }
 
 .ub-candidates-item {
@@ -3796,7 +3804,7 @@ button:hover .roll span {
   width: 32px;
   height: 32px;
   flex: none;
-  object-fit: cover;
+  object-fit: fill;
 }
 
 .ub-candidates-body {
@@ -3809,6 +3817,7 @@ button:hover .roll span {
   color: #333;
   font-size: 0.875rem;
   line-height: 21px;
+  letter-spacing: 0.0225rem;
 }
 
 .ub-candidates-role {
@@ -3816,11 +3825,13 @@ button:hover .roll span {
   color: #333;
   font-size: 11px;
   line-height: 11px;
+  letter-spacing: 0.0225rem;
 }
 
 .ub-candidates-tags {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   align-items: flex-end;
   gap: 3px;
 }
@@ -3833,6 +3844,7 @@ button:hover .roll span {
   color: #333;
   font-size: 8px;
   line-height: 12px;
+  letter-spacing: 0.0225rem;
   white-space: nowrap;
 }
 
@@ -3879,9 +3891,14 @@ button:hover .roll span {
 
 .ub-avatar {
   position: absolute;
-  overflow: hidden;
+}
+
+.ub-avatar-img {
+  width: 100%;
+  height: 100%;
   border: 1px solid #fff;
   border-radius: 50%;
+  object-fit: contain;
   box-shadow:
     -22.85px 172.22px 48.97px #0000,
     -14.69px 110.19px 44.89px #00000003,
@@ -3890,49 +3907,57 @@ button:hover .roll span {
     -0.82px 6.53px 15.51px #0000000d;
 }
 
-.ub-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .ub-pos-1 {
+  top: 0;
+  right: 0;
   width: 58px;
   height: 58px;
   transform: translate(-141px, -5px);
 }
 
 .ub-pos-2 {
+  right: 0;
+  bottom: 0;
   width: 50px;
   height: 50px;
   transform: translate(-167px, -82px);
 }
 
 .ub-pos-3 {
+  bottom: 0;
+  left: 0;
   width: 42px;
   height: 42px;
   transform: translate(-10px, -54px);
 }
 
 .ub-pos-4 {
+  top: 0;
+  left: 0;
   width: 58px;
   height: 58px;
-  transform: translate(-29px, -29px);
+  transform: translate(-50%, -50%);
 }
 
 .ub-pos-5 {
+  right: 0;
+  bottom: 0;
   width: 47px;
   height: 47px;
   transform: translate(-76px, -116px);
 }
 
 .ub-pos-6 {
+  bottom: 0;
+  left: 0;
   width: 40px;
   height: 40px;
   transform: translate(82px, -111px);
 }
 
 .ub-pos-7 {
+  top: 0;
+  left: 0;
   width: 52px;
   height: 52px;
   transform: translate(97px, -13px);
@@ -3967,14 +3992,12 @@ button:hover .roll span {
     gap: 36px;
   }
 
-  .ub-flexible-card,
-  .ub-unlimited-card {
-    height: 392px;
+  .ub-hand-right {
+    order: -9999;
   }
 
-  .ub-lifetime-card,
-  .ub-hand-picked-card {
-    height: 468px;
+  .ub-lifetime-card {
+    height: 100%;
   }
 }
 
@@ -3992,8 +4015,8 @@ button:hover .roll span {
   }
 
   .ub-card-title {
-    font-size: 19px;
-    line-height: 19px;
+    font-size: 1rem;
+    line-height: 1.2;
   }
 
   .ub-card-desc {
@@ -4039,16 +4062,18 @@ button:hover .roll span {
     height: 380px;
     padding: 16px;
     gap: 24px;
+    background-position: 0%;
   }
 
   .ub-lifetime-card {
     height: 380px;
     padding: 16px;
     gap: 24px;
+    background-position: 0 80%;
   }
 
   .ub-hand-picked-card {
-    height: 430px;
+    height: auto;
     padding: 16px;
     gap: 64px;
   }
@@ -4081,8 +4106,8 @@ button:hover .roll span {
   }
 
   .ub-card-title {
-    font-size: 19px;
-    line-height: 19px;
+    font-size: 1rem;
+    line-height: 1.2;
   }
 
   .ub-card-desc {
@@ -4116,7 +4141,7 @@ button:hover .roll span {
   }
 
   .ub-hand-picked-card {
-    height: 430px;
+    height: auto;
     gap: 64px;
   }
 
