@@ -5346,3 +5346,171 @@ button:hover .roll span {
     animation: none;
   }
 }
+
+.dm-faq-section {
+  --dm-ink: #0a0a0a;
+  --dm-paper: #fafafa;
+  --dm-muted: #525252;
+  --dm-border: #e5e5e5;
+  --dm-purple: #7d40ff;
+  --dm-purple-deep: #3b00b7;
+  --dm-green-border: #12693d;
+  --dm-green-text: #1fb268;
+
+  position: relative;
+  padding: 0 5.875rem 6.25rem;
+  background: var(--dm-paper);
+  color: var(--dm-ink);
+  font-family: var(--font-outfit), "Outfit", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .dm-faq-section {
+    padding: 0 2rem 6.25rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .dm-faq-section {
+    padding: 0 1.25rem 3.75rem;
+  }
+}
+
+.dm-faq-section *,
+.dm-faq-section *::before,
+.dm-faq-section *::after {
+  box-sizing: border-box;
+}
+
+.dm-faq-wrapper {
+  display: flex;
+  flex-flow: column;
+  grid-column-gap: 3.5rem;
+  grid-row-gap: 3.5rem;
+  text-align: center;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 1;
+  width: 100%;
+  max-width: 78.25rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dm-faq-tag-wrapper {
+  display: flex;
+}
+
+.dm-faq-tag {
+  border: 1px solid var(--dm-green-border);
+  color: var(--dm-green-text);
+  border-radius: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  display: flex;
+  font-family: var(--font-outfit), "Outfit", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 150%;
+  font-weight: 400;
+}
+
+.dm-faq-heading {
+  margin: 0;
+  color: var(--dm-ink);
+  font-family: var(--font-redhat), "Red Hat Display", Arial, sans-serif;
+  font-size: 3rem;
+  line-height: 120%;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dm-faq-card-wapper {
+  flex-flow: column;
+  width: 100%;
+  max-width: 64.875rem;
+  display: flex;
+}
+
+.dm-faq-qa-wrap {
+  border-bottom: 0.0625rem solid var(--dm-border);
+  cursor: pointer;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  overflow: hidden;
+}
+
+.dm-faq-q-block {
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.dm-faq-question {
+  margin: 0;
+  color: var(--dm-ink);
+  font-family: var(--font-redhat), "Red Hat Display", Arial, sans-serif;
+  font-size: 1.5rem;
+  line-height: 120%;
+  font-weight: 700;
+}
+
+.dm-faq-q-icon-wrap {
+  border: 0.0625rem solid var(--dm-purple-deep);
+  border-radius: 100%;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.dm-faq-icon {
+  color: var(--dm-purple);
+  justify-content: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+.dm-faq-icon-open {
+  transform: rotate(180deg);
+}
+
+.dm-faq-ans-block {
+  max-width: 58.875rem;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.dm-faq-ans-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dm-faq-gap {
+  height: 1rem;
+}
+
+.dm-faq-answer {
+  margin: 0;
+  color: var(--dm-muted);
+  font-family: var(--font-outfit), "Outfit", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 150%;
+  font-weight: 400;
+  letter-spacing: 0.0225rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-faq-icon {
+    transition: none;
+  }
+}

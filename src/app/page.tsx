@@ -1,6 +1,6 @@
 ﻿import type { CSSProperties } from "react";
 import Image from "next/image";
-import PageMotion, { Words } from "@/components/motion/anim";
+import PageMotion from "@/components/motion/anim";
 import { Magnetic } from "@/components/motion/FloatArt";
 import { EngagementModels, TechTools } from "@/components/home/widgets";
 import TrackRecord from "@/components/home/TrackRecord";
@@ -12,6 +12,7 @@ import ServicesShowcase from "@/components/home/ServicesShowcase";
 import WhatWeDo from "@/components/home/WhatWeDo";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import ContactCta from "@/components/home/ContactCta";
+import FaqSection from "@/components/home/FaqSection";
 import CompareSection from "@/components/home/CompareSection";
 import UnmatchedBenefits from "@/components/home/UnmatchedBenefits";
 import ClientReviews from "@/components/home/ClientReviews";
@@ -20,15 +21,11 @@ import HeroPipeline from "@/components/home/HeroPipeline";
 import HeroPipelineRibbon from "@/components/home/HeroPipelineRibbon";
 import { HomeFx } from "@/components/home/LoaderFx";
 import Button from "@/components/Button";
-import { FaqList } from "@/components/services/widgets";
 import { SECTION_THEME } from "@/components/home/sectionTheme";
 import {
   WHY_CLIENTS_SWITCH,
   WHY_CLIENTS_SWITCH_SECTION,
-  HOME_FAQ_INDICES,
-  HOME_FAQ_SECTION,
 } from "@/data/home";
-import { FAQ } from "@/data/services";
 import {
   HERO_PROOF,
   hasRealValue,
@@ -61,7 +58,6 @@ export default function Home() {
       },
     ],
   };
-  const homeFaq = HOME_FAQ_INDICES.map((i) => FAQ[i]);
   const theme = SECTION_THEME;
   return (
     <PageMotion>
@@ -229,21 +225,7 @@ export default function Home() {
         <TechTools />
 
         {/* FAQ */}
-        <section
-          id="faq"
-          className={`${theme.faq.bg} ${theme.faq.fg} py-14 md:py-28`}
-        >
-          <div className="wrap">
-            <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12">
-              <div>
-                <h2 className="h2 split reveal">
-                  <Words text={HOME_FAQ_SECTION.heading} />
-                </h2>
-              </div>
-              <FaqList items={homeFaq} />
-            </div>
-          </div>
-        </section>
+        <FaqSection />
 
         {/* FINAL CTA */}
         <ContactCta />
