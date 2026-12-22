@@ -3213,35 +3213,57 @@ button:hover .roll span {
 
 /* DesignMonks "Design Monks's Alternative? Think One More Time!" comparison
    table, ported from reference/www.designmonks.co/index.htm. */
+.dm-compare-section {
+  position: relative;
+  margin-top: 6.25rem;
+  border-radius: 2rem;
+  background-color: #000;
+  color: #333;
+  font-family: var(--font-outfit), Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow: hidden;
+}
+
+.dm-compare-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 6.25rem 2.5rem;
+}
+
 .dm-compare-head {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.5rem;
+  gap: 1rem;
   text-align: center;
 }
 
 .dm-compare-tag {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #12693d;
   border-radius: 1.5rem;
   padding: 0.25rem 0.75rem;
-  color: #d4d4d4;
+  color: #1fb268;
   font-family: var(--font-outfit), Arial, sans-serif;
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 150%;
 }
 
 .dm-compare-title {
   margin: 0;
-  color: #fff;
+  color: #fafafa;
   font-family: var(--font-redhat), var(--font-outfit), sans-serif;
-  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-size: 3rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
   line-height: 1.2;
-  text-wrap: balance;
 }
 
 .dm-compare-italic {
@@ -3249,18 +3271,14 @@ button:hover .roll span {
   font-size: 1em;
   font-style: italic;
   font-weight: 700;
+  text-transform: capitalize;
 }
 
 .dm-compare-table {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.dm-compare-table::-webkit-scrollbar {
-  display: none;
+  width: 100%;
 }
 
 .dm-compare-headrow,
@@ -3270,16 +3288,15 @@ button:hover .roll span {
   grid-template-columns: 3.5fr 1fr 1fr 1fr 1fr 1fr;
   align-items: center;
   width: 100%;
-  min-width: 78.0625rem;
+  min-width: 0;
 }
 
 .dm-compare-headrow {
-  margin: 0 1.25rem;
-  padding: 2.5rem;
+  padding: 0 2.5rem;
 }
 
 .dm-compare-head-label {
-  color: #fff;
+  color: #fafafa;
   font-family: var(--font-redhat), var(--font-outfit), sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
@@ -3294,31 +3311,24 @@ button:hover .roll span {
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
-  margin: 0 1.25rem;
+  width: 100%;
 }
 
 .dm-compare-bg {
   position: relative;
   overflow: hidden;
   width: 100%;
-  min-width: 78.25rem;
+  min-width: 0;
   padding: 0.09375rem;
   border-radius: 2rem;
-  background: linear-gradient(183deg, #ebf8fc, #7fb8ef 30%, #5142f1 62%, #1d1d29);
+  background: #000;
 }
 
 .dm-compare-first {
   padding: 1.5rem 2.5rem;
   border-radius: 2rem;
-  background-color: #0a0a0a;
-  background-image: linear-gradient(
-    202deg,
-    rgba(87, 27, 214, 0.2),
-    rgba(10, 10, 10, 0.2)
-  );
-  box-shadow:
-    0 16px 1.5rem rgba(23, 11, 38, 0.1),
-    inset 0 0.5rem 1.5rem rgba(255, 255, 255, 0.09);
+  background-color: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .dm-compare-sec {
@@ -3346,6 +3356,7 @@ button:hover .roll span {
   height: 5.3125rem;
   border-radius: 0.625rem;
   background: #7d40ff;
+  color: #fff;
 }
 
 .dm-compare-icon--blue {
@@ -3357,20 +3368,17 @@ button:hover .roll span {
   height: 2rem;
 }
 
-.dm-compare-icon--blue svg {
-  filter: invert(1);
-}
-
 .dm-compare-text {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
+  color: #fafafa;
 }
 
 .dm-compare-name {
   margin: 0;
-  color: #fff;
+  color: #fafafa;
   font-family: var(--font-redhat), var(--font-outfit), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
@@ -3379,18 +3387,11 @@ button:hover .roll span {
 
 .dm-compare-desc {
   margin: 0;
+  color: #d4d4d4;
   font-family: var(--font-outfit), Arial, sans-serif;
   font-size: 1.125rem;
-  letter-spacing: 0.0225em;
+  letter-spacing: 0.0225rem;
   line-height: 150%;
-}
-
-.dm-compare-desc--muted {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.dm-compare-desc--full {
-  color: rgba(255, 255, 255, 0.9);
 }
 
 .dm-compare-cell {
@@ -3402,82 +3403,113 @@ button:hover .roll span {
 .dm-compare-mark {
   display: flex;
   width: 2.5rem;
-  height: 2.5rem;
+  height: auto;
+  color: #fafafa;
 }
 
 .dm-compare-mark svg {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .dm-compare-mark--check {
-  color: #fff;
+  color: #fafafa;
 }
 
 .dm-compare-mark--cross {
   color: #ef4444;
 }
 
-.dm-compare-glow {
-  position: absolute;
-  width: clamp(12rem, 24vw, 24rem);
-  height: auto;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-.dm-compare-glow-right {
-  top: 0;
-  right: 0;
-}
-
-.dm-compare-glow-left {
-  bottom: 0;
-  left: 0;
-}
-
-.dm-compare-top-shade {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-}
-
 .dm-compare-cursor {
   position: absolute;
-  bottom: 0.1875rem;
-  left: 0.25rem;
+  inset: auto auto 0.1875rem 0.25rem;
   display: none;
-  width: 6rem;
+  width: auto;
   height: auto;
+  max-width: none;
+  overflow: hidden;
   pointer-events: none;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 992px) and (max-width: 1199px) {
+  .dm-compare-head-label {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .dm-compare-section {
+    margin-top: 3.75rem;
+  }
+
+  .dm-compare-tag {
+    font-size: 0.875rem;
+  }
+
   .dm-compare-table {
-    gap: 0.625rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .dm-compare-head {
-    gap: 1.5rem;
-  }
-
-  .dm-compare-title {
-    font-size: clamp(1.5rem, 7vw, 2rem);
+  .dm-compare-table::-webkit-scrollbar {
+    display: none;
   }
 
   .dm-compare-headrow,
   .dm-compare-first,
   .dm-compare-sec {
+    min-width: 78.0625rem;
+  }
+
+  .dm-compare-bg {
+    min-width: 78.25rem;
+  }
+
+  .dm-compare-mark--check {
+    width: 1.5rem;
+  }
+
+  .dm-compare-mark--cross {
+    width: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .dm-compare-section {
+    border-radius: 1.25rem;
+  }
+
+  .dm-compare-container {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
 
-  .dm-compare-headrow {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+  .dm-compare-head {
+    margin-inline: -1.25rem;
+  }
+
+  .dm-compare-title {
+    font-size: 1.75rem;
+  }
+
+  .dm-compare-table {
+    gap: 0.625rem;
+  }
+
+  .dm-compare-list {
+    gap: 2rem;
+  }
+
+  .dm-compare-head-label {
+    font-size: 1rem;
+  }
+
+  .dm-compare-first {
+    padding-top: 1.875rem;
+    padding-bottom: 1.875rem;
   }
 
   .dm-compare-icon {
@@ -3493,16 +3525,34 @@ button:hover .roll span {
   }
 
   .dm-compare-desc {
-    font-size: 1rem;
+    display: none;
   }
 
-  .dm-compare-mark {
+  .dm-compare-mark--check,
+  .dm-compare-mark--cross {
     width: 1.5rem;
-    height: 1.5rem;
   }
 
   .dm-compare-cursor {
     display: block;
+  }
+}
+
+@media (max-width: 479px) {
+  .dm-compare-container {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .dm-compare-headrow,
+  .dm-compare-first,
+  .dm-compare-sec {
+    grid-template-columns: 1.75fr 1fr 1fr 1fr 1fr 1fr;
+    min-width: 55.25rem;
+  }
+
+  .dm-compare-bg {
+    min-width: 55.25rem;
   }
 }
 
