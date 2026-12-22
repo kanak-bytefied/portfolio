@@ -187,9 +187,9 @@ export default function SmarterAI() {
           </div>
 
           <div className="spacer-56 center-aline-pc flex flex-col items-center gap-[3.5rem]">
-            <div className="smarter-row flex flex-col">
-              <div className="smarter-logo-wrap relative flex h-[202px] items-center justify-center max-[991px]:mb-5">
-                <div className="smarter-logo absolute left-1/2 w-[372px] -translate-x-1/2 object-contain max-[991px]:h-auto max-[991px]:-translate-y-[18px]">
+            <div className="smarter-row flex w-full min-w-0 flex-col">
+              <div className="smarter-logo-wrap relative flex h-[202px] w-full items-center justify-center max-[991px]:mb-5">
+                <div className="smarter-logo absolute left-1/2 w-[372px] max-w-full -translate-x-1/2 object-contain max-[991px]:h-auto max-[991px]:-translate-y-[18px]">
                   <img src={IMG + "center-logo.avif"} alt="" className="smarter-logo-image h-full w-full" />
                 </div>
               </div>
