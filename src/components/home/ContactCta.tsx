@@ -117,17 +117,13 @@ export default function ContactCta({ id = "contact" }: { id?: string }) {
 
               <div className="mt-10 flex flex-col gap-5 rounded-3xl border border-white/10 bg-ink/70 p-5 sm:flex-row sm:items-center">
                 <div className="relative shrink-0">
-                  <div
-                    className="absolute inset-0 translate-x-2 translate-y-2 rounded-[22px] bg-accent"
-                    aria-hidden="true"
-                  />
-                  <div className="relative h-[136px] w-[136px] overflow-hidden rounded-[22px] bg-linear-to-br from-accent-soft to-accent ring-1 ring-white/20 sm:h-[150px] sm:w-[150px]">
+                  <div className="relative h-[160px] w-[160px] overflow-hidden rounded-[22px] bg-linear-to-br from-accent-soft to-accent ring-1 ring-white/20 sm:h-[176px] sm:w-[176px]">
                     <Image
                       src="/images/suman.webp"
                       alt="Suman Patwary, full stack and AI automation developer"
                       width={1024}
                       height={1024}
-                      sizes="(min-width: 640px) 150px, 136px"
+                      sizes="(min-width: 640px) 176px, 160px"
                       className="h-full w-full object-cover"
                     />
                   </div>
