@@ -1,0 +1,16 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" fill="url(#paint0_radial_8079_8541)"/>
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" stroke="#EBE9E2"/>
+<g clip-path="url(#clip0_8079_8541)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.4188 12.3359L23.0881 18.4808V18.4793V12.3501H24.3864V18.5083L31.0856 12.3359V19.3419H33.8361V29.4474H31.0941V35.6859L24.3864 29.7928V35.7536H23.0881V29.8899L16.4263 35.7575V29.4474H13.6758V19.3419H16.4188V12.3359ZM22.1094 20.6243H14.974V28.165H16.4247V25.7864L22.1094 20.6243ZM17.7245 26.3554V32.8959L23.0881 28.1718V21.4838L17.7245 26.3554ZM24.4237 28.1093V21.4775L29.7889 26.3494V29.4474H29.7958V32.8291L24.4237 28.1093ZM31.0941 28.165H32.5378V20.6243H25.4556L31.0941 25.733V28.165ZM29.7874 19.3419V15.2857L25.3848 19.3419H29.7874ZM22.1195 19.3419H17.717V15.2857L22.1195 19.3419Z" fill="black"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_8079_8541" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 24) rotate(90) scale(24)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<clipPath id="clip0_8079_8541">
+<rect width="24" height="24" fill="white" transform="translate(12 12)"/>
+</clipPath>
+</defs>
+</svg>

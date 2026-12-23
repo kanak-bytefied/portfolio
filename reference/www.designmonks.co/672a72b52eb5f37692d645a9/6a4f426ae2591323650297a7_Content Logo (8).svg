@@ -1,0 +1,20 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" fill="url(#paint0_radial_8079_8509)"/>
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" stroke="#EBE9E2"/>
+<g clip-path="url(#clip0_8079_8509)">
+<path d="M19.8945 36.336C22.1025 36.336 23.8946 34.544 23.8946 32.336V28.3359H19.8945C17.6865 28.3359 15.8945 30.128 15.8945 32.336C15.8945 34.544 17.6865 36.336 19.8945 36.336Z" fill="#0ACF83"/>
+<path d="M15.8945 24.336C15.8945 22.128 17.6865 20.3359 19.8945 20.3359H23.8945V28.3359H19.8945C17.6865 28.336 15.8945 26.544 15.8945 24.336Z" fill="#A259FF"/>
+<path d="M15.8945 16.336C15.8945 14.128 17.6865 12.3359 19.8945 12.3359H23.8945V20.3359H19.8945C17.6865 20.3359 15.8945 18.544 15.8945 16.336Z" fill="#F24E1E"/>
+<path d="M23.8945 12.3359H27.8945C30.1025 12.3359 31.8946 14.128 31.8946 16.336C31.8946 18.544 30.1025 20.336 27.8945 20.336H23.8945V12.3359Z" fill="#FF7262"/>
+<path d="M31.8945 24.336C31.8945 26.544 30.1025 28.336 27.8945 28.336C25.6865 28.336 23.8945 26.544 23.8945 24.336C23.8945 22.128 25.6865 20.3359 27.8945 20.3359C30.1025 20.3359 31.8945 22.128 31.8945 24.336Z" fill="#1ABCFE"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_8079_8509" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 24) rotate(90) scale(24)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<clipPath id="clip0_8079_8509">
+<rect width="23.4" height="24" fill="white" transform="translate(12.3008 12)"/>
+</clipPath>
+</defs>
+</svg>

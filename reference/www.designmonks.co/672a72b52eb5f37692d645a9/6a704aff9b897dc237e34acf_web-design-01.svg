@@ -1,0 +1,9 @@
+<svg width="75" height="75" viewBox="0 0 75 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.8125 37.5C7.8125 23.5052 7.8125 16.5078 12.1601 12.1601C16.5078 7.8125 23.5052 7.8125 37.5 7.8125C51.4948 7.8125 58.4922 7.8125 62.8399 12.1601C67.1875 16.5078 67.1875 23.5052 67.1875 37.5C67.1875 51.4948 67.1875 58.4922 62.8399 62.8399C58.4922 67.1875 51.4948 67.1875 37.5 67.1875C23.5052 67.1875 16.5078 67.1875 12.1601 62.8399C7.8125 58.4922 7.8125 51.4948 7.8125 37.5Z" stroke="white" stroke-width="4.6875"/>
+<path d="M7.8125 28.125H67.1875" stroke="white" stroke-width="4.6875" stroke-linejoin="round"/>
+<path d="M40.625 40.625H53.125" stroke="white" stroke-width="4.6875" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.625 53.125H46.875" stroke="white" stroke-width="4.6875" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.8744 18.75H21.9025" stroke="white" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.3744 18.75H34.4025" stroke="white" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.125 28.125V67.1875" stroke="white" stroke-width="4.6875" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

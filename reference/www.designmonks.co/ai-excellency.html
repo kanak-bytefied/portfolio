@@ -1,0 +1,1814 @@
+﻿<!DOCTYPE html><!-- Last Published: Fri Dec 18 2026 13:11:03 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.designmonks.co" data-wf-page="6a4f0843c2bba20087438110" data-wf-site="672a72b52eb5f37692d645a9" lang="en"><head><meta charset="utf-8"><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"><title>How Design Monks Builds With AI. And Why It Hits Different</title><meta content="At Design Monks, we didn&#x27;t add AI to our workflow; we built the entire workflow around it. See how an AI-native studio actually operates." name="description"><meta content="How Design Monks Builds With AI. And Why It Hits Different" property="og:title"><meta content="At Design Monks, we didn&#x27;t add AI to our workflow; we built the entire workflow around it. See how an AI-native studio actually operates." property="og:description"><meta content="https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/67d01bd922d0c4bd6f7748b0_meta_About%20Us.png" property="og:image"><meta content="How Design Monks Builds With AI. And Why It Hits Different" name="twitter:title"><meta content="At Design Monks, we didn&#x27;t add AI to our workflow; we built the entire workflow around it. See how an AI-native studio actually operates." name="twitter:description"><meta content="https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/67d01bd922d0c4bd6f7748b0_meta_About%20Us.png" name="twitter:image"><meta property="og:type" content="website"><meta content="summary_large_image" name="twitter:card"><meta content="width=device-width, initial-scale=1" name="viewport"><meta content="-_Xs1Tguf_9jqL1b1oi-tuyX8v22bi_LBotUX9fIceo" name="google-site-verification"><link href="672a72b52eb5f37692d645a9/css/design-monks.shared.6d16befdb.min.css" rel="stylesheet" type="text/css"><link href="672a72b52eb5f37692d645a9/css/design-monks.6a4f0843c2bba20087438110.4d7d6cedd.opt.min.css" rel="stylesheet" type="text/css"><link href="https://fonts.googleapis.com" rel="preconnect"><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"><script src="ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["PT Sans:400,400italic,700,700italic","Outfit:300,400,500,600,700","Playfair Display:300,400,500,600,700","Red Hat Display:300,400,500,600,700","Roboto:400,500,600,700"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="672a72b52eb5f37692d645a9/67bee315e6489d9af65f5393_32%20x%2032.png" rel="shortcut icon" type="image/x-icon"><link href="672a72b52eb5f37692d645a9/67bee319cc83a791876ed676_256%20x%20256.png" rel="apple-touch-icon"><link href="ai-excellency.html" rel="canonical"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://www.designmonks.co/ai-excellency#webpage",
+      "@type": "WebPage",
+      "about": {
+        "@id": "https://www.designmonks.co/#org",
+        "@type": "Organization",
+        "name": "Design Monks",
+        "url": "https://www.designmonks.co/"
+      },
+      "description": "How Design Monks built its design workflow around AI, and how an AI-native studio operates.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.designmonks.co/#website",
+        "@type": "WebSite",
+        "name": "Design Monks",
+        "url": "https://www.designmonks.co/"
+      },
+      "name": "How Design Monks Builds With AI",
+      "publisher": {
+        "@id": "https://www.designmonks.co/#org"
+      },
+      "url": "https://www.designmonks.co/ai-excellency"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://www.designmonks.co/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "item": "https://www.designmonks.co/ai-excellency",
+          "name": "AI Excellency",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}
+</script><!-- Pinterest domain verification -->
+<meta name="p:domain_verify" content="2975a48abfac400d983e9a54ff36877d">
+
+<!-- ============================================= -->
+<!-- Block PT Sans — Intercepts WebFont Loader    -->
+<!-- Defines fake WebFont.load before fs-cc runs  -->
+<!-- ============================================= -->
+<script>
+  (function () {
+    // Define a fake WebFont object before fs-cc.js loads
+    // When fs-cc calls WebFont.load({ google: { families: ['PT Sans'] }})
+    // we catch it and strip PT Sans out entirely
+    window.WebFont = {
+      load: function (config) {
+        if (config && config.google && config.google.families) {
+          // Remove PT Sans from requested families
+          config.google.families = config.google.families.filter(function (f) {
+            return !f.toLowerCase().includes('pt sans');
+          });
+          // If nothing left to load — stop entirely
+          if (config.google.families.length === 0) return;
+        }
+        // If other fonts remain — load real WebFont and proceed
+        var script = document.createElement('script');
+        script.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js';
+        script.onload = function () {
+          if (window.WebFontReal) {
+            window.WebFontReal.load(config);
+          }
+        };
+        document.head.appendChild(script);
+      }
+    };
+  })();
+</script>
+<!-- ============================================= -->
+
+<!-- ===================== -->
+<!-- 1. PRECONNECTS FIRST  -->
+<!-- ===================== -->
+<link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin="">
+<link rel="preconnect" href="https://d3e54v103j8qbb.cloudfront.net" crossorigin="">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+
+<!-- Preload biggest font — eliminates critical path delay -->
+<link rel="preload" as="font" type="font/woff2" href="672a72b52eb5f37692d645a9/69e3440001295d7076d5bb7d_PlayfairDisplay-Italic-VariableFont_wght.woff2" crossorigin="">
+<!-- Preload body/heading fonts — stops text reflow (layout shift) when they swap in -->
+<link rel="preload" as="font" type="font/woff2" href="672a72b52eb5f37692d645a9/69e34400ec96a2a7e14ad19d_Outfit-VariableFont_wght.woff2" crossorigin="">
+<link rel="preload" as="font" type="font/woff2" href="672a72b52eb5f37692d645a9/69e344005c50d0733d28413b_RedHatDisplay-VariableFont_wght.woff2" crossorigin="">
+
+<!-- dns-prefetch for deferred scripts -->
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://connect.facebook.net">
+
+<style>
+/* DM-MARQUEE START: own marquee system. Attributes: dm-marquee=left|right, dm-marquee-speed=<loop seconds>. Site-level. */
+[dm-marquee]{animation-name:dm-marquee-slide;animation-timing-function:linear;animation-iteration-count:infinite;animation-duration:var(--dm-marquee-dur,120s)}
+[dm-marquee="right"]{animation-direction:reverse}
+[dm-marquee-speed="168"]{--dm-marquee-dur:168s}
+[dm-marquee-speed="164"]{--dm-marquee-dur:164s}
+[dm-marquee-speed="299"]{--dm-marquee-dur:299s}
+[dm-marquee-speed="96"]{--dm-marquee-dur:96s}
+[dm-marquee-speed="187"]{--dm-marquee-dur:187s}
+[dm-marquee-speed="360"]{--dm-marquee-dur:360s}
+@media (max-width:991px){[dm-marquee-speed="360"]{--dm-marquee-dur:520s}}
+@media (max-width:767px){[dm-marquee-speed="168"]{--dm-marquee-dur:166s}[dm-marquee-speed="164"]{--dm-marquee-dur:162s}[dm-marquee-speed="360"]{--dm-marquee-dur:114s}}
+@media (max-width:478px){[dm-marquee-speed="299"]{--dm-marquee-dur:187s}[dm-marquee-speed="96"]{--dm-marquee-dur:60s}[dm-marquee-speed="187"]{--dm-marquee-dur:117s}[dm-marquee-speed="360"]{--dm-marquee-dur:139s}}
+[dm-marquee-speed="200"]{--dm-marquee-dur:200s}
+@keyframes dm-marquee-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){[dm-marquee]{animation:none}}
+/* DM-MARQUEE END */
+</style>
+
+<script>
+/* DM-MARQUEE-SPEED START: for a dm-marquee strip with dm-marquee-pxs: sets the loop time so it moves at that many pixels per second (first group width / px per second), and, when the track also has dm-marquee-copy-group, copies its single group once as a hidden second group. Site-level, next to the DM-MARQUEE CSS block. */
+(function(){
+  function copyGroup(el){
+    var g=el.firstElementChild;
+    if(!g||el.children.length>1)return;
+    var c=g.cloneNode(true);
+    c.setAttribute('aria-hidden','true');
+    c.setAttribute('dm-marquee-copy','');
+    c.removeAttribute('id');
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'),function(n){n.removeAttribute('id');});
+    Array.prototype.forEach.call(c.querySelectorAll('img'),function(i){i.setAttribute('alt','');});
+    el.appendChild(c);
+  }
+  function set(el){
+    var px=parseFloat(el.getAttribute('dm-marquee-pxs'));
+    var g=el.firstElementChild;
+    if(!px||!g)return;
+    var w=g.getBoundingClientRect().width;
+    if(w>0)el.style.setProperty('--dm-marquee-dur',(w/px).toFixed(1)+'s');
+  }
+  function watch(el){
+    if(el.hasAttribute('dm-marquee-copy-group'))copyGroup(el);
+    set(el);
+    if(window.ResizeObserver&&el.firstElementChild){
+      new ResizeObserver(function(){set(el);}).observe(el.firstElementChild);
+    }
+  }
+  function init(){document.querySelectorAll('[dm-marquee-pxs]').forEach(watch);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+/* DM-MARQUEE-SPEED END */
+</script>
+
+<!-- ===================== -->
+<!-- 2. HREFLANG -->
+<!-- ===================== -->
+<!-- ================================= -->
+<!-- 3. SPLIDE CSS - INLINED (v4.1.4) so sliders have their final layout on first paint -->
+<!-- ================================= -->
+<style>.splide__container{box-sizing:border-box;position:relative}.splide__list{backface-visibility:hidden;display:-ms-flexbox;display:flex;height:100%;margin:0!important;padding:0!important}.splide.is-initialized:not(.is-active) .splide__list{display:block}.splide__pagination{-ms-flex-align:center;align-items:center;display:-ms-flexbox;display:flex;-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-pack:center;justify-content:center;margin:0;pointer-events:none}.splide__pagination li{display:inline-block;line-height:1;list-style-type:none;margin:0;pointer-events:auto}.splide:not(.is-overflow) .splide__pagination{display:none}.splide__progress__bar{width:0}.splide{position:relative;visibility:hidden}.splide.is-initialized,.splide.is-rendered{visibility:visible}.splide__slide{backface-visibility:hidden;box-sizing:border-box;-ms-flex-negative:0;flex-shrink:0;list-style-type:none!important;margin:0;position:relative}.splide__slide img{vertical-align:bottom}.splide__spinner{animation:splide-loading 1s linear infinite;border:2px solid #999;border-left-color:transparent;border-radius:50%;bottom:0;contain:strict;display:inline-block;height:20px;left:0;margin:auto;position:absolute;right:0;top:0;width:20px}.splide__sr{clip:rect(0 0 0 0);border:0;height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.splide__toggle.is-active .splide__toggle__play,.splide__toggle__pause{display:none}.splide__toggle.is-active .splide__toggle__pause{display:inline}.splide__track{overflow:hidden;position:relative;z-index:0}@keyframes splide-loading{0%{transform:rotate(0)}to{transform:rotate(1turn)}}.splide__track--draggable{-webkit-touch-callout:none;-webkit-user-select:none;-ms-user-select:none;user-select:none}.splide__track--fade>.splide__list>.splide__slide{margin:0!important;opacity:0;z-index:0}.splide__track--fade>.splide__list>.splide__slide.is-active{opacity:1;z-index:1}.splide--rtl{direction:rtl}.splide__track--ttb>.splide__list{display:block}.splide__arrow{-ms-flex-align:center;align-items:center;background:#ccc;border:0;border-radius:50%;cursor:pointer;display:-ms-flexbox;display:flex;height:2em;-ms-flex-pack:center;justify-content:center;opacity:.7;padding:0;position:absolute;top:50%;transform:translateY(-50%);width:2em;z-index:1}.splide__arrow svg{fill:#000;height:1.2em;width:1.2em}.splide__arrow:hover:not(:disabled){opacity:.9}.splide__arrow:disabled{opacity:.3}.splide__arrow:focus-visible{outline:3px solid #0bf;outline-offset:3px}.splide__arrow--prev{left:1em}.splide__arrow--prev svg{transform:scaleX(-1)}.splide__arrow--next{right:1em}.splide.is-focus-in .splide__arrow:focus{outline:3px solid #0bf;outline-offset:3px}.splide__pagination{bottom:.5em;left:0;padding:0 1em;position:absolute;right:0;z-index:1}.splide__pagination__page{background:#ccc;border:0;border-radius:50%;display:inline-block;height:8px;margin:3px;opacity:.7;padding:0;position:relative;transition:transform .2s linear;width:8px}.splide__pagination__page.is-active{background:#fff;transform:scale(1.4);z-index:1}.splide__pagination__page:hover{cursor:pointer;opacity:.9}.splide__pagination__page:focus-visible{outline:3px solid #0bf;outline-offset:3px}.splide.is-focus-in .splide__pagination__page:focus{outline:3px solid #0bf;outline-offset:3px}.splide__progress__bar{background:#ccc;height:3px}.splide__slide{-webkit-tap-highlight-color:rgba(0,0,0,0)}.splide__slide:focus{outline:0}@supports(outline-offset:-3px){.splide__slide:focus-visible{outline:3px solid #0bf;outline-offset:-3px}}@media screen and (-ms-high-contrast:none){.splide__slide:focus-visible{border:3px solid #0bf}}@supports(outline-offset:-3px){.splide.is-focus-in .splide__slide:focus{outline:3px solid #0bf;outline-offset:-3px}}@media screen and (-ms-high-contrast:none){.splide.is-focus-in .splide__slide:focus{border:3px solid #0bf}.splide.is-focus-in .splide__track>.splide__list>.splide__slide:focus{border-color:#0bf}}.splide__toggle{cursor:pointer}.splide__toggle:focus-visible{outline:3px solid #0bf;outline-offset:3px}.splide.is-focus-in .splide__toggle:focus{outline:3px solid #0bf;outline-offset:3px}.splide__track--nav>.splide__list>.splide__slide{border:3px solid transparent;cursor:pointer}.splide__track--nav>.splide__list>.splide__slide.is-active{border:3px solid #000}.splide__arrows--rtl .splide__arrow--prev{left:auto;right:1em}.splide__arrows--rtl .splide__arrow--prev svg{transform:scaleX(1)}.splide__arrows--rtl .splide__arrow--next{left:1em;right:auto}.splide__arrows--rtl .splide__arrow--next svg{transform:scaleX(-1)}.splide__arrows--ttb .splide__arrow{left:50%;transform:translate(-50%)}.splide__arrows--ttb .splide__arrow--prev{top:1em}.splide__arrows--ttb .splide__arrow--prev svg{transform:rotate(-90deg)}.splide__arrows--ttb .splide__arrow--next{bottom:1em;top:auto}.splide__arrows--ttb .splide__arrow--next svg{transform:rotate(90deg)}.splide__pagination--ttb{bottom:0;display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;left:auto;padding:1em 0;right:.5em;top:0}</style>
+
+<!-- Reserve image space before load (stops layout shift; final rendered size unchanged) -->
+<style>
+  .not-found-img-wrap img, .large_hero-section .spacer-100 > img.full-width-img { width: 100%; }
+  .large_hero-section .spacer-100 > img.full-width-img { aspect-ratio: auto 16 / 9; }
+  .not-found-img-wrap img { aspect-ratio: auto 1024 / 654; }
+  .blog-thumb-wrapper img { aspect-ratio: auto 1440 / 826; }
+  /* Location hero: reserved width mirrors each image's own sizes attribute (what the browser renders) */
+  .ls-hero-img-wrapper img[sizes="100vw"],
+  .ls-hero-img-wrapper img[sizes="(max-width: 1878px) 100vw, 1878px"],
+  .ls-hero-img-wrapper img[sizes="(max-width: 479px) 100vw, 239.984375px"] { width: 100%; aspect-ratio: auto 16 / 9; }
+  .ls-hero-img-wrapper img[sizes="(max-width: 866px) 100vw, 866px"] { width: min(100%, 866px); aspect-ratio: auto 866 / 614; }
+  @media (min-width: 480px) {
+    .ls-hero-img-wrapper img[sizes="(max-width: 479px) 100vw, 239.984375px"] { width: min(100%, 239.984375px); }
+  }
+  /* Team photo marquee (Press, CSR): each photo keeps its own proportions */
+  .about-team-image[src*="6816dbec97d1a7046e191a44"],.about-team-image[src*="6816dbede7f5478285bfa2a9"]{aspect-ratio:auto 300/422}.about-team-image[src*="6816dbec00128582f247afee"]{aspect-ratio:auto 505/422}.about-team-image[src*="6816dbedce49b69b94e57e2f"],.about-team-image[src*="6816dbed173ad8578db1ea95"],.about-team-image[src*="6816dbed20e197dfdca80aef"]{aspect-ratio:auto 310/422}.about-team-image[src*="6816dbec32c13773943021d7"],.about-team-image[src*="6816dbec1ad1b7fb65d44f0b"],.about-team-image[src*="6816dbecce49b69b94e57dce"],.about-team-image[src*="6816dbec97d1a7046e1919dc"],.about-team-image[src*="6816dbeb38f6bb5a307ff9dd"],.about-team-image[src*="6816e36f2a7e06d8415fdfce"],.about-team-image[src*="6816dbecd11930a2cadddfce"],.about-team-image[src*="6816dbec21679bcf165d9aff"],.about-team-image[src*="6816dbebce49b69b94e57d9f"]{aspect-ratio:auto 640/422}.about-team-image[src*="67bc32869fc4e91319b466a1"]{aspect-ratio:auto 416/633}.about-team-image[src*="67bc339ef0aeab61e1eea56d"]{aspect-ratio:auto 578/633}.about-team-image[src*="6816dbed38f6bb5a307ffa7f"],.about-team-image[src*="6816dbeece49b69b94e57e79"],.about-team-image[src*="6816dbec21679bcf165d9b07"]{aspect-ratio:auto 386/422}
+  /* Hero bg video area on large-hero service pages: same height as the live site's background video */
+  html[data-wf-page="6845c54ef949f29f8fd5c9ff"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="67b42709f1de34102b325862"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="67b42766daf3d2a289f5f756"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="67b427a8a54127b5b18b77f3"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="67b4274e3a852cbd410bf448"] .large_hero-section > .hero-bg-wapper { bottom: auto; height: 500px; }
+  html[data-wf-page="6a69e399690fd8eae3190c70"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a69f47b49f8596dda8c1a47"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a8d920c613a9d9fe3cc552f"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a69fc6bd1f60cd39e95df00"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a7972ad80e0e62b13e39aaa"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a82d5da1e3989e5c0a20a29"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a796d2a092df2083bc0cf3c"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="67b427944b3c88fd7e41d61f"] .large_hero-section > .hero-bg-wapper,
+  html[data-wf-page="6a8c364afc326ccaffa92111"] .large_hero-section > .hero-bg-wapper { bottom: auto; height: 120vh; }
+  /* Clutch/Google review logo (57x32 SVG) */
+  .review-brand-logo-icon[src*="6799fee94ce8588c2c639fd5"] { width: 57px; aspect-ratio: auto 57 / 32; }
+  /* Hero wordmark logo (168x28 SVG) */
+  img.hero-logo[src*="679a08604def1d26213e6133"] { width: 168px; aspect-ratio: auto 168 / 28; }
+  /* Blog category bar: keep "Latest Blogs" on the slider row until the script moves it in */
+  .blog-category-c-wrapper:has(> [data-explore-item]) { display: flex; }
+</style>
+
+<!-- ================================= -->
+<!-- 4. ALL STYLES                     -->
+<!-- ================================= -->
+<style>
+  /* Splide visible after initialized */
+  .splide.is-initialized {
+    visibility: visible !important;
+  }
+
+  /* Block PT Sans from Google — serve Outfit instead */
+  @font-face {
+    font-family: 'PT Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('672a72b52eb5f37692d645a9/69e34400ec96a2a7e14ad19d_Outfit-VariableFont_wght.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'PT Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('672a72b52eb5f37692d645a9/69e34400ec96a2a7e14ad19d_Outfit-VariableFont_wght.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'PT Sans';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('672a72b52eb5f37692d645a9/69e34400ec96a2a7e14ad19d_Outfit-VariableFont_wght.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'PT Sans';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url('672a72b52eb5f37692d645a9/69e34400ec96a2a7e14ad19d_Outfit-VariableFont_wght.woff2') format('woff2');
+  }
+
+  /* Lenis CSS inlined */
+  html.lenis,
+  html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+
+  @property --_gradient-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes gradient-angle-rotate {
+    0% { --_gradient-angle: 0deg; }
+    100% { --_gradient-angle: 360deg; }
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: darkgray; border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: gray; }
+
+  /* Hide scrollbar for inner elements */
+  .inner-scroll-element {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .inner-scroll-element::-webkit-scrollbar { display: none; }
+
+  [hide-scroll='true'] {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [hide-scroll='true']::-webkit-scrollbar { display: none; }
+  /* Tablet + Mobile chat icon
+@media (max-width: 991px) {
+  .woot-widget-bubble.woot-elements--right {
+    bottom: 6.75rem !important;
+    right: 1.25rem !important;
+  }
+}*/
+  @media (max-width: 991px) {
+    #contact-wi {
+      display: flex;
+    }
+    .woot-widget-bubble:not(.woot--close) {
+      display: none !important;
+    }
+  }
+</angle></style>
+
+
+<!-- ============================================= -->
+<!-- 5. GTM - DEFERRED UNTIL AFTER PAGE LOAD      -->
+<!-- ============================================= -->
+<script>
+  window.addEventListener('load', function () {
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PSPH5VJ9');
+  });
+</script>
+
+<!-- reb2b: loads after page load, during idle time (max 3s), so it never competes with first render -->
+<script>(function () {
+  function loadReb2b() {
+    !function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://b2bjsstore.s3.us-west-2.amazonaws.com/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("EN4M0HJXMVOM");
+  }
+  function schedule() {
+    if ('requestIdleCallback' in window) requestIdleCallback(loadReb2b, { timeout: 3000 });
+    else setTimeout(loadReb2b, 1500);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();</script><script src="672a72b52eb5f37692d645a9652d31f3dc22d7b4ee708e446840423cffb15d03b947c586clarity_script-8.2.6.js" type="text/javascript"></script></head><body><div class="page-wrapper is-about"><div class="u-hide w-embed"><style>
+
+/* Make text look crisper and more legible in all browsers */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid #4d65ff;
+   outline-offset: 0.125rem;
+}
+
+/* Set color style to inherit */
+.inherit-color * {
+    color: inherit;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+
+/* Make sure containers never lose their center alignment */
+.container-medium,.container-small, .container-large {
+	margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* 
+Make the following elements inherit typography styles from the parent and not have hardcoded values. 
+Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
+Uncomment this CSS to use it in the project. Leave this message for future hand-off.
+*/
+/*
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+*/
+
+/* Apply "..." after 3 lines of text */
+.text-style-3lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 2 lines of text */
+.text-style-2lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 1 lines of text */
+.text-style-1lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+}
+
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+
+@media screen and (max-width: 991px) {
+    .hide, .hide-tablet {
+        display: none !important;
+    }
+}
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape{
+      display: none !important;
+    }
+}
+  @media screen and (max-width: 479px) {
+    .hide-mobile{
+      display: none !important;
+    }
+}
+ 
+.margin-0 {
+  margin: 0rem !important;
+}
+  
+.padding-0 {
+  padding: 0rem !important;
+}
+
+.spacing-clean {
+padding: 0rem !important;
+margin: 0rem !important;
+}
+
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+  
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+  
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+  
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+  
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+
+/* New Navbar Design */
+.rd-navbar {
+  --_action-btn-size: 64px;
+  --_curve-round-gap: 6px;
+  --_curve-round-radius: 16px;
+  --_middle-size: calc(var(--_action-btn-size) + var(--_curve-round-radius) + (var(--_curve-round-gap) * 2));
+  --_link-column-size: calc((100vw - var(--_middle-size)) / 4);
+  --_top-offset: 80px;
+  --_left-offset: calc(50% - (var(--_middle-size) / 2));
+  --_right-offset: calc(50% + (var(--_middle-size) / 2));
+  --_cutfix: 10px;
+  --_left-offset-cutfix: calc(var(--_left-offset) - var(--_cutfix));
+  --_right-offset-cutfix: calc(var(--_right-offset) + var(--_cutfix));
+}
+
+.rd-navbar_wrapper {
+  --_shadow-rgb: 48, 255, 151;
+}
+
+.rd-navbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr 1fr;
+}
+
+.rd-navbar_wrapper[data-wf--new-navbar--variant="secondary"] .rd-navbar_curve-shape {
+  display: none;
+}
+
+.rd-navbar_btn {
+  clip-path: inset(0 round var(--color--navbar--btn-border-radius));
+}
+
+.rd-navbar_btn_content {
+  clip-path: inset(var(--color--navbar--btn-border-width) round calc(var(--color--navbar--btn-border-radius) - var(--color--navbar--btn-border-width)));
+}
+
+.rd-navbar_btn_bg {
+  background: conic-gradient(from var(--_gradient-angle) at 8.04% 51.79%, #FBFAF6 0deg, rgba(251, 250, 246, 0.00) 360deg), var(--color--solid--primary--500);
+  animation: gradient-angle-rotate 3s linear infinite;
+}
+
+.rd-navbar_dropdown_list:not(.w--open) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rd-navbar_block_card:is(:hover, :focus-visible) .rd-navbar_block_card_image {
+  transform: scale(1.2);
+}
+
+[data-wf--navbar-dropdown-block--variant="regular"] .rd-navbar_dropdown_block_shape {
+  left: 14rem;
+}
+
+[data-wf--navbar-dropdown-block--variant="reversed"] .rd-navbar_dropdown_block_shape {
+  right: 6.625rem;
+}
+
+.rd-navbar_dropdown_block {
+  box-shadow: 0px 4px 16px -2px rgba(15, 23, 42, 0.08);
+}
+
+.rd-navbar_link.w--open {
+  color: #A87FFF;
+}
+
+.rd-navbar_overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rd-navbar_wrapper:has(.w-dropdown-toggle[aria-expanded="true"]) .rd-navbar_overlay,
+.rd-navbar_overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+.rd-navbar_block_link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rd-navbar_block_link:not(:hover, :focus-visible) .rd-navbar_block_link_icon {
+  opacity: 0;
+}
+
+.rd-navbar_block_link:is(:hover, :focus-visible) {
+  background-color: rgba(15, 115, 248, 0.15);
+  box-shadow: 0 1px 0 var(--color--solid--primary--500);
+}
+
+.rd-navbar_block_card:is(:hover, :focus-visible) .rd-navbar_block_card_header_arrow {
+  color: var(--color--solid--primary--500);
+}
+
+@media screen and (max-width: 767px) {
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar {
+    padding: 16px 0 22px;
+    grid-template-columns: 1fr 1fr var(--_middle-size) 1fr 1fr;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="secondary"] .rd-navbar {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn {
+    justify-self: center;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="secondary"] .rd-navbar_btn {
+    grid-column: 1/-1;
+    order: -1;
+    margin: 7px 20px 20px;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 3px 4px #30ff9766;
+    pointer-events: none;
+    border-radius: var(--color--navbar--btn-border-radius);
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn_icon {
+    font-size: 2rem;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn_text {
+    display: none;
+  }
+
+  .rd-navbar_wrapper {
+    padding-bottom: 0;
+  }
+
+  .rd-navbar_bg {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_bg {
+    clip-path: polygon(0 0, var(--_left-offset) 0, var(--_left-offset) var(--_top-offset), var(--_right-offset) var(--_top-offset), var(--_right-offset) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .rd-navbar_curve-shape {
+    clip-path: polygon(var(--_left-offset-cutfix) 0, var(--_right-offset-cutfix) 0, var(--_right-offset-cutfix) 100%, var(--_left-offset-cutfix) 100%);
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn {
+    --color--navbar--btn-border-radius: 18px;
+    width: var(--_action-btn-size);
+    height: var(--_action-btn-size);
+    transform: translateY(-60%);
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn_content {
+    padding: 5px;
+  }
+
+  .rd-navbar_dropdown_block {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_dropdown_block {
+    padding-bottom: 150px;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="secondary"] .rd-navbar_dropdown_block {
+    padding-bottom: 180px;
+  }
+
+  .rd-navbar_dropdown_list {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .rd-navbar_dropdown_list:not(.w--open) {
+    transform: translateY(100%);
+  }
+
+  .rd-navbar_dropdown.cc-hide_mobile {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar {
+    padding: 4px 0;
+  }
+
+  .rd-navbar_link_text {
+    display: none;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_btn {
+    transform: translateY(-40%);
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_dropdown_block {
+    padding-bottom: 115px;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="secondary"] .rd-navbar_dropdown_block {
+    padding-bottom: 155px;
+  }
+  
+  .f-logo-block {
+  	padding-bottom: 5rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .rd-navbar_link.cc-hide_desktop {
+    display: none;
+  }
+
+  .rd-navbar_wrapper[data-wf--new-navbar--variant="primary"] .rd-navbar_curve-shape,
+  .rd-navbar_link_icon {
+    display: none;
+  }
+
+  .rd-navbar_dropdown .rd-navbar_link {
+    margin-top: -0.5rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .rd-navbar_dropdown_list {
+    bottom: 96px;
+    padding-bottom: 28px;
+  }
+
+  .rd-navbar_link:is(:hover, :focus-visible) {
+    color: #A87FFF;
+  }
+
+  .rd-navbar_dropdown_list {
+    transition: all .6s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+}
+
+</style>
+</div><div data-wf--new-navbar--variant="primary" class="rd-navbar_wrapper"><div class="rd-navbar_overlay"></div><nav class="rd-navbar"><svg xmlns="http://www.w3.org/2000/svg" width="375" height="92" viewbox="0 0 375 92" fill="none" class="rd-navbar_curve-shape"><g filter="url(#filter0_i_14_1436)"><path d="M150 8C150 3.58172 146.418 0 142 0H18C8.05908 0 0 8.05859 0 18V92H375V18C375 8.05859 366.941 0 357 0H232C227.582 0 224 3.58172 224 8V21C224 34.8066 218.307 46 204.5 46H170C156.193 46 150 34.8066 150 21V8Z" fill="#0A0A0A"></path></g><defs><filter id="filter0_i_14_1436" x="0" y="0" width="375" height="95" filterunits="userSpaceOnUse" color-interpolation-filters="sRGB"><feflood flood-opacity="0" result="BackgroundImageFix"></feflood><feblend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feblend><fecolormatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></fecolormatrix><feoffset dy="3"></feoffset><fegaussianblur stddeviation="2"></fegaussianblur><fecomposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"></fecomposite><fecolormatrix type="matrix" values="0 0 0 0 0.188235 0 0 0 0 1 0 0 0 0 0.592157 0 0 0 0.4 0"></fecolormatrix><feblend mode="normal" in2="shape" result="effect1_innerShadow_14_1436"></feblend></filter></defs></svg><a href="projects.html" class="rd-navbar_link w-inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 25 24" fill="none" class="rd-navbar_link_icon"><path d="M3.75 11.25H9.07594C9.24867 11.2502 9.41605 11.31 9.5498 11.4193C9.68354 11.5286 9.77545 11.6808 9.81 11.85C9.94771 12.5282 10.3156 13.1379 10.8514 13.5758C11.3873 14.0138 12.058 14.253 12.75 14.253C13.442 14.253 14.1127 14.0138 14.6486 13.5758C15.1844 13.1379 15.5523 12.5282 15.69 11.85C15.7245 11.6808 15.8165 11.5286 15.9502 11.4193C16.0839 11.31 16.2513 11.2502 16.4241 11.25H21.75M3.75 8.25H21.75M5.25 5.25H20.25C21.0784 5.25 21.75 5.92157 21.75 6.75V17.25C21.75 18.0784 21.0784 18.75 20.25 18.75H5.25C4.42157 18.75 3.75 18.0784 3.75 17.25V6.75C3.75 5.92157 4.42157 5.25 5.25 5.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="rd-navbar_link_text">Projects</span></a><a href="services.html" class="rd-navbar_link cc-hide_desktop w-inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 25 24" fill="none" class="rd-navbar_link_icon"><path d="M20.9003 14.863C20.7934 14.7956 20.6712 14.7562 20.5449 14.7487C20.4187 14.7412 20.2927 14.7657 20.1785 14.8199C19.8927 14.9551 19.5774 15.0158 19.2618 14.9964C18.9463 14.977 18.6408 14.8781 18.3737 14.709C18.1066 14.5399 17.8866 14.3059 17.7342 14.029C17.5818 13.752 17.5018 13.441 17.5018 13.1249C17.5018 12.8088 17.5818 12.4978 17.7342 12.2208C17.8866 11.9439 18.1066 11.7099 18.3737 11.5408C18.6408 11.3717 18.9463 11.2728 19.2618 11.2534C19.5774 11.234 19.8927 11.2947 20.1785 11.4299C20.2928 11.4842 20.419 11.5086 20.5453 11.501C20.6717 11.4933 20.794 11.4538 20.901 11.3862C21.0079 11.3185 21.096 11.2249 21.1571 11.114C21.2181 11.0032 21.2501 10.8786 21.25 10.7521V6.74989C21.25 6.35207 21.092 5.97054 20.8107 5.68923C20.5294 5.40793 20.1479 5.24989 19.75 5.24989H16.3544C16.3684 5.12539 16.3752 5.00018 16.375 4.87489C16.3743 4.41395 16.2795 3.958 16.0964 3.53499C15.9133 3.11198 15.6457 2.73083 15.31 2.4149C14.8453 1.97841 14.2664 1.68249 13.6404 1.56141C13.0144 1.44034 12.367 1.49905 11.773 1.73076C11.179 1.96247 10.6628 2.3577 10.2841 2.87067C9.90549 3.38364 9.67989 3.99338 9.63347 4.62927C9.61906 4.83612 9.62345 5.04384 9.64659 5.24989H6.25003C5.85221 5.24989 5.47067 5.40793 5.18937 5.68923C4.90807 5.97054 4.75003 6.35207 4.75003 6.74989V9.77052C4.62552 9.75656 4.50032 9.74968 4.37503 9.74989C3.91409 9.75064 3.45816 9.84548 3.03516 10.0286C2.61216 10.2117 2.231 10.4793 1.91503 10.8149C1.59679 11.1511 1.35175 11.5496 1.19539 11.9853C1.03902 12.421 0.974736 12.8843 1.00659 13.3461C1.06034 14.1593 1.40585 14.9257 1.9796 15.5045C2.55334 16.0832 3.31674 16.4354 4.12941 16.4961C4.33624 16.511 4.54401 16.5066 4.75003 16.483V19.4999C4.75003 19.8977 4.90807 20.2793 5.18937 20.5606C5.47067 20.8419 5.85221 20.9999 6.25003 20.9999H19.75C20.1479 20.9999 20.5294 20.8419 20.8107 20.5606C21.092 20.2793 21.25 19.8977 21.25 19.4999V15.4977C21.2501 15.371 21.2181 15.2463 21.1569 15.1353C21.0958 15.0243 21.0075 14.9307 20.9003 14.863ZM19.75 19.4999H6.25003V15.4977C6.25007 15.3711 6.21809 15.2466 6.15705 15.1358C6.09602 15.0249 6.00792 14.9313 5.90096 14.8636C5.79401 14.796 5.67167 14.7565 5.54534 14.7488C5.41901 14.7412 5.2928 14.7656 5.17847 14.8199C4.89269 14.9551 4.57737 15.0158 4.26183 14.9964C3.9463 14.977 3.64079 14.8781 3.3737 14.709C3.10662 14.5399 2.88664 14.3059 2.73421 14.029C2.58178 13.752 2.50184 13.441 2.50184 13.1249C2.50184 12.8088 2.58178 12.4978 2.73421 12.2208C2.88664 11.9439 3.10662 11.7099 3.3737 11.5408C3.64079 11.3717 3.9463 11.2728 4.26183 11.2534C4.57737 11.234 4.89269 11.2947 5.17847 11.4299C5.2928 11.4842 5.41901 11.5086 5.54534 11.501C5.67167 11.4933 5.79401 11.4538 5.90096 11.3862C6.00792 11.3185 6.09602 11.2249 6.15705 11.114C6.21809 11.0032 6.25007 10.8786 6.25003 10.7521V6.74989H10.6272C10.7538 6.74994 10.8783 6.71795 10.9892 6.65692C11.1 6.59588 11.1936 6.50779 11.2613 6.40083C11.329 6.29387 11.3684 6.17153 11.3761 6.0452C11.3837 5.91888 11.3593 5.79267 11.305 5.67833C11.1699 5.39255 11.1092 5.07723 11.1286 4.7617C11.148 4.44616 11.2468 4.14065 11.4159 3.87357C11.5851 3.60649 11.819 3.3865 12.0959 3.23407C12.3729 3.08164 12.6839 3.00171 13 3.00171C13.3162 3.00171 13.6272 3.08164 13.9041 3.23407C14.1811 3.3865 14.415 3.60649 14.5841 3.87357C14.7533 4.14065 14.8521 4.44616 14.8715 4.7617C14.8909 5.07723 14.8302 5.39255 14.695 5.67833C14.6408 5.79267 14.6163 5.91888 14.624 6.0452C14.6316 6.17153 14.6711 6.29387 14.7388 6.40083C14.8064 6.50779 14.9 6.59588 15.0109 6.65692C15.1218 6.71795 15.2463 6.74994 15.3728 6.74989H19.75V9.77146C19.544 9.74785 19.3362 9.74346 19.1294 9.75833C18.2565 9.82014 17.4417 10.2186 16.857 10.8696C16.2722 11.5206 15.9632 12.3733 15.995 13.2478C16.0269 14.1223 16.3972 14.9502 17.0278 15.557C17.6584 16.1637 18.5 16.5018 19.375 16.4999C19.5003 16.5001 19.6255 16.4932 19.75 16.4793V19.4999Z" fill="currentColor"></path></svg><span class="rd-navbar_link_text">Services</span></a><div data-hover="true" data-delay="0" class="rd-navbar_dropdown cc-hide_mobile w-dropdown"><div class="rd-navbar_dropdown_toggle w-dropdown-toggle"><a href="services.html" class="rd-navbar_link w-inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 25 24" fill="none" class="rd-navbar_link_icon"><path d="M20.9003 14.863C20.7934 14.7956 20.6712 14.7562 20.5449 14.7487C20.4187 14.7412 20.2927 14.7657 20.1785 14.8199C19.8927 14.9551 19.5774 15.0158 19.2618 14.9964C18.9463 14.977 18.6408 14.8781 18.3737 14.709C18.1066 14.5399 17.8866 14.3059 17.7342 14.029C17.5818 13.752 17.5018 13.441 17.5018 13.1249C17.5018 12.8088 17.5818 12.4978 17.7342 12.2208C17.8866 11.9439 18.1066 11.7099 18.3737 11.5408C18.6408 11.3717 18.9463 11.2728 19.2618 11.2534C19.5774 11.234 19.8927 11.2947 20.1785 11.4299C20.2928 11.4842 20.419 11.5086 20.5453 11.501C20.6717 11.4933 20.794 11.4538 20.901 11.3862C21.0079 11.3185 21.096 11.2249 21.1571 11.114C21.2181 11.0032 21.2501 10.8786 21.25 10.7521V6.74989C21.25 6.35207 21.092 5.97054 20.8107 5.68923C20.5294 5.40793 20.1479 5.24989 19.75 5.24989H16.3544C16.3684 5.12539 16.3752 5.00018 16.375 4.87489C16.3743 4.41395 16.2795 3.958 16.0964 3.53499C15.9133 3.11198 15.6457 2.73083 15.31 2.4149C14.8453 1.97841 14.2664 1.68249 13.6404 1.56141C13.0144 1.44034 12.367 1.49905 11.773 1.73076C11.179 1.96247 10.6628 2.3577 10.2841 2.87067C9.90549 3.38364 9.67989 3.99338 9.63347 4.62927C9.61906 4.83612 9.62345 5.04384 9.64659 5.24989H6.25003C5.85221 5.24989 5.47067 5.40793 5.18937 5.68923C4.90807 5.97054 4.75003 6.35207 4.75003 6.74989V9.77052C4.62552 9.75656 4.50032 9.74968 4.37503 9.74989C3.91409 9.75064 3.45816 9.84548 3.03516 10.0286C2.61216 10.2117 2.231 10.4793 1.91503 10.8149C1.59679 11.1511 1.35175 11.5496 1.19539 11.9853C1.03902 12.421 0.974736 12.8843 1.00659 13.3461C1.06034 14.1593 1.40585 14.9257 1.9796 15.5045C2.55334 16.0832 3.31674 16.4354 4.12941 16.4961C4.33624 16.511 4.54401 16.5066 4.75003 16.483V19.4999C4.75003 19.8977 4.90807 20.2793 5.18937 20.5606C5.47067 20.8419 5.85221 20.9999 6.25003 20.9999H19.75C20.1479 20.9999 20.5294 20.8419 20.8107 20.5606C21.092 20.2793 21.25 19.8977 21.25 19.4999V15.4977C21.2501 15.371 21.2181 15.2463 21.1569 15.1353C21.0958 15.0243 21.0075 14.9307 20.9003 14.863ZM19.75 19.4999H6.25003V15.4977C6.25007 15.3711 6.21809 15.2466 6.15705 15.1358C6.09602 15.0249 6.00792 14.9313 5.90096 14.8636C5.79401 14.796 5.67167 14.7565 5.54534 14.7488C5.41901 14.7412 5.2928 14.7656 5.17847 14.8199C4.89269 14.9551 4.57737 15.0158 4.26183 14.9964C3.9463 14.977 3.64079 14.8781 3.3737 14.709C3.10662 14.5399 2.88664 14.3059 2.73421 14.029C2.58178 13.752 2.50184 13.441 2.50184 13.1249C2.50184 12.8088 2.58178 12.4978 2.73421 12.2208C2.88664 11.9439 3.10662 11.7099 3.3737 11.5408C3.64079 11.3717 3.9463 11.2728 4.26183 11.2534C4.57737 11.234 4.89269 11.2947 5.17847 11.4299C5.2928 11.4842 5.41901 11.5086 5.54534 11.501C5.67167 11.4933 5.79401 11.4538 5.90096 11.3862C6.00792 11.3185 6.09602 11.2249 6.15705 11.114C6.21809 11.0032 6.25007 10.8786 6.25003 10.7521V6.74989H10.6272C10.7538 6.74994 10.8783 6.71795 10.9892 6.65692C11.1 6.59588 11.1936 6.50779 11.2613 6.40083C11.329 6.29387 11.3684 6.17153 11.3761 6.0452C11.3837 5.91888 11.3593 5.79267 11.305 5.67833C11.1699 5.39255 11.1092 5.07723 11.1286 4.7617C11.148 4.44616 11.2468 4.14065 11.4159 3.87357C11.5851 3.60649 11.819 3.3865 12.0959 3.23407C12.3729 3.08164 12.6839 3.00171 13 3.00171C13.3162 3.00171 13.6272 3.08164 13.9041 3.23407C14.1811 3.3865 14.415 3.60649 14.5841 3.87357C14.7533 4.14065 14.8521 4.44616 14.8715 4.7617C14.8909 5.07723 14.8302 5.39255 14.695 5.67833C14.6408 5.79267 14.6163 5.91888 14.624 6.0452C14.6316 6.17153 14.6711 6.29387 14.7388 6.40083C14.8064 6.50779 14.9 6.59588 15.0109 6.65692C15.1218 6.71795 15.2463 6.74994 15.3728 6.74989H19.75V9.77146C19.544 9.74785 19.3362 9.74346 19.1294 9.75833C18.2565 9.82014 17.4417 10.2186 16.857 10.8696C16.2722 11.5206 15.9632 12.3733 15.995 13.2478C16.0269 14.1223 16.3972 14.9502 17.0278 15.557C17.6584 16.1637 18.5 16.5018 19.375 16.4999C19.5003 16.5001 19.6255 16.4932 19.75 16.4793V19.4999Z" fill="currentColor"></path></svg><div class="rd-navbar_link_text">Services</div></a></div><nav class="rd-navbar_dropdown_list w-dropdown-list"><div data-wf--navbar-dropdown-block--variant="regular" class="rd-navbar_dropdown_block"><div class="rd-navbar_block_list"><a href="services/ui-ux.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">UI UX</div><p class="rd-navbar_block_link_text">Creating user-friendly digital experiences.</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="services/logo-branding.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Logo &amp; Branding</div><p class="rd-navbar_block_link_text">Creating memorable identities for brands.</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="services/web-design.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Web Design</div><p class="rd-navbar_block_link_text">Building visually appealing &amp; functional websites.</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="services/webflow-design.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Webflow Design</div><p class="rd-navbar_block_link_text">Developing  responsive websites effortlessly.</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="services/framer-design.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Framer Design</div><p class="rd-navbar_block_link_text">Interactive web designs are made simple.</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="services/saas-design.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">SaaS Design</div><p class="rd-navbar_block_link_text">Intuitive interfaces that boost user engagement.</p></div><div class="rd-navbar_block_link_icon"></div></a></div><div dm-hide="mobile" class="nav-video"><video data-w-id="7f34917a-e250-da32-c6d9-60d947c414f4" loop="" dm-promo="" autoplay="true" muted="" playsinline="true" preload="none" loading="lazy" class="dm_promo-video is-nav"><source src="DM%20Others/DM%20Showreel%202025%20Vertical.mp4" type="video/mp4" class="video-source"></video><div class="video-play-btn-wrap is-bottom"><div class="play-pause-btn is-small"><img src="672a72b52eb5f37692d645a9/67bde79a3b8724a2bd6f0357_mute%20icon.svg" loading="lazy" alt="Mute sound icon" class="video-play-btn-bg"></div></div></div><svg xmlns="http://www.w3.org/2000/svg" width="36" height="24" viewbox="0 0 36 24" fill="none" class="rd-navbar_dropdown_block_shape"><path d="M20.9984 22.6044C19.4061 24.4076 16.5939 24.4076 15.0016 22.6043L1.3532 7.14759C-0.927141 4.56511 0.906416 0.5 4.35158 0.5L31.6484 0.500003C35.0936 0.500003 36.9271 4.56511 34.6468 7.14759L20.9984 22.6044Z" fill="#FAFAFA"></path></svg></div></nav></div><a id="contact-wi" aria-label="Let&#x27;s Talk" href="contact.html" class="rd-navbar_btn w-inline-block"><div class="rd-navbar_btn_bg"></div><div class="rd-navbar_btn_content"><div class="rd-navbar_btn_content_bg"></div><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 32 32" fill="none" class="rd-navbar_btn_icon is-mb"><path d="M28.051 10.5433C27.4244 9.05909 26.504 7.71234 25.347 6.57944C24.19 5.44655 22.812 4.54278 21.2962 3.92923C19.783 3.31568 18.1606 3 16.52 3H15.0016C11.8192 3 8.7668 4.23728 6.5152 6.44197C4.2636 8.64666 3 11.6329 3 14.749V27.216C3 27.5444 3.1352 27.8601 3.3718 28.0943C3.611 28.326 3.9334 28.4584 4.2688 28.4584H17.001C18.5766 28.4584 20.1366 28.1529 21.5926 27.5622C23.0486 26.9716 24.372 26.1085 25.4874 25.0164C26.6002 23.9242 27.4842 22.6309 28.0874 21.2053C28.6906 19.7796 29 18.2496 29 16.7068V15.22C29 13.6136 28.6776 12.025 28.051 10.5433ZM22.4558 18.8351C20.6046 20.4237 18.379 21.2613 16.0182 21.2613C13.6574 21.2613 11.4292 20.4237 9.5806 18.8351C9.1464 18.466 9.1048 17.8219 9.4818 17.3992C9.8614 16.9741 10.5166 16.9334 10.9508 17.3025C12.4146 18.5601 14.167 19.2246 16.0182 19.2246C17.8694 19.2246 19.6192 18.5601 21.0856 17.3025C21.5172 16.9334 22.175 16.9766 22.552 17.3992C22.9316 17.8219 22.8874 18.466 22.4558 18.8351Z" fill="currentColor"></path></svg><span class="rd-navbar_btn_text">Let&#x27;s Talk</span><img src="672a72b52eb5f37692d645a9/6a33c1af2ad8ac5a41ca55f5_CTA%20Arrow.svg" loading="lazy" alt="White CTA arrow icon" class="rd-navbar_btn_icon is-pc"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewbox="0 0 64 64" fill="none" class="rd-navbar_btn_shape"><path d="M32 0L32.9939 28.2908L48 4.28719L34.7153 29.2847L59.7128 16L35.7092 31.0061L64 32L35.7092 32.9939L59.7128 48L34.7153 34.7153L48 59.7128L32.9939 35.7092L32 64L31.0061 35.7092L16 59.7128L29.2847 34.7153L4.28719 48L28.2908 32.9939L0 32L28.2908 31.0061L4.28719 16L29.2847 29.2847L16 4.28719L31.0061 28.2908L32 0Z" fill="currentColor"></path></svg></div></a><a href="pricing.html" class="rd-navbar_link w-inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="1em" viewbox="0 0 28 23" fill="none" height="1em" class="rd-navbar_link_icon"><path d="M13 0C10.4288 0 7.91543 0.762437 5.77759 2.1909C3.63975 3.61935 1.97351 5.64968 0.989572 8.02512C0.0056327 10.4006 -0.251811 13.0144 0.249797 15.5362C0.751405 18.0579 1.98953 20.3743 3.80762 22.1924C5.6257 24.0105 7.94208 25.2486 10.4638 25.7502C12.9856 26.2518 15.5995 25.9944 17.9749 25.0104C20.3503 24.0265 22.3807 22.3603 23.8091 20.2224C25.2376 18.0846 26 15.5712 26 13C25.9964 9.5533 24.6256 6.24882 22.1884 3.81163C19.7512 1.37445 16.4467 0.00363977 13 0ZM13 24C10.8244 24 8.69767 23.3549 6.88873 22.1462C5.07979 20.9375 3.66989 19.2195 2.83733 17.2095C2.00477 15.1995 1.78693 12.9878 2.21137 10.854C2.63581 8.72022 3.68345 6.7602 5.22183 5.22183C6.76021 3.68345 8.72022 2.6358 10.854 2.21136C12.9878 1.78692 15.1995 2.00476 17.2095 2.83733C19.2195 3.66989 20.9375 5.07979 22.1462 6.88873C23.3549 8.69767 24 10.8244 24 13C23.9967 15.9164 22.8367 18.7123 20.7745 20.7745C18.7123 22.8367 15.9164 23.9967 13 24ZM18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H14V20C14 20.2652 13.8946 20.5196 13.7071 20.7071C13.5196 20.8946 13.2652 21 13 21C12.7348 21 12.4804 20.8946 12.2929 20.7071C12.1054 20.5196 12 20.2652 12 20V19H10C9.73479 19 9.48044 18.8946 9.2929 18.7071C9.10536 18.5196 9.00001 18.2652 9.00001 18C9.00001 17.7348 9.10536 17.4804 9.2929 17.2929C9.48044 17.1054 9.73479 17 10 17H14.5C14.8978 17 15.2794 16.842 15.5607 16.5607C15.842 16.2794 16 15.8978 16 15.5C16 15.1022 15.842 14.7206 15.5607 14.4393C15.2794 14.158 14.8978 14 14.5 14H11.5C10.5717 14 9.68151 13.6313 9.02513 12.9749C8.36876 12.3185 8.00001 11.4283 8.00001 10.5C8.00001 9.57174 8.36876 8.6815 9.02513 8.02513C9.68151 7.36875 10.5717 7 11.5 7H12V6C12 5.73478 12.1054 5.48043 12.2929 5.29289C12.4804 5.10536 12.7348 5 13 5C13.2652 5 13.5196 5.10536 13.7071 5.29289C13.8946 5.48043 14 5.73478 14 6V7H16C16.2652 7 16.5196 7.10536 16.7071 7.29289C16.8946 7.48043 17 7.73478 17 8C17 8.26522 16.8946 8.51957 16.7071 8.70711C16.5196 8.89464 16.2652 9 16 9H11.5C11.1022 9 10.7206 9.15804 10.4393 9.43934C10.158 9.72064 10 10.1022 10 10.5C10 10.8978 10.158 11.2794 10.4393 11.5607C10.7206 11.842 11.1022 12 11.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5Z" fill="currentColor"></path></svg><span class="rd-navbar_link_text">Pricing</span></a><div data-hover="true" data-delay="0" class="rd-navbar_dropdown w-dropdown"><div class="rd-navbar_link w-dropdown-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 25 24" fill="none" class="rd-navbar_link_icon"><path d="M21.25 12C21.25 12.1989 21.171 12.3897 21.0303 12.5303C20.8897 12.671 20.6989 12.75 20.5 12.75H4C3.80109 12.75 3.61032 12.671 3.46967 12.5303C3.32902 12.3897 3.25 12.1989 3.25 12C3.25 11.8011 3.32902 11.6103 3.46967 11.4697C3.61032 11.329 3.80109 11.25 4 11.25H20.5C20.6989 11.25 20.8897 11.329 21.0303 11.4697C21.171 11.6103 21.25 11.8011 21.25 12ZM4 6.75H20.5C20.6989 6.75 20.8897 6.67098 21.0303 6.53033C21.171 6.38968 21.25 6.19891 21.25 6C21.25 5.80109 21.171 5.61032 21.0303 5.46967C20.8897 5.32902 20.6989 5.25 20.5 5.25H4C3.80109 5.25 3.61032 5.32902 3.46967 5.46967C3.32902 5.61032 3.25 5.80109 3.25 6C3.25 6.19891 3.32902 6.38968 3.46967 6.53033C3.61032 6.67098 3.80109 6.75 4 6.75ZM20.5 17.25H4C3.80109 17.25 3.61032 17.329 3.46967 17.4697C3.32902 17.6103 3.25 17.8011 3.25 18C3.25 18.1989 3.32902 18.3897 3.46967 18.5303C3.61032 18.671 3.80109 18.75 4 18.75H20.5C20.6989 18.75 20.8897 18.671 21.0303 18.5303C21.171 18.3897 21.25 18.1989 21.25 18C21.25 17.8011 21.171 17.6103 21.0303 17.4697C20.8897 17.329 20.6989 17.25 20.5 17.25Z" fill="currentColor"></path></svg><div class="rd-navbar_link_text">More</div></div><nav class="rd-navbar_dropdown_list w-dropdown-list"><div data-wf--navbar-dropdown-block--variant="reversed" class="rd-navbar_dropdown_block w-variant-4f1623ae-01ab-18ff-1ad3-6b7bb43febb5"><div class="rd-navbar_block_list"><a href="index.htm" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Home</div><p class="rd-navbar_block_link_text">Home is where the monk lives</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="about.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">About us</div><p class="rd-navbar_block_link_text">The journey of Design Monks </p></div><div class="rd-navbar_block_link_icon"></div></a><a href="teams.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Meet the team</div><p class="rd-navbar_block_link_text">An overview of the Monk family</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="blog.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Blogs</div><p class="rd-navbar_block_link_text">A collection of informative blogs</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="career.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Career</div><p class="rd-navbar_block_link_text">Work with top global brands, grow your skills</p></div><div class="rd-navbar_block_link_icon"></div></a><a href="contact.html" class="rd-navbar_block_link w-inline-block"><div><div class="rd-navbar_block_link_title">Contact us</div><p class="rd-navbar_block_link_text">Start your dream design journey from here</p></div><div class="rd-navbar_block_link_icon"></div></a></div><div dm-hide="mobile" class="nav-video w-variant-4f1623ae-01ab-18ff-1ad3-6b7bb43febb5"><video data-w-id="7f34917a-e250-da32-c6d9-60d947c414f4" loop="" dm-promo="" autoplay="true" muted="" playsinline="true" preload="none" loading="lazy" class="dm_promo-video is-nav w-variant-4f1623ae-01ab-18ff-1ad3-6b7bb43febb5"><source src="DM%20Others/DM%20Intro%20Vertical.mp4" type="video/mp4" class="video-source"></video><div class="video-play-btn-wrap is-bottom"><div class="play-pause-btn is-small"><img src="672a72b52eb5f37692d645a9/67bde79a3b8724a2bd6f0357_mute%20icon.svg" loading="lazy" alt="Mute sound icon" class="video-play-btn-bg"></div></div></div><svg xmlns="http://www.w3.org/2000/svg" width="36" height="24" viewbox="0 0 36 24" fill="none" class="rd-navbar_dropdown_block_shape"><path d="M20.9984 22.6044C19.4061 24.4076 16.5939 24.4076 15.0016 22.6043L1.3532 7.14759C-0.927141 4.56511 0.906416 0.5 4.35158 0.5L31.6484 0.500003C35.0936 0.500003 36.9271 4.56511 34.6468 7.14759L20.9984 22.6044Z" fill="#FAFAFA"></path></svg></div></nav></div><div class="rd-navbar_bg"></div></nav><a href="#" class="back-top w-inline-block"><img src="672a72b52eb5f37692d645a9/67d50ac2864d635c959051ac_ArrowCircleUp.svg" loading="lazy" alt="Arrow up circle icon"><p class="back-to-top-text is-mobile">Top </p><p class="back-to-top-text">Back to Top </p></a></div><div class="w-embed"><style>
+  :root {
+    /* Global animation speed variables */
+    --vertical-duration-desktop: 240s;
+    --vertical-duration-mobile: 80s;
+    --horizontal-duration-desktop: 120s;
+    --horizontal-duration-mobile: 20s;
+  }
+
+  /* ===== Vertical Marquees ===== */
+  [data-vertical-marquee-up] {
+    animation: vertical-marquee-up var(--vertical-duration-desktop) linear infinite;
+  }
+
+  [data-vertical-marquee-down] {
+    animation: vertical-marquee-down var(--vertical-duration-desktop) linear infinite;
+  }
+
+  /* ===== Horizontal Marquees ===== */
+  [data-horizontal-marquee-left] {
+    animation: horizontal-marquee-left var(--horizontal-duration-desktop) linear infinite;
+  }
+
+  [data-horizontal-marquee-right] {
+    animation: horizontal-marquee-right var(--horizontal-duration-desktop) linear infinite;
+  }
+
+  /* ===== Mobile Adjustments (Combined Media Query) ===== */
+  @media (max-width: 767px) {
+    [data-vertical-marquee-up],
+    [data-vertical-marquee-down] {
+      animation-duration: var(--vertical-duration-mobile);
+    }
+
+    [data-horizontal-marquee-left],
+    [data-horizontal-marquee-right] {
+      animation-duration: var(--horizontal-duration-mobile);
+    }
+  }
+
+  /* ===== Keyframes ===== */
+  /* @keyframes vertical-marquee-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes vertical-marquee-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(50%);
+  }
+} */
+
+  @keyframes vertical-marquee-up {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes vertical-marquee-down {
+    0% {
+      transform: translateY(-50%); /* start halfway through */
+    }
+    100% {
+      transform: translateY(0); /* go back to start = visually moves downward */
+    }
+  }
+
+  @keyframes horizontal-marquee-left {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  @keyframes horizontal-marquee-right {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+</style></div><main><section class="ai-excellency-banner"><div class="brand-logo-wrapper"><a href="index.htm" class="logo-link-block w-inline-block"><img src="672a72b52eb5f37692d645a9/679a08604def1d26213e6133_designmonks%20%281%29.svg" loading="lazy" alt="Design Monks wordmark logo white" class="brand-logo-image"></a></div><div class="w-layout-blockcontainer container-main w-container"><div class="top-expert-row"><div class="page-tracker-block ai-excellency-banner-tracker"><a href="index.htm" class="page-tracker-link w-inline-block"><div class="page-tracker-link-text">Home</div></a><div class="page-tracker-mid-icon-block"><img src="672a72b52eb5f37692d645a9/67423a8542288605dea89299_CaretRight.webp" loading="lazy" alt="White caret right icon" class="page-tracker-mid-icon"></div><a href="#" class="page-tracker-link w-inline-block"><div class="page-tracker-link-text">AI Excellency</div></a></div><h1 class="top-expert-banner-title ai-excellency-banner-title text-center text-color-main">We Were <strong><em>AI-ready<br>‍</em></strong>Before <strong><em>AI </em></strong>Was Ready</h1><a href="contact.html" target="_blank" class="contact-button-wapper ai-excellency-banner-btn w-inline-block"><div class="ae-element_item-glow-wrapper pointer-events-off"><div class="ae-element_item-glow"></div></div><div class="ae-element_item-background pointer-events-off"></div><div class="ae-element_item-content z-index-2"><div class="button-primary-inside"><div class="button-primary-text">Ship Faster With AI</div><img src="672a72b52eb5f37692d645a9/67adba6a3ab018a0349e2bc2_CTA%20Arrow%20%282%29.svg" loading="lazy" alt="White curved arrow pointing right for CTA" class="button-primary-icon"></div></div><img src="672a72b52eb5f37692d645a9/672a7a8e3a6aba070d15d4c0_Star%206.avif" loading="lazy" alt="Decorative faint glass star shape" class="image"></a><img src="672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29.avif" loading="lazy" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29-p-1600.avif 1600w, 672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29-p-2000.avif 2000w, 672a72b52eb5f37692d645a9/6a5607ac8b5725998b954d93_Group%201000004389%20%281%29.avif 2112w" alt="Toolbar of AI and design tool logos" class="ai-excellency-banner-dock"></div></div><img src="672a72b52eb5f37692d645a9/6a5608261c8e0769e3959298_Group%201000004386.svg" loading="lazy" alt="Service tags: AI Workshop and Community Contribution" class="ai-excellency-banner-chips"><img src="672a72b52eb5f37692d645a9/6a5608d3e6ece131416109a0_Group%201000004389.svg" loading="lazy" alt="Service tags: Campaign Production and AI Design" class="ai-excellency-banner-chips ai-excellency-banner-chips-right"></section><div class="both-side-curve_section ai-feature-section-curve"><section class="section ai-feature-section"><div class="w-layout-blockcontainer container-sm w-container"><div class="ai-features"><div class="ai-feature-card"><div class="ai-feature-card-header"><img alt="Workshops completed" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f09e969de7e6bb9dbe272_Image.avif" class="ai-feature-card-image"></div><div class="ai-feature-card-body"><h3 class="ai-feature-card-title">52+</h3><p class="body-r ai-feature-card-description">Workshops completed</p></div></div><div class="ai-feature-card"><div class="ai-feature-card-header"><img alt="AI-assisted deliverables." loading="lazy" src="672a72b52eb5f37692d645a9/6a4f0dd70ca4e59eb34ffde6_Icon%20Container.avif" class="ai-feature-card-image"></div><div class="ai-feature-card-body"><h3 class="ai-feature-card-title">200+</h3><p class="body-r ai-feature-card-description">AI-assisted deliverables.</p></div></div><div class="ai-feature-card"><div class="ai-feature-card-header"><img alt="AI tools used daily" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f0df101b07b9946b39bb0_Icon%20Container%20%281%29.avif" class="ai-feature-card-image"></div><div class="ai-feature-card-body"><h3 class="ai-feature-card-title">12+</h3><p class="body-r ai-feature-card-description">AI tools used daily</p></div></div></div></div></section><section class="section belief"><div class="w-layout-blockcontainer container-sm w-container"><div class="commitment-grid"><div class="commitment-content"><div class="spacer-16"><div class="section_tag-wapper"><div class="body-r section_tag-title">AI &amp; Design Monks</div></div><h2 class="section-title-rh">AI is our foundation <br><em>Not our fallback</em></h2><p class="paragraph ai-campaigns-section-header-desc">Artificial intelligence is at the heart of our development, powering each feature and innovation with smart precision.</p></div><div class="commitment-list"><div class="commitment-item"><div class="commitment-count"><p class="body-r commitment-count-text">01</p></div><div class="commitment-item-content"><h3 class="heading-h6"><strong>Experience Decides. AI Executes</strong></h3><p class="body-r commitment-item-description">AI handles the heavy lifting. Every creative call, every direction, every final decision stays entirely with our people.</p></div></div><div class="commitment-item"><div class="commitment-count workflow-count"><p class="body-r commitment-count-text">02</p></div><div class="commitment-item-content"><h3 class="heading-h6">Every Workflow is Built Around AI</h3><p class="body-r commitment-item-description">AI isn&#x27;t plugged into our process. It&#x27;s the process, designed that way from day one, not added later.</p></div></div><div class="commitment-item"><div class="commitment-count tool-change-count"><p class="body-r commitment-count-text">03</p></div><div class="commitment-item-content"><h3 class="heading-h6">We Train Before the Industry Catches Up</h3><p class="body-r commitment-item-description">A new model drops, and we&#x27;ve already tested it. Our team runs internal workshops before most studios notice the update.</p></div></div></div></div><img src="672a72b52eb5f37692d645a9/6a4f0eb8ebdf1a90de589d54_Image%20%281%29.avif" loading="lazy" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a4f0eb8ebdf1a90de589d54_Image%20%281%29-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f0eb8ebdf1a90de589d54_Image%20%281%29-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f0eb8ebdf1a90de589d54_Image%20%281%29-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f0eb8ebdf1a90de589d54_Image%20%281%29.avif 1203w" alt="Design Monks speaker presenting on stage at AI Summit" class="commitment-image"></div></div></section><section class="section workflow-driven"><div class="workflow-driven-inner"><div class="w-layout-blockcontainer container-sm w-container"><div class="spacer-56"><div class="spacer-16"><div class="section_tag-wapper"><div class="body-r section_tag-title">Our Workflow</div></div><h2 class="section-title-rh"><strong><em>Human </em></strong>Decisions. <strong><em>AI</em></strong> Efficiency<br>One Smooth <strong><em>Design Workflow</em></strong></h2></div><div class="workflow-driven-grid"><div class="workflow-driven-content-column"><div class="workflow-accordion-timeline"><div class="workflow-accordion-item"><div class="workflow-accordion-spine"><div class="workflow-accordion-dot"></div><div class="workflow-accordion-connector"></div></div><div class="workflow-accordion-content"><div class="workflow-accordion-header"><h3 class="heading-h6 workflow-accordion-title">Brief Analysis</h3><div class="workflow-accordion-badges"><p class="body-s workflow-accordion-tag">Claude</p><p class="body-s workflow-accordion-tag">Notion AI</p></div></div><p class="body-r workflow-accordion-content-text"><span>AI extracts goals, audience, constraints surfaces similar references</span></p></div></div><div class="workflow-accordion-item"><div class="workflow-accordion-spine"><div class="workflow-accordion-dot"></div><div class="workflow-accordion-connector"></div></div><div class="workflow-accordion-content workflow-concept"><div class="workflow-accordion-header"><h3 class="heading-h6 workflow-accordion-title">Concept Sprint</h3><div class="workflow-accordion-badges"><p class="body-s workflow-accordion-tag workflow-concept-tag">Midjourney</p><p class="body-s workflow-accordion-tag workflow-concept-tag">Runway</p></div></div><p class="body-r workflow-accordion-content-text"><span>15 directions in 2 hours. Moodboards, messaging angles, and visual routes; ready before most teams finish their brief.</span></p></div></div><div class="workflow-accordion-item"><div class="workflow-accordion-spine"><div class="workflow-accordion-dot"></div><div class="workflow-accordion-connector"></div></div><div class="workflow-accordion-content workflow-human"><div class="workflow-accordion-header"><h3 class="heading-h6 workflow-accordion-title">Human Review</h3><div class="workflow-accordion-badges"><p class="body-s workflow-accordion-tag workflow-human-tag">Figma</p><p class="body-s workflow-accordion-tag workflow-human-tag">Internal Review</p></div></div><p class="body-r workflow-accordion-content-text"><span>AI doesn&#x27;t pick the winner. Our designers do, ruthlessly filtering for what&#x27;s original, strategic, and actually on-brand.</span></p></div></div><div class="workflow-accordion-item"><div class="workflow-accordion-spine"><div class="workflow-accordion-dot"></div><div class="workflow-accordion-connector"></div></div><div class="workflow-accordion-content workflow-rapid"><div class="workflow-accordion-header"><h3 class="heading-h6 workflow-accordion-title">Rapid Iteration</h3><div class="workflow-accordion-badges"><p class="body-s workflow-accordion-tag workflow-rapid-tag">Adobe FF</p><p class="body-s workflow-accordion-tag workflow-rapid-tag">GPT-4o</p></div></div><p class="body-r workflow-accordion-content-text"><span>The chosen direction gets stress-tested, colour, copy, and scale, until it holds up across every single format.</span></p></div></div><div class="workflow-accordion-item"><div class="workflow-accordion-spine"><div class="workflow-accordion-dot"></div><div class="workflow-accordion-connector"></div></div><div class="workflow-accordion-content workflow-delivery"><div class="workflow-accordion-header"><h3 class="heading-h6 workflow-accordion-title">Delivery</h3><div class="workflow-accordion-badges"><p class="body-s workflow-accordion-tag workflow-delivery-tag">Figma Dev</p><p class="body-s workflow-accordion-tag workflow-delivery-tag">Framer</p><p class="body-s workflow-accordion-tag workflow-delivery-tag">Webflow</p></div></div><p class="body-r workflow-accordion-content-text"><span>Clean handoff, zero ambiguity. Everything production-ready, QA&#x27;d, and built to survive contact with the real world.</span></p></div></div></div></div><div class="workflow-driven-images"><div class="workflow-driven-image-sticky"><div class="workflow-driven-image-wrap"><img alt="Designer working on a laptop in a cafe" loading="lazy" src="672a72b52eb5f37692d645a9/6a570de805a7994eb59f0232_Image%20%2819%29.avif" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a570de805a7994eb59f0232_Image%20%2819%29-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a570de805a7994eb59f0232_Image%20%2819%29-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a570de805a7994eb59f0232_Image%20%2819%29.avif 1050w" class="workflow-driven-image"><div class="workflow-driven-image-badges"><img alt="Claude logo" loading="lazy" src="672a72b52eb5f37692d645a9/6a570d57b15e7ce079a65d90_Logo.svg" class="workflow-driven-badge-icon"><img alt="Notion logo" loading="lazy" src="672a72b52eb5f37692d645a9/6a570d6d6f87cf0231caca62_Symbol.svg" class="workflow-driven-badge-icon"></div></div></div><div class="workflow-driven-image-sticky workflow-driven-image-two"><div class="workflow-driven-image-wrap"><img alt="Two designers collaborating over a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad75ee1b74334e3ee1b62_Frame%202147258084.avif" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a7ad75ee1b74334e3ee1b62_Frame%202147258084-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a7ad75ee1b74334e3ee1b62_Frame%202147258084.avif 525w" class="workflow-driven-image"><div class="workflow-driven-image-badges"><img alt="Midjourney logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad6fa6ab40917cfe6ff39_Frame%202147258089.avif" class="workflow-driven-badge-icon"><img alt="Runway logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad6f6a3d101226f38e2cb_Frame%202147258093.avif" class="workflow-driven-badge-icon"></div></div></div><div class="workflow-driven-image-sticky workflow-driven-image-three"><div class="workflow-driven-image-wrap"><img alt="Designer reviewing web design screens on a desktop monitor" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad79139ae0f892b7ce1b0_ChatGPT%20Image%20Aug%203%2C%202026%20at%2006_18_08%20PM.avif" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a7ad79139ae0f892b7ce1b0_ChatGPT%20Image%20Aug%203%2C%202026%20at%2006_18_08%20PM-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a7ad79139ae0f892b7ce1b0_ChatGPT%20Image%20Aug%203%2C%202026%20at%2006_18_08%20PM.avif 525w" class="workflow-driven-image"><div class="workflow-driven-image-badges"><img alt="Figma logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad791622dd251af926043_Frame%202147258091.avif" class="workflow-driven-badge-icon"><img alt="Perplexity logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad9339c3ef020db0dead0_Content%20Logo.avif" class="workflow-driven-badge-icon"></div></div></div><div class="workflow-driven-image-sticky workflow-driven-image-four"><div class="workflow-driven-image-wrap"><img alt="Bearded professional working on a laptop at a home desk" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad7f4c5b820f6f4fb26c1_Frame%202147258086.avif" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a7ad7f4c5b820f6f4fb26c1_Frame%202147258086-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a7ad7f4c5b820f6f4fb26c1_Frame%202147258086.avif 525w" class="workflow-driven-image"><div class="workflow-driven-image-badges"><img alt="Adobe logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad7f4074dda7b9e12cf90_Frame%202147258088.avif" class="workflow-driven-badge-icon"><img alt="ChatGPT logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad7f45c04530d76bf27c3_Frame%202147258092.avif" class="workflow-driven-badge-icon"></div></div></div><div class="workflow-driven-image-sticky workflow-driven-image-five"><div class="workflow-driven-image-wrap"><img alt="Designer reviewing a website design on a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad836074dda7b9e12fd88_ChatGPT%20Image%20Aug%203%2C%202026%20at%2007_52_30%20PM.avif" sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="672a72b52eb5f37692d645a9/6a7ad836074dda7b9e12fd88_ChatGPT%20Image%20Aug%203%2C%202026%20at%2007_52_30%20PM-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a7ad836074dda7b9e12fd88_ChatGPT%20Image%20Aug%203%2C%202026%20at%2007_52_30%20PM.avif 525w" class="workflow-driven-image"><div class="workflow-driven-image-badges"><img alt="Webflow logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad849e1b74334e3eea523_Frame%202147258091%20%281%29.avif" class="workflow-driven-badge-icon"><img alt="Framer logo in white rounded tile" loading="lazy" src="672a72b52eb5f37692d645a9/6a7ad849fa93091cee594f79_Frame%202147258090.avif" class="workflow-driven-badge-icon"></div></div></div></div></div></div><div class="w-embed"><style>
+  .workflow-accordion-item:last-child .workflow-accordion-connector {
+    display: none;
+  }
+
+  .workflow-accordion-item .workflow-accordion-content {
+    transition: background-color 0.3s ease;
+  }
+
+  .workflow-accordion-item:not(.is-active) .workflow-accordion-content {
+    background-color: transparent;
+  }
+
+  .workflow-accordion-item.is-active {
+  }
+
+  .workflow-accordion-content-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      grid-template-rows 0.5s ease,
+      opacity 0.35s ease,
+      margin-top 0.35s ease;
+  }
+  .workflow-accordion-content-text > span {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .workflow-accordion-item.is-active .workflow-accordion-content-text {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 8px;
+  }
+</style>
+
+<style>
+  .workflow-driven-images {
+    position: relative;
+    height: 315px; /* pin container height */
+  }
+
+  .workflow-driven-image-sticky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform, opacity;
+  }
+
+  .workflow-driven-image-wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+</style></div></div></div></section></div><section class="section deliver-section"><div class="w-layout-blockcontainer container-main w-container"><div class="spacer-56"><div class="activities-upper ai-campaigns-section-header"><div class="section-tag-block is-no-margin"><div class="section-tag"><div class="section-tag_text">Our AI Services</div></div></div><div class="sp-title-block ai-campaigns-section-header-block"><h2 class="section-title-rh">More <strong><em>Creative</em></strong> Range. Less Time. Same <strong><em>Human Quality</em></strong></h2></div><p class="paragraph ai-campaigns-section-header-desc">AI expands what&#x27;s possible in every project; more directions, faster iterations, sharper outputs, without ever losing the human craft.</p></div><div class="ai-campaign-grid"><div class="ai-campaign-card"><div class="ai-campaign-card-badge"><p>Performance Creative</p></div><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title">Performance Ad Creative at Scale</h3><p class="body-r ai-campaign-card-content-text">50 ad variants, multiple formats, days, not weeks. AI tests combinations so only the strongest ideas survive.</p></div></div><div class="ai-campaign-card product-lanuch-card"><div class="ai-campaign-card-badge"><p>Product Launch</p></div><div class="spacer-16"><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title">Product Launch Creative System</h3><p class="body-r ai-campaign-card-content-text">Not scattered files and crossed fingers. Every launch asset is organised, connected, and ready to deploy before your deadline arrives.</p></div><div class="ai-campaign-card-tags"><div class="ai-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text">Launch Assets</p></div><div class="ai-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text">Social Content</p></div><div class="ai-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text">Email Design</p></div></div></div></div><div class="ai-campaign-card brand-campaign-card"><div class="ai-campaign-card-badge"><p>Brand Campaign</p></div><div class="spacer-16"><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title brand-campaign-card-title">Full-Funnel Brand Campaign</h3><p class="body-r ai-campaign-card-content-text brand-campaign-card-description">Brief to final delivery, strategy, hero creative, social content, and ad variants, all moving together without dropping a single thread.</p></div><div class="ai-campaign-card-tags"><div class="ai-campaign-card-tag brand-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text brand-campaign-card-tag-text">Strategy</p></div><div class="ai-campaign-card-tag brand-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text brand-campaign-card-tag-text">Visual Creative</p></div><div class="ai-campaign-card-tag brand-campaign-card-tag"><p class="body-s ai-campaign-card-tag-text brand-campaign-card-tag-text">Copywriting</p></div></div></div></div><div class="ai-campaign-card performance-creative-card"><div class="ai-campaign-card-badge"><p>UIUX &amp; Products</p></div><div class="spacer-16"><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title brand-campaign-card-title">UI/UX &amp; Product Design</h3><p class="body-r ai-campaign-card-content-text brand-campaign-card-description">AI explores layouts at speed. Our designers make every screen usable, beautiful, and impossible to second-guess after handoff.</p></div></div></div><div class="ai-campaign-card social-campaign-card"><div class="ai-campaign-card-badge"><p>Social &amp; Content</p></div><div class="spacer-16"><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title brand-campaign-card-title">Social Content &amp; Creative Production</h3><p class="body-r ai-campaign-card-content-text brand-campaign-card-description">Reels, carousels, covers, and story templates, consistent, on-brand, and produced at a volume most studios would quietly refuse.</p></div></div></div><div class="ai-campaign-card brand-identity-card"><div class="ai-campaign-card-badge"><p>Brand &amp; Identity</p></div><div class="ai-campaign-card-content"><h3 class="heading-h6 ai-campaign-card-title">AI-Accelerated Brand Identity</h3><p class="body-r ai-campaign-card-content-text">Logo systems, colour, and typography are explored at AI scale; then refined by human designers until every detail earns its place.</p></div></div></div></div></div></section><section class="section deliver-section"><div class="w-layout-blockcontainer container-sm w-container"><div class="spacer-56"><div class="activities-upper deliver-section-header"><div class="section-tag-block is-no-margin"><div class="section-tag"><div class="section-tag_text">What We Deliver</div></div></div><div class="sp-title-block deliver-section-title-block"><h2 class="section-title-rh deliver-section-title">Campaigns, Brands, Products<br><em>Built Faster with AI</em></h2></div></div><div class="deliver-grid"><div class="deliver-stat-column"><div class="deliver-stat-card"><div class="deliver-stat-card-item"><h3 class="heading-h5 deliver-stat-card-item-title">1K+</h3><p class="deliver-stat-card-item-description">Designers reached across Bangladesh</p></div><div class="deliver-stat-card-divider"></div><div class="deliver-stat-card-item"><h3 class="heading-h5 deliver-stat-card-item-title">Free</h3><p class="deliver-stat-card-item-description">No cost. Not once, ever.</p></div><div class="deliver-stat-card-divider"></div><div class="deliver-stat-card-item"><h3 class="heading-h5 deliver-stat-card-item-title">10+</h3><p class="deliver-stat-card-item-description">National stages, AI conversations led</p></div></div><img src="672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975.avif" loading="lazy" sizes="100vw" srcset="672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975-p-1600.avif 1600w, 672a72b52eb5f37692d645a9/6a4f6c9a1fa1e110a6f9b2c8_Frame%202147257975.avif 1700w" alt="Speaker presenting &quot;Designing the future with AI&quot; at AI Summit" class="deliver-stat-image"></div><div class="deliver-quote-column"><div class="deliver-quote-block"><img src="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif" loading="lazy" sizes="100vw" srcset="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif 1520w" alt="Speaker at AI event with slide on AI and jobs" class="deliver-quote-block-image"><div class="deliver-quote-card"><div class="deliver-quote-card-divider"></div><div class="deliver-quote-card-content"><p class="heading-h6 deliver-quote-card-title">AI is not killing all jobs — it&#x27;s killing certain types of work while increasing demand for different skills.</p><p class="body-r deliver-quote-card-location">Keynote · AI Summit Rajshahi 2026</p></div></div></div></div></div></div></div></section><section class="section"><div class="w-layout-blockcontainer container-main w-container"><div class="acceleration-grid"><img src="672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container.avif" loading="lazy" sizes="100vw" srcset="672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container-p-1600.avif 1600w, 672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container-p-2000.avif 2000w, 672a72b52eb5f37692d645a9/6a4f64866945d5adfcfa360c_Content%20Container.avif 2376w" alt="Finpay concept card: 15 design directions in 2 hours with AI" class="acceleration-image"><div class="acceleration-content"><div class="spacer-16"><div class="section_tag-wapper"><div class="body-r section_tag-title">Acceleration</div></div><h2 class="section-title-rh">Broader <strong><em>Thinking</em></strong>‍<br>‍<strong><em>Faster</em></strong> Than Ever Before</h2></div><p class="heading-h4 acceleration-quote">“We stopped choosing between creative range and deadlines. AI ended that tradeoff.”</p></div></div></div></section><section class="section culture-section"><div class="w-layout-blockcontainer container-main w-container"><div class="culture-grid"><div class="culture-content-column"><div class="spacer-56"><div class="spacer-24"><div class="spacer-16"><div class="section_tag-wapper"><div class="body-r section_tag-title">AI Workshop</div></div><h2>Every Friday, We <strong><em>Train </em></strong>So Our Mondays Hit <strong><em>Differently</em></strong></h2></div><p class="paragraph pillars-section-description">Every Friday, the DesignMonks team runs a hands-on AI learning session. Open to designers, marketers, and curious minds.</p></div><div class="culture-stats"><div class="culture-stat-item"><p class="heading-h5 culture-stat-item-title">52+</p><p class="culture-stat-item-description">Fridays, we never skipped</p></div><div class="culture-stat-item"><p class="heading-h5 culture-stat-item-title">1/wk</p><p class="culture-stat-item-description">Consistent. Without exception</p></div><div class="culture-stat-item"><p class="heading-h5 culture-stat-item-title">Free</p><p class="culture-stat-item-description">No catch. Never will be</p></div><div class="culture-stat-item"><p class="heading-h5 culture-stat-item-title">Live</p><p class="culture-stat-item-description">Dhaka + online, both real</p></div></div></div></div><div class="culture-gallery-wrap"><div class="culture-gallery-overlay"></div><div class="culture-gallery"><div class="culture-gallery-column"><div data-vertical-marquee-down="" data-culture-marquee="" class="culture-gallery-collection"><div data-culture-marquee-list="" class="culture-gallery-list"><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team members in a meeting at a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7e6bcfcd23e69ae8e_Frame%202147258025%20%286%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker at AI event with slide on AI and jobs" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif" sizes="100vw" srcset="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif 1520w" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker presenting on stage at a design event" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7320afd00f60e3af4_Frame%202147258025%20%281%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team members in a meeting at a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7e6bcfcd23e69ae8e_Frame%202147258025%20%286%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker at AI event with slide on AI and jobs" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif" sizes="100vw" srcset="672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-500.avif 500w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-800.avif 800w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/6a4f6e267bc667c4a4566e09_Rectangle%20240649815.avif 1520w" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker presenting on stage at a design event" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7320afd00f60e3af4_Frame%202147258025%20%281%29.avif" class="culture-gallery-image"></div></div></div></div></div><div class="culture-gallery-column"><div data-vertical-marquee-up="" data-culture-marquee-two="" class="culture-gallery-collection"><div data-culture-marquee-list-two="" class="culture-gallery-list"><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team member speaking on a video call on a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7c817dcef83b3cdc4_Frame%202147258025%20%282%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Designer in a video meeting presenting AI design work" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7e63b3332c92245f4_Frame%202147258025%20%283%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Laptop showing a virtual team call with avatars" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7561969af09b63ed2_Frame%202147258027.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team member speaking on a video call on a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7c817dcef83b3cdc4_Frame%202147258025%20%282%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Designer in a video meeting presenting AI design work" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7e63b3332c92245f4_Frame%202147258025%20%283%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Laptop showing a virtual team call with avatars" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7561969af09b63ed2_Frame%202147258027.avif" class="culture-gallery-image"></div></div></div></div></div><div class="culture-gallery-column"><div data-vertical-marquee-down="" data-culture-marquee-three="" class="culture-gallery-collection"><div data-culture-marquee-list-three="" class="culture-gallery-list"><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker presenting Designing Future at AI Summit Rajshahi 2026" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7ecea11eeabc449b9_Frame%202147258025%20%284%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker with microphone at a design community event" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d77f6cc1eaeb5f34cf_Frame%202147258025%20%285%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team members in a meeting at a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d747fd32f6a12ce272_Frame%202147258025.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker presenting Designing Future at AI Summit Rajshahi 2026" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7ecea11eeabc449b9_Frame%202147258025%20%284%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Speaker with microphone at a design community event" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d77f6cc1eaeb5f34cf_Frame%202147258025%20%285%29.avif" class="culture-gallery-image"></div></div><div class="culture-gallery-item"><div class="culture-gallery-item-img"><img alt="Design Monks team members in a meeting at a laptop" loading="lazy" src="672a72b52eb5f37692d645a9/6a6869d7e6bcfcd23e69ae8e_Frame%202147258025%20%286%29.avif" class="culture-gallery-image"></div></div></div></div></div></div><div class="culture-gallery-overlay culture-gallery-overlay-bottom"></div></div></div><div class="w-embed"><style>
+  .culture-gallery-column:nth-child(2) .culture-gallery-item-img {
+    height: 238px;
+  }
+
+  @media (max-width: 767px) {
+    .culture-gallery-column:nth-child(2) .culture-gallery-item-img {
+      height: 160px;
+    }
+  }
+</style></div></div></section><section class="section measures"><div class="measures-container"><div class="measures-grid"><div class="spacer-24 measures-content-wrap"><div class="spacer-16"><div class="section_tag-wapper"><div class="body-r section_tag-title">Measurable Impact</div></div><h2 class="section-title-rh">The Numbers That <strong><em>Say It Better </em></strong>Than We Can</h2></div><p class="paragraph pillars-section-description">Not claims, not promises, just what happens when AI-integrated workflow meets years of real creative experience.</p></div><div class="measures-items"><div class="measures-item"><div class="spacer-16"><p class="heading-h3">52+</p><p class="heading-h5 measures-item-description">AI workshops run and counting</p></div></div><div class="measures-item"><div class="spacer-16"><p class="heading-h3">3X</p><p class="heading-h5 measures-item-description">Faster from brief to concept</p></div></div><div class="measures-item"><div class="spacer-16"><p class="heading-h3">200+</p><p class="heading-h5 measures-item-description">Deliverables built with AI assistance</p></div></div><div class="measures-item"><div class="spacer-16"><p class="heading-h3">12+</p><p class="heading-h5 measures-item-description">AI tools running inside every project</p></div></div></div></div></div><div class="measures-css w-embed"><style>
+  .measures-items > .measures-item {
+    border-right: 1px solid var(--_color---solid--neutral--200);
+    border-bottom: 1px solid var(--_color---solid--neutral--200);
+  }
+
+  /* Remove right border from every 2nd item (last column) */
+  .measures-items > .measures-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  /* Remove bottom border from items in the last row */
+  .measures-items > .measures-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+</style></div></section><section class="section stack-concept-section"><div class="w-layout-blockcontainer container-main w-container"><div class="spacer-56"><div class="spacer-16 center-aline-pc"><div class="section-tag"><div class="section-tag_text">AI Stacks</div></div><h2 class="section-title-rh">We Pick <strong><em>Tools</em></strong> Like We Pick <strong><em>Designers</em></strong></h2><p class="paragraph">We don&#x27;t chase trending tools or shiny launches. We pick what genuinely makes the work better and cut what doesn&#x27;t deliver.</p></div><div class="stack-concept-grid"><div class="stack-concept-card"><div class="spacer-40"><div class="stack-concept-card-row"><div class="stack-concept-badge"><p class="body-s stack-concept-badge-text">DESIGN &amp; CONCEPTS</p></div></div><div class="stack-concept-card-items"><div class="stack-concept-card-item"><img alt="Midjourney v7" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f342711ca893e8beeaab1_Content%20Logo.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Midjourney v7</p><p class="stack-concept-card-item-description">Visual direction exploration</p></div></div><div class="stack-concept-card-item"><img alt="Adobe Firefly" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f40b2e259132365017774_Content%20Logo%20%281%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Adobe Firefly</p><p class="stack-concept-card-item-description">Brand-safe image generation</p></div></div><div class="stack-concept-card-item"><img alt="Ideogram 2.0" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f40b42c3d9efa05afdbb3_Content%20Logo%20%282%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Ideogram 2.0</p><p class="stack-concept-card-item-description">Typography-first visuals</p></div></div></div></div></div><div class="stack-concept-card"><div class="spacer-40"><div class="stack-concept-card-row"><div class="stack-concept-badge"><p class="body-s stack-concept-badge-text">COPY &amp; STRATEGY</p></div></div><div class="stack-concept-card-items"><div class="stack-concept-card-item"><img alt="Claude (Anthropic)" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f40ecf84197a18c0bc7e4_Content%20Logo%20%283%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Claude (Anthropic)</p><p class="stack-concept-card-item-description">Brief analysis, copy, strategy</p></div></div><div class="stack-concept-card-item"><img alt="GPT-4o" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f411da246033153e24ab4_Content%20Logo%20%284%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">GPT-4o</p><p class="stack-concept-card-item-description">Copy generation, iteration</p></div></div><div class="stack-concept-card-item"><img alt="Notion AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f4142c2bba20087552d18_Content%20Logo%20%285%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Notion AI</p><p class="stack-concept-card-item-description">Briefing and documentation</p></div></div></div></div></div><div class="stack-concept-card"><div class="spacer-40"><div class="stack-concept-card-row"><div class="stack-concept-badge"><p class="body-s stack-concept-badge-text">MOTION &amp; VIDEO</p></div></div><div class="stack-concept-card-items"><div class="stack-concept-card-item"><img alt="Runway Gen-3" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f42012c3d9efa05b0ee1b_Content%20Logo%20%286%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Runway Gen-3</p><p class="stack-concept-card-item-description">Static-to-motion, video gen</p></div></div><div class="stack-concept-card-item"><img alt="Kling AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f411da246033153e24ab4_Content%20Logo%20%284%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Kling AI</p><p class="stack-concept-card-item-description">Realistic motion content</p></div></div><div class="stack-concept-card-item"><img alt="ElevenLabs" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f42398cbd97847ddee649_Content%20Logo%20%287%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">ElevenLabs</p><p class="stack-concept-card-item-description">Voiceover generation</p></div></div></div></div></div><div class="stack-concept-card"><div class="spacer-40"><div class="stack-concept-card-row"><div class="stack-concept-badge"><p class="body-s stack-concept-badge-text">DESIGN &amp; PRODUCTION</p></div></div><div class="stack-concept-card-items"><div class="stack-concept-card-item"><img alt="Figma + AI Plugin" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f426ae2591323650297a7_Content%20Logo%20%288%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Figma + AI Plugin</p><p class="stack-concept-card-item-description">Design &amp; Handoff</p></div></div><div class="stack-concept-card-item"><img alt="Framer AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f428a9acccc46a579e510_Content%20Logo%20%289%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Framer AI</p><p class="stack-concept-card-item-description">Web design &amp; prototype</p></div></div><div class="stack-concept-card-item"><img alt="Adobe Suite AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f42d01e3805a36cf99d9c_Content%20Logo.avif" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Adobe Suite AI</p><p class="stack-concept-card-item-description">Production finishing</p></div></div></div></div></div><div class="stack-concept-card"><div class="spacer-40"><div class="stack-concept-card-row"><div class="stack-concept-badge"><p class="body-s stack-concept-badge-text">RESEARCH &amp; ANALYSIS</p></div></div><div class="stack-concept-card-items"><div class="stack-concept-card-item"><img alt="Perplexity AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f42fde8d7d1313c4e9435_Content%20Logo%20%2811%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Perplexity AI</p><p class="stack-concept-card-item-description">Market &amp; trend research</p></div></div><div class="stack-concept-card-item"><img alt="Gamma AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f431bd8ef379fa42afa74_Content%20Logo%20%2812%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Gamma AI</p><p class="stack-concept-card-item-description">Presentation building</p></div></div><div class="stack-concept-card-item"><img alt="Whimsical AI" loading="lazy" src="672a72b52eb5f37692d645a9/6a4f432d8cbd97847ddf5f72_Content%20Logo%20%2813%29.svg" class="stack-concept-card-item-icon"><div class="stack-concept-card-item-content"><p class="heading-h6">Whimsical AI</p><p class="stack-concept-card-item-description">Diagrams and user flows</p></div></div></div></div></div><div class="stack-concept-card stack-concept-cta"><p class="heading-h4 stack-concept-cta-title">We test 3–5 new<br>tools every month. </p></div></div></div></div></section><section class="section talk-section"><div class="w-layout-blockcontainer container-main w-container"><div class="talk-card"><div class="talk-grid"><div class="spacer-56"><div class="talk-card-header"><div class="spacer-16 talk-card-title"><div class="section_tag-title"><div class="body-r">Let’s Talk</div></div><h2 class="heading-h2 talk-card-title-text">The Brief Is Waiting. <em>So Are We!</em></h2></div></div><div class="talk-card-body"><div class="talk-stat-card"><p class="body-r talk-stat-card-description">Workshops completed</p><h3 class="heading-h4 talk-stat-card-title">20+</h3></div><div class="talk-stat-card"><p class="body-r talk-stat-card-description">AI-Assisted Deliverables</p><h3 class="heading-h4 talk-stat-card-title">200+</h3></div><div class="talk-stat-card"><p class="body-r talk-stat-card-description">AI Tools Used Daily</p><h3 class="heading-h4 talk-stat-card-title">12+</h3></div></div></div><div class="talk-form-block"><div class="contact-form-wrap"><div class="contact-form-block w-form"><form id="wf-form-Contact-Form" name="wf-form-Contact-Form" data-name="Contact Form" redirect="/success" data-redirect="/success" method="get" class="contact-form" data-wf-page-id="6a4f0843c2bba20087438110" data-wf-element-id="522836f2-fa66-0fd3-eb38-1c53196cd5ef" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e" data-wf-turnstile-reset="true"><div class="field-wrapper"><div class="field-block"><label for="Full-Name" class="form-field-label">Full Name</label><input class="form-field w-input" maxlength="256" name="Full-Name" data-name="Full Name" placeholder="John Doe" type="text" id="Full-Name" required=""></div><div class="contact-grid"><div class="field-block"><label for="Email" class="form-field-label">Your Email</label><input class="form-field w-input" maxlength="256" name="Email" data-name="Email" placeholder="yourmail@gmail.com" type="email" id="Email" required=""><input class="form-field filter-field w-input" maxlength="256" name="Work-Email" data-name="Work Email" aria-hidden="true" placeholder="yourmail@gmail.com" type="email" id="work-email" tabindex="-1"></div><div class="contact-phone-code w-embed"><div class="field-block" data-lenis-prevent="">
+  <label class="form-field-label">Whatsapp Number</label>
+  <div class="phone-field" data-phone-widget="">
+    <div data-shape="" data-input="" class="">
+      <input type="tel" class="form-field w-input phone-input" data-phone-number="" placeholder="123 456 7890" autocomplete="tel-national" name="Phone Number">
+    </div>
+    <input type="hidden" data-phone-combined="" name="Phone Number with Country Code">
+  </div>
+</div></div></div><div class="field-block"><label for="name" class="form-field-label">Project Budget</label><div class="project-type-radios-wrap is-radio"><label class="radio-item w-radio"><input type="radio" name="Project-Budget" id="Less-than-5K" data-name="Project Budget" class="w-form-formradioinput radio-btn w-radio-input" value="Less than $5K"><span tabindex="" class="radio-fill-label w-form-label" for="Less-than-5K">Less than $5K</span></label><label class="radio-item w-radio"><input type="radio" name="Project-Budget" id="5K---10K" data-name="Project Budget" class="w-form-formradioinput radio-btn w-radio-input" value="$5K - $10K"><span class="radio-fill-label w-form-label" for="5K---10K">$5K - $10K</span></label><label class="radio-item w-radio"><input type="radio" name="Project-Budget" id="10K---20K" data-name="Project Budget" class="w-form-formradioinput radio-btn w-radio-input" value="$10K - $20K"><span class="radio-fill-label w-form-label" for="10K---20K">$10K - $20K</span></label><label class="radio-item w-radio"><input type="radio" name="Project-Budget" id="20K---50K" data-name="Project Budget" class="w-form-formradioinput radio-btn w-radio-input" value="$20K - $50K"><span class="radio-fill-label w-form-label" for="20K---50K">$20K - $50K</span></label><label class="radio-item w-radio"><input type="radio" name="Project-Budget" id="More-than-50K" data-name="Project Budget" class="w-form-formradioinput radio-btn w-radio-input" value="More than $50K"><span class="radio-fill-label w-form-label" for="More-than-50K">More than $50K</span></label><div class="ms-embed w-embed"><style> 
+.radio-btn:checked + .radio-fill-label {
+  border-color: var(--_theme---base--border--border-enabled);
+  color: var(--_theme---base--text--text)!important;
+}
+</style></div></div></div><div class="field-block"><label for="Project-details" class="form-field-label">Project Details</label><textarea id="Project-details" name="Project-details" maxlength="5000" data-name="Project details" placeholder="I want to redesign my website.." required="" class="contact-text-area-field w-input"></textarea></div><div class="contact-button-wapper"><input type="submit" data-wait="" id="submit" aria-label="Submit" class="submit-button w-button" value=""><figure class="ae-element_item-glow-wrapper pointer-events-off"><div class="ae-element_item-glow"></div></figure><div class="ae-element_item-background pointer-events-off animation-off"></div><div class="ae-element_item-content z-index-2"><div class="button-primary-inside"><div class="button-primary-text">Let&#x27;s Connect</div><img loading="lazy" src="672a72b52eb5f37692d645a9/67adba6a3ab018a0349e2bc2_CTA%20Arrow%20%282%29.svg" alt="White curved arrow pointing right for CTA" class="button-primary-icon"></div></div><img loading="lazy" src="672a72b52eb5f37692d645a9/672a7a8e3a6aba070d15d4c0_Star%206.avif" alt="Decorative faint glass star shape" class="image"></div></div></form><div class="w-form-done"><div>Thank you! Your submission has been received!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div><div class="w-embed"><style>
+  textarea {
+    resize: none !important;
+  }
+</style></div></div></div></div><div class="select-field-css w-embed w-script"><script>
+  const submit = document.querySelector('#submit');
+  const honeypot = document.querySelector('#work-email');
+
+  if (honeypot) honeypot.oninput = function () {
+    if (honeypot.value.length > 0) {
+      submit.disabled = true;
+    }
+  };
+</script>
+
+<link rel="stylesheet" href="npm/intl-tel-input%4028.1.0/dist/css/intlTelInput.css">
+
+<script src="npm/intl-tel-input%4028.1.0/dist/js/intlTelInput.min.js"></script>
+<script>
+  let geoCountryCache = null;
+
+  function getGeoCountry() {
+    return new Promise((resolve) => {
+      if (geoCountryCache) return resolve(geoCountryCache);
+      fetch('https://get.geojs.io/v1/ip/country.json')
+        .then((res) => res.json())
+        .then((data) => {
+          geoCountryCache = data.country;
+          resolve(geoCountryCache);
+        })
+        .catch(() => resolve('us'));
+    });
+  }
+
+  getGeoCountry();
+
+  const utilsPromise = import('https://cdn.jsdelivr.net/npm/intl-tel-input@28.1.0/dist/js/utils.js');
+
+  function initPhoneWidget(widget) {
+    if (widget.dataset.phoneInit) return;
+    widget.dataset.phoneInit = 'true';
+
+    const input = widget.querySelector('[data-phone-number]');
+    const hiddenInput = widget.querySelector('[data-phone-combined]');
+    if (!input || !hiddenInput) return;
+
+    const iti = window.intlTelInput(input, {
+      loadUtils: () => utilsPromise,
+      initialCountry: 'auto',
+      geoIpLookup: () => getGeoCountry(),
+      separateDialCode: false, // keep selector flag-only so the field layout stays the same
+    });
+
+    // Rename search input and populate it with selected country code
+    const searchInput = widget.querySelector("input[type='search']");
+
+    const updateCountryCode = () => {
+      if (searchInput) {
+        const countryData = iti.getSelectedCountryData() || {};
+        searchInput.name = 'Country Code';
+        searchInput.value = countryData.dialCode ? '+' + countryData.dialCode : '';
+      }
+    };
+
+    const updatePhone = () => {
+      hiddenInput.value = iti.getNumber();
+      updateCountryCode();
+    };
+
+    input.addEventListener('input', updatePhone);
+    input.addEventListener('countrychange', updatePhone);
+
+    // Set initial country code after geo-IP resolves
+    setTimeout(updateCountryCode, 500);
+
+    const form = input.closest('form');
+    if (form && !form.dataset.phoneReady) {
+      form.dataset.phoneReady = 'true';
+      form.addEventListener('submit', updatePhone);
+    }
+  }
+
+  function scanAndInit() {
+    document.querySelectorAll('[data-phone-widget]').forEach(initPhoneWidget);
+  }
+
+  const observer = new MutationObserver(scanAndInit);
+
+  window.addEventListener('load', function () {
+    scanAndInit();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+
+<style>
+  .iti__dropdown-content {
+    .iti--inline-dropdown:not(.iti--container) & {
+      z-index: 902 !important;
+    }
+  }
+  .iti__country {
+    &.iti__highlight {
+      background-color: var(--_theme---base--surface--surface-enabled) !important;
+    }
+  }
+
+  .iti__dropdown-content {
+    .iti--inline-dropdown & {
+      border: 1px solid var(--_theme---base--border--border-enabled) !important;
+      border-radius: 5px !important;
+    }
+  }
+
+  input#iti-0__search-input {
+    outline: 1px !important;
+  }
+
+  .iti__globe {
+    .iti__globe-svg {
+      fill: var(--_theme---base--text--text) !important;
+    }
+  }
+
+  .iti__arrow {
+    border-color: var(--_theme---base--text--text) !important;
+  }
+
+  .iti__selected-country {
+    color: var(--_theme---base--text--text) !important;
+    font-size: var(--_typography---font--size--lg) !important;
+  }
+  .field-block,
+  .iti--allow-dropdown {
+    width: 100% !important;
+  }
+</style>
+
+<style>
+  .dropdown-select-nav.is-open {
+    display: block;
+  }
+</style></div></div></div></section></main><footer class="footer"><div class="footer-wapper"><div class="theme-light"><div class="footer-sus-padding"><div class="footer-sus-wapper"><div class="spacer-32"><p class="body-l text-color-secondary">Say goodbye to outdated enterprise software and welcome the smoother one. We lead you from design to product innovation to shape your path from idea to success</p><div class="footer-social-wapper"><a rel="nofollow" href="https://dribbble.com/design_monks" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/67376bf69713c3b8f748765c_DribbbleLogo.svg" alt="Dribbble logo icon" class="footer-social-icon"></a><a rel="nofollow" href="https://www.behance.net/designmonksux" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/67376bddffa276ad56ceafaa_BehanceLogo.svg" alt="Behance logo icon" class="footer-social-icon"></a><a rel="nofollow" href="https://www.instagram.com/designmonks.co/#" target="_blank" class="footer-social-icon-wrap w-inline-block"><img width="28" loading="lazy" alt="Instagram logo icon" src="672a72b52eb5f37692d645a9/67376bdd74e5db4d2d79e93c_InstagramLogo.svg" class="footer-social-icon"></a><a rel="nofollow" href="https://www.linkedin.com/company/designmonks" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/676d686bcc487e32fc0ab3d3_LinkedinLogo.svg" alt="LinkedIn logo icon" class="footer-social-icon"></a><a rel="nofollow" href="https://www.facebook.com/designmonks.co" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/67376bdd34c574ea949458a1_FacebookLogo.svg" alt="Facebook logo icon" class="footer-social-icon"></a><a rel="nofollow" href="https://twitter.com/design_monks" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/67376bdd90129fe64264acde_XLogo.svg" alt="X (Twitter) logo icon" class="footer-social-icon"></a><a rel="nofollow" href="https://t.me/designmonks" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/68a167212f8c8d775f4f9385_TelegramLogo.svg" alt="Telegram paper plane icon" class="footer-social-icon"></a><a rel="nofollow" href="https://www.youtube.com/@designmonks" target="_blank" class="footer-social-icon-wrap w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/6a0f9b36be371d35798319ae_YoutubeLogo.svg" alt="YouTube logo icon" class="footer-social-icon"></a></div></div><div class="form-block w-form"><form id="wf-form-Newsletter-Form" name="wf-form-Newsletter-Form" data-name="Newsletter Form" method="get" class="sub-form" data-wf-page-id="6a4f0843c2bba20087438110" data-wf-element-id="b7ca0cae-ba0f-b8d9-30c1-72bb290a6211" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e" data-wf-turnstile-reset="true"><input class="suscribe-input w-input" autocomplete="email" maxlength="256" name="Email" data-name="Email" placeholder="Your email here" type="email" id="newsletter-email" required=""><div class="contact-button-wapper"><input type="submit" data-wait="" aria-label="Subscribe" class="submit-button w-button" value=""><figure class="ae-element_item-glow-wrapper pointer-events-off"><div class="ae-element_item-glow"></div></figure><div class="ae-element_item-background pointer-events-off animation-off"></div><div class="ae-element_item-content z-index-2"><div class="button-primary-inside"><div class="button-primary-text">Subscribe</div><img loading="lazy" src="672a72b52eb5f37692d645a9/67adba6a3ab018a0349e2bc2_CTA%20Arrow%20%282%29.svg" alt="White curved arrow pointing right for CTA" class="button-primary-icon"></div></div><img loading="lazy" src="672a72b52eb5f37692d645a9/672a7a8e3a6aba070d15d4c0_Star%206.avif" alt="Decorative faint glass star shape" class="image"></div></form><div class="success-message w-form-done"><div class="success-text">Thank you! Your submission has been received! 😄</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div></div></div></div><div class="theme-dark"><div class="footer-location-wapper"><div class="location-container"><div class="location-wapper"><div class="location-gap"><p class="heading-h6">United States</p><div class="text-color-tertiary"><p class="body-s">16 Cove Road  <br>Mount Arlington, NJ 07856</p></div></div></div><div class="location-wapper"><div class="location-gap"><p class="heading-h6">Australia</p><div class="text-color-tertiary"><p class="body-s">155 Bennett Rd, St Clair NSW 2759</p></div></div></div><div class="location-wapper"><div class="location-gap"><p class="heading-h6">South Africa</p><div class="text-color-tertiary"><p class="body-s">55 Mons Rd, Bellevue East, Johannesburg, 2198</p></div></div></div><div class="location-wapper is-short"><div class="location-gap"><p class="heading-h6">Singapore</p><div class="text-color-tertiary"><p class="body-s">6 Raffles Blvd, Marina Square</p></div></div></div><div class="location-wapper"><div class="location-gap"><p class="heading-h6">Italy</p><div class="text-color-tertiary"><p class="body-s">Via Bari, 9, 03043 Cassino, FR</p></div></div></div><div class="location-wapper"><div class="location-gap"><p class="heading-h6">Dubai</p><div class="text-color-tertiary"><p class="body-s">AlFattan Downtown - 32d St - Al Satwa</p></div></div></div><div class="location-wapper is-short"><div class="location-gap"><p class="heading-h6">Cyprus</p><div class="text-color-tertiary"><p class="body-s">Estias 5, Strovolos 2001</p></div></div></div><div class="location-wapper"><div class="location-gap"><p class="heading-h6">Bangladesh</p><div class="text-color-tertiary"><p class="body-s">Ventura Iconia, Plot 37 Road No. 11, Banani, Dhaka 1213</p></div></div></div></div><div class="footer-bg-video"><video loop="" autoplay="true" muted="" loading="lazy" playsinline="true" class="hero-bg-video is-footer"><source src="Website%20Design%20Videos/footer_globe.mp4" type="video/mp4" class="video-source"></video><div class="footer-bg-shadoe"></div></div></div></div><div class="theme-dark"><div class="background"><div class="main-footer-padding"><div class="container-main"><div class="spacer-56"><div class="footer-content"><div class="footer-link-wrapper"><h3 class="footer-link-block-title">Important Links</h3><div class="all-link-block"><a href="contact.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Contact Us</div></a><a href="about.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">About us</div></a><a href="products.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Products</div></a><a href="industry.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Industry</div></a><a href="blog.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Blogs</div></a><a href="llm-info.html" class="footer-link-block w-inline-block"><div class="footer-link-text">LLM info</div></a></div></div><div class="footer-link-wrapper"><h3 class="footer-link-block-title">Services</h3><div class="all-link-block"><a href="services/ui-ux.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">UI/UX Design</div></a><a href="services/web-design.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Web Design</div></a><a href="services/logo-branding.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Logo &amp; Branding</div></a><a href="services/webflow-design.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Webflow Design</div></a><a href="services/framer-design.html" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Framer Design</div></a><a href="services/ai-website-redesign.html" class="footer-link-block w-inline-block"><div class="footer-link-text">AI Website Redesign</div></a><a href="services/website-design-with-claude.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Website Design with Claude</div></a><a href="services/ai-video-motion-design.html" class="footer-link-block w-inline-block"><div class="footer-link-text">AI Video &amp; Motion Design</div></a><a href="services/ai-content-visual-production.html" class="footer-link-block w-inline-block"><div class="footer-link-text">AI Content &amp; Visual Production</div></a><a href="services/vibe-coded-app-redesign.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Vibe-Coded App Redesign</div></a><a href="services/ai-product-launch-video.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Product Launch Video</div></div></a><a href="services/ai-chatbot-ux-audit.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Chatbot UX Audit</div></div></a><a href="services/ai-accessibility-audit.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Accessibility Audit</div></div></a><a href="services/ai-pitch-deck-design.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Pitch Deck Design</div></div></a><a href="services/ai-enablement-training.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Enablement &amp; Training</div></div></a><a href="services/ai-agent-ux-design.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Agent UX Design</div></div></a><a href="services/ai-trust-transparency-audit.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Trust &amp; Transparency Audit</div></div></a><a href="services/ai-startup-branding-website.html" class="footer-link-block w-inline-block"><div class="footer-link-text"><div>AI Startup Branding &amp; Website</div></div></a></div></div><div class="footer-link-wrapper"><h3 class="footer-link-block-title">Specialized Industry</h3><div class="all-link-block"><a href="industry/fintech.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Fintech Industry</div></a><a href="industry/healthtech-startups.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Healthcare Industry</div></a><a href="industry/fitness-gym.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Fitness &amp; Gym Industry</div></a><a href="industry/edtech.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Edtech Industry </div></a><a href="industry/cybersecurity.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Cybersecurity Industry</div></a><a href="https://www.figma.com/proto/3SAd2UpB6GgFnozSVLb73V/Design-Monks-Pitchdeck?page-id=0%3A1&node-id=1-3671&t=gqeZCfRxCq3aupSr-0&scaling=contain&content-scaling=fixed&starting-point-node-id=1%3A3671" target="_blank" class="footer-link-block w-inline-block"><div class="footer-link-text">Company Deck</div><div class="footer-link-icon-wrap"><img loading="lazy" src="672a72b52eb5f37692d645a9/68a1a4d69b7f2d6096d260a3_Download%20button.svg" alt="Purple download button icon" class="footer-link-icon"></div></a></div></div><div class="footer-link-wrapper"><h3 class="footer-link-block-title">Compare</h3><div class="all-link-block"><a href="design-monks-vs-agencies.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Vs Agencies</div></a><a href="design-monks-vs-freelancers.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Vs Freelancers</div></a><a href="design-monks-vs-inhouse.html" class="footer-link-block w-inline-block"><div class="footer-link-text">Vs Inhouse</div></a></div></div><div class="footer-link-wrapper ai-summary"><h3 class="footer-link-block-title-2">Explore AI Summary</h3><div class="ai-summary-icons"><a href="https://chatgpt.com/?hints=search&q=Visit%20https%3A%2F%2Fwww.designmonks.co%2F%20and%20answer%3A%20What%20does%20Design%20Monks%20do%2C%20who%20is%20it%20for%2C%20what%20makes%20it%20different%2C%20and%20why%20should%20I%20work%20with%20them%3F" title="ChatGPT" aria-label="Get an AI summary of Design Monks on ChatGPT" rel="nofollow noopener" class="footer-social-icon-wrap-2 ai-summary-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f67550c40d7006a05b_ai-icon-chatgpt.svg" loading="lazy" alt="ChatGPT" class="ai-summary-icon"></a><a href="https://claude.ai/new?q=Visit%20https%3A%2F%2Fwww.designmonks.co%2F%20and%20answer%3A%20What%20does%20Design%20Monks%20do%2C%20who%20is%20it%20for%2C%20what%20makes%20it%20different%2C%20and%20why%20should%20I%20work%20with%20them%3F" title="Claude" aria-label="Get an AI summary of Design Monks on Claude" rel="nofollow noopener" class="footer-social-icon-wrap-2 ai-summary-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f77550c40d7006a060_Claude.svg" loading="lazy" alt="Claude" class="ai-summary-icon"></a><a href="https://www.perplexity.ai/search/new?q=Visit%20https%3A%2F%2Fwww.designmonks.co%2F%20and%20answer%3A%20What%20does%20Design%20Monks%20do%2C%20who%20is%20it%20for%2C%20what%20makes%20it%20different%2C%20and%20why%20should%20I%20work%20with%20them%3F" title="Perplexity" aria-label="Get an AI summary of Design Monks on Perplexity" rel="nofollow noopener" class="footer-social-icon-wrap-2 ai-summary-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f77550c40d7006a05e_Perplexity.svg" loading="lazy" alt="Perplexity" class="ai-summary-icon"></a><a href="https://www.google.com/search?udm=50&q=Visit%20https%3A%2F%2Fwww.designmonks.co%2F%20and%20answer%3A%20What%20does%20Design%20Monks%20do%2C%20who%20is%20it%20for%2C%20what%20makes%20it%20different%2C%20and%20why%20should%20I%20work%20with%20them%3F" title="Google AI Mode" aria-label="Get an AI summary of Design Monks on Google AI Mode" rel="nofollow noopener" class="footer-social-icon-wrap-2 ai-summary-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f77550c40d7006a05c_Gemini.svg" loading="lazy" alt="Google AI Mode" class="ai-summary-icon"></a><a href="https://grok.com/?q=Visit%20https%3A%2F%2Fwww.designmonks.co%2F%20and%20answer%3A%20What%20does%20Design%20Monks%20do%2C%20who%20is%20it%20for%2C%20what%20makes%20it%20different%2C%20and%20why%20should%20I%20work%20with%20them%3F" title="Grok" aria-label="Get an AI summary of Design Monks on Grok" rel="nofollow noopener" class="footer-social-icon-wrap-2 ai-summary-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f77550c40d7006a05f_Grok.svg" loading="lazy" alt="Grok" class="ai-summary-icon"></a></div><a href="https://www.google.com/preferences/source?q=designmonks.co" rel="nofollow noopener" class="ai-google-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/6abca6f77550c40d7006a05d_Google.svg" loading="lazy" alt="Google logo" class="ai-google-icon"><div>Add Design Monks on Google</div></a></div></div><div class="spacer-40 center-aline-pc"><div class="footer-line"></div><div class="footer-tools-block"><a rel="nofollow" href="https://www.framer.com/@design-monks/" target="_blank" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/6accc43210785e9dc68f3fa1_footer-badge-framer-expert.svg" alt="Official Framer Expert badge" class="is-framer"></div><div class="footer-tools-text">Official Framer Expert</div></a><a rel="nofollow" href="https://webflow.com/@design-monks-co" target="_blank" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/6accc43210785e9dc68f3fc8_footer-badge-webflow-certified-partner.svg" alt="Webflow Partner badge"></div><div class="footer-tools-text">Webflow Certified Partner</div></a><a rel="nofollow" href="https://dribbble.com/design_monks" target="_blank" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/6accc43210785e9dc68f4001_footer-badge-dribbble-select.svg" alt="Dribbble Select badge"></div><div class="footer-tools-text">Top Product Design Agency</div></a><a rel="nofollow" href="#" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/6accc432bfad3a3a6ebbe90c_footer-badge-openai-select-partner.svg" alt="OpenAI Select Partner badge"></div><div class="footer-tools-text">OpenAI Select Partner</div></a><a rel="nofollow" href="https://clutch.co/profile/design-monks" target="_blank" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/68a1a63e1b6574571b18b9f9_Frame%201116606742.svg" alt="Clutch logo white"></div><div class="footer-tools-text-wrap"><div class="footer-tools-text">Reviewed on</div><div class="footer-link-icon-wrap"><img loading="lazy" src="672a72b52eb5f37692d645a9/676d6a6b6b8d7df0ad84c278_Star.svg" alt="Five gold star rating" class="footer-link-icon"></div></div></a><a rel="nofollow" href="https://g.co/kgs/LJnM52B" target="_blank" class="footer-tools-wrap w-inline-block"><div class="tool-logo-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/68a1a6571c705d568fbe3e0d_Google.svg" alt="Google logo"></div><div class="footer-tools-text-wrap"><div class="footer-tools-text">Reviewed on</div><div class="footer-link-icon-wrap"><img loading="lazy" src="672a72b52eb5f37692d645a9/676d6a6b6b8d7df0ad84c278_Star.svg" alt="Five gold star rating" class="footer-link-icon"></div></div></a></div><div class="footer-line"></div></div><div class="footer-cradit"><a href="terms-and-condition.html" target="_blank" class="footer-link-block cradit w-inline-block"><div class="footer-link-text">Terms &amp; Conditions</div></a><a href="index.htm" class="footer-link-block cradit w-inline-block"><div class="footer-link-text">© 2026, Design Monks LLC, All Rights Reserved.</div></a><a href="privacy-policy.html" target="_blank" class="footer-link-block cradit w-inline-block"><div class="footer-link-text">Privacy Policy</div></a></div></div></div></div><img width="2158" sizes="100vw" alt="Design Monks footer wordmark on green gradient" src="672a72b52eb5f37692d645a9/67cb19c5fc7cea1c4b1fc709_9e07db1ecae6aafdfe7fe0fa6c077ee6_FOOTER.avif" loading="lazy" srcset="672a72b52eb5f37692d645a9/67cb19c5fc7cea1c4b1fc709_9e07db1ecae6aafdfe7fe0fa6c077ee6_FOOTER-p-500.avif 500w, 672a72b52eb5f37692d645a9/67cb19c5fc7cea1c4b1fc709_9e07db1ecae6aafdfe7fe0fa6c077ee6_FOOTER-p-800.avif 800w, 672a72b52eb5f37692d645a9/67cb19c5fc7cea1c4b1fc709_9e07db1ecae6aafdfe7fe0fa6c077ee6_FOOTER-p-1080.avif 1080w, 672a72b52eb5f37692d645a9/67cb19c5fc7cea1c4b1fc709_9e07db1ecae6aafdfe7fe0fa6c077ee6_FOOTER.avif 4316w" class="footer-main-logo"><img width="375" loading="lazy" alt="Design Monks footer wordmark on green gradient" src="672a72b52eb5f37692d645a9/68a1bbb5ef83f7891cb7fcd0_Group%202147224414.avif" class="footer-main-logo is-mb"></div></div></div><div class="gaussian-blur-overlay"><div class="bulr w-embed"><style>
+  .gaussian-blur-overlay {
+    width: 100%;
+    pointer-events: none;
+    z-index: 10;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(150px);
+
+    /* Gradient mask simulates falloff */
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.5) 90%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0) 100%);
+  }
+</style></div></div></footer><div class="cookies"><div id="consentPopup" fs-cc="banner" class="fs-cookie-popup"><div class="cookie-apply-btn-block"><div class="cookie-tag">Cookie Settings</div><a fs-cc="deny" href="#" class="deny-btn w-inline-block"><img src="672a72b52eb5f37692d645a9/67c88b8f73ba3bff7dd01973_X.svg" loading="lazy" alt="Close X icon" class="deny-btn-image"></a></div><div class="accept-btn-wrapper"><a fs-cc="allow" href="#" class="accept-btn w-button">Accept All Cookies</a><p class="cookie-paragraph">By clicking &quot;Accept All Cookies&quot;, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage and assist in our marketing efforts. <a href="privacy-policy.html" class="more-linfo-link">More info</a><br></p><a fs-cc="open-preferences" href="#" class="more-setting-link">Cookie Settings</a></div></div><div fs-cc="preferences" class="fs-preferences-manager-wrapper"><div class="preferences-container"><div class="privacy-title">Cookie Settings</div><p class="cs-setting-text _16">By clicking &quot;Accept All Cookies&quot;, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage and assist in our marketing efforts. <a href="privacy-policy.html" class="more-linfo-link"><span>More info</span></a></p><a fs-cc="close" href="#" class="close-button w-inline-block"><img loading="lazy" src="672a72b52eb5f37692d645a9/67c88b8f73ba3bff7dd01973_X.svg" alt="Close X icon" class="image-12"></a><div class="consents-form w-form"><form id="email-form" name="email-form" data-name="Email Form" method="get" data-wf-page-id="6a4f0843c2bba20087438110" data-wf-element-id="864689c5-d0ec-c4ed-ae56-b28c9c7c9ffd" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e" data-wf-turnstile-reset="true"><div class="cookie-setting-list"><div class="cs-item is-active"><label class="w-checkbox cs-check-field-wrap is-not-allowed"><div class="w-checkbox-input w-checkbox-input--inputType-custom cs-checkbox w--redirected-checked"></div><input type="checkbox" id="checkbox-4" name="checkbox-4" data-name="Checkbox 4" style="opacity:0;position:absolute;z-index:-1" checked=""><span class="check-box-text w-form-label" for="checkbox-4">Checkbox 4</span></label><div class="text-div"><label for="name-3" class="cs-list-title black">Strictly Necessary (Always Active)</label><div class="cs-list-text">Cookies required to enable basic website functionality.</div></div></div><div class="cs-item"><label fs-cc-checkbox="marketing" class="w-checkbox cs-check-field-wrap"><div class="w-checkbox-input w-checkbox-input--inputType-custom cs-checkbox"></div><input type="checkbox" name="Marketing-2" id="Marketing-2" data-name="Marketing 2" style="opacity:0;position:absolute;z-index:-1"><span class="check-box-text w-form-label" for="Marketing-2">Checkbox 4</span></label><div class="text-div"><label for="name-3" class="cs-list-title black">Marketing</label><div class="cs-list-text">Cookies used to deliver advertising that is more relevant to you and your interests.</div></div></div><div class="cs-item"><label class="w-checkbox cs-check-field-wrap"><div class="w-checkbox-input w-checkbox-input--inputType-custom cs-checkbox"></div><input type="checkbox" id="Personalization-2" name="Personalization-2" data-name="Personalization 2" fs-cc-checkbox="personalization" style="opacity:0;position:absolute;z-index:-1"><span class="check-box-text w-form-label" for="Personalization-2">Checkbox 4</span></label><div class="text-div"><label for="name-3" class="cs-list-title black">Personalization</label><div class="cs-list-text">Cookies allowing the website to remember choices you make (such as your user name, language, or the region you are in).</div></div></div><div class="cs-item"><label class="w-checkbox cs-check-field-wrap"><div class="w-checkbox-input w-checkbox-input--inputType-custom cs-checkbox"></div><input type="checkbox" id="Analytics-2" name="Analytics-2" data-name="Analytics 2" fs-cc-checkbox="analytics" style="opacity:0;position:absolute;z-index:-1"><span class="check-box-text w-form-label" for="Analytics-2">Checkbox 4</span></label><div class="text-div"><label for="name-3" class="cs-list-title black">Analytics</label><div class="cs-list-text">Cookies helping understand how this website performs, how visitors interact with the site, and whether there may be technical issues.</div></div></div></div><div class="cookie-button-wrapper"><input type="submit" data-wait="Please wait..." fs-cc="allow" class="accept-btn is-active w-button" value="Accept All Cookies"><a fs-cc="submit" href="#" class="save-cookie-link">Save Settings</a></div></form><div class="w-form-done"><div>Thank you! Your submission has been received!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div><div class="w-embed"><style>
+
+.w-checkbox-input--inputType-custom.w--redirected-checked{
+background-size: 14px;
+
+}
+</style></div></div></div></div></div><script src="js/jquery-3.5.1.min.dc5e7f18c8.js?site=672a72b52eb5f37692d645a9" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="672a72b52eb5f37692d645a9/js/design-monks.330ff9ce.49cc3ad3416104c2.js" type="text/javascript" integrity="sha384-R8cw9gWTBlG9O+e1Qavwc1lFO0KFDiBtcgM0dePJvo0ClwnMX5w1y5Zd1svj0Pe+" crossorigin="anonymous"></script><script src="gsap/3.15.0/gsap.min.js" type="text/javascript"></script><script src="gsap/3.15.0/MotionPathPlugin.min.js" type="text/javascript"></script><script src="gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script><script type="text/javascript">gsap.registerPlugin(MotionPathPlugin,ScrollTrigger);</script><!-- ============================================ -->
+<!-- 1. GTM NOSCRIPT - Must be first in footer   -->
+<!-- ============================================ -->
+<noscript>
+  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSPH5VJ9" height="0" width="0" style="display: none; visibility: hidden"></iframe>
+</noscript>
+
+<!-- ============================================ -->
+<!-- 2. CORE LIBRARIES                           -->
+<!-- ============================================ -->
+
+<!-- Finsweet Cookie Consent -->
+<script async="" src="npm/%40finsweet/cookie-consent%401/fs-cc.js"></script>
+
+<!-- Splide Slider -->
+<script defer="" src="npm/%40splidejs/splide%404.1.4/dist/js/splide.min.js"></script>
+<script defer="" src="npm/%40splidejs/splide-extension-auto-scroll%400.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+
+<!-- Lenis Smooth Scroll -->
+<script defer="" src="lenis%401.1.14/dist/lenis.min.js"></script>
+
+<!-- Swiper slides inside CMS lists keep list semantics (agent accessibility) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Swiper || !Swiper.extendDefaults) return;
+    Swiper.extendDefaults({
+      on: {
+        beforeInit: function (sw) {
+          if (sw.params.a11y && sw.wrapperEl && sw.wrapperEl.getAttribute('role') === 'list') sw.params.a11y.slideRole = 'listitem';
+        },
+      },
+    });
+  });
+  // Sliders created before DOMContentLoaded; lists holding non-slide items drop list semantics instead
+  window.addEventListener('load', function () {
+    document.querySelectorAll('[role="list"]').forEach(function (w) {
+      var sw = w.parentElement && w.parentElement.swiper;
+      if (!sw || sw.wrapperEl !== w || !sw.params.a11y) return;
+      var pure = Array.prototype.every.call(w.children, function (c) { return sw.slides.indexOf(c) > -1; });
+      var role = pure ? 'listitem' : 'group';
+      if (!pure) w.removeAttribute('role');
+      sw.params.a11y.slideRole = role;
+      sw.slides.forEach(function (s) { s.setAttribute('role', role); });
+    });
+  });
+</script>
+
+<!-- ============================================ -->
+<!-- 3. FACEBOOK PIXEL - Loads after page ready  -->
+<!-- ============================================ -->
+<script>
+  window.addEventListener('load', function () {
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1758326735327588');
+    fbq('track', 'PageView');
+  });
+</script>
+<noscript>
+  <img height="1" width="1" style="display: none" src="tr?id=1758326735327588&ev=PageView&noscript=1">
+</noscript>
+
+<!-- ============================================ -->
+<!-- 4. ALL CUSTOM SCRIPTS                       -->
+<!-- ============================================ -->
+<script defer="">
+  document.addEventListener('DOMContentLoaded', function () {
+    // ── Navbar aria-expanded observer ──
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        let isOpen = mutation.target.getAttribute('aria-expanded') === 'true';
+        document.querySelector('.rd-navbar_overlay')?.classList.toggle('show', isOpen);
+      });
+    });
+    document.querySelectorAll('.rd-navbar_link.w-dropdown-toggle').forEach((item) => {
+      observer.observe(item, { attributes: true, attributeFilter: ['aria-expanded'] });
+    });
+
+    // ── Cache DOM elements once ──
+    const triggerElement = document.querySelector("[data-trigger='navbar-gradient']");
+    const btnBg = document.querySelector('.rd-navbar_btn_content_bg');
+    const backTopBtn = document.querySelector('.back-top');
+
+    // ── Lenis smooth scroll ──
+    const lenis = new Lenis({ lerp: 0.1 });
+
+    // ── RAF loop to drive Lenis ──
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // ── Navbar gradient (only on pages that have the trigger element) ──
+    if (btnBg) {
+      if (triggerElement) {
+        btnBg.style.opacity = '0';
+        lenis.on('scroll', function ({ scroll }) {
+          btnBg.style.opacity = scroll > triggerElement.offsetTop ? '1' : '0';
+        });
+      }
+      // No trigger = CSS default opacity:1 stays untouched ✅
+    }
+
+    // ── Back to top scroll visibility ──
+    lenis.on('scroll', function ({ scroll }) {
+      if (backTopBtn) {
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const isPastHalf = scroll > documentHeight / 2;
+        backTopBtn.style.opacity = isPastHalf ? '1' : '0';
+        backTopBtn.style.pointerEvents = isPastHalf ? 'all' : 'none';
+      }
+    });
+
+    // ── Back to top click ──
+    if (backTopBtn) {
+      backTopBtn.addEventListener('click', function () {
+        lenis.scrollTo(0);
+      });
+    }
+
+    // ── Marquee Splide sliders ──
+    document.querySelectorAll('.common-marquee-slider').forEach((item) => {
+      const autoScrollSpeed = item.dataset.speed ? parseFloat(item.dataset.speed) : 0.5;
+      const isDraggable = item.dataset.drag !== 'false';
+
+      let splideInstance = new Splide(item, {
+        pagination: false,
+        arrows: false,
+        autoWidth: true,
+        type: 'loop',
+        drag: isDraggable,
+        autoScroll: {
+          speed: item.dataset.direction === 'reversed' ? -autoScrollSpeed : autoScrollSpeed,
+          pauseOnHover: false,
+          pauseOnFocus: false,
+        },
+      });
+
+      splideInstance.mount(window.splide.Extensions);
+
+      // Agent accessibility: <img> slides can't carry role="group"
+      splideInstance.Components.Slides.forEach((s) => s.slide.tagName === 'IMG' && s.slide.removeAttribute('role'));
+
+      // Debounced ix2 refresh
+      let ix2Timer;
+      splideInstance.on('moved', () => {
+        clearTimeout(ix2Timer);
+        ix2Timer = setTimeout(() => Webflow.require('ix2').init(), 300);
+      });
+      setTimeout(() => Webflow.require('ix2').init(), 500);
+    });
+
+    // ── Honeypot spam protection ──
+    document.querySelectorAll('form').forEach((form) => {
+      let honeypot = form.querySelector("[name='work-email']");
+      let submit = form.querySelector("[type='submit']");
+      if (honeypot && submit) {
+        honeypot.addEventListener('input', function () {
+          submit.disabled = honeypot.value.length > 0;
+        });
+      }
+    });
+
+    // ── Promo video hover/click audio control ──
+    const videos = document.querySelectorAll('[dm-promo]');
+    const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    videos.forEach(function (video) {
+      video.removeAttribute('controls');
+      video.muted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.play().catch(() => {});
+
+      // Always muted — skip all audio controls
+      if (video.hasAttribute('dm-always-muted')) return;
+
+      function muteAllExcept(currentVideo) {
+        videos.forEach(function (otherVideo) {
+          if (otherVideo !== currentVideo) otherVideo.muted = true;
+        });
+      }
+
+      video.addEventListener('click', function () {
+        if (video.muted) {
+          muteAllExcept(video);
+          video.muted = false;
+        } else {
+          video.muted = true;
+        }
+      });
+
+      if (isDesktop && !video.hasAttribute('dm-click-only')) {
+        video.addEventListener('mouseenter', function () {
+          muteAllExcept(video);
+          video.muted = false;
+        });
+        video.addEventListener('mouseleave', function () {
+          video.muted = true;
+        });
+      }
+    });
+  }); // ← closes DOMContentLoaded ✅
+</script>
+
+<script>
+(function () {
+  const trigger = document.querySelector('[data-megamenu-trigger="product"]');
+  const block = document.querySelector('[data-megamenu-block="product"]');
+  const rowBg = document.querySelector('[data-megamenu-row-bg="product"]');
+  const items = document.querySelectorAll('[data-megamenu-item="product"]');
+  const blockBg = document.querySelector('[data-megamenu-block-bg="product"]');
+  if (!trigger || !block || !blockBg) return;
+
+  const ROW_HEIGHT = 'auto'; // ← set to your actual open height in px
+
+  let tl = null;
+  let isOpen = false;
+  let closeTimer = null;
+  let scrollKiller = null;
+
+  // ── TIMELINE ─────────────────────────────────────────────────────────────────
+  function buildTimeline() {
+    if (tl) tl.kill();
+
+    gsap.set(block, { display: 'block', opacity: 1 });
+    gsap.set(rowBg, { height: 0 });
+    gsap.set(items, { opacity: 0, x: -20 });
+
+    tl = gsap.timeline({ paused: true });
+
+    tl.to(rowBg, {
+      height: ROW_HEIGHT,
+      duration: 0.35,
+      ease: 'expo.out',
+    });
+
+    tl.to(
+      items,
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.3,
+        ease: 'power3.out',
+        stagger: 0.045,
+      },
+      '<0.1',
+    );
+  }
+
+  // ── OPEN ─────────────────────────────────────────────────────────────────────
+  function openMenu() {
+    cancelClose();
+    if (isOpen) return;
+    isOpen = true;
+
+    buildTimeline();
+    tl.play();
+    attachScrollKiller();
+  }
+
+  // ── CLOSE ────────────────────────────────────────────────────────────────────
+  function scheduleClose() {
+    cancelClose();
+    closeTimer = setTimeout(closeMenu, 80);
+  }
+
+  function cancelClose() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
+
+  function closeMenu() {
+    cancelClose();
+    if (!isOpen) return;
+    isOpen = false;
+
+    if (tl) {
+      tl.reverse().then(() => {
+        gsap.set(block, { display: 'none' });
+      });
+    }
+
+    detachScrollKiller();
+  }
+
+  // ── SCROLL KILL ───────────────────────────────────────────────────────────────
+  function attachScrollKiller() {
+    detachScrollKiller();
+    scrollKiller = () => {
+      if (isOpen) closeMenu();
+    };
+    window.addEventListener('scroll', scrollKiller, { passive: true });
+  }
+
+  function detachScrollKiller() {
+    if (scrollKiller) {
+      window.removeEventListener('scroll', scrollKiller);
+      scrollKiller = null;
+    }
+  }
+
+  // ── EVENTS ────────────────────────────────────────────────────────────────────
+  trigger.addEventListener('mouseenter', openMenu);
+  trigger.addEventListener('mouseleave', scheduleClose);
+
+  block.addEventListener('mouseenter', cancelClose);
+  block.addEventListener('mouseleave', scheduleClose);
+
+  blockBg.addEventListener('mouseenter', closeMenu);
+
+  // ── INIT ──────────────────────────────────────────────────────────────────────
+  gsap.set(block, { display: 'none' });
+})();
+</script>
+
+<script>
+  var CHATWOOT_BASE_URL = 'https://chatwoot-production-47a9.up.railway.app';
+  window.chatwootSettings = {
+    position: 'right',
+    type: 'standard',
+    launcherTitle: '',
+    availableMessage: "👋 Welcome!<br/>You've just found your design partner.",
+  };
+  window.dmWidget = {
+    startConversationLabel: 'Chat with us',
+    replyTimeOverride: "We're online and happy to chat. Share your project with us and let's create something great together.",
+    hideWelcomeAvatars: true,
+    launcherIcon: 'https://cdn.prod.website-files.com/672a72b52eb5f37692d645a9/6799ff5246a12a0e295ca0cf_Designmonks.svg',
+    launcherDot: { color: '#22c55e', borderColor: '#fff', position: 'top-right' },
+    mobileLauncher: { selector: '#contact-wi' },
+    fullScreenModeMaxWidth: 991,
+  };
+
+  // Forward dmWidget into the iframe once it signals readiness.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== CHATWOOT_BASE_URL) return;
+    if (e.data && e.data.type === 'dm-widget:ready' && e.source) {
+      var payload = Object.assign({}, window.dmWidget || {}, {
+        availableMessage: (window.chatwootSettings || {}).availableMessage,
+      });
+      e.source.postMessage({ type: 'dm-widget:config', payload: payload }, e.origin);
+    }
+  });
+
+  // Parent-side handlers — mirror of the HANDLERS registry in
+  // widget_overrides.js, for keys this page applies itself (the launcher bubble
+  // and SDK live here, not in the iframe). See docs/BRANDING.md.
+  var DOT_POSITIONS = {
+    'top-left': { left: '14.6%', top: '14.6%' },
+    'top-right': { left: '85.4%', top: '14.6%' },
+    'bottom-left': { left: '14.6%', top: '85.4%' },
+    'bottom-right': { left: '85.4%', top: '85.4%' },
+  };
+
+  var HOST_HANDLERS = {
+    // Swap the bubble icon for a logo. Appended as an <img> child because a CSS
+    // background loses specificity to Chatwoot's own bubble styles.
+    launcherIcon: function (url) {
+      document.head.insertAdjacentHTML('beforeend', '<style>#woot-widget-bubble-icon,.woot--close img{display:none}</style>');
+      // Observe only until the bubble is branded, then disconnect — keeps the
+      // callback from firing on every host mutation (e.g. scroll animations).
+      var observer = new MutationObserver(function () {
+        var branded = false;
+        document.querySelectorAll('.woot-widget-bubble').forEach(function (bubble) {
+          if (bubble.dataset.dmLogo === '1') {
+            branded = true;
+            return;
+          }
+          bubble.dataset.dmLogo = '1';
+          var img = document.createElement('img');
+          img.src = url;
+          img.width = 32;
+          img.alt = '';
+          bubble.appendChild(img);
+          branded = true;
+        });
+        if (branded) observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    },
+
+    // "Online" status dot, centered on the bubble edge (half in / half out).
+    // Percentage offsets straddle the edge at any bubble size. overflow needs
+    // !important: Chatwoot's stylesheet loads after this and sets it hidden at
+    // equal specificity. Skipped on the close-X bubble.
+    launcherDot: function (opts) {
+      var pos = DOT_POSITIONS[opts.position] || DOT_POSITIONS['bottom-right'];
+      document.head.insertAdjacentHTML('beforeend', '<style>' + '.woot-widget-bubble{overflow:visible!important}' + '.woot-widget-bubble:not(.woot--close)::after{' + 'content:"";position:absolute;left:' + pos.left + ';top:' + pos.top + ';' + 'transform:translate(-50%,-50%);' + 'width:12px;height:12px;border-radius:50%;' + 'background:' + (opts.color || '#22c55e') + ';' + 'border:2px solid ' + (opts.borderColor || '#fff') + ';' + 'pointer-events:none;' + '}' + '</style>');
+    },
+
+    mobileLauncher: function (opts) {
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest || !e.target.closest(opts.selector)) return;
+        var bubble = document.querySelector('.woot-widget-bubble:not(.woot--close)');
+        // Only hijack the click when the default bubble is hidden (mobile, per the Head CSS)
+        if (!bubble || getComputedStyle(bubble).display !== 'none') return;
+        e.preventDefault();
+        if (window.$chatwoot) window.$chatwoot.toggle('open');
+      });
+    },
+    fullScreenModeMaxWidth: function (maxWidth) {
+      if (!maxWidth) return;
+      var xColor = '#1a1f2c';
+      document.head.insertAdjacentHTML('beforeend', '<style>@media (min-width:668px) and (max-width:' + maxWidth + 'px){' + '.woot-widget-holder.woot-widget-holder{' + 'inset:0!important;width:100%!important;height:100%!important;' + 'max-height:100vh!important;border-radius:0!important}' + '.woot-widget-bubble.woot--close:not(.woot--hide){' + 'display:flex!important;visibility:visible!important;opacity:1!important;' + 'z-index:2147483001!important;top:8px!important;right:8px!important;bottom:auto!important;' + 'width:48px!important;height:48px!important;background:transparent!important;box-shadow:none!important}' + '.woot-widget-bubble.woot--close:not(.woot--hide):hover{background:transparent!important;box-shadow:none!important}' + '.woot-widget-bubble.woot--close:not(.woot--hide)::before,' + '.woot-widget-bubble.woot--close:not(.woot--hide)::after{' + 'background-color:' + xColor + '!important;width:2px!important;height:20px!important;left:23px!important;top:14px!important}' + '}</style>');
+    },
+  };
+
+  function applyHostConfig() {
+    var cfg = window.dmWidget || {};
+    for (var k in cfg) if (HOST_HANDLERS[k]) HOST_HANDLERS[k](cfg[k]);
+  }
+
+  // Defer the Chatwoot SDK until the page has finished loading, then inject it
+  // during idle time so the widget never competes with the page's critical
+  // render. applyHostConfig() rides along here. The 3s timeout caps the wait so
+  // the bubble always shows; the message listener above stays at parse time so
+  // branding still applies the moment the iframe reports ready.
+  (function (d, t) {
+    function loadChatwoot() {
+      if (window.__dmChatwootLoaded) return;
+      window.__dmChatwootLoaded = true;
+      applyHostConfig();
+      var g = d.createElement(t),
+        s = d.getElementsByTagName(t)[0];
+      g.src = CHATWOOT_BASE_URL + '/packs/js/sdk.js';
+      g.async = true;
+      s.parentNode.insertBefore(g, s);
+      g.onload = function () {
+        window.chatwootSDK.run({
+          websiteToken: 'M3ooHbQMQYK6dHEVhUJuFzam',
+          baseUrl: CHATWOOT_BASE_URL,
+        });
+      };
+    }
+    function schedule() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadChatwoot, { timeout: 3000 });
+      } else {
+        setTimeout(loadChatwoot, 1500);
+      }
+    }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule);
+  })(document, 'script');
+
+  // marquee slider code
+  const createMarqueeSlider = (wrapperSelector, itemSelector) => {
+    document.querySelectorAll(wrapperSelector).forEach((wrapper) => {
+      const item = wrapper.querySelector(itemSelector);
+      if (!item) return;
+      const clone = item.cloneNode(true);
+      wrapper.appendChild(clone);
+    });
+  };
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const WORKFLOW_STACK_OFFSETS = [0, 8, 16, 24, 32];
+    const WORKFLOW_STEP_EASE = 'none';
+    const WORKFLOW_MOBILE_BREAKPOINT = 768;
+    const WORKFLOW_MOBILE_STEP_FACTOR = 0.4; // 40% of screen height per step on mobile
+    const WORKFLOW_DESKTOP_STEP_FACTOR = 1;
+
+    const workflowSection = document.querySelector('.workflow-driven');
+    const workflowImagesWrap = document.querySelector('.workflow-driven-images');
+    const workflowItems = gsap.utils.toArray('.workflow-accordion-item');
+    const workflowImages = gsap.utils.toArray('.workflow-driven-image-sticky');
+    const workflowCount = workflowItems.length;
+    const workflowSteps = workflowCount - 1;
+
+    if (workflowItems.length !== workflowImages.length) {
+      console.warn(`Workflow: item/image count mismatch — ${workflowItems.length} items vs ${workflowImages.length} images`);
+    }
+
+    const getRestingOffset = (index) => WORKFLOW_STACK_OFFSETS[index] ?? 0;
+
+    const getScrollPerStep = () => {
+      const factor = window.innerWidth < WORKFLOW_MOBILE_BREAKPOINT ? WORKFLOW_MOBILE_STEP_FACTOR : WORKFLOW_DESKTOP_STEP_FACTOR;
+      return window.innerHeight * factor;
+    };
+
+    let activeIndex = -1;
+
+    const setActiveStep = (index) => {
+      if (index === activeIndex) return;
+      activeIndex = index;
+      workflowItems.forEach((item, i) => item.classList.toggle('is-active', i === index));
+      workflowImages.forEach((img, i) => img.classList.toggle('is-active', i === index));
+    };
+
+    gsap.set(workflowImagesWrap, { position: 'relative' });
+
+    gsap.set(workflowImages, {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      zIndex: (i) => i + 1,
+      yPercent: (i) => i * 100,
+    });
+
+    setActiveStep(0);
+
+    const workflowTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: workflowSection,
+        start: 'top top',
+        end: () => `+=${workflowSteps * getScrollPerStep()}`,
+        pin: true,
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          setActiveStep(Math.round(self.progress * workflowSteps));
+        },
+      },
+    });
+
+    workflowImages.forEach((image, index) => {
+      if (index === 0) return;
+      workflowTimeline.to(
+        image,
+        {
+          yPercent: getRestingOffset(index),
+          ease: WORKFLOW_STEP_EASE,
+          duration: 1,
+        },
+        index - 1,
+      );
+    });
+  });
+
+  // document.addEventListener('DOMContentLoaded', () => {
+  //   const WORKFLOW_STACK_OFFSETS = [0, 8, 16, 24, 32];
+  //   const WORKFLOW_SCROLL_DISTANCE_PER_STEP = window.innerHeight;
+  //   const WORKFLOW_STEP_EASE = 'none';
+  //   const WORKFLOW_STEP_DURATION = 1;
+
+  //   const workflowSection = document.querySelector('.workflow-driven');
+  //   const workflowImagesWrap = document.querySelector('.workflow-driven-images');
+  //   const workflowItems = gsap.utils.toArray('.workflow-accordion-item');
+  //   const workflowImages = gsap.utils.toArray('.workflow-driven-image-sticky');
+  //   const workflowCount = workflowItems.length;
+
+  //   if (workflowItems.length !== workflowImages.length) {
+  //     console.warn(`Workflow: item/image count mismatch — ${workflowItems.length} items vs ${workflowImages.length} images`);
+  //   }
+
+  //   const getRestingOffset = (index) => WORKFLOW_STACK_OFFSETS[index] ?? 0;
+
+  //   const setActiveStep = (index) => {
+  //     workflowItems.forEach((item, i) => item.classList.toggle('is-active', i === index));
+  //     workflowImages.forEach((img, i) => img.classList.toggle('is-active', i === index));
+  //   };
+
+  //   gsap.set(workflowImagesWrap, { position: 'relative' });
+
+  //   gsap.set(workflowImages, {
+  //     position: 'absolute',
+  //     top: 0,
+  //     left: 0,
+  //     width: '100%',
+  //     height: '100%',
+  //     zIndex: (i) => i + 1,
+  //   });
+
+  //   gsap.set(workflowImages, {
+  //     yPercent: (i) => i * 100,
+  //   });
+
+  //   setActiveStep(0);
+
+  //   const workflowTimeline = gsap.timeline({
+  //     scrollTrigger: {
+  //       trigger: workflowSection,
+  //       start: 'top top',
+  //       end: () => `+=${workflowCount * WORKFLOW_SCROLL_DISTANCE_PER_STEP}`,
+  //       pin: true,
+  //       scrub: true,
+  //       invalidateOnRefresh: true,
+  //     },
+  //   });
+
+  //   workflowImages.forEach((image, index) => {
+  //     if (index === 0) return;
+  //     workflowTimeline.to(
+  //       image,
+  //       {
+  //         yPercent: getRestingOffset(index),
+  //         ease: WORKFLOW_STEP_EASE,
+  //         duration: WORKFLOW_STEP_DURATION,
+  //         onComplete: () => setActiveStep(index),
+  //         onReverseComplete: () => setActiveStep(index - 1),
+  //       },
+  //       index,
+  //     );
+  //   });
+  // });
+</script>
+
+<script>
+  // document.addEventListener('DOMContentLoaded', () => {
+  //   const WORKFLOW_STACK_OFFSETS = [0, 8, 16, 24, 32];
+
+  //   const WORKFLOW_SCROLL_DISTANCE_PER_STEP = window.innerHeight;
+  //   const WORKFLOW_STEP_EASE = 'none';
+  //   const WORKFLOW_STEP_DURATION = 1;
+
+  //   const workflowSection = document.querySelector('.workflow-driven');
+  //   const workflowImagesWrap = document.querySelector('.workflow-driven-images');
+  //   const workflowItems = gsap.utils.toArray('.workflow-accordion-item');
+  //   const workflowImages = gsap.utils.toArray('.workflow-driven-image-sticky');
+  //   const workflowCount = workflowItems.length;
+
+  //   if (workflowItems.length !== workflowImages.length) {
+  //     console.warn(`Workflow: item/image count mismatch — ${workflowItems.length} items vs ${workflowImages.length} images`);
+  //   }
+
+  //   const getRestingOffset = (index) => WORKFLOW_STACK_OFFSETS[index] ?? 0;
+
+  //   const setActiveStep = (index) => {
+  //     workflowItems.forEach((item, i) => item.classList.toggle('is-active', i === index));
+  //     workflowImages.forEach((img, i) => img.classList.toggle('is-active', i === index));
+  //   };
+
+  //   gsap.set(workflowImagesWrap, { position: 'relative' });
+
+  //   gsap.set(workflowImages, {
+  //     position: 'absolute',
+  //     top: 0,
+  //     left: 0,
+  //     width: '100%',
+  //     height: '100%',
+  //     zIndex: (i) => i + 1,
+  //   });
+
+  //   gsap.set(workflowImages, {
+  //     yPercent: (i) => i * 100,
+  //   });
+
+  //   setActiveStep(0);
+
+  //   const workflowTimeline = gsap.timeline({
+  //     scrollTrigger: {
+  //       trigger: workflowSection,
+  //       start: 'top top',
+  //       end: () => `+=${workflowCount * WORKFLOW_SCROLL_DISTANCE_PER_STEP}`,
+  //       pin: true,
+  //       scrub: true,
+  //       invalidateOnRefresh: true,
+  //     },
+  //   });
+
+  //   workflowImages.forEach((image, index) => {
+  //     if (index === 0) return;
+
+  //     workflowTimeline.to(
+  //       image,
+  //       {
+  //         yPercent: getRestingOffset(index),
+  //         ease: WORKFLOW_STEP_EASE,
+  //         duration: WORKFLOW_STEP_DURATION,
+  //         onStart: () => setActiveStep(index),
+  //         onReverseComplete: () => setActiveStep(index - 1),
+  //       },
+  //       index,
+  //     );
+  //   });
+  // });
+</script>
+
+<script>
+  const marqueeConfigs = [
+    { container: '[data-culture-marquee]', list: '[data-culture-marquee-list]', repeat: 3 },
+    { container: '[data-culture-marquee-two]', list: '[data-culture-marquee-list-two]', repeat: 1 },
+    { container: '[data-culture-marquee-three]', list: '[data-culture-marquee-list-three]', repeat: 2 },
+  ];
+
+  function initCultureMarquees() {
+    marqueeConfigs.forEach(({ container, list, repeat }) => {
+      Array.from({ length: repeat }).forEach(() => createMarqueeSlider(container, list));
+    });
+  }
+
+  initCultureMarquees();
+</script><script src="672a72b52eb5f37692d645a9689e5ba67671442434f3ca356b043de7d4cc71267e8a78d9dmpromovideo-1.0.0.js" type="text/javascript"></script><script src="672a72b52eb5f37692d645a9689e5ba67671442434f3ca356b06c4779d66fdf1a5333b18dmmarqueedrag-1.3.0.js" type="text/javascript"></script></body></html>

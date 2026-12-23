@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" font-family="system-ui, -apple-system, sans-serif">
+<defs>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M0 36V0h36" fill="none" stroke="white" stroke-opacity=".06"/>
+</pattern>
+  <radialGradient id="bg" cx=".65" cy=".45" r=".78">
+<stop stop-color="#202d63"/>
+<stop offset="1" stop-color="#0b1025"/>
+</radialGradient>
+  <linearGradient id="chartFill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+<stop stop-color="#697fff" stop-opacity=".48"/>
+<stop offset="1" stop-color="#5368fa" stop-opacity="0"/>
+</linearGradient>
+  <linearGradient id="display" x2="1" y2="1">
+<stop stop-color="#4258cb"/>
+<stop offset="1" stop-color="#10152d"/>
+</linearGradient>
+  <linearGradient id="photoFade" x2="0" y2="1">
+<stop offset=".48" stop-color="#0c1329" stop-opacity="0"/>
+<stop offset="1" stop-color="#0c1329" stop-opacity=".91"/>
+</linearGradient>
+  </defs>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="url(#grid)" stroke="none"/>
+<rect x="87" y="79" width="793" height="399" rx="14" fill="#070a18" stroke="none"/>
+<rect x="83" y="69" width="793" height="399" rx="14" fill="#151e39" stroke="#344368"/>
+<circle cx="100" cy="86" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="110" cy="86" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="120" cy="86" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<path d="M83 104L876 104" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<text x="134" y="91" fill="#aab7d7" font-size="12" font-weight="600">Workspace / Guided product tour</text>
+<rect x="103" y="119" width="162" height="326" rx="8" fill="#10182e" stroke="none"/>
+<text x="118" y="146" fill="#f5f7ff" font-size="14" font-weight="650">Workspace</text>
+<rect x="117" y="168" width="126" height="25" rx="6" fill="#222f58" stroke="none"/>
+<text x="127" y="185" fill="#a1afff" font-size="11" font-weight="650">Overview</text>
+<text x="120" y="218" fill="#aab7d7" font-size="12" font-weight="500">Projects</text>
+<text x="120" y="251" fill="#aab7d7" font-size="12" font-weight="500">Activity</text>
+<text x="120" y="284" fill="#aab7d7" font-size="12" font-weight="500">Settings</text>
+<text x="288" y="144" fill="#f5f7ff" font-size="21" font-weight="650">Project overview</text>
+<rect x="291" y="167" width="261" height="108" rx="8" fill="#101830" stroke="#344368"/>
+<rect x="567" y="167" width="285" height="108" rx="8" fill="#101830" stroke="#344368"/>
+<rect x="308" y="191" width="112" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="308" y="208" width="176" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="308" y="225" width="140" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<path d="M589 200.74L830 200.74" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M589 218.16L830 218.16" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M589 235.57999999999998L830 235.57999999999998" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M589 253L830 253" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M589 239.6L622.74 231.56L656.48 234.24L695.04 212.8L731.19 220.84L767.34 204.09L796.26 206.1L830 191.36V253H589Z" fill="url(#chartFill)"/>
+<path d="M589 239.6L622.74 231.56L656.48 234.24L695.04 212.8L731.19 220.84L767.34 204.09L796.26 206.1L830 191.36" fill="none" stroke="#a1afff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="830" cy="191.36" r="4" fill="#f5f7ff" stroke="#5368fa" stroke-width="2"/>
+<rect x="291" y="295" width="561" height="132" rx="8" fill="#101830" stroke="#344368"/>
+<path d="M307 327L829 327" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<rect x="320" y="337" width="135" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="573" y="337" width="98" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<path d="M307 361L829 361" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<rect x="320" y="371" width="135" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="573" y="371" width="98" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<path d="M307 395L829 395" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<rect x="320" y="405" width="135" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="573" y="405" width="98" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<path d="M248 181C320 180 360 231 413 227S534 247 600 337" fill="none" stroke="#91a4ff" stroke-width="2" stroke-dasharray="5 6"/>
+<circle cx="248" cy="181" r="13" fill="#5368fa" stroke="#f5f7ff" stroke-width="1.4"/>
+<text x="244" y="186" fill="#f5f7ff" font-size="12" font-weight="650">1</text>
+<circle cx="413" cy="227" r="13" fill="#5368fa" stroke="#f5f7ff" stroke-width="1.4"/>
+<text x="409" y="232" fill="#f5f7ff" font-size="12" font-weight="650">2</text>
+<circle cx="600" cy="337" r="13" fill="#5368fa" stroke="#f5f7ff" stroke-width="1.4"/>
+<text x="596" y="342" fill="#f5f7ff" font-size="12" font-weight="650">3</text>
+<rect x="609" y="298" width="192" height="47" rx="7" fill="#263967" stroke="#748df1"/>
+<text x="623" y="327" fill="#f5f7ff" font-size="13" font-weight="600">3  ·  Review activity</text>
+</svg>

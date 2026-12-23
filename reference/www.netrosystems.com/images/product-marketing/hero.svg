@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 600" font-family="system-ui, -apple-system, sans-serif">
+<defs>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M0 36V0h36" fill="none" stroke="white" stroke-opacity=".06"/>
+</pattern>
+  <radialGradient id="bg" cx=".65" cy=".45" r=".78">
+<stop stop-color="#202d63"/>
+<stop offset="1" stop-color="#0b1025"/>
+</radialGradient>
+  <linearGradient id="chartFill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+<stop stop-color="#697fff" stop-opacity=".48"/>
+<stop offset="1" stop-color="#5368fa" stop-opacity="0"/>
+</linearGradient>
+  <linearGradient id="display" x2="1" y2="1">
+<stop stop-color="#4258cb"/>
+<stop offset="1" stop-color="#10152d"/>
+</linearGradient>
+  <linearGradient id="photoFade" x2="0" y2="1">
+<stop offset=".48" stop-color="#0c1329" stop-opacity="0"/>
+<stop offset="1" stop-color="#0c1329" stop-opacity=".91"/>
+</linearGradient>
+  </defs>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="url(#grid)" stroke="none"/>
+<rect x="110" y="113" width="620" height="381" rx="19" fill="#080d21" stroke="#6377a9"/>
+<rect x="120" y="123" width="600" height="360" rx="12" fill="#151e39" stroke="#344368"/>
+<rect x="138" y="147" width="572" height="330" rx="14" fill="#070a18" stroke="none"/>
+<rect x="134" y="137" width="572" height="330" rx="14" fill="#151e39" stroke="#344368"/>
+<circle cx="151" cy="154" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="161" cy="154" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="171" cy="154" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<path d="M134 172L706 172" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<text x="185" y="159" fill="#aab7d7" font-size="12" font-weight="600">Campaign workspace</text>
+<rect x="148" y="184" width="120" height="262" rx="8" fill="#101830" stroke="none"/>
+<rect x="159" y="196" width="90" height="25" rx="6" fill="#222f58" stroke="none"/>
+<text x="169" y="213" fill="#a1afff" font-size="11" font-weight="650">Overview</text>
+<text x="163" y="253" fill="#aab7d7" font-size="12" font-weight="500">Launches</text>
+<text x="163" y="287" fill="#aab7d7" font-size="12" font-weight="500">Content</text>
+<text x="163" y="321" fill="#aab7d7" font-size="12" font-weight="500">Audience</text>
+<text x="163" y="355" fill="#aab7d7" font-size="12" font-weight="500">Reports</text>
+<text x="292" y="211" fill="#f5f7ff" font-size="22" font-weight="650">Product launch</text>
+<text x="293" y="237" fill="#aab7d7" font-size="12" font-weight="500">Campaign activity</text>
+<rect x="290" y="254" width="389" height="174" rx="8" fill="#101930" stroke="#344368"/>
+<path d="M311 303.82L658 303.82" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M311 337.88L658 337.88" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M311 371.94L658 371.94" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M311 406L658 406" stroke="#324368" stroke-width="1" stroke-linecap="round"/>
+<path d="M311 379.8L359.58 364.08000000000004L408.16 369.32L463.68 327.4L515.73 343.12L567.78 310.37L609.4200000000001 314.3L658 285.48V406H311Z" fill="url(#chartFill)"/>
+<path d="M311 379.8L359.58 364.08000000000004L408.16 369.32L463.68 327.4L515.73 343.12L567.78 310.37L609.4200000000001 314.3L658 285.48" fill="none" stroke="#a1afff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="658" cy="285.48" r="4" fill="#f5f7ff" stroke="#5368fa" stroke-width="2"/>
+<path d="M90 493H750L722 510H118Z" fill="none" stroke="#64749c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="688" y="258" width="139" height="250" rx="34" fill="#080b1b" stroke="none"/>
+<rect x="683" y="245" width="139" height="250" rx="34" fill="#0c1329" stroke="#6577a3"/>
+<rect x="692" y="254" width="121" height="232" rx="27" fill="#151e39" stroke="#2b3b60"/>
+<rect x="729.5" y="262" width="46" height="7" rx="4" fill="#070b18" stroke="none"/>
+<rect x="700" y="278" width="105" height="148" rx="9" fill="url(#display)" stroke="none"/>
+<path d="M713 389l24-33 18 20 24-43 17 32" fill="none" stroke="#a1afff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="753" cy="349" r="14" fill="#192954" stroke="none" stroke-width="1"/>
+<path d="M750 342l10 7-10 7z" fill="#f5f7ff"/>
+<rect x="705" y="445" width="64" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="705" y="457" width="44" height="4" rx="2" fill="#aab7d7" stroke="none"/>
+<rect x="650" y="88" width="231" height="116" rx="14" fill="#070a18" stroke="none"/>
+<rect x="646" y="78" width="231" height="116" rx="14" fill="#151e39" stroke="#344368"/>
+<circle cx="663" cy="95" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="673" cy="95" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="683" cy="95" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<path d="M646 113L877 113" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<text x="697" y="100" fill="#aab7d7" font-size="12" font-weight="600">Launch email</text>
+<circle cx="666" cy="135" r="7" fill="#5368fa" stroke="none" stroke-width="1"/>
+<rect x="684" y="132" width="123" height="4" rx="2" fill="#7584aa" stroke="none"/>
+<rect x="684" y="146" width="94" height="4" rx="2" fill="#7584aa" stroke="none"/>
+<rect x="684" y="160" width="113" height="4" rx="2" fill="#7584aa" stroke="none"/>
+<rect x="58" y="350" width="195" height="112" rx="14" fill="#070a18" stroke="none"/>
+<rect x="54" y="340" width="195" height="112" rx="14" fill="#151e39" stroke="#344368"/>
+<circle cx="71" cy="357" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="81" cy="357" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<circle cx="91" cy="357" r="2.6" fill="#6274a0" stroke="none" stroke-width="1"/>
+<path d="M54 375L249 375" stroke="#344368" stroke-width="1" stroke-linecap="round"/>
+<text x="105" y="362" fill="#aab7d7" font-size="12" font-weight="600">Landing page</text>
+<rect x="70" y="389" width="52" height="45" rx="5" fill="url(#display)" stroke="none"/>
+<rect x="134" y="390" width="89" height="4" rx="2" fill="#7383ad" stroke="none"/>
+<rect x="134" y="404" width="65" height="4" rx="2" fill="#7383ad" stroke="none"/>
+<rect x="134" y="418" width="73" height="4" rx="2" fill="#7383ad" stroke="none"/>
+</svg>

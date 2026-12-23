@@ -1,0 +1,10 @@
+(function(){var dl=window.dataLayer=window.dataLayer||[];function g(){dl.push(arguments)}function ev(n,p){p=p||{};g("event",n,p);var o={};for(var k in p)o[k]=p[k];o.event=n;dl.push(o)}
+function tx(e){return(e&&e.textContent||"").replace(/\s+/g," ").trim().slice(0,80)}
+function cur(s){var a=document.querySelector(s+".w--current");return a?a.getAttribute("data-tab")||tx(a):""}
+document.addEventListener("click",function(e){var t=e.target.closest(".pricing-single-tab,.pricing-tab-button,.dm-compare-tab");if(t){ev("pricing_tab_click",{tab_name:t.getAttribute("data-tab")||tx(t),tab_level:t.classList.contains("pricing-single-tab")?"main":"sub"});return}
+var l=e.target.closest("a,button");if(!l)return;var s=tx(l);if(!/book a call|let's talk|start a project|custom quote|start risk free|book an appointment/i.test(s))return;
+var c=l.closest("[class*=pricing-card],[class*=price-card],[class*=package],[class*=plan]")||l.parentElement,h=c&&c.querySelector("h1,h2,h3,h4,h5"),m=c&&(c.textContent||"").match(/\$\s?[\d,]+/);
+ev("pricing_cta_click",{cta_text:s,cta_href:l.getAttribute("href")||"",package_name:tx(h),package_price:m?m[0].replace(/\s/g,""):"",pricing_tab:cur(".pricing-single-tab"),pricing_subtab:cur(".pricing-tab-button")})},true);
+var seen={},secs=document.querySelectorAll(".Main > *");if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var s=x.target,id=s.id||String(s.className||"").split(" ")[0]||"section",h=tx(s.querySelector("h1,h2,h3")),k=id+"|"+h;if(seen[k])return;seen[k]=1;ev("pricing_section_view",{section_id:id,section_heading:h,section_index:[].indexOf.call(secs,s)})})},{threshold:.35});secs.forEach(function(s){io.observe(s)})}
+var done={};window.addEventListener("scroll",function(){var d=document.documentElement,p=Math.round((scrollY+innerHeight)/d.scrollHeight*100);[25,50,75,100].forEach(function(m){if(p>=m&&!done[m]){done[m]=1;ev("pricing_scroll_depth",{percent:m})}})},{passive:true});
+})();

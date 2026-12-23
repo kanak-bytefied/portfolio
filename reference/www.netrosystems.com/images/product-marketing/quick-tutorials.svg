@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 640" font-family="system-ui, -apple-system, sans-serif">
+<defs>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M0 36V0h36" fill="none" stroke="white" stroke-opacity=".06"/>
+</pattern>
+  <radialGradient id="bg" cx=".65" cy=".45" r=".78">
+<stop stop-color="#202d63"/>
+<stop offset="1" stop-color="#0b1025"/>
+</radialGradient>
+  <linearGradient id="chartFill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+<stop stop-color="#697fff" stop-opacity=".48"/>
+<stop offset="1" stop-color="#5368fa" stop-opacity="0"/>
+</linearGradient>
+  <linearGradient id="display" x2="1" y2="1">
+<stop stop-color="#4258cb"/>
+<stop offset="1" stop-color="#10152d"/>
+</linearGradient>
+  <linearGradient id="photoFade" x2="0" y2="1">
+<stop offset=".48" stop-color="#0c1329" stop-opacity="0"/>
+<stop offset="1" stop-color="#0c1329" stop-opacity=".91"/>
+</linearGradient>
+  </defs>
+<rect x="0" y="0" width="360" height="640" rx="0" fill="url(#bg)" stroke="none"/>
+<rect x="0" y="0" width="360" height="640" rx="0" fill="url(#grid)" stroke="none"/>
+<rect x="61" y="62" width="248" height="536" rx="34" fill="#080b1b" stroke="none"/>
+<rect x="56" y="49" width="248" height="536" rx="34" fill="#0c1329" stroke="#6577a3"/>
+<rect x="65" y="58" width="230" height="518" rx="27" fill="#151e39" stroke="#2b3b60"/>
+<rect x="157" y="66" width="46" height="7" rx="4" fill="#070b18" stroke="none"/>
+<text x="81" y="105" fill="#aab7d7" font-size="13" font-weight="650">Getting started</text>
+<text x="80" y="148" fill="#f5f7ff" font-size="21" font-weight="650">Set up your space</text>
+<path d="M96 193L260 193" stroke="#344368" stroke-width="2" stroke-linecap="round"/>
+<circle cx="96" cy="193" r="13" fill="#263558" stroke="none" stroke-width="1"/>
+<text x="92" y="198" fill="#f5f7ff" font-size="13" font-weight="650">1</text>
+<circle cx="178" cy="193" r="13" fill="#5368fa" stroke="none" stroke-width="1"/>
+<text x="174" y="198" fill="#f5f7ff" font-size="13" font-weight="650">2</text>
+<circle cx="260" cy="193" r="13" fill="#263558" stroke="none" stroke-width="1"/>
+<text x="256" y="198" fill="#f5f7ff" font-size="13" font-weight="650">3</text>
+<rect x="79" y="230" width="201" height="94" rx="9" fill="#121c36" stroke="#344368"/>
+<text x="94" y="259" fill="#f5f7ff" font-size="14" font-weight="600">Add a project</text>
+<rect x="94" y="275" width="147" height="4" rx="2" fill="#6e80aa" stroke="none"/>
+<rect x="94" y="288" width="100" height="4" rx="2" fill="#6e80aa" stroke="none"/>
+<rect x="79" y="339" width="201" height="106" rx="9" fill="#1e2d58" stroke="#6f87ec"/>
+<text x="94" y="369" fill="#f5f7ff" font-size="14" font-weight="600">Choose a template</text>
+<rect x="94" y="387" width="143" height="4" rx="2" fill="#8497c8" stroke="none"/>
+<rect x="94" y="400" width="99" height="4" rx="2" fill="#8497c8" stroke="none"/>
+<rect x="79" y="469" width="201" height="43" rx="8" fill="#5368fa" stroke="none"/>
+<text x="132" y="495" fill="#f5f7ff" font-size="15" font-weight="650">Continue</text>
+<path d="M221 498l9 25 4-9 9-3Z" fill="#e5eaff" stroke="#5368fa" stroke-width="1.5"/>
+</svg>

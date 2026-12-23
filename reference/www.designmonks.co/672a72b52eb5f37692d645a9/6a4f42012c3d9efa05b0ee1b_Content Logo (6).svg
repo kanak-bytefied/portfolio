@@ -1,0 +1,16 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" fill="url(#paint0_radial_8079_8464)"/>
+<rect x="0.5" y="0.5" width="47" height="47" rx="9.78571" stroke="#EBE9E2"/>
+<g clip-path="url(#clip0_8079_8464)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.86 35.3282C27.191 35.5732 24.973 32.4522 23.263 30.8742C22.398 37.0952 13 36.5132 13 30.1962V18.4862C13 17.5652 13.244 16.6252 13.733 15.8362C14.635 14.3132 16.383 13.3162 18.15 13.3362H29.86C36.176 13.3362 36.778 22.7342 30.537 23.5792L33.507 26.5302C36.759 29.5942 34.315 35.4592 29.861 35.3272L29.86 35.3282ZM28.432 31.6072C30.274 33.5052 33.206 30.5732 31.308 28.7312L26.176 23.5992H23.3V26.4752L27.736 30.9112L28.432 31.6072ZM16.12 30.1782C16.083 32.8102 20.237 32.8102 20.18 30.1782V18.4682C20.218 17.1522 18.827 16.1182 17.568 16.5132C17.511 16.5322 17.455 16.5502 17.418 16.5692C16.628 16.8702 16.083 17.6592 16.101 18.5052V30.1782H16.12ZM29.86 20.4982C32.492 20.5352 32.492 16.4002 29.86 16.4382H22.887C23.413 17.5472 23.282 19.2952 23.3 20.4982H29.86Z" fill="black"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_8079_8464" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 24) rotate(90) scale(24)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<clipPath id="clip0_8079_8464">
+<rect width="24" height="24" fill="white" transform="translate(12 12)"/>
+</clipPath>
+</defs>
+</svg>
